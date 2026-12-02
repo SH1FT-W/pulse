@@ -126,12 +126,9 @@ export const FR: Record<keyof typeof EN, string> = {
   show_welcome: 'Afficher l’accueil',
   open_integration: 'Paramètres de l’intégration',
   // Welcome
-  news_restore_title: 'Réappairé ? Tout reste',
-  news_restore_text:
-    'Si vous supprimez un appareil puis le réappairez, Pulse garde ses réglages pendant 30 jours : type de pile, partenaire et « Non surveillé ».',
-  news_quiet_title: 'Plus discret en arrière-plan',
-  news_quiet_text:
-    'Pulse calcule et écrit beaucoup moins souvent. Le capteur d’état ne remplit plus l’historique à chaque message, et les grandes installations tournent nettement plus légèrement.',
+  news_battery_title: 'Batterie pour les appareils ajoutés à la main',
+  news_battery_text:
+    'Les appareils que vous avez ajoutés vous-même peuvent désormais afficher l’un de leurs capteurs comme batterie, par exemple une tension. Choisissez-le dans les réglages de l’appareil, sous Capteur de batterie.',
   whats_new_title: 'Nouveautés de Pulse {version}',
   welcome_rhythm_title: 'Connaît chaque rythme',
   welcome_rhythm_text:

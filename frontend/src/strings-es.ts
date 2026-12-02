@@ -125,12 +125,9 @@ export const ES: Record<keyof typeof EN, string> = {
   show_welcome: 'Mostrar bienvenida',
   open_integration: 'Ajustes de la integración',
   // Welcome
-  news_restore_title: '¿Emparejado de nuevo? Todo se queda',
-  news_restore_text:
-    'Si eliminas un dispositivo y lo vuelves a emparejar, Pulse conserva sus ajustes durante 30 días: tipo de pila, compañero y «No supervisado».',
-  news_quiet_title: 'Más discreto en segundo plano',
-  news_quiet_text:
-    'Pulse calcula y escribe con mucha menos frecuencia. El sensor de estado ya no llena el historial con cada mensaje y las instalaciones grandes van notablemente más ligeras.',
+  news_battery_title: 'Batería para dispositivos añadidos a mano',
+  news_battery_text:
+    'Los dispositivos que añadiste tú pueden mostrar ahora uno de sus sensores como batería, por ejemplo una tensión. Elígelo en los ajustes del dispositivo, en Sensor de batería.',
   whats_new_title: 'Novedades de Pulse {version}',
   welcome_rhythm_title: 'Conoce cada ritmo',
   welcome_rhythm_text:

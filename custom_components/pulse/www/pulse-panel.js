@@ -691,10 +691,8 @@ var Je = {
 	summary_empty: "Gerade gibt es nichts zusammenzufassen",
 	show_welcome: "Willkommen zeigen",
 	open_integration: "Integration öffnen",
-	news_restore_title: "Neu angelernt? Alles bleibt",
-	news_restore_text: "Löschst du ein Gerät und lernst es wieder an, behält Pulse 30 Tage lang seine Einstellungen: Batterietyp, Partner und „Nicht überwacht“.",
-	news_quiet_title: "Leiser im Hintergrund",
-	news_quiet_text: "Pulse rechnet und schreibt deutlich seltener. Der Status-Sensor füllt den Verlauf nicht mehr bei jeder Meldung, große Installationen laufen spürbar ruhiger.",
+	news_battery_title: "Batterie für selbst hinzugefügte Geräte",
+	news_battery_text: "Geräte, die du selbst hinzugefügt hast, können jetzt einen ihrer Sensoren als Batterie zeigen, zum Beispiel eine Spannung. Du wählst ihn in den Geräteeinstellungen unter Batteriesensor.",
 	whats_new_title: "Neu in Pulse {version}",
 	welcome_rhythm_title: "Kennt jeden Takt",
 	welcome_rhythm_text: "Wie oft sich jedes Gerät meldet, hat Pulse schon aus den letzten 10 Tagen gelernt.",
@@ -1079,10 +1077,8 @@ var Je = {
 	summary_empty: "Nothing to summarize right now",
 	show_welcome: "Show welcome",
 	open_integration: "Integration settings",
-	news_restore_title: "Paired again? Everything stays",
-	news_restore_text: "If you delete a device and pair it again, Pulse keeps its settings for 30 days: battery type, partner and “Not monitored”.",
-	news_quiet_title: "Quieter in the background",
-	news_quiet_text: "Pulse calculates and writes far less often. The status sensor no longer fills the history with every report, and large setups run noticeably lighter.",
+	news_battery_title: "Battery for devices added by hand",
+	news_battery_text: "Devices you added yourself can now show one of their sensors as their battery, for example a voltage. Choose it in the device settings under Battery sensor.",
 	whats_new_title: "New in Pulse {version}",
 	welcome_rhythm_title: "Knows every rhythm",
 	welcome_rhythm_text: "Pulse has already learned from the last 10 days how often each device reports.",
@@ -1468,10 +1464,8 @@ var Je = {
 		summary_empty: "Rien à résumer pour le moment",
 		show_welcome: "Afficher l’accueil",
 		open_integration: "Paramètres de l’intégration",
-		news_restore_title: "Réappairé ? Tout reste",
-		news_restore_text: "Si vous supprimez un appareil puis le réappairez, Pulse garde ses réglages pendant 30 jours : type de pile, partenaire et « Non surveillé ».",
-		news_quiet_title: "Plus discret en arrière-plan",
-		news_quiet_text: "Pulse calcule et écrit beaucoup moins souvent. Le capteur d’état ne remplit plus l’historique à chaque message, et les grandes installations tournent nettement plus légèrement.",
+		news_battery_title: "Batterie pour les appareils ajoutés à la main",
+		news_battery_text: "Les appareils que vous avez ajoutés vous-même peuvent désormais afficher l’un de leurs capteurs comme batterie, par exemple une tension. Choisissez-le dans les réglages de l’appareil, sous Capteur de batterie.",
 		whats_new_title: "Nouveautés de Pulse {version}",
 		welcome_rhythm_title: "Connaît chaque rythme",
 		welcome_rhythm_text: "Pulse a déjà appris des 10 derniers jours à quelle fréquence chaque appareil se signale.",
@@ -1856,10 +1850,8 @@ var Je = {
 		summary_empty: "Ahora mismo no hay nada que resumir",
 		show_welcome: "Mostrar bienvenida",
 		open_integration: "Ajustes de la integración",
-		news_restore_title: "¿Emparejado de nuevo? Todo se queda",
-		news_restore_text: "Si eliminas un dispositivo y lo vuelves a emparejar, Pulse conserva sus ajustes durante 30 días: tipo de pila, compañero y «No supervisado».",
-		news_quiet_title: "Más discreto en segundo plano",
-		news_quiet_text: "Pulse calcula y escribe con mucha menos frecuencia. El sensor de estado ya no llena el historial con cada mensaje y las instalaciones grandes van notablemente más ligeras.",
+		news_battery_title: "Batería para dispositivos añadidos a mano",
+		news_battery_text: "Los dispositivos que añadiste tú pueden mostrar ahora uno de sus sensores como batería, por ejemplo una tensión. Elígelo en los ajustes del dispositivo, en Sensor de batería.",
 		whats_new_title: "Novedades de Pulse {version}",
 		welcome_rhythm_title: "Conoce cada ritmo",
 		welcome_rhythm_text: "Pulse ya ha aprendido de los últimos 10 días con qué frecuencia da señales cada dispositivo.",
@@ -2244,10 +2236,8 @@ var Je = {
 		summary_empty: "Er is nu niets om samen te vatten",
 		show_welcome: "Welkom tonen",
 		open_integration: "Integratie-instellingen",
-		news_restore_title: "Opnieuw gekoppeld? Alles blijft",
-		news_restore_text: "Verwijder je een apparaat en koppel je het opnieuw, dan bewaart Pulse 30 dagen lang de instellingen: batterijtype, partner en ‘Niet bewaakt’.",
-		news_quiet_title: "Stiller op de achtergrond",
-		news_quiet_text: "Pulse rekent en schrijft veel minder vaak. De statussensor vult de geschiedenis niet meer bij elke melding, grote installaties draaien merkbaar lichter.",
+		news_battery_title: "Batterij voor zelf toegevoegde apparaten",
+		news_battery_text: "Apparaten die je zelf hebt toegevoegd, kunnen nu een van hun sensoren als batterij tonen, bijvoorbeeld een spanning. Kies die in de apparaatinstellingen onder Batterijsensor.",
 		whats_new_title: "Nieuw in Pulse {version}",
 		welcome_rhythm_title: "Kent elk ritme",
 		welcome_rhythm_text: "Hoe vaak elk apparaat zich meldt, heeft Pulse al geleerd uit de laatste 10 dagen.",
@@ -3864,13 +3854,9 @@ var K = o`
 		text: "welcome_notify_text"
 	}
 ], Yn = [{
-	icon: "mdi:link-variant",
-	title: "news_restore_title",
-	text: "news_restore_text"
-}, {
-	icon: "mdi:leaf",
-	title: "news_quiet_title",
-	text: "news_quiet_text"
+	icon: "mdi:battery-heart-variant",
+	title: "news_battery_title",
+	text: "news_battery_text"
 }], Xn = "https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md";
 M("pulse-welcome", class extends A {
 	static {
@@ -7684,7 +7670,7 @@ function Hr() {
 	let e = Vr();
 	if (!e) return null;
 	try {
-		return er(e, "26.11.13b1", Yn.length > 0);
+		return er(e, "26.12.1", Yn.length > 0);
 	} catch {
 		return null;
 	}
@@ -7898,7 +7884,7 @@ var Wr = class extends A {
 		this.welcome = null;
 		let e = Vr();
 		try {
-			e && tr(e, "26.11.13b1");
+			e && tr(e, "26.12.1");
 		} catch {}
 	}
 	zigbeeOffer(e) {
@@ -8067,7 +8053,7 @@ var Wr = class extends A {
         @partner-dismiss=${(e) => this.onPartnerDismiss(e.detail.id, e.detail.partner)}
       >
         ${this.renderHead()} ${this.renderContent()}
-        <p class="version muted">${N(t, "version", { version: "26.11.13b1" })}</p>
+        <p class="version muted">${N(t, "version", { version: "26.12.1" })}</p>
         ${e ? w`<pulse-device-sheet
                   .open=${n !== null}
                   .device=${n}
@@ -8092,7 +8078,7 @@ var Wr = class extends A {
                 <pulse-welcome
                   .mode=${this.welcome}
                   .language=${t}
-                  .version=${"26.11.13b1"}
+                  .version=${"26.12.1"}
                   .zigbee=${this.zigbeeOffer(e)}
                   @closed=${() => this.welcomeDone()}
                   @enable-z2m=${() => {

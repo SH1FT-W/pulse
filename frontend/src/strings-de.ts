@@ -119,12 +119,9 @@ export const DE: Record<keyof typeof EN, string> = {
   summary_empty: 'Gerade gibt es nichts zusammenzufassen',
   show_welcome: 'Willkommen zeigen',
   open_integration: 'Integration öffnen',
-  news_restore_title: 'Neu angelernt? Alles bleibt',
-  news_restore_text:
-    'Löschst du ein Gerät und lernst es wieder an, behält Pulse 30 Tage lang seine Einstellungen: Batterietyp, Partner und „Nicht überwacht“.',
-  news_quiet_title: 'Leiser im Hintergrund',
-  news_quiet_text:
-    'Pulse rechnet und schreibt deutlich seltener. Der Status-Sensor füllt den Verlauf nicht mehr bei jeder Meldung, große Installationen laufen spürbar ruhiger.',
+  news_battery_title: 'Batterie für selbst hinzugefügte Geräte',
+  news_battery_text:
+    'Geräte, die du selbst hinzugefügt hast, können jetzt einen ihrer Sensoren als Batterie zeigen, zum Beispiel eine Spannung. Du wählst ihn in den Geräteeinstellungen unter Batteriesensor.',
   whats_new_title: 'Neu in Pulse {version}',
   welcome_rhythm_title: 'Kennt jeden Takt',
   welcome_rhythm_text:

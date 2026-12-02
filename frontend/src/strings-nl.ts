@@ -123,12 +123,9 @@ export const NL: Record<keyof typeof EN, string> = {
   show_welcome: 'Welkom tonen',
   open_integration: 'Integratie-instellingen',
   // Welcome
-  news_restore_title: 'Opnieuw gekoppeld? Alles blijft',
-  news_restore_text:
-    'Verwijder je een apparaat en koppel je het opnieuw, dan bewaart Pulse 30 dagen lang de instellingen: batterijtype, partner en ‘Niet bewaakt’.',
-  news_quiet_title: 'Stiller op de achtergrond',
-  news_quiet_text:
-    'Pulse rekent en schrijft veel minder vaak. De statussensor vult de geschiedenis niet meer bij elke melding, grote installaties draaien merkbaar lichter.',
+  news_battery_title: 'Batterij voor zelf toegevoegde apparaten',
+  news_battery_text:
+    'Apparaten die je zelf hebt toegevoegd, kunnen nu een van hun sensoren als batterij tonen, bijvoorbeeld een spanning. Kies die in de apparaatinstellingen onder Batterijsensor.',
   whats_new_title: 'Nieuw in Pulse {version}',
   welcome_rhythm_title: 'Kent elk ritme',
   welcome_rhythm_text:

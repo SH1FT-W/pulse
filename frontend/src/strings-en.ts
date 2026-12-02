@@ -121,12 +121,9 @@ export const EN = {
   show_welcome: 'Show welcome',
   open_integration: 'Integration settings',
   // Welcome
-  news_restore_title: 'Paired again? Everything stays',
-  news_restore_text:
-    'If you delete a device and pair it again, Pulse keeps its settings for 30 days: battery type, partner and “Not monitored”.',
-  news_quiet_title: 'Quieter in the background',
-  news_quiet_text:
-    'Pulse calculates and writes far less often. The status sensor no longer fills the history with every report, and large setups run noticeably lighter.',
+  news_battery_title: 'Battery for devices added by hand',
+  news_battery_text:
+    'Devices you added yourself can now show one of their sensors as their battery, for example a voltage. Choose it in the device settings under Battery sensor.',
   whats_new_title: 'New in Pulse {version}',
   welcome_rhythm_title: 'Knows every rhythm',
   welcome_rhythm_text:
