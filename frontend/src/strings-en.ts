@@ -121,9 +121,12 @@ export const EN = {
   show_welcome: 'Show welcome',
   open_integration: 'Integration settings',
   // Welcome
-  news_battery_title: 'Battery for devices added by hand',
-  news_battery_text:
-    'Devices you added yourself can now show one of their sensors as their battery, for example a voltage. Choose it in the device settings under Battery sensor.',
+  news_sleepy_title: 'Sleeping devices no longer count as failed',
+  news_sleepy_text:
+    'Some integrations list a sensor that only wakes up every few hours as unavailable in between. While it reports in its rhythm, that is no finding any more.',
+  news_ends_title: 'Battery notes that end by themselves',
+  news_ends_text:
+    '“Battery level missing” goes away when the battery entity is disabled. And after “Battery replaced” Pulse no longer waits for a report from devices that have nothing to report.',
   whats_new_title: 'New in Pulse {version}',
   welcome_rhythm_title: 'Knows every rhythm',
   welcome_rhythm_text:

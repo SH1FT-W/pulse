@@ -125,9 +125,12 @@ export const ES: Record<keyof typeof EN, string> = {
   show_welcome: 'Mostrar bienvenida',
   open_integration: 'Ajustes de la integración',
   // Welcome
-  news_battery_title: 'Batería para dispositivos añadidos a mano',
-  news_battery_text:
-    'Los dispositivos que añadiste tú pueden mostrar ahora uno de sus sensores como batería, por ejemplo una tensión. Elígelo en los ajustes del dispositivo, en Sensor de batería.',
+  news_sleepy_title: 'Los dispositivos dormidos ya no cuentan como caídos',
+  news_sleepy_text:
+    'Algunas integraciones marcan como no disponible un sensor que solo despierta cada pocas horas. Mientras dé señales a su ritmo, ya no es un aviso.',
+  news_ends_title: 'Avisos de pila que terminan solos',
+  news_ends_text:
+    '«Falta el nivel de pila» desaparece al desactivar la entidad de la pila. Y tras «Pila cambiada», Pulse ya no espera una señal de dispositivos que no tienen nada que comunicar.',
   whats_new_title: 'Novedades de Pulse {version}',
   welcome_rhythm_title: 'Conoce cada ritmo',
   welcome_rhythm_text:

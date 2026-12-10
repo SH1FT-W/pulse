@@ -708,12 +708,17 @@ class PulseMonitor:
 
     def _track_battery_missing(self, device: Device, now: float) -> None:
         """Since when the battery entity has had no value (stored, also across restarts)."""
+        record = device.record
         if not device.spec.battery:
+            # No battery entity any more (disabled or removed, #12): nothing can be missing. An entity that is
+            # only not loaded yet (below) keeps its stamp.
+            if record.get("battery_missing_since") is not None:
+                record["battery_missing_since"] = None
+                self.store.async_delay_save()
             return
         state = self.hass.states.get(device.spec.battery)
         if state is None:
             return
-        record = device.record
         if state.state in NOT_REAL:
             if record.get("battery_missing_since") is None:
                 record["battery_missing_since"] = min(now, state.last_changed.timestamp())

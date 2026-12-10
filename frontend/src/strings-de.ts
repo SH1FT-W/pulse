@@ -119,9 +119,12 @@ export const DE: Record<keyof typeof EN, string> = {
   summary_empty: 'Gerade gibt es nichts zusammenzufassen',
   show_welcome: 'Willkommen zeigen',
   open_integration: 'Integration öffnen',
-  news_battery_title: 'Batterie für selbst hinzugefügte Geräte',
-  news_battery_text:
-    'Geräte, die du selbst hinzugefügt hast, können jetzt einen ihrer Sensoren als Batterie zeigen, zum Beispiel eine Spannung. Du wählst ihn in den Geräteeinstellungen unter Batteriesensor.',
+  news_sleepy_title: 'Schlafende Geräte gelten nicht mehr als ausgefallen',
+  news_sleepy_text:
+    'Ein Sensor, der nur alle paar Stunden aufwacht, wird von manchen Integrationen zwischendurch als nicht verfügbar geführt. Solange er sich in seinem Takt meldet, ist das kein Befund mehr.',
+  news_ends_title: 'Batterie-Hinweise, die von selbst enden',
+  news_ends_text:
+    '„Batteriewert fehlt“ verschwindet, wenn die Batterie-Entität deaktiviert wird. Und nach „Batterie gewechselt“ wartet Pulse nicht mehr auf eine Meldung von Geräten, die nichts zu melden haben.',
   whats_new_title: 'Neu in Pulse {version}',
   welcome_rhythm_title: 'Kennt jeden Takt',
   welcome_rhythm_text:

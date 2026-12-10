@@ -23,10 +23,11 @@ const WELCOME: Feature[] = [
 
 /**
  * After an update: what is new in this version, in the user's words. Replace on every release
- * (1 to 4 entries). As of 26.11.12.
+ * (1 to 4 entries). As of 26.12.2.
  */
 export const WHATS_NEW: Feature[] = [
-  { icon: 'mdi:battery-heart-variant', title: 'news_battery_title', text: 'news_battery_text' },
+  { icon: 'mdi:sleep', title: 'news_sleepy_title', text: 'news_sleepy_text' },
+  { icon: 'mdi:battery-check-outline', title: 'news_ends_title', text: 'news_ends_text' },
 ];
 
 const CHANGELOG_URL = 'https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md';

@@ -4,6 +4,13 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+## 26.12.2 – 2026-12-10
+
+### Fixed
+- A battery device that sleeps most of the day no longer counts as failed between two reports (#11). Some integrations call a battery device unavailable after a fixed time without a message (ZHA after 6 hours, Zigbee2MQTT after 25). A sensor that wakes up only every 12 hours, such as a Shelly Flood on ZHA, was therefore unavailable for half of every day, and Pulse showed "Unreachable" and "Failed" although it reported exactly in its rhythm. Being unavailable is now no finding while it began at least an hour after the last report and the device is not yet overdue by its own rhythm. Once it is overdue, unreachable counts as before, from the time it began. A device that is gone right after a report (removed, integration failed), mains devices and devices watched only by their reachability are judged as before.
+- "Battery level missing" goes away when the battery entity is disabled or removed (#12). A device on a wall adapter that still has a battery entity without a value (a water valve with an optional backup battery) showed the finding for good, also after that entity was disabled in Home Assistant.
+- "Battery replaced, waiting for the first report" no longer stays for a device that has nothing to report (#13). A thermostat valve that only has a "battery low" warning sensor and is listed as reachable by its cloud would have waited until the battery runs low again. Where silence is no finding (reachable through its integration, or a mains device that reports only on use), a recorded change no longer waits for a report. Devices that report by themselves wait as before.
+
 ## 26.12.1 – 2026-12-02
 
 ### Added

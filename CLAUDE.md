@@ -29,6 +29,12 @@ sobald Claude dort arbeitet).
   derselben Cloud gleichzeitig still, ist es ein Cloud-Ausfall mit einer gedämpften Mitteilung.
 - Laut Integration erreichbare Ereignisgeräte: Stille zählt nicht – ein Lecksensor hat ohne Wasser nichts zu melden.
 - Tagespause im Takt, weil Lichtsensoren nachts still sind.
+- „Nicht verfügbar“ per Zeitablauf der Integration ist kein Befund (#11): ZHA meldet Batteriegeräte 6 h nach der
+  letzten Nachricht ab, Z2M nach 25 h; ein Gerät, das länger schläft (Shelly Flood, alle 12 h), wäre täglich
+  „ausgefallen“. Gilt nur, wenn die Abmeldung ≥ 1 h nach der letzten Meldung begann (`TIMEOUT_MIN`) und der eigene
+  Takt noch nicht überschritten ist; gesprächige Geräte, Netzgeräte und nur über Erreichbarkeit bewertete nicht.
+- Wo Stille kein Befund ist (erreichbar laut Integration, Netzgerät ohne Takt), wartet auch „Batterie gewechselt“
+  nicht auf eine erste Meldung (#13: Tado-Ventil nur mit Warnsensor meldet erst wieder bei leerer Batterie).
 - Netzgeräte: Abrufe lassen sich nicht allgemein erkennen (kleine Integrationen nicht trennbar, ZHA meldet
   `local_polling`), manche Integrationen schreiben bei jedem Abruf alle Entitäten neu. Darum zählt nur `unavailable`
   als weg; `unknown` ist da (Sirene!).

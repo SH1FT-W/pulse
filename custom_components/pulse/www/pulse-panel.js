@@ -686,8 +686,10 @@ var Ke = {
 	summary_empty: "Gerade gibt es nichts zusammenzufassen",
 	show_welcome: "Willkommen zeigen",
 	open_integration: "Integration öffnen",
-	news_battery_title: "Batterie für selbst hinzugefügte Geräte",
-	news_battery_text: "Geräte, die du selbst hinzugefügt hast, können jetzt einen ihrer Sensoren als Batterie zeigen, zum Beispiel eine Spannung. Du wählst ihn in den Geräteeinstellungen unter Batteriesensor.",
+	news_sleepy_title: "Schlafende Geräte gelten nicht mehr als ausgefallen",
+	news_sleepy_text: "Ein Sensor, der nur alle paar Stunden aufwacht, wird von manchen Integrationen zwischendurch als nicht verfügbar geführt. Solange er sich in seinem Takt meldet, ist das kein Befund mehr.",
+	news_ends_title: "Batterie-Hinweise, die von selbst enden",
+	news_ends_text: "„Batteriewert fehlt“ verschwindet, wenn die Batterie-Entität deaktiviert wird. Und nach „Batterie gewechselt“ wartet Pulse nicht mehr auf eine Meldung von Geräten, die nichts zu melden haben.",
 	whats_new_title: "Neu in Pulse {version}",
 	welcome_rhythm_title: "Kennt jeden Takt",
 	welcome_rhythm_text: "Wie oft sich jedes Gerät meldet, hat Pulse schon aus den letzten 10 Tagen gelernt.",
@@ -1072,8 +1074,10 @@ var Ke = {
 	summary_empty: "Nothing to summarize right now",
 	show_welcome: "Show welcome",
 	open_integration: "Integration settings",
-	news_battery_title: "Battery for devices added by hand",
-	news_battery_text: "Devices you added yourself can now show one of their sensors as their battery, for example a voltage. Choose it in the device settings under Battery sensor.",
+	news_sleepy_title: "Sleeping devices no longer count as failed",
+	news_sleepy_text: "Some integrations list a sensor that only wakes up every few hours as unavailable in between. While it reports in its rhythm, that is no finding any more.",
+	news_ends_title: "Battery notes that end by themselves",
+	news_ends_text: "“Battery level missing” goes away when the battery entity is disabled. And after “Battery replaced” Pulse no longer waits for a report from devices that have nothing to report.",
 	whats_new_title: "New in Pulse {version}",
 	welcome_rhythm_title: "Knows every rhythm",
 	welcome_rhythm_text: "Pulse has already learned from the last 10 days how often each device reports.",
@@ -1459,8 +1463,10 @@ var Ke = {
 		summary_empty: "Rien à résumer pour le moment",
 		show_welcome: "Afficher l’accueil",
 		open_integration: "Paramètres de l’intégration",
-		news_battery_title: "Batterie pour les appareils ajoutés à la main",
-		news_battery_text: "Les appareils que vous avez ajoutés vous-même peuvent désormais afficher l’un de leurs capteurs comme batterie, par exemple une tension. Choisissez-le dans les réglages de l’appareil, sous Capteur de batterie.",
+		news_sleepy_title: "Les appareils en veille ne passent plus pour en panne",
+		news_sleepy_text: "Certaines intégrations marquent comme indisponible un capteur qui ne se réveille que toutes les quelques heures. Tant qu’il se signale à son rythme, ce n’est plus un constat.",
+		news_ends_title: "Des avis de pile qui se terminent seuls",
+		news_ends_text: "« Niveau de pile manquant » disparaît quand l’entité de pile est désactivée. Et après « Pile remplacée », Pulse n’attend plus de signal des appareils qui n’ont rien à signaler.",
 		whats_new_title: "Nouveautés de Pulse {version}",
 		welcome_rhythm_title: "Connaît chaque rythme",
 		welcome_rhythm_text: "Pulse a déjà appris des 10 derniers jours à quelle fréquence chaque appareil se signale.",
@@ -1845,8 +1851,10 @@ var Ke = {
 		summary_empty: "Ahora mismo no hay nada que resumir",
 		show_welcome: "Mostrar bienvenida",
 		open_integration: "Ajustes de la integración",
-		news_battery_title: "Batería para dispositivos añadidos a mano",
-		news_battery_text: "Los dispositivos que añadiste tú pueden mostrar ahora uno de sus sensores como batería, por ejemplo una tensión. Elígelo en los ajustes del dispositivo, en Sensor de batería.",
+		news_sleepy_title: "Los dispositivos dormidos ya no cuentan como caídos",
+		news_sleepy_text: "Algunas integraciones marcan como no disponible un sensor que solo despierta cada pocas horas. Mientras dé señales a su ritmo, ya no es un aviso.",
+		news_ends_title: "Avisos de pila que terminan solos",
+		news_ends_text: "«Falta el nivel de pila» desaparece al desactivar la entidad de la pila. Y tras «Pila cambiada», Pulse ya no espera una señal de dispositivos que no tienen nada que comunicar.",
 		whats_new_title: "Novedades de Pulse {version}",
 		welcome_rhythm_title: "Conoce cada ritmo",
 		welcome_rhythm_text: "Pulse ya ha aprendido de los últimos 10 días con qué frecuencia da señales cada dispositivo.",
@@ -2231,8 +2239,10 @@ var Ke = {
 		summary_empty: "Er is nu niets om samen te vatten",
 		show_welcome: "Welkom tonen",
 		open_integration: "Integratie-instellingen",
-		news_battery_title: "Batterij voor zelf toegevoegde apparaten",
-		news_battery_text: "Apparaten die je zelf hebt toegevoegd, kunnen nu een van hun sensoren als batterij tonen, bijvoorbeeld een spanning. Kies die in de apparaatinstellingen onder Batterijsensor.",
+		news_sleepy_title: "Slapende apparaten gelden niet meer als uitgevallen",
+		news_sleepy_text: "Sommige integraties tonen een sensor die maar om de paar uur wakker wordt tussendoor als niet beschikbaar. Zolang hij zich in zijn ritme meldt, is dat geen bevinding meer.",
+		news_ends_title: "Batterijmeldingen die vanzelf eindigen",
+		news_ends_text: "‘Batterijwaarde ontbreekt’ verdwijnt wanneer de batterij-entiteit wordt uitgeschakeld. En na ‘Batterij vervangen’ wacht Pulse niet meer op een melding van apparaten die niets te melden hebben.",
 		whats_new_title: "Nieuw in Pulse {version}",
 		welcome_rhythm_title: "Kent elk ritme",
 		welcome_rhythm_text: "Hoe vaak elk apparaat zich meldt, heeft Pulse al geleerd uit de laatste 10 dagen.",
@@ -3847,9 +3857,13 @@ var K = o`
 		text: "welcome_notify_text"
 	}
 ], qn = [{
-	icon: "mdi:battery-heart-variant",
-	title: "news_battery_title",
-	text: "news_battery_text"
+	icon: "mdi:sleep",
+	title: "news_sleepy_title",
+	text: "news_sleepy_text"
+}, {
+	icon: "mdi:battery-check-outline",
+	title: "news_ends_title",
+	text: "news_ends_text"
 }], Jn = "https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md";
 M("pulse-welcome", class extends A {
 	static {
@@ -7647,7 +7661,7 @@ function Br() {
 	let e = zr();
 	if (!e) return null;
 	try {
-		return Qn(e, "26.12.1", qn.length > 0);
+		return Qn(e, "26.12.2", qn.length > 0);
 	} catch {
 		return null;
 	}
@@ -7861,7 +7875,7 @@ var Hr = class extends A {
 		this.welcome = null;
 		let e = zr();
 		try {
-			e && $n(e, "26.12.1");
+			e && $n(e, "26.12.2");
 		} catch {}
 	}
 	zigbeeOffer(e) {
@@ -8030,7 +8044,7 @@ var Hr = class extends A {
         @partner-dismiss=${(e) => this.onPartnerDismiss(e.detail.id, e.detail.partner)}
       >
         ${this.renderHead()} ${this.renderContent()}
-        <p class="version muted">${N(t, "version", { version: "26.12.1" })}</p>
+        <p class="version muted">${N(t, "version", { version: "26.12.2" })}</p>
         ${e ? C`<pulse-device-sheet
                   .open=${n !== null}
                   .device=${n}
@@ -8055,7 +8069,7 @@ var Hr = class extends A {
                 <pulse-welcome
                   .mode=${this.welcome}
                   .language=${t}
-                  .version=${"26.12.1"}
+                  .version=${"26.12.2"}
                   .zigbee=${this.zigbeeOffer(e)}
                   @closed=${() => this.welcomeDone()}
                   @enable-z2m=${() => {

@@ -259,6 +259,13 @@ def limits(rhythm: Rhythm, critical: bool, cloud: bool = False) -> Limits:
     return lim
 
 
+# Unavailable by the integration's timeout (#11): ZHA calls a battery device unavailable 6 hours after its last
+# message, Zigbee2MQTT after 25. A device that sleeps longer than that (a leak sensor waking every 12 hours) is
+# unavailable between two reports that come exactly in its rhythm. Being unavailable is therefore no finding while
+# it began at least this long after the last report and the device is not yet silent by its own rhythm. A device
+# that is gone right after a report (removed, integration failed) is judged at once as before.
+TIMEOUT_MIN = HOUR
+
 # Stray rule (one reference point for status, panel, `silent_since`): if after a long gap only one or two
 # sporadic reports came (a dying sensor), the silence already starts before the gap.
 MAX_STRAYS = 2
@@ -481,6 +488,7 @@ def evaluate(facts: Facts) -> Verdict:
     # 1. Silence compared to the own rhythm; times when HA was not running do not count
     silent: Verdict | None = None
     waiting = False  # after an HA pause: no report yet, but the own rhythm has not elapsed yet
+    in_rhythm = False  # judged by its silence, and the learned rhythm has not elapsed yet
     if facts.last_activity is not None:
         real = now - facts.last_activity
         silence = real - facts.downtime
@@ -494,6 +502,7 @@ def evaluate(facts: Facts) -> Verdict:
                     silent = Verdict(status, {"key": "silent", "params": params})
                     break
             waiting = silent is None and real >= lim.watch
+            in_rhythm = silence < lim.watch
         else:
             # Hardly any data, but silent for long: carefully, first "im Blick" (watch), after a week "prüfen" (check)
             silent = _silent_new(real, silence)
@@ -505,7 +514,7 @@ def evaluate(facts: Facts) -> Verdict:
         # Mains-powered and only reporting on use: silence is no finding, only "unavailable" counts.
         # The integration sees the device (Matter subscription, cloud "reachable" flag) and it only reports on
         # events: silence means it had nothing to report (a leak sensor without water, a lock during vacation)
-        silent, waiting = None, False
+        silent, waiting, in_rhythm = None, False, False
     elif facts.reachable and silent is not None:
         # Reachable, but a device that reports on its own all the time fell silent: it still talks to the network
         # without sending values. At most "prüfen" (check), never "ausgefallen" (failed), the connection is there
@@ -532,7 +541,15 @@ def evaluate(facts: Facts) -> Verdict:
             return new
         return _worse(current, new)
 
-    if facts.unavailable_since is not None:
+    # Not for a device that sleeps past its integration's timeout and still reports in its rhythm (TIMEOUT_MIN)
+    by_timeout = (
+        in_rhythm
+        and not facts.mains
+        and facts.unavailable_since is not None
+        and facts.last_activity is not None
+        and facts.unavailable_since - facts.last_activity >= TIMEOUT_MIN
+    )
+    if facts.unavailable_since is not None and not by_timeout:
         gone = now - facts.unavailable_since
         params = {"since": gone}
         if facts.usual_outage is not None and facts.worsening is None:
@@ -569,7 +586,9 @@ def evaluate(facts: Facts) -> Verdict:
             )
 
     # After a recorded change: watch until the first report comes (silence counts from the change)
-    if facts.waiting_first:
+    # Not where silence is no finding (above): a device that only reports on events has no first report to wait
+    # for, a valve whose only entity is a "battery low" warning would wait until its battery runs low again (#13)
+    if facts.waiting_first and not ((facts.reachable or facts.mains) and not regular):
         verdict = _worse(verdict, Verdict(STATUS_WATCH, {"key": "waiting_first", "params": {}}))
 
     # 4. Battery: warning sensor without percentage, otherwise only if the percentage means something.

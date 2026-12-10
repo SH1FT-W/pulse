@@ -126,9 +126,12 @@ export const FR: Record<keyof typeof EN, string> = {
   show_welcome: 'Afficher l’accueil',
   open_integration: 'Paramètres de l’intégration',
   // Welcome
-  news_battery_title: 'Batterie pour les appareils ajoutés à la main',
-  news_battery_text:
-    'Les appareils que vous avez ajoutés vous-même peuvent désormais afficher l’un de leurs capteurs comme batterie, par exemple une tension. Choisissez-le dans les réglages de l’appareil, sous Capteur de batterie.',
+  news_sleepy_title: 'Les appareils en veille ne passent plus pour en panne',
+  news_sleepy_text:
+    'Certaines intégrations marquent comme indisponible un capteur qui ne se réveille que toutes les quelques heures. Tant qu’il se signale à son rythme, ce n’est plus un constat.',
+  news_ends_title: 'Des avis de pile qui se terminent seuls',
+  news_ends_text:
+    '« Niveau de pile manquant » disparaît quand l’entité de pile est désactivée. Et après « Pile remplacée », Pulse n’attend plus de signal des appareils qui n’ont rien à signaler.',
   whats_new_title: 'Nouveautés de Pulse {version}',
   welcome_rhythm_title: 'Connaît chaque rythme',
   welcome_rhythm_text:

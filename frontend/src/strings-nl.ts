@@ -123,9 +123,12 @@ export const NL: Record<keyof typeof EN, string> = {
   show_welcome: 'Welkom tonen',
   open_integration: 'Integratie-instellingen',
   // Welcome
-  news_battery_title: 'Batterij voor zelf toegevoegde apparaten',
-  news_battery_text:
-    'Apparaten die je zelf hebt toegevoegd, kunnen nu een van hun sensoren als batterij tonen, bijvoorbeeld een spanning. Kies die in de apparaatinstellingen onder Batterijsensor.',
+  news_sleepy_title: 'Slapende apparaten gelden niet meer als uitgevallen',
+  news_sleepy_text:
+    'Sommige integraties tonen een sensor die maar om de paar uur wakker wordt tussendoor als niet beschikbaar. Zolang hij zich in zijn ritme meldt, is dat geen bevinding meer.',
+  news_ends_title: 'Batterijmeldingen die vanzelf eindigen',
+  news_ends_text:
+    '‘Batterijwaarde ontbreekt’ verdwijnt wanneer de batterij-entiteit wordt uitgeschakeld. En na ‘Batterij vervangen’ wacht Pulse niet meer op een melding van apparaten die niets te melden hebben.',
   whats_new_title: 'Nieuw in Pulse {version}',
   welcome_rhythm_title: 'Kent elk ritme',
   welcome_rhythm_text:
