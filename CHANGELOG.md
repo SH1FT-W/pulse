@@ -4,6 +4,22 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+## 26.12.3 – 2026-12-11
+
+### Added
+- Several devices at once (#13). **Devices > Batteries** offers two new sheets: **Record a battery round** records a battery change for every device you pick, and **Set battery for several** applies type, count and kind to every device you pick; settings you leave at "Leave as is" stay as they are on each device. Both have a search field and, once you pick a device, a button that adds all devices of the same manufacturer and model. A confirmation lists the devices before anything is saved. Each device keeps its own change history, and each change can still be undone from that device.
+- The real date of a battery change (#13). The battery round and **Changed on an earlier day** in the device detail take a date up to a year back. A change dated before the device's last report no longer waits for a first report, because that report already came. The `pulse.mark_replaced` action takes the same date as `when`.
+- Postponed problems get their own section (#18). A device whose reminder you postponed (Later, `pulse.snooze`) is still a problem and still watched, but it no longer counts as needing you: it moves into a folded **Postponed** section of the overview with the time of its reminder, and leaves the headline and the `sensor.pulse_problems` count (its attribute `postponed` lists them). Once the reminder is due and the problem is still there, it is back in the count.
+- Labels that mean something to Pulse (#20). Under **Settings > Labels** every Home Assistant label can be set to Ignore (like `pulse_ignore`) or Seasonal. A seasonal device that is gone when it gets the label is off for the season and stays quiet. Once it reports again (the Christmas plug goes back into the socket), Pulse watches it as usual. When it goes away again, its notification offers **Off for the season**, and it is quiet until it reports again. The device detail has the same switch.
+- Devices behind a switch or plug (#16). **Powered by** in the device detail links a switch, a light or a helper to a device. While it is off, Pulse expects nothing from the device: no problem, no notification, and the time it was off is left out of its rhythm and its silence. Once it is on again, silence counts from then.
+- Battery Notes (#15). With Battery Notes installed, **Settings > Battery Notes** fills in battery type, count and the last change from Battery Notes, either only where Pulse knows nothing yet or for every device. A change recorded in Battery Notes (its button or action) is recorded in Pulse as well; this can be switched off.
+- Battery types CR2430 (#17), CR2 (#21), CR2016 and CR2025. A type set elsewhere that is not on the list still shows in the device settings.
+
+### Fixed
+- Battery Notes no longer takes over a device (#15). It adds its own battery, battery low, battery type and last replaced entities to the device, often more than the device's own integration has, and Pulse then took Battery Notes for the device's integration and read its entities instead of the device's own reports. Entities of Battery Notes now never count as entities of the device.
+- A HomeWizard Energy Socket with its switch lock on no longer shows as failed (#19). HomeWizard keeps the outlet switch unavailable while the lock is on, and Pulse judged mains devices only by that switch, although power and energy kept updating every few seconds. A mains device now also counts as there while one of its own measuring sensors (a sensor with a state class and no entity category) is available. A device whose measurements are gone as well is unreachable as before.
+- The repair notice of a mains device no longer says that the battery is usually empty (#19). It now suggests checking power and network.
+
 ## 26.12.2 – 2026-12-10
 
 ### Fixed

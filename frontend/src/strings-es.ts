@@ -431,4 +431,73 @@ export const ES: Record<keyof typeof EN, string> = {
   new_manual_title: 'Añade cualquier dispositivo',
   new_manual_text:
     'Cámaras, altavoces Echo, robots aspiradores o cualquier dispositivo de red: añádelos en Ajustes y Pulse avisará cuando uno deje de estar accesible.',
+  batch_title_replaced: 'Anotar cambio de pilas',
+  batch_title_battery: 'Pilas para varios dispositivos',
+  batch_day: 'Cambiadas el',
+  batch_day_hint:
+    'Elige el día en que realmente se cambiaron las pilas. Las señales desde entonces cuentan para las pilas nuevas.',
+  batch_keep: 'No cambiar',
+  batch_settings_hint:
+    'Solo se aplica lo que cambies aquí; lo demás se queda como está en cada dispositivo.',
+  batch_devices: 'Dispositivos · {count} elegidos',
+  batch_search: 'Buscar nombre, modelo o habitación',
+  batch_all_model: 'Todos los {model} (+{count})',
+  batch_none: 'Todavía no hay dispositivos con pilas.',
+  batch_next: 'Continuar ({count})',
+  batch_back: 'Atrás',
+  batch_confirm_today: 'Pilas nuevas hoy en:',
+  batch_confirm_day: 'Pilas nuevas el {day} en:',
+  batch_go_replaced: 'Anotar para {count}',
+  batch_go_battery: 'Aplicar a {count}',
+  batch_done_replaced: 'Cambio anotado para {count} dispositivos',
+  batch_done_battery: 'Pilas aplicadas a {count} dispositivos',
+  batch_menu: 'Pilas',
+  batch_menu_replaced: 'Anotar una ronda de pilas…',
+  batch_menu_battery: 'Definir pilas de varios…',
+  replaced_earlier: 'Cambiadas otro día…',
+  group_snoozed: 'Pospuestos',
+  group_off: 'Apagados a propósito',
+  status_powered_off: 'Apagado',
+  status_season_off: 'Pausa de temporada',
+  season_off: 'Pausa de temporada',
+  season_off_hint:
+    'En silencio mientras está guardado. Pulse lo vigila de nuevo en cuanto dé señales.',
+  season_off_done: 'En pausa de temporada',
+  season_on_done: 'Vigilado de nuevo',
+  power_switch: 'Alimentado por',
+  power_switch_hint: 'Mientras este interruptor esté apagado, el dispositivo no falta',
+  power_switch_none: 'Ninguno',
+  power_switch_intro:
+    'El enchufe o interruptor del que depende este dispositivo. Mientras esté apagado, Pulse no espera nada del dispositivo y ese tiempo no cuenta para su ritmo.',
+  power_switch_remove: 'Sin interruptor',
+  power_switch_done: 'Interruptor vinculado',
+  power_switch_removed: 'Interruptor quitado',
+  labels_title: 'Etiquetas',
+  labels_hint:
+    'Ignorar: nunca vigilado, como pulse_ignore. De temporada: en silencio mientras está guardado; cuando vuelve a dar señales Pulse lo vigila, y cuando desaparece de nuevo confirmas «Pausa de temporada».',
+  labels_none:
+    'Crea etiquetas en Home Assistant (Ajustes, Áreas, etiquetas y zonas) y asígnalas a dispositivos; luego elige aquí qué significan para Pulse.',
+  label_normal: 'Normal',
+  label_ignore: 'Ignorar',
+  label_seasonal: 'De temporada',
+  notes_import: 'Completar desde Battery Notes',
+  notes_import_hint:
+    'Tipo, cantidad y último cambio para {count} dispositivos, solo donde Pulse aún no sabe nada',
+  notes_overwrite: 'Tomar todo de Battery Notes',
+  notes_overwrite_hint: 'También reemplaza tipos y cantidades ya definidos en Pulse',
+  notes_follow: 'Seguir los cambios de pilas',
+  notes_follow_hint: 'Un cambio anotado en Battery Notes también se anota en Pulse',
+  notes_done: 'Battery Notes: {types} tipos, {changes} cambios tomados',
+  news_batch_title: 'Pilas para varios dispositivos',
+  news_batch_text:
+    'En Dispositivos, Pilas: anota una ronda completa de pilas con su fecha real, o define tipo y cantidad para todos los dispositivos iguales a la vez.',
+  news_off_title: 'Apagados a propósito',
+  news_off_text:
+    'Vincula el enchufe de un dispositivo o dale una etiqueta de temporada: mientras esté apagado, Pulse calla y deja ese tiempo fuera de su ritmo.',
+  news_later_title: 'Lo pospuesto queda aparte',
+  news_later_text:
+    'Un problema pospuesto ya no cuenta como «te necesita». Espera en su propia sección hasta que toque el recordatorio.',
+  news_notes_title: 'Funciona con Battery Notes',
+  news_notes_text:
+    'Toma tipos, cantidades y el último cambio de Battery Notes; los cambios anotados allí también llegan a Pulse.',
 };

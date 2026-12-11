@@ -9,7 +9,21 @@ ALKALINE = "alkaline"
 LITHIUM = "lithium"
 CHEMISTRIES = (NIMH, ALKALINE, LITHIUM)
 
-BATTERY_TYPES = ("AAA", "AA", "CR2032", "CR2450", "CR2477", "CR123A", "CR1632", "9V", "LR44")
+BATTERY_TYPES = (
+    "AAA",
+    "AA",
+    "CR2032",
+    "CR2025",
+    "CR2016",
+    "CR2430",
+    "CR2450",
+    "CR2477",
+    "CR1632",
+    "CR123A",
+    "CR2",
+    "9V",
+    "LR44",
+)
 
 
 @dataclass(frozen=True)

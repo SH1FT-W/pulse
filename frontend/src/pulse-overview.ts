@@ -44,6 +44,9 @@ function loadClosed(): Set<string> {
   }
 }
 
+/** Key in the remembered set: the "Postponed" section is open (it starts folded). */
+const SNOOZED_OPEN = '\u0000snoozed-open';
+
 function saveClosed(closed: Set<string>): void {
   try {
     window.localStorage.setItem(ROOMS_KEY, JSON.stringify([...closed]));
@@ -153,6 +156,23 @@ export class PulseOverview extends LitElement {
 
   private renderSection(key: MonitorKey, devices: Device[]) {
     const lang = this.language;
+    if (key === 'snoozed') {
+      // Postponed problems (#18): folded away by default, remembered like the rooms
+      const open = this.closed.has(SNOOZED_OPEN);
+      return html`<button class="grp grp-toggle" type="button" aria-expanded=${open ? 'true' : 'false'} @click=${() => this.toggleRoom(SNOOZED_OPEN)}>
+          <ha-icon icon=${open ? 'mdi:chevron-down' : 'mdi:chevron-right'}></ha-icon>
+          <span>${t(lang, monitorTitle(key))}</span><span class="count">${devices.length}</span>
+        </button>
+        ${
+          open
+            ? repeat(
+                devices,
+                (d) => d.id,
+                (d) => this.renderRow(d)
+              )
+            : nothing
+        }`;
+    }
     const title = html`<div class="grp">
       <span>${t(lang, monitorTitle(key))}</span><span class="count">${devices.length}</span>
     </div>`;
@@ -369,6 +389,21 @@ export class PulseOverview extends LitElement {
       :host {
         display: block;
         container-type: inline-size;
+      }
+      .grp-toggle {
+        width: 100%;
+        align-items: center;
+        border: 0;
+        background: none;
+        font-family: inherit;
+        text-align: start;
+        cursor: pointer;
+        --mdc-icon-size: 16px;
+      }
+      .grp-toggle:focus-visible {
+        outline: 2px solid var(--pu-accent);
+        outline-offset: 2px;
+        border-radius: var(--pu-r-8);
       }
       /* ── Schlagzeile ── */
       .hero {

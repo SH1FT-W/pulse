@@ -44,6 +44,10 @@
     "device_failed": {
       "title": "{name} reageert niet",
       "description": "{reason}\n\nMeestal is de batterij leeg. Kies na het vervangen ‘Batterij vervangen’ in Pulse (zijbalk) of wacht tot het apparaat zich weer meldt. Deze melding verdwijnt dan vanzelf."
+    },
+    "device_failed_mains": {
+      "title": "{name} reageert niet",
+      "description": "{reason}\n\nControleer of het stroom heeft en met zijn netwerk verbonden is. Deze melding verdwijnt vanzelf zodra het apparaat zich weer meldt."
     }
   },
   "exceptions": {
@@ -52,6 +56,9 @@
     },
     "unknown_device": {
       "message": "Pulse bewaakt dit apparaat niet."
+    },
+    "invalid_date": {
+      "message": "De datum van een batterijwissel moet binnen het afgelopen jaar liggen en niet in de toekomst."
     }
   },
   "services": {
@@ -62,6 +69,10 @@
         "device_id": {
           "name": "Apparaat",
           "description": "Het apparaat waarvan de batterij is vervangen."
+        },
+        "when": {
+          "name": "Wanneer",
+          "description": "Wanneer de batterijen zijn vervangen, als het niet nu was. Hoogstens een jaar terug."
         }
       }
     },

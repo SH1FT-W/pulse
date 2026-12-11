@@ -36,6 +36,7 @@ from homeassistant.core import (
     callback,
 )
 from homeassistant.helpers import (
+    area_registry as ar,
     device_registry as dr,
     entity_registry as er,
     issue_registry as ir,
@@ -48,8 +49,10 @@ from homeassistant.util import dt as dt_util
 
 from . import battery as batt, replacement
 from .const import (
+    BATTERY_NOTES,
     DEFAULT_SETTINGS,
     DOMAIN,
+    EVENT_BATTERY_NOTES_REPLACED,
     EVENT_BATTERY_REPLACED,
     EVENT_STATUS_CHANGED,
     HEARTBEAT_MINUTES,
@@ -59,6 +62,7 @@ from .const import (
     LABEL_IGNORE,
     MAX_EVENTS,
     OUTAGE_MIN,
+    POWER_SWITCH_DOMAINS,
     SEVERITY,
     SIGNAL_NEW_DEVICES,
     SIGNAL_REMOVED_DEVICES,
@@ -73,6 +77,7 @@ from .const import (
     STRIP_PER_DAY,
     THIN_SECONDS,
     TICK,
+    WHEN_MAX_DAYS,
 )
 from .discovery import DeviceSpec, candidates as discovery_candidates, discover
 from .forecast import Forecast
@@ -291,6 +296,8 @@ class PulseMonitor:
         # All observed entities → device; signs of life are only those in `spec.entities` (`_alive`),
         # battery/warning entities of other platforms are only included for battery values
         self._entity_map: dict[str, str] = {}
+        # Power switch entity → the devices it powers (#16)
+        self._power_map: dict[str, list[str]] = {}
         self._alive: set[str] = set()
         self._ieee_map: dict[str, str] = {}
         self._unsubs: list[Callable[[], None]] = []
@@ -341,6 +348,7 @@ class PulseMonitor:
         self._unsubs.append(
             self.hass.bus.async_listen(EVENT_STATE_REPORTED, self._state_reported, event_filter=self._tracked)
         )
+        self._unsubs.append(self.hass.bus.async_listen(EVENT_BATTERY_NOTES_REPLACED, self._battery_notes_replaced))
         self._unsubs.append(
             self.hass.bus.async_listen(
                 dr.EVENT_DEVICE_REGISTRY_UPDATED, self._registry_changed, event_filter=self._device_relevant
@@ -514,6 +522,8 @@ class PulseMonitor:
             mains=bool(self.store.settings.get("mains_beta")),
             manual=self.store.settings.get("manual_devices") or (),
             batteries=self._chosen_batteries(),
+            ignore_labels=self.store.settings.get("ignore_labels") or (),
+            seasonal_labels=self.store.settings.get("seasonal_labels") or (),
         )
         now = time.time()
         new: list[str] = []
@@ -569,6 +579,7 @@ class PulseMonitor:
                 if extra:
                     self._entity_map.setdefault(extra, d.device_id)
         self._ieee_map = {d.spec.ieee: d.device_id for d in self.devices.values() if d.spec.ieee}
+        self._build_power_map()
         for device_id in new:
             self._evaluate(self.devices[device_id], now, announce=False)
         for device_id in relabeled:
@@ -884,7 +895,8 @@ class PulseMonitor:
 
     @callback
     def _tracked(self, event_data: Any) -> bool:
-        return event_data.get("entity_id") in self._entity_map
+        entity_id = event_data.get("entity_id")
+        return entity_id in self._entity_map or entity_id in self._power_map
 
     def _is_echo(self, device: Device) -> bool:
         ieee = device.spec.ieee
@@ -903,6 +915,10 @@ class PulseMonitor:
 
     @callback
     def _state_changed(self, event: Event[EventStateChangedData]) -> None:
+        if event.data["entity_id"] in self._power_map:
+            self._power_changed(event)
+            if event.data["entity_id"] not in self._entity_map:
+                return
         device = self.devices.get(self._entity_map.get(event.data["entity_id"], ""))
         if device is not None and not self._later(device, self._state_changed_now, event):
             self._state_changed_now(event)
@@ -986,14 +1002,18 @@ class PulseMonitor:
         device.sign_counts[key] = device.sign_counts.get(key, 0) + 1
         if added:
             device.signs.append((ts, *source))
+        back = bool(device.record.get("season_off")) and ts > device.record["season_off"]
+        if back:
+            # Off for the season and now it reports: back in use, watched again (#20)
+            device.record["season_off"] = None
         if action:
             merge_event(device.record["actions"], ts, keep_from, MAX_EVENTS)
         if not device.spec.mains:
             # Mains devices: `_check_availability` decides from the lamp/plug itself
             self._reachable_again(device, ts)
-        if added or action:
+        if added or action or back:
             self.store.async_delay_save(SAVE_DELAY_EVENTS)
-            if device.problem or action:
+            if device.problem or action or back:
                 self._evaluate(device, time.time())
             self.async_update()
 
@@ -1025,6 +1045,10 @@ class PulseMonitor:
         if since is None:
             return
         device.unavailable_since = None
+        if device.record.get("season_off"):
+            # Back from storage (the Christmas plug is plugged in): watched again (#20)
+            device.record["season_off"] = None
+            self.store.async_delay_save()
         # Not when it was gone since an HA start: then the integration was loading (or the outage was already
         # running before the restart, which the recorder knows with its real start)
         if device.spec.mains and now - since >= OUTAGE_MIN and not near_start(since, self._starts()):
@@ -1229,10 +1253,14 @@ class PulseMonitor:
         level = self._battery_level(device.spec)
         silence_from = self.silence_from(device)
         replaced = record["replaced"]
-        gaps = self.downtime_gaps()
+        # Times HA was not running, and times its power switch was off (#16): neither is silence
+        gaps = [*self.downtime_gaps(), *self._power_pauses(device)]
         start, strays = silence_start(
             record["events"], device.rhythm, replaced[-1] if replaced else None, gaps, record["actions"]
         )
+        power_on = record.get("power_on_at")
+        if isinstance(power_on, int | float) and start is not None and power_on > start:
+            start = float(power_on)  # switched on again: silence counts from then (#16)
         device.silence_start, device.strays = start, strays
         ref = start if start is not None else record.get("first_seen")
         return Facts(
@@ -1380,7 +1408,16 @@ class PulseMonitor:
             ir.async_delete_issue(self.hass, DOMAIN, f"failed_{device.device_id}")
             self._track_problem(device, now, False)
             return
-        device.rhythm = self.rhythms.get(device.device_id, device.record["events"])
+        device.rhythm = self.rhythms.get(device.device_id, device.record["events"], self._power_pauses(device))
+        if (quiet := self._quiet_reason(device, now)) is not None:
+            # Switched off on purpose (#16) or off for the season (#20): no problem, not counted, still listed
+            device.status, device.reason = STATUS_LEARNING, quiet
+            device.evaluated = True
+            if self.bootstrapped:
+                device.baseline = True
+            ir.async_delete_issue(self.hass, DOMAIN, f"failed_{device.device_id}")
+            self._track_problem(device, now, False)
+            return
         self._track_battery_missing(device, now)
         verdict = self._cloud_verdict(device, evaluate(self.facts(device, now)))
         previous = device.status
@@ -1402,7 +1439,7 @@ class PulseMonitor:
                 is_fixable=False,
                 is_persistent=False,
                 severity=ir.IssueSeverity.WARNING,
-                translation_key="device_failed",
+                translation_key="device_failed_mains" if device.spec.mains else "device_failed",
                 translation_placeholders={"name": device.name, "reason": self.reason(device)},
             )
         else:
@@ -1537,6 +1574,9 @@ class PulseMonitor:
         sources.insert(idx, source)
         del replaced[:-20]
         del sources[:-20]
+        if source == "manual":
+            # For "Undo": which entry, and when it was recorded (a change dated back lies anywhere in the list)
+            record["undo_replaced"] = [at, now]
         device.record["snooze_until"] = None
         # New battery: the old forecast no longer applies (off the shopping list), new from the next daily run
         device.forecast, device.forecast_reason = None, "too_short"
@@ -1555,17 +1595,252 @@ class PulseMonitor:
         self.store.async_delay_save()
         self.async_update()
 
+    # ── Off on purpose: power switch (#16), season (#20) ──────────────────
+
+    def _build_power_map(self) -> None:
+        power: dict[str, list[str]] = {}
+        for device in self.devices.values():
+            if isinstance(switch := device.record.get("power_switch"), str):
+                power.setdefault(switch, []).append(device.device_id)
+        self._power_map = power
+
+    def powered_off(self, device: Device) -> float | None:
+        """Since when the device's power switch is off (#16); None without one, or while it is on or unknown."""
+        switch = device.record.get("power_switch")
+        state = self.hass.states.get(switch) if isinstance(switch, str) else None
+        if state is None or state.state != "off":
+            return None
+        return state.last_changed.timestamp()
+
+    def _power_pauses(self, device: Device) -> list[tuple[float, float]]:
+        """Times its power switch was off (#16): no gap of the rhythm and no silence."""
+        spans = [(float(a), float(b)) for a, b in device.record.get("power_off") or ()]
+        if (off := self.powered_off(device)) is not None:
+            spans.append((off, time.time()))
+        return spans
+
+    def _power_changed(self, event: Event[EventStateChangedData]) -> None:
+        """A power switch went off or on: remember the off time, judge its devices at once (#16)."""
+        old, new = event.data["old_state"], event.data["new_state"]
+        if old is None or new is None or old.state == new.state:
+            return
+        now = time.time()
+        for device_id in self._power_map.get(event.data["entity_id"], ()):
+            device = self.devices.get(device_id)
+            if device is None:
+                continue
+            record = device.record
+            if old.state == "off" and new.state != "off":
+                # Back on: the off time is no gap, silence counts from now
+                spans = [*(record.get("power_off") or ()), [old.last_changed.timestamp(), now]]
+                record["power_off"] = [s for s in spans if s[1] >= now - KEEP_DAYS * DAY][-50:]
+                record["power_on_at"] = now
+                self.rhythms.forget(device_id)
+            self.store.async_delay_save()
+            self._evaluate(device, now)
+        self.async_update()
+
+    def season_off(self, device: Device) -> float | None:
+        """Since when a seasonal device is off for the season (#20); None while in use or without the label."""
+        record = device.record
+        if not device.spec.seasonal:
+            if record.get("season_seen") or record.get("season_off"):
+                record["season_seen"] = False
+                record["season_off"] = None
+                self.store.async_delay_save()
+            return None
+        if not record.get("season_seen"):
+            # Labelled while it is gone (in storage): that is its season, no question asked
+            record["season_seen"] = True
+            if self._gone_now(device) or (device.problem and device.reason.get("key") in SILENT_REASONS):
+                record["season_off"] = time.time()
+            self.store.async_delay_save()
+        since = record.get("season_off")
+        return float(since) if isinstance(since, int | float) else None
+
+    def _quiet_reason(self, device: Device, now: float) -> dict[str, Any] | None:
+        if (off := self.powered_off(device)) is not None:
+            switch = self.hass.states.get(str(device.record.get("power_switch")))
+            name = switch.name if switch is not None else str(device.record.get("power_switch"))
+            return {"key": "powered_off", "params": {"since": now - off, "switch": name}}
+        if (season := self.season_off(device)) is not None:
+            return {"key": "season_off", "params": {"since": now - season}}
+        return None
+
+    def set_season_off(self, device_id: str, off: bool) -> None:
+        """ "Off for the season" (#20): from the notification or the panel; back in use when it reports again."""
+        device = self.devices.get(device_id)
+        if device is None or not device.spec.seasonal:
+            return
+        device.record["season_seen"] = True
+        device.record["season_off"] = time.time() if off else None
+        device.record["snooze_until"] = None
+        self._reobserve(device, time.time())
+        self.store.async_delay_save()
+        self.async_update()
+
+    def power_switch_allowed(self, device_id: str, entity_id: str | None) -> bool:
+        if device_id not in self.devices:
+            return False
+        if entity_id is None:
+            return True
+        state = self.hass.states.get(entity_id)
+        return (
+            state is not None
+            and state.domain in POWER_SWITCH_DOMAINS
+            and entity_id not in self.devices[device_id].spec.entities
+        )
+
+    def set_power_switch(self, device_id: str, entity_id: str | None) -> None:
+        """The switch or plug that powers a device (#16); None removes it."""
+        device = self.devices.get(device_id)
+        if device is None:
+            return
+        record = device.record
+        if record.get("power_switch") != entity_id:
+            record["power_switch"] = entity_id
+            record["power_off"] = []
+            record["power_on_at"] = None
+        self._build_power_map()
+        self._reobserve(device, time.time())
+        self.store.async_delay_save()
+        self.async_update()
+
+    def power_switch_choices(self) -> list[dict[str, Any]]:
+        """Entities that can power a device (#16): switches, lights, helpers; name, room, device name."""
+        entities = er.async_get(self.hass)
+        devices = dr.async_get(self.hass)
+        areas = ar.async_get(self.hass)
+        result: list[dict[str, Any]] = []
+        for state in self.hass.states.async_all(POWER_SWITCH_DOMAINS):
+            entry = entities.async_get(state.entity_id)
+            if entry is not None and (entry.platform == DOMAIN or entry.disabled_by is not None):
+                continue
+            device = devices.async_get(entry.device_id) if entry is not None and entry.device_id else None
+            area_id = (entry.area_id if entry is not None else None) or (device.area_id if device else None)
+            area = areas.async_get_area(area_id) if area_id else None
+            result.append(
+                {
+                    "entity_id": state.entity_id,
+                    "name": state.name,
+                    "area": area.name if area else None,
+                    "device": (device.name_by_user or device.name) if device else None,
+                }
+            )
+        return sorted(result, key=lambda x: str(x["name"]).lower())
+
+    # ── Battery Notes (#15) ──────────────────────────────────────────────
+
+    def battery_notes(self, device: Device) -> dict[str, Any] | None:
+        """What Battery Notes knows about a device: type, count, last replaced; None without a note."""
+        registry = er.async_get(self.hass)
+        found: dict[str, Any] = {}
+        for entry in er.async_entries_for_device(registry, device.device_id):
+            if entry.platform != BATTERY_NOTES or entry.disabled_by is not None:
+                continue
+            state = self.hass.states.get(entry.entity_id)
+            if state is None or state.state in NOT_REAL:
+                continue
+            if entry.translation_key == "battery_type":
+                kind = state.attributes.get("battery_type")
+                count = state.attributes.get("battery_quantity")
+                if isinstance(kind, str) and kind.strip():
+                    found["type"] = kind.strip()[:24]
+                if isinstance(count, int | float | str) and str(count).isdigit() and 1 <= int(count) <= 12:
+                    found["count"] = int(count)
+            elif entry.translation_key == "battery_last_replaced":
+                when = dt_util.parse_datetime(state.state)
+                if when is not None:
+                    found["replaced"] = when.timestamp()
+        return found or None
+
+    def import_battery_notes(self, overwrite: bool = False) -> dict[str, int]:
+        """Take type, count and the last change over from Battery Notes (#15). Without `overwrite` only where
+        Pulse knows nothing yet; a last change only when it is newer than Pulse's and within the last year."""
+        now = time.time()
+        types = changes = 0
+        for device in self.devices.values():
+            if device.spec.mains or (notes := self.battery_notes(device)) is None:
+                continue
+            record = device.record
+            if "type" in notes and (overwrite or not record.get("battery_type")):
+                if record.get("battery_type") != notes["type"] or (
+                    "count" in notes and record.get("battery_count") != notes["count"]
+                ):
+                    types += 1
+                record["battery_type"] = notes["type"]
+                if "count" in notes:
+                    record["battery_count"] = notes["count"]
+            at = notes.get("replaced")
+            replaced = record["replaced"]
+            if (
+                isinstance(at, float)
+                and now - WHEN_MAX_DAYS * DAY <= at <= now
+                and (not replaced or at > replaced[-1] + DAY)
+            ):
+                self.mark_replaced(device.device_id, "manual", at)
+                record.pop("undo_replaced", None)  # an import is no single change to undo
+                changes += 1
+        self.store.async_delay_save()
+        self.async_update()
+        return {"types": types, "changes": changes}
+
+    def notes_count(self) -> int:
+        """Watched battery devices with a note in Battery Notes (the panel offers the import only then)."""
+        return sum(1 for d in self.devices.values() if not d.spec.mains and self.battery_notes(d) is not None)
+
+    @callback
+    def _battery_notes_replaced(self, event: Event[Any]) -> None:
+        """Battery replaced in Battery Notes: the same change in Pulse (#15), if the owner wants that."""
+        if self._stopped or not self.store.settings.get("battery_notes_follow", True):
+            return
+        device = self.devices.get(str(event.data.get("device_id") or ""))
+        if device is None or device.spec.mains:
+            return
+        self.mark_replaced(device.device_id, "manual")
+
+    def mark_replaced_many(self, device_ids: list[str], at: float | None = None) -> list[str]:
+        """One battery round for several devices (#13): each gets its own entry; mains devices are skipped."""
+        done = [i for i in dict.fromkeys(device_ids) if (d := self.devices.get(i)) is not None and not d.spec.mains]
+        for device_id in done:
+            self.mark_replaced(device_id, "manual", at)
+        return done
+
+    def update_battery_many(self, device_ids: list[str], changes: dict[str, Any]) -> list[str]:
+        """The same battery settings for several devices (#13); mains devices have none and are skipped."""
+        keys = ("battery_type", "battery_count", "chemistry")
+        wanted = {k: v for k, v in changes.items() if k in keys}
+        done = [i for i in dict.fromkeys(device_ids) if (d := self.devices.get(i)) is not None and not d.spec.mains]
+        if not wanted or not done:
+            return []
+        now = time.time()
+        for device_id in done:
+            device = self.devices[device_id]
+            device.record.update(wanted)
+            self._evaluate(device, now)
+        self.store.async_delay_save()
+        self.async_update()
+        return done
+
     def undo_replaced(self, device_id: str) -> bool:
         """Undo the last change ("Rückgängig" in the panel); only a recent one (< 1 h)."""
         device = self.devices.get(device_id)
         if device is None:
             return False
         replaced: list[float] = device.record["replaced"]
-        if not replaced or time.time() - replaced[-1] > 3600:
-            return False
-        ts = replaced.pop()
         sources: list[str] = device.record.get("replaced_source") or []
-        source = sources.pop() if sources else "manual"
+        now = time.time()
+        entry = device.record.pop("undo_replaced", None)
+        if isinstance(entry, list) and len(entry) == 2 and now - entry[1] <= 3600 and entry[0] in replaced:
+            # A manual change, possibly dated back (#13): remove exactly that entry
+            idx = replaced.index(entry[0])
+            ts = replaced.pop(idx)
+            source = sources.pop(idx) if idx < len(sources) else "manual"
+        else:
+            if not replaced or now - replaced[-1] > 3600:
+                return False
+            ts = replaced.pop()
+            source = sources.pop() if sources else "manual"
         if source != "manual":
             # Automatically detected changes recorded the time as a report (`mark_replaced`); remove that too
             events: list[float] = device.record["events"]
@@ -1682,7 +1957,12 @@ class PulseMonitor:
         return [d for d in self.devices.values() if not d.ignored]
 
     def problems(self) -> list[Device]:
-        return [d for d in self.monitored() if d.problem]
+        """Problems that need someone now: a postponed reminder (`snooze_until`) is left out until it is due (#18)."""
+        return [d for d in self.monitored() if d.problem and not d.record.get("snooze_until")]
+
+    def postponed(self) -> list[Device]:
+        """Problems whose reminder is postponed: still watched and still a problem, only not counted (#18)."""
+        return [d for d in self.monitored() if d.problem and d.record.get("snooze_until")]
 
     @staticmethod
     def day_starts() -> list[float]:

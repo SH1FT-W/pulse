@@ -25,6 +25,7 @@ from .const import (
     MAINS_DOMAINS,
     MAINS_INTEGRATIONS,
     MANUAL_DOMAINS,
+    NOTE_PLATFORMS,
     OFFLINE_TRACKER,
 )
 
@@ -63,6 +64,8 @@ class DeviceSpec:
     label: str | None = None
     # Beta: no battery, powered from the mains (only with the setting `mains_beta`)
     mains: bool = False
+    # Carries a label the owner chose as "seasonal" (`settings.seasonal_labels`, #20)
+    seasonal: bool = False
     # Mains devices: the lamp/plug/cover itself (no config switch); they decide whether the device is reachable
     main_entities: list[str] = field(default_factory=list)
     # Added by hand in the panel (`settings.manual_devices`) and only watched because of that: watched like a mains
@@ -169,6 +172,8 @@ def discover(
     mains: bool = False,
     manual: Collection[str] = (),
     batteries: Mapping[str, str | None] | None = None,
+    ignore_labels: Collection[str] = (),
+    seasonal_labels: Collection[str] = (),
 ) -> dict[str, DeviceSpec]:
     """Battery devices; with `mains` (beta) also mains-powered devices (lamps, plugs, covers … see MAINS_DOMAINS).
 
@@ -176,7 +181,11 @@ def discover(
     out (camera, media player, robot vacuum, any network device): like a mains device, whether it is reachable.
     `batteries`: the battery sensor chosen by hand for such a device (device ID → entity ID, #9); it only ever
     applies to devices added by hand, the automatic way never reads it.
+    `ignore_labels`/`seasonal_labels`: HA labels the owner chose to mean "ignore" or "seasonal" (#20), next to the
+    fixed `pulse_ignore`.
     """
+    ignoring = {LABEL_IGNORE, *ignore_labels}
+    seasonal = set(seasonal_labels)
     chosen = batteries or {}
     devices = dr.async_get(hass)
     entities = er.async_get(hass)
@@ -211,7 +220,7 @@ def discover(
             for e in er.async_entries_for_device(entities, part.id)
             if e.disabled_by is None
         ]
-        own = [e for e in entries if e.platform != DOMAIN]
+        own = [e for e in entries if e.platform != DOMAIN and e.platform not in NOTE_PLATFORMS]
         if not own or {e.platform for e in own} & EXCLUDED_PLATFORMS:
             continue
         area = areas.async_get_area(device.area_id) if device.area_id else None
@@ -226,7 +235,8 @@ def discover(
             identifiers=set(device.identifiers),
             connections=set(device.connections),
             ieee=ieee_of(device),
-            label="ignore" if LABEL_IGNORE in labels else "important" if LABEL_IMPORTANT in labels else None,
+            label="ignore" if labels & ignoring else "important" if LABEL_IMPORTANT in labels else None,
+            seasonal=bool(labels & seasonal),
         )
         media = device.via_device_id in media_devices or bool(_entry_ids(device) & media_entries)
         spec = None if media else _automatic(base, device, own, mains)
@@ -314,8 +324,27 @@ def _automatic(base: DeviceSpec, device: dr.DeviceEntry, own: list[er.RegistryEn
         icon=icon_for(own, mains=battery is None, manual=bool(excluded)),
         reachable_via="matter" if integration == "matter" else connectivity,
         mains=battery is None,
-        main_entities=[e.entity_id for e in mine if e.domain in MAINS_DOMAINS | excluded and e.entity_category is None],
+        main_entities=_main_of_mains(mine, MAINS_DOMAINS | excluded),
     )
+
+
+def _main_of_mains(mine: list[er.RegistryEntry], domains: frozenset[str] | set[str]) -> list[str]:
+    """What decides whether a mains device is there: its lamp/plug/cover, plus its own measurements.
+
+    A meter that keeps measuring is the device itself: a HomeWizard Energy Socket with its switch lock on keeps
+    the outlet switch unavailable for good while power and energy go on updating (#19). Measurements only
+    (`state_class`, no entity category): diagnostic and config entities may stay available while the device is
+    gone. Without a lamp/plug, nothing: then all entities decide (`monitor._check_availability`).
+    """
+    main = [e for e in mine if e.domain in domains and e.entity_category is None]
+    if not main:
+        return []
+    meters = [
+        e
+        for e in mine
+        if e.domain == "sensor" and e.entity_category is None and (e.capabilities or {}).get("state_class")
+    ]
+    return [e.entity_id for e in [*main, *meters]]
 
 
 def _gps(hass: HomeAssistant, entity_id: str) -> bool:

@@ -10,6 +10,7 @@ import type {
   ForecastReason,
   Level,
   ManualCandidate,
+  PowerSwitchChoice,
   Settings,
   Snapshot,
   Status,
@@ -79,8 +80,32 @@ export function monitored(devices: Device[]): Device[] {
 /** Check + offline, worst first (without devices of a silent cloud). */
 export function attention(devices: Device[]): Device[] {
   return monitored(devices)
-    .filter((d) => SEVERITY[d.status] >= 2 && !isCloudOutage(d))
+    .filter((d) => SEVERITY[d.status] >= 2 && !isCloudOutage(d) && !isSnoozed(d))
     .sort((a, b) => SEVERITY[b.status] - SEVERITY[a.status] || a.name.localeCompare(b.name));
+}
+
+/**
+ * Reminder postponed ("Später", `pulse.snooze`, #18): still a problem and still watched, but not counted as
+ * needing you until the reminder is due. The server clears `snooze_until` once it has passed.
+ */
+export function isOffOnPurpose(device: Device): boolean {
+  return device.reason_key === 'powered_off' || device.reason_key === 'season_off';
+}
+
+/** Word for a device that is off on purpose: switched off (#16) or off for the season (#20). */
+function offWord(device: Device): StringKey {
+  return device.reason_key === 'season_off' ? 'status_season_off' : 'status_powered_off';
+}
+
+export function isSnoozed(device: Device): boolean {
+  return device.snooze_until !== null && device.snooze_until !== undefined;
+}
+
+/** Problems whose reminder is postponed, the one due first on top (#18). */
+export function postponed(devices: Device[]): Device[] {
+  return monitored(devices)
+    .filter((d) => SEVERITY[d.status] >= 2 && !isCloudOutage(d) && isSnoozed(d))
+    .sort((a, b) => (a.snooze_until ?? 0) - (b.snooze_until ?? 0) || a.name.localeCompare(b.name));
 }
 
 export function watched(devices: Device[]): Device[] {
@@ -585,6 +610,10 @@ export function rowTime(
   timeZone?: string,
   timeFormat?: TimeFormat
 ): string {
+  if (needsAction(device) && isSnoozed(device) && device.snooze_until)
+    return t(language, 'snoozed_until', {
+      when: formatWhen(language, device.snooze_until, now, timeZone, timeFormat),
+    });
   const gone = goneSince(device);
   if (gone !== null) return formatWhen(language, gone, now, timeZone, timeFormat);
   if (isSilent(device) && device.last_activity !== null)
@@ -754,13 +783,16 @@ export function heroSentences(
   timeZone?: string
 ): { mentions: Mention[]; more: number; text: string } {
   const list = monitored(devices)
-    .filter((d) => SEVERITY[d.status] >= 1 && !isCloudOutage(d))
+    .filter(
+      (d) =>
+        SEVERITY[d.status] >= 1 && !isCloudOutage(d) && !(SEVERITY[d.status] >= 2 && isSnoozed(d))
+    )
     .sort((a, b) => SEVERITY[b.status] - SEVERITY[a.status] || a.name.localeCompare(b.name));
   // When devices need you, the headline counts only those – "Und N weitere" (and N more) must too
   const need = attention(devices).length;
   const all = monitored(devices);
   const clouds = all.some(isCloudOutage);
-  const learning = all.filter((d) => d.status === 'learning').length;
+  const learning = all.filter((d) => d.status === 'learning' && !isOffOnPurpose(d)).length;
   // Learning devices do not count as "im Takt" (in rhythm); they get their own sentence
   const learnText = learning ? learningLine(language, learning) : '';
   if (!list.length) {
@@ -820,10 +852,12 @@ export function learningLine(language: string, count: number): string {
   return count === 1 ? t(language, 'learning_one') : t(language, 'learning_many', { count });
 }
 
-export type MonitorKey = 'need' | 'watch' | 'rhythm' | 'learning';
+export type MonitorKey = 'need' | 'snoozed' | 'watch' | 'rhythm' | 'off' | 'learning';
 
 const MONITOR_TITLES: Record<MonitorKey, StringKey> = {
   need: 'group_need',
+  snoozed: 'group_snoozed',
+  off: 'group_off',
   watch: 'group_watch',
   rhythm: 'group_rhythm',
   learning: 'group_learning',
@@ -839,12 +873,17 @@ export function monitorGroups(devices: Device[]): { key: MonitorKey; devices: De
   const byName = (a: Device, b: Device) => a.name.localeCompare(b.name);
   const sections: { key: MonitorKey; devices: Device[] }[] = [
     { key: 'need', devices: attention(list) },
+    { key: 'snoozed', devices: postponed(list) },
     {
       key: 'watch',
       devices: list.filter((d) => d.status === 'watch' || isCloudOutage(d)).sort(byName),
     },
     { key: 'rhythm', devices: list.filter((d) => d.status === 'ok').sort(byName) },
-    { key: 'learning', devices: list.filter((d) => d.status === 'learning').sort(byName) },
+    { key: 'off', devices: list.filter(isOffOnPurpose).sort(byName) },
+    {
+      key: 'learning',
+      devices: list.filter((d) => d.status === 'learning' && !isOffOnPurpose(d)).sort(byName),
+    },
   ];
   return sections.filter((s) => s.devices.length > 0);
 }
@@ -869,6 +908,7 @@ export function rhythmPill(language: string, device: Device, now: number): strin
   const flag = silenceFlag(language, device, now);
   if (flag) return flag;
   if (isWaiting(device)) return t(language, 'pill_waiting');
+  if (isOffOnPurpose(device)) return t(language, offWord(device));
   if (device.status === 'learning') return t(language, 'pill_learning');
   return '';
 }
@@ -882,11 +922,15 @@ export function statusWord(
   if (device.ignored) return { text: t(language, 'ignored'), tone: 'muted' };
   if (isCloudOutage(device)) return { text: t(language, 'status_cloud'), tone: 'muted' };
   if (isWaiting(device)) return { text: t(language, 'status_waiting'), tone: 'warn' };
+  // Postponed: still the problem, but calm until the reminder is due (#18)
+  if (needsAction(device) && isSnoozed(device))
+    return { text: t(language, statusKey(device.status)), tone: 'muted' };
   const level = device.battery.level;
   if (device.status === 'watch' && device.reason_key?.startsWith('battery') && level !== null)
     return { text: t(language, 'status_battery', { level: Math.round(level) }), tone: 'warn' };
   if (SEVERITY[device.status] >= 1)
     return { text: t(language, statusKey(device.status)), tone: tone(device.status) };
+  if (isOffOnPurpose(device)) return { text: t(language, offWord(device)), tone: 'muted' };
   if (device.status === 'learning') return { text: t(language, 'status_learning'), tone: 'muted' };
   const replaced = device.battery.replaced.at(-1);
   if (replaced !== undefined && now - replaced < 2 * 86400)
@@ -970,6 +1014,7 @@ export function detailHeadline(
       text: t(language, 'dh_battery', { level: Math.round(device.battery.level) }),
       tone: tone(device.status),
     };
+  if (isOffOnPurpose(device)) return { text: t(language, offWord(device)), tone: 'muted' };
   if (device.status === 'learning') return { text: t(language, 'dh_learning'), tone: 'muted' };
   return { text: t(language, 'dh_ok'), tone: 'accent' };
 }
@@ -987,7 +1032,8 @@ export function detailText(
       every: every(language, device.typical).replace(/\.$/, ''),
       when: formatWhen(language, device.last_activity, now, timeZone, timeFormat),
     });
-  if (device.status === 'learning' && !device.ignored) return t(language, 'learning_hint');
+  if (device.status === 'learning' && !device.ignored && !isOffOnPurpose(device))
+    return t(language, 'learning_hint');
   return device.reason;
 }
 
@@ -1426,4 +1472,84 @@ export function candidateLine(c: {
 /** Devices added by hand (also ignored ones: they stay in the list to be removed), by name. */
 export function manualDevices(devices: Device[]): Device[] {
   return devices.filter((d) => d.manual).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// ── Several devices at once (#13) ────────────────────────────────────────
+
+/** Devices that have a battery to change or set (not mains, not ignored), sorted by name. */
+export function batchDevices(devices: Device[]): Device[] {
+  return devices
+    .filter((d) => d.mains !== true && !d.ignored)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Key of "the same device": manufacturer and model; null when the model is not known. */
+export function modelKey(d: Device): string | null {
+  return d.model ? `${d.manufacturer ?? ''}\u0000${d.model}` : null;
+}
+
+export interface ModelGroup {
+  key: string;
+  label: string;
+  /** All devices of this model in the list */
+  ids: string[];
+  /** How many of them are not selected yet */
+  missing: number;
+}
+
+/**
+ * Models of the selected devices that have further devices of the same model: the "select all matching"
+ * offers, most missing first.
+ */
+export function matchingModels(devices: Device[], selected: ReadonlySet<string>): ModelGroup[] {
+  const groups = new Map<string, ModelGroup>();
+  for (const d of devices) {
+    const key = modelKey(d);
+    if (key === null) continue;
+    const group = groups.get(key) ?? { key, label: d.model ?? '', ids: [], missing: 0 };
+    group.ids.push(d.id);
+    if (!selected.has(d.id)) group.missing += 1;
+    groups.set(key, group);
+  }
+  return [...groups.values()]
+    .filter((g) => g.missing > 0 && g.ids.length > 1 && g.ids.some((id) => selected.has(id)))
+    .sort((a, b) => b.missing - a.missing || a.label.localeCompare(b.label));
+}
+
+/** Today as `YYYY-MM-DD` in the given time zone (value and `max` of a date field). */
+export function dateInputValue(now: number, timeZone?: string): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date(now * 1000));
+  const part = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
+/**
+ * When a change picked in a date field happened, in seconds: today = now (undefined, the server takes its
+ * time), an earlier day = noon of that day. Invalid or in the future: null.
+ */
+export function changeTime(value: string, today: string): number | undefined | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match || value > today) return null;
+  if (value === today) return undefined;
+  const at =
+    new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12).getTime() / 1000;
+  return Number.isFinite(at) ? at : null;
+}
+
+/** Switches that could power a device (#16), filtered by every word of the search. */
+export function matchSwitches(list: PowerSwitchChoice[], query: string): PowerSwitchChoice[] {
+  const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return list;
+  return list.filter((c) => {
+    const text = [c.name, c.device, c.area, c.entity_id]
+      .filter(Boolean)
+      .join(' ')
+      .toLocaleLowerCase();
+    return words.every((w) => text.includes(w));
+  });
 }

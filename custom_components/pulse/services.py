@@ -2,20 +2,24 @@
 
 from __future__ import annotations
 
+from datetime import date, datetime, time
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse, callback
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.service import async_register_admin_service
+from homeassistant.util import dt as dt_util
 import voluptuous as vol
 
-from .const import DOMAIN, SNOOZE_MAX_HOURS
+from .const import DOMAIN, SNOOZE_MAX_HOURS, WHEN_MAX_DAYS
 
 if TYPE_CHECKING:
     from .monitor import PulseMonitor
 
 DEVICE_SCHEMA = vol.Schema({vol.Required("device_id"): cv.string})
+# When the batteries were changed, if not now (#13); a date alone means that day at noon
+REPLACED_SCHEMA = DEVICE_SCHEMA.extend({vol.Optional("when"): vol.Any(cv.datetime, cv.date)})
 SNOOZE_SCHEMA = DEVICE_SCHEMA.extend(
     {vol.Optional("hours", default=24): vol.All(vol.Coerce(float), vol.Range(min=0, max=SNOOZE_MAX_HOURS))}
 )
@@ -38,11 +42,26 @@ def _device(hass: HomeAssistant, call: ServiceCall) -> tuple[PulseMonitor, str]:
     return monitor, device_id
 
 
+def _when(value: datetime | date | None) -> float | None:
+    """A change date for `mark_replaced`: not in the future, at most a year back (`WHEN_MAX_DAYS`)."""
+    if value is None:
+        return None
+    if not isinstance(value, datetime):
+        value = datetime.combine(value, time(12, 0))
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=dt_util.get_default_time_zone())
+    at = value.timestamp()
+    now = dt_util.utcnow().timestamp()
+    if at > now + 60 or at < now - WHEN_MAX_DAYS * 86400:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="invalid_date")
+    return min(at, now)
+
+
 @callback
 def async_register_services(hass: HomeAssistant) -> None:
     async def mark_replaced(call: ServiceCall) -> None:
         monitor, device_id = _device(hass, call)
-        monitor.mark_replaced(device_id, "manual")
+        monitor.mark_replaced(device_id, "manual", _when(call.data.get("when")))
 
     async def snooze(call: ServiceCall) -> None:
         monitor, device_id = _device(hass, call)
@@ -60,7 +79,7 @@ def async_register_services(hass: HomeAssistant) -> None:
         return {"sent": get_monitor(hass).notifier.send_summary()}
 
     # Open to everyone, like the notification actions: housemates swap batteries (Casora's popup calls it)
-    hass.services.async_register(DOMAIN, "mark_replaced", mark_replaced, schema=DEVICE_SCHEMA)
+    hass.services.async_register(DOMAIN, "mark_replaced", mark_replaced, schema=REPLACED_SCHEMA)
     hass.services.async_register(DOMAIN, "snooze", snooze, schema=SNOOZE_SCHEMA)
     # Admins only, like the panel (ws.py); automations and scripts run without a user and may still call them
     async_register_admin_service(hass, DOMAIN, "ignore", ignore, schema=IGNORE_SCHEMA)

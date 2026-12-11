@@ -44,6 +44,10 @@
     "device_failed": {
       "title": "{name} ne répond pas",
       "description": "{reason}\n\nLe plus souvent, la pile est vide. Après l’avoir remplacée, choisissez « Pile remplacée » dans Pulse (barre latérale) ou attendez que l’appareil se signale à nouveau. Ce message disparaît alors de lui-même."
+    },
+    "device_failed_mains": {
+      "title": "{name} ne répond pas",
+      "description": "{reason}\n\nVérifiez qu’il est alimenté et connecté à son réseau. Ce message disparaît de lui-même dès que l’appareil se signale à nouveau."
     }
   },
   "exceptions": {
@@ -52,6 +56,9 @@
     },
     "unknown_device": {
       "message": "Pulse ne surveille pas cet appareil."
+    },
+    "invalid_date": {
+      "message": "La date d’un remplacement de piles doit se situer dans l’année écoulée et pas dans le futur."
     }
   },
   "services": {
@@ -62,6 +69,10 @@
         "device_id": {
           "name": "Appareil",
           "description": "L’appareil dont la pile a été remplacée."
+        },
+        "when": {
+          "name": "Quand",
+          "description": "Quand les piles ont été remplacées, si ce n’est pas maintenant. Au plus un an en arrière."
         }
       }
     },

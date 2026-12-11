@@ -176,8 +176,13 @@ def daily_quiet(events: Sequence[float]) -> float | None:
     return percentile(full, 0.5)
 
 
-def learn(events: Sequence[float]) -> Rhythm:
-    gaps = sorted(b - a for a, b in itertools.pairwise(events) if b - a >= MERGE_SECONDS)
+def learn(events: Sequence[float], pauses: Sequence[tuple[float, float]] = ()) -> Rhythm:
+    """Rhythm from the gaps between reports; a gap that overlaps a pause (power switched off, #16) says nothing."""
+    gaps = sorted(
+        b - a
+        for a, b in itertools.pairwise(events)
+        if b - a >= MERGE_SECONDS and not (pauses and overlap(pauses, a, b) > 0)
+    )
     if len(gaps) < MIN_GAPS:
         return Rhythm(None, None, len(gaps))
     typical = percentile(gaps, 0.9, presorted=True)
@@ -203,14 +208,14 @@ class RhythmCache:
     def __init__(self) -> None:
         self._data: dict[str, tuple[tuple[int, float | None, float | None], Rhythm]] = {}
 
-    def get(self, key_id: str, events: Sequence[float]) -> Rhythm:
+    def get(self, key_id: str, events: Sequence[float], pauses: Sequence[tuple[float, float]] = ()) -> Rhythm:
         key = (len(events), events[0] if events else None, events[-1] if events else None)
         cached = self._data.get(key_id)
         if cached is not None and cached[0] == key:
             return cached[1]
         if cached is not None and _still_fits(cached[0], key, cached[1]):
             return cached[1]
-        rhythm = learn(events)
+        rhythm = learn(events, pauses)
         self._data[key_id] = (key, rhythm)
         return rhythm
 

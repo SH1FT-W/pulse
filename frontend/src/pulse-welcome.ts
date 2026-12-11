@@ -26,8 +26,10 @@ const WELCOME: Feature[] = [
  * (1 to 4 entries). As of 26.12.2.
  */
 export const WHATS_NEW: Feature[] = [
-  { icon: 'mdi:sleep', title: 'news_sleepy_title', text: 'news_sleepy_text' },
-  { icon: 'mdi:battery-check-outline', title: 'news_ends_title', text: 'news_ends_text' },
+  { icon: 'mdi:battery-sync-outline', title: 'news_batch_title', text: 'news_batch_text' },
+  { icon: 'mdi:power-plug-off-outline', title: 'news_off_title', text: 'news_off_text' },
+  { icon: 'mdi:bell-sleep-outline', title: 'news_later_title', text: 'news_later_text' },
+  { icon: 'mdi:notebook-outline', title: 'news_notes_title', text: 'news_notes_text' },
 ];
 
 const CHANGELOG_URL = 'https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md';

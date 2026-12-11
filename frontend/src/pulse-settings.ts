@@ -232,6 +232,71 @@ export class PulseSettings extends LitElement {
     </section>`;
   }
 
+  /** Battery Notes (#15): take over type, count and last change; follow its changes. Only with notes. */
+  private renderBatteryNotes() {
+    const lang = this.language;
+    const count = this.snapshot.summary.battery_notes ?? 0;
+    if (!count) return nothing;
+    const s = this.snapshot.settings;
+    return html`<section class="section">
+      <h3 class="section-title">Battery Notes</h3>
+      <div class="list">
+        <button class="row action" type="button" @click=${() => this.fire('battery-notes-import', { overwrite: false })}>
+          <span class="label">${t(lang, 'notes_import')}<small>${t(lang, 'notes_import_hint', { count })}</small></span>
+        </button>
+        <button class="row action" type="button" @click=${() => this.fire('battery-notes-import', { overwrite: true })}>
+          <span class="label">${t(lang, 'notes_overwrite')}<small>${t(lang, 'notes_overwrite_hint')}</small></span>
+        </button>
+        ${this.switchRow('notes_follow', s.battery_notes_follow ?? true, (on) => this.save({ battery_notes_follow: on }), 'notes_follow_hint')}
+      </div>
+    </section>`;
+  }
+
+  /** HA labels with a meaning for Pulse (#20): ignore, or seasonal (quiet while off for the season). */
+  private renderLabels() {
+    const lang = this.language;
+    const labels = this.snapshot.labels ?? [];
+    const s = this.snapshot.settings;
+    const ignore = new Set(s.ignore_labels ?? []);
+    const seasonal = new Set(s.seasonal_labels ?? []);
+    const options: Choice[] = [
+      { value: 'normal', label: t(lang, 'label_normal') },
+      { value: 'ignore', label: t(lang, 'label_ignore') },
+      { value: 'seasonal', label: t(lang, 'label_seasonal') },
+    ];
+    const pick = (id: string, meaning: string) => {
+      const nextIgnore = new Set(ignore);
+      const nextSeasonal = new Set(seasonal);
+      nextIgnore.delete(id);
+      nextSeasonal.delete(id);
+      if (meaning === 'ignore') nextIgnore.add(id);
+      if (meaning === 'seasonal') nextSeasonal.add(id);
+      this.save({ ignore_labels: [...nextIgnore], seasonal_labels: [...nextSeasonal] });
+    };
+    return html`<section class="section">
+      <h3 class="section-title">${t(lang, 'labels_title')}</h3>
+      ${
+        labels.length
+          ? html`<div class="list">
+              ${labels.map(
+                (l) => html`<div class="row">
+                  <span class="label">${l.name}</span>
+                  <pulse-picker
+                    .language=${lang}
+                    .label=${l.name}
+                    .value=${seasonal.has(l.id) ? 'seasonal' : ignore.has(l.id) ? 'ignore' : 'normal'}
+                    .options=${options}
+                    @change=${(e: CustomEvent<{ value: string }>) => pick(l.id, e.detail.value)}
+                  ></pulse-picker>
+                </div>`
+              )}
+            </div>`
+          : nothing
+      }
+      <p class="section-foot">${t(lang, labels.length ? 'labels_hint' : 'labels_none')}</p>
+    </section>`;
+  }
+
   /** Einstellungen: was Pulse überwacht (Netzgeräte) und was es zusätzlich liest (Zigbee2MQTT). */
   private renderOptionsPage(count: number, mains: number) {
     const lang = this.language;
@@ -261,6 +326,10 @@ export class PulseSettings extends LitElement {
       </section>
 
       ${this.renderManual()}
+
+      ${this.renderLabels()}
+
+      ${this.renderBatteryNotes()}
 
       <section class="section">
         <h3 class="section-title">${t(lang, 'zigbee')}</h3>

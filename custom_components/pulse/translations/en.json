@@ -44,6 +44,10 @@
     "device_failed": {
       "title": "{name} isn't responding",
       "description": "{reason}\n\nUsually the battery is empty. After replacing it, choose “Battery replaced” in Pulse (sidebar) or wait until the device reports again. This notice then disappears by itself."
+    },
+    "device_failed_mains": {
+      "title": "{name} isn't responding",
+      "description": "{reason}\n\nCheck whether it has power and is connected to its network. This notice disappears by itself once the device reports again."
     }
   },
   "exceptions": {
@@ -52,6 +56,9 @@
     },
     "unknown_device": {
       "message": "Pulse doesn't monitor this device."
+    },
+    "invalid_date": {
+      "message": "The date of a battery change must lie within the last year and not in the future."
     }
   },
   "services": {
@@ -62,6 +69,10 @@
         "device_id": {
           "name": "Device",
           "description": "The device whose battery was replaced."
+        },
+        "when": {
+          "name": "When",
+          "description": "When the batteries were changed, if not now. At most a year back."
         }
       }
     },

@@ -35,6 +35,14 @@ sobald Claude dort arbeitet).
   Takt noch nicht überschritten ist; gesprächige Geräte, Netzgeräte und nur über Erreichbarkeit bewertete nicht.
 - Wo Stille kein Befund ist (erreichbar laut Integration, Netzgerät ohne Takt), wartet auch „Batterie gewechselt“
   nicht auf eine erste Meldung (#13: Tado-Ventil nur mit Warnsensor meldet erst wieder bei leerer Batterie).
+- Netzgeräte gelten auch als da, solange ein eigener Messsensor (`state_class`, ohne Kategorie) verfügbar ist (#19):
+  HomeWizard sperrt mit Tastensperre den Schalter dauerhaft auf `unavailable`, misst aber weiter.
+- Battery Notes ist nie Teil des Geräts (`NOTE_PLATFORMS`, #15): es hängt bis zu fünf Entitäten an und übernahm
+  sonst das Gerät. Pulse liest seine Notizen nur für die Übernahme und folgt seinem Wechsel-Ereignis.
+- Bewusst aus (#16, #20) ist Status `learning` mit Grund `powered_off`/`season_off`: kein Problem, nicht gezählt,
+  im Panel eigener Abschnitt „Bewusst aus“. Aus-Zeiten am Schalter sind Pausen für Takt und Stille (wie HA-Pausen).
+  Saison: beim ersten Sehen des Labels weg = gleich Saisonpause; sonst fragt die Mitteilung; jede echte Meldung beendet sie.
+- „Später“ (snooze) bleibt ein Problem, zählt aber nicht (`problems()`, Hub-Sensor, Panel-Abschnitt „Verschoben“, #18).
 - Netzgeräte: Abrufe lassen sich nicht allgemein erkennen (kleine Integrationen nicht trennbar, ZHA meldet
   `local_polling`), manche Integrationen schreiben bei jedem Abruf alle Entitäten neu. Darum zählt nur `unavailable`
   als weg; `unknown` ist da (Sirene!).

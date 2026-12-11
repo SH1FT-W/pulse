@@ -6,6 +6,9 @@ mark_replaced:
         device:
           entity:
             - integration: pulse
+    when:
+      selector:
+        datetime:
 snooze:
   fields:
     device_id:

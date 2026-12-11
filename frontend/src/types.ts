@@ -109,6 +109,13 @@ export interface Device {
   partner: string | null;
   partner_name: string | null;
   snooze_until: number | null;
+  /** The switch or plug that powers it (#16), its name, and since when it is off (null while on) */
+  power_switch?: string | null;
+  power_switch_name?: string | null;
+  powered_off?: number | null;
+  /** Carries a seasonal label (#20); since when it is off for the season (null while in use) */
+  seasonal?: boolean;
+  season_off?: number | null;
   /** Genau 12 Fenster je Kalendertag (Fensterlänge = Tageslänge / 12); Tag i = strip[12i : 12i + 12] */
   strip: (number | null)[];
   zigbee: boolean;
@@ -142,6 +149,25 @@ export interface Settings {
   manual_devices?: string[];
   /** Own notification texts; null = Pulse's sentence (`template_defaults`) */
   templates?: Partial<Record<TemplateKey, string | null>>;
+  /** HA labels chosen to mean "ignore" or "seasonal" (#20) */
+  ignore_labels?: string[];
+  seasonal_labels?: string[];
+  /** Record a battery change made in Battery Notes in Pulse too (#15) */
+  battery_notes_follow?: boolean;
+}
+
+/** An HA label, offered for "ignore" and "seasonal" (#20). */
+export interface HaLabel {
+  id: string;
+  name: string;
+}
+
+/** An entity that can power a device (#16). */
+export interface PowerSwitchChoice {
+  entity_id: string;
+  name: string;
+  area: string | null;
+  device: string | null;
 }
 
 export type TemplateKind = 'failed' | 'check' | 'battery' | 'recovered';
@@ -163,6 +189,10 @@ export interface Snapshot {
   summary: {
     total: number;
     problems: number;
+    /** Problems with a postponed reminder, not in `problems` (#18); missing on older servers */
+    postponed?: number;
+    /** Watched battery devices with a note in Battery Notes (#15) */
+    battery_notes?: number;
     watch: number;
     learning: number;
     next_battery: string | null;
@@ -187,6 +217,8 @@ export interface Snapshot {
   };
   battery_types: string[];
   chemistries: string[];
+  /** HA labels (#20); missing on older servers */
+  labels?: HaLabel[];
   /** Pulse's own notification sentences as templates, in the language of the notifications */
   template_defaults?: Record<TemplateKey, string>;
   template_vars?: string[];

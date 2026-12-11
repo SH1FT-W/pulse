@@ -29,6 +29,8 @@ TEXTS: dict[str, dict[str, str]] = {
         "battery_low_flag": "Das Gerät meldet eine schwache Batterie.",
         "waiting_first": "Batterie gewechselt, wartet auf die erste Meldung.",
         "learning": "Lernt noch, wie oft sich das Gerät meldet.",
+        "powered_off": "Seit {since} ausgeschaltet über {switch}. Pulse wartet, bis wieder Strom da ist.",
+        "season_off": "Seit {since} in der Saisonpause. Pulse wacht wieder, sobald es sich meldet.",
         "ok_rhythm": "Meldet sich wie gewohnt, etwa {every}.",
         "ok_reachable": "Laut {via} erreichbar. Stille heißt hier nur: gerade nichts zu melden.",
         "ok_mains": "Am Strom und erreichbar. Meldet sich nur bei Benutzung, Stille ist hier normal.",
@@ -70,6 +72,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "action_replaced": "Batterie gewechselt",
         "action_later": "Morgen erinnern",
         "action_later_week": "In einer Woche erinnern",
+        "action_season_off": "Saisonpause",
     },
     "en": {
         "silent": "Silent for {since}. Usually reports {every}.",
@@ -88,6 +91,8 @@ TEXTS: dict[str, dict[str, str]] = {
         "battery_low_flag": "The device reports a low battery.",
         "waiting_first": "Battery replaced, waiting for the first report.",
         "learning": "Still learning how often this device reports.",
+        "powered_off": "Switched off with {switch} for {since}. Pulse waits until it has power again.",
+        "season_off": "Off for the season for {since}. Pulse watches it again once it reports.",
         "ok_rhythm": "Reporting as usual, about {every}.",
         "ok_reachable": "Reachable according to {via}. Silence here only means there is nothing to report.",
         "ok_mains": "Powered and reachable. Only reports when used, so silence is normal here.",
@@ -128,6 +133,7 @@ TEXTS: dict[str, dict[str, str]] = {
         "action_replaced": "Battery replaced",
         "action_later": "Remind tomorrow",
         "action_later_week": "Remind in a week",
+        "action_season_off": "Off for the season",
     },
 }
 

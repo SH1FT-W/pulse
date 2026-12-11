@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import time
 from typing import Any
 
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import device_registry as dr, label_registry as lr
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 import voluptuous as vol
 
@@ -14,11 +15,14 @@ from .battery import BATTERY_TYPES, CHEMISTRIES
 from .const import (
     DOMAIN,
     IMPORTANT_UNREACHABLE_CHOICES,
+    LABEL_IGNORE,
+    LABEL_IMPORTANT,
     NOTIFY_DAILY,
     NOTIFY_NOW,
     NOTIFY_OFF,
     SIGNAL_UPDATE,
     SNOOZE_MAX_HOURS,
+    WHEN_MAX_DAYS,
 )
 from .monitor import PulseMonitor
 from .store import merge_settings
@@ -63,6 +67,12 @@ def async_register(hass: HomeAssistant) -> None:
         ws_device_update,
         ws_replaced,
         ws_replaced_undo,
+        ws_replaced_many,
+        ws_devices_battery,
+        ws_season,
+        ws_battery_notes_import,
+        ws_power_switch,
+        ws_power_switch_choices,
         ws_snooze,
         ws_settings,
         ws_enable_z2m,
@@ -105,6 +115,15 @@ async def ws_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConn
                 payload = _without_recipients(payload)
         payload["battery_types"] = list(BATTERY_TYPES)
         payload["chemistries"] = list(CHEMISTRIES)
+        # HA labels for "ignore" and "seasonal" (#20); Pulse's own fixed labels are not offered
+        payload["labels"] = sorted(
+            (
+                {"id": label.label_id, "name": label.name}
+                for label in lr.async_get(hass).async_list_labels()
+                if label.label_id not in (LABEL_IGNORE, LABEL_IMPORTANT)
+            ),
+            key=lambda x: x["name"].lower(),
+        )
         connection.send_message(websocket_api.event_message(msg["id"], payload))
 
     connection.subscriptions[msg["id"]] = async_dispatcher_connect(hass, SIGNAL_UPDATE, send)
@@ -143,14 +162,132 @@ def ws_device_update(hass: HomeAssistant, connection: websocket_api.ActiveConnec
     connection.send_result(msg["id"])
 
 
-@websocket_api.websocket_command({vol.Required("type"): "pulse/replaced", vol.Required("device_id"): str})
+# When a battery change happened, if not now (#13): a time in seconds, at most a year back
+WHEN = vol.All(vol.Coerce(float), vol.Range(min=0))
+BATTERY_SETTINGS: dict[vol.Marker | str, Any] = {
+    vol.Optional("battery_type"): vol.Any(None, vol.All(str, vol.Strip, vol.Length(max=24))),
+    vol.Optional("battery_count"): vol.Any(None, vol.All(int, vol.Range(min=1, max=12))),
+    vol.Optional("chemistry"): vol.Any(None, vol.In(CHEMISTRIES)),
+}
+MANY = vol.All([str], vol.Length(min=1, max=500))
+
+
+def _when(connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> tuple[bool, float | None]:
+    """(valid, time): no `at` = now; in the future or more than a year back is refused."""
+    at = msg.get("at")
+    if at is None:
+        return True, None
+    now = time.time()
+    if at > now + 60 or at < now - WHEN_MAX_DAYS * 86400:
+        connection.send_error(msg["id"], "invalid_date", "The date must lie within the last year")
+        return False, None
+    return True, min(at, now)
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): "pulse/replaced", vol.Required("device_id"): str, vol.Optional("at"): WHEN}
+)
 @websocket_api.require_admin
 @callback
 def ws_replaced(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     if (monitor := _need_device(hass, connection, msg)) is None:
         return
-    monitor.mark_replaced(msg["device_id"], "manual")
+    valid, at = _when(connection, msg)
+    if not valid:
+        return
+    monitor.mark_replaced(msg["device_id"], "manual", at)
     connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): "pulse/replaced_many", vol.Required("device_ids"): MANY, vol.Optional("at"): WHEN}
+)
+@websocket_api.require_admin
+@callback
+def ws_replaced_many(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """One battery round for several devices at once (#13); mains devices have no battery and are skipped."""
+    if (monitor := _need(hass, connection, msg)) is None:
+        return
+    valid, at = _when(connection, msg)
+    if not valid:
+        return
+    done = monitor.mark_replaced_many(msg["device_ids"], at)
+    connection.send_result(msg["id"], {"count": len(done)})
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): "pulse/season", vol.Required("device_id"): str, vol.Required("off"): bool}
+)
+@websocket_api.require_admin
+@callback
+def ws_season(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """ "Off for the season" on or off for a device with a seasonal label (#20)."""
+    if (monitor := _need_device(hass, connection, msg)) is None:
+        return
+    if not monitor.devices[msg["device_id"]].spec.seasonal:
+        connection.send_error(msg["id"], "not_seasonal", "The device has no seasonal label")
+        return
+    monitor.set_season_off(msg["device_id"], msg["off"])
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "pulse/power_switch",
+        vol.Required("device_id"): str,
+        vol.Required("entity_id"): vol.Any(None, str),
+    }
+)
+@websocket_api.require_admin
+@callback
+def ws_power_switch(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """The switch or plug that powers a device (#16), None to remove it."""
+    if (monitor := _need_device(hass, connection, msg)) is None:
+        return
+    if not monitor.power_switch_allowed(msg["device_id"], msg["entity_id"]):
+        connection.send_error(msg["id"], "invalid_switch", "Not a switch, light or helper that could power it")
+        return
+    monitor.set_power_switch(msg["device_id"], msg["entity_id"])
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({vol.Required("type"): "pulse/power_switch_choices"})
+@websocket_api.require_admin
+@callback
+def ws_power_switch_choices(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    if (monitor := _need(hass, connection, msg)) is None:
+        return
+    connection.send_result(msg["id"], {"choices": monitor.power_switch_choices()})
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): "pulse/battery_notes_import", vol.Optional("overwrite", default=False): bool}
+)
+@websocket_api.require_admin
+@callback
+def ws_battery_notes_import(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Battery type, count and last change from Battery Notes (#15)."""
+    if (monitor := _need(hass, connection, msg)) is None:
+        return
+    connection.send_result(msg["id"], monitor.import_battery_notes(msg["overwrite"]))
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): "pulse/devices_battery", vol.Required("device_ids"): MANY, **BATTERY_SETTINGS}
+)
+@websocket_api.require_admin
+@callback
+def ws_devices_battery(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """The same battery settings for several identical devices (#13); only the keys sent change."""
+    if (monitor := _need(hass, connection, msg)) is None:
+        return
+    changes = {k: v for k, v in msg.items() if k in ("battery_type", "battery_count", "chemistry")}
+    done = monitor.update_battery_many(msg["device_ids"], changes)
+    connection.send_result(msg["id"], {"count": len(done)})
 
 
 @websocket_api.websocket_command({vol.Required("type"): "pulse/replaced_undo", vol.Required("device_id"): str})
@@ -199,6 +336,9 @@ SETTINGS_SCHEMA = vol.Schema(
         vol.Optional("important_unreachable_minutes"): vol.In(IMPORTANT_UNREACHABLE_CHOICES),
         vol.Optional("z2m_base"): TOPIC,
         vol.Optional("mains_beta"): bool,
+        vol.Optional("ignore_labels"): vol.All([str], vol.Length(max=100)),
+        vol.Optional("seasonal_labels"): vol.All([str], vol.Length(max=100)),
+        vol.Optional("battery_notes_follow"): bool,
         vol.Optional("templates"): {vol.Optional(key): vol.Any(None, TEMPLATE) for key in TEMPLATE_KEYS},
     }
 )
@@ -211,10 +351,14 @@ def ws_settings(hass: HomeAssistant, connection: websocket_api.ActiveConnection,
     if (monitor := _need(hass, connection, msg)) is None:
         return
     base = monitor.store.settings.get("z2m_base")
-    mains = monitor.store.settings.get("mains_beta")
-    monitor.store.settings = merge_settings(monitor.store.settings, msg["settings"])
+    before = {k: monitor.store.settings.get(k) for k in ("mains_beta", "ignore_labels", "seasonal_labels")}
+    settings = merge_settings(monitor.store.settings, msg["settings"])
+    # One meaning per label: seasonal wins over ignore (#20)
+    settings["seasonal_labels"] = sorted(set(settings.get("seasonal_labels") or ()))
+    settings["ignore_labels"] = sorted(set(settings.get("ignore_labels") or ()) - set(settings["seasonal_labels"]))
+    monitor.store.settings = settings
     monitor.store.async_delay_save()
-    if monitor.store.settings.get("mains_beta") != mains:
+    if any(monitor.store.settings.get(k) != v for k, v in before.items()):
         monitor.async_rediscover()
     if monitor.store.settings.get("z2m_base") != base:
         # Im Hintergrund: ohne Broker wartet das Abonnieren bis zu 30 s

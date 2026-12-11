@@ -74,6 +74,12 @@ Z2M_BASE: Final = "zigbee2mqtt"
 
 # Integrations and device kinds that are not battery sensors in Pulse's sense
 EXCLUDED_PLATFORMS: Final = {"mobile_app", DOMAIN}
+# Integrations that add notes about a device to it, not the device itself (#15): Battery Notes adds a battery type,
+# last replaced, its own battery and battery low entities, often more than the device's own integration has
+NOTE_PLATFORMS: Final = frozenset({"battery_notes"})
+BATTERY_NOTES: Final = "battery_notes"
+# Fired by Battery Notes when its "battery replaced" button or action is used; data: device_id, battery_type …
+EVENT_BATTERY_NOTES_REPLACED: Final = "battery_notes_battery_replaced"
 EXCLUDED_DOMAINS: Final = {"vacuum", "media_player", "lawn_mower", "device_tracker"}
 EXCLUDED_SENSOR_CLASSES: Final = {"power", "energy", "energy_storage"}
 # Radio bridges with many unrelated devices in one entry: a media player there says nothing about the other devices
@@ -220,6 +226,9 @@ NOTIFY_OFF: Final = "off"
 ACTION_REPLACED: Final = "PULSE_REPLACED"
 ACTION_LATER: Final = "PULSE_LATER"
 ACTION_LATER_WEEK: Final = "PULSE_LATER_WEEK"  # "remind in a week" (#7)
+ACTION_SEASON_OFF: Final = "PULSE_SEASON_OFF"  # "off for the season" (#20)
+# Entities that can switch a device's power (#16): a plug, a wall switch, a light circuit, a helper
+POWER_SWITCH_DOMAINS: Final = frozenset({"switch", "light", "input_boolean"})
 SNOOZE_WEEK_HOURS: Final = 7 * 24
 
 DEFAULT_SETTINGS: Final[dict[str, Any]] = {
@@ -236,6 +245,12 @@ DEFAULT_SETTINGS: Final[dict[str, Any]] = {
     "mains_beta": True,  # beta (on since 26.10.9): also watch mains-powered devices (see MAINS_DOMAINS)
     # Device IDs added by hand in the panel: always watched (`discovery._manual`), also with `mains_beta` off
     "manual_devices": [],
+    # HA labels chosen in the panel (#20): devices with one of them are ignored like `pulse_ignore`, or are seasonal
+    # (quiet while off for the season, watched again once they report)
+    "ignore_labels": [],
+    "seasonal_labels": [],
+    # A battery change recorded in Battery Notes is recorded in Pulse too (#15)
+    "battery_notes_follow": True,
     # Own notification texts, None = Pulse's sentence in the user's language (texts.TEMPLATE_KEYS)
     "templates": {
         "failed_title": None,
@@ -257,3 +272,5 @@ BATTERY_REASONS: Final = frozenset({"battery_low", "battery_low_flag"})
 SILENT_REASONS: Final = frozenset({"silent", "silent_new", "unavailable"})
 # "Später" (later) at most one year (otherwise infinite timestamps end up in the entities)
 SNOOZE_MAX_HOURS: Final = 8760
+# A battery change recorded by hand may be dated back this far (#13)
+WHEN_MAX_DAYS: Final = 366

@@ -44,6 +44,10 @@
     "device_failed": {
       "title": "{name} antwortet nicht",
       "description": "{reason}\n\nMeist ist die Batterie leer. Nach dem Wechsel in Pulse (Seitenleiste) „Batterie gewechselt“ wählen oder warten, bis sich das Gerät wieder meldet. Dann verschwindet dieser Hinweis von selbst."
+    },
+    "device_failed_mains": {
+      "title": "{name} antwortet nicht",
+      "description": "{reason}\n\nPrüfen, ob es Strom hat und mit seinem Netz verbunden ist. Sobald sich das Gerät wieder meldet, verschwindet dieser Hinweis von selbst."
     }
   },
   "exceptions": {
@@ -52,6 +56,9 @@
     },
     "unknown_device": {
       "message": "Dieses Gerät überwacht Pulse nicht."
+    },
+    "invalid_date": {
+      "message": "Das Datum eines Batteriewechsels muss im letzten Jahr liegen und nicht in der Zukunft."
     }
   },
   "services": {
@@ -62,6 +69,10 @@
         "device_id": {
           "name": "Gerät",
           "description": "Das Gerät mit der neuen Batterie."
+        },
+        "when": {
+          "name": "Wann",
+          "description": "Wann die Batterien gewechselt wurden, falls nicht jetzt. Höchstens ein Jahr zurück."
         }
       }
     },

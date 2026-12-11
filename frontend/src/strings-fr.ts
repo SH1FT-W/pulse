@@ -436,4 +436,73 @@ export const FR: Record<keyof typeof EN, string> = {
   new_manual_title: 'Ajouter n’importe quel appareil',
   new_manual_text:
     'Caméras, enceintes Echo, robots aspirateurs ou tout appareil réseau : ajoutez-les dans Réglages, Pulse vous prévient quand l’un d’eux n’est plus joignable.',
+  batch_title_replaced: 'Noter un remplacement de piles',
+  batch_title_battery: 'Piles pour plusieurs appareils',
+  batch_day: 'Remplacées le',
+  batch_day_hint:
+    'Choisissez le jour où les piles ont vraiment été remplacées. Les signaux depuis ce jour comptent pour les nouvelles piles.',
+  batch_keep: 'Ne pas modifier',
+  batch_settings_hint:
+    'Seul ce que vous modifiez ici est appliqué ; le reste ne change pas sur chaque appareil.',
+  batch_devices: 'Appareils · {count} choisis',
+  batch_search: 'Chercher un nom, un modèle ou une pièce',
+  batch_all_model: 'Tous les {model} (+{count})',
+  batch_none: 'Pas encore d’appareils à piles.',
+  batch_next: 'Continuer ({count})',
+  batch_back: 'Retour',
+  batch_confirm_today: 'Nouvelles piles aujourd’hui dans :',
+  batch_confirm_day: 'Nouvelles piles le {day} dans :',
+  batch_go_replaced: 'Noter pour {count}',
+  batch_go_battery: 'Appliquer à {count}',
+  batch_done_replaced: 'Remplacement noté pour {count} appareils',
+  batch_done_battery: 'Piles appliquées à {count} appareils',
+  batch_menu: 'Piles',
+  batch_menu_replaced: 'Noter une tournée de piles…',
+  batch_menu_battery: 'Définir les piles de plusieurs…',
+  replaced_earlier: 'Remplacées un jour précédent…',
+  group_snoozed: 'Reportés',
+  group_off: 'Éteints exprès',
+  status_powered_off: 'Éteint',
+  status_season_off: 'Pause saisonnière',
+  season_off: 'Pause saisonnière',
+  season_off_hint:
+    'Silencieux tant qu’il est rangé. Pulse le surveille de nouveau dès qu’il se signale.',
+  season_off_done: 'En pause saisonnière',
+  season_on_done: 'De nouveau surveillé',
+  power_switch: 'Alimenté par',
+  power_switch_hint: 'Tant que cet interrupteur est éteint, l’appareil ne manque pas',
+  power_switch_none: 'Aucun',
+  power_switch_intro:
+    'La prise ou l’interrupteur auquel cet appareil est relié. Tant qu’il est éteint, Pulse n’attend rien de l’appareil et cette période ne compte pas dans son rythme.',
+  power_switch_remove: 'Aucun interrupteur',
+  power_switch_done: 'Interrupteur associé',
+  power_switch_removed: 'Interrupteur retiré',
+  labels_title: 'Étiquettes',
+  labels_hint:
+    'Ignorer : jamais surveillé, comme pulse_ignore. Saisonnier : silencieux tant qu’il est rangé ; dès qu’il se signale, Pulse le surveille, et quand il disparaît de nouveau, vous confirmez « Pause saisonnière ».',
+  labels_none:
+    'Créez des étiquettes dans Home Assistant (Paramètres, Pièces, étiquettes et zones) et attribuez-les aux appareils ; choisissez ensuite ici ce qu’elles signifient pour Pulse.',
+  label_normal: 'Normal',
+  label_ignore: 'Ignorer',
+  label_seasonal: 'Saisonnier',
+  notes_import: 'Compléter depuis Battery Notes',
+  notes_import_hint:
+    'Type, nombre et dernier remplacement pour {count} appareils, seulement là où Pulse ne sait encore rien',
+  notes_overwrite: 'Tout reprendre de Battery Notes',
+  notes_overwrite_hint: 'Remplace aussi les types et nombres déjà définis dans Pulse',
+  notes_follow: 'Suivre les remplacements',
+  notes_follow_hint: 'Un remplacement noté dans Battery Notes est aussi noté dans Pulse',
+  notes_done: 'Battery Notes : {types} types, {changes} remplacements repris',
+  news_batch_title: 'Piles pour plusieurs appareils',
+  news_batch_text:
+    'Sous Appareils, Piles : noter toute une tournée de piles avec sa vraie date, ou définir type et nombre pour tous les appareils identiques d’un coup.',
+  news_off_title: 'Éteints exprès',
+  news_off_text:
+    'Associez la prise d’un appareil ou donnez-lui une étiquette saisonnière : tant qu’il est éteint, Pulse reste silencieux et ignore ce temps dans son rythme.',
+  news_later_title: 'Les reports restent à part',
+  news_later_text:
+    'Un problème reporté ne compte plus comme « a besoin de vous ». Il attend dans sa propre section jusqu’au rappel.',
+  news_notes_title: 'Fonctionne avec Battery Notes',
+  news_notes_text:
+    'Reprenez types, nombres et dernier remplacement depuis Battery Notes ; les remplacements notés là-bas arrivent aussi dans Pulse.',
 };

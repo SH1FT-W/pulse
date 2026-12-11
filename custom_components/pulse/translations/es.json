@@ -44,6 +44,10 @@
     "device_failed": {
       "title": "{name} no responde",
       "description": "{reason}\n\nNormalmente la pila está agotada. Después de cambiarla, elige «Pila cambiada» en Pulse (barra lateral) o espera a que el dispositivo vuelva a dar señales. Este aviso desaparecerá solo."
+    },
+    "device_failed_mains": {
+      "title": "{name} no responde",
+      "description": "{reason}\n\nComprueba que tenga corriente y esté conectado a su red. Este aviso desaparecerá solo cuando el dispositivo vuelva a dar señales."
     }
   },
   "exceptions": {
@@ -52,6 +56,9 @@
     },
     "unknown_device": {
       "message": "Pulse no supervisa este dispositivo."
+    },
+    "invalid_date": {
+      "message": "La fecha de un cambio de pilas debe estar dentro del último año y no en el futuro."
     }
   },
   "services": {
@@ -62,6 +69,10 @@
         "device_id": {
           "name": "Dispositivo",
           "description": "El dispositivo al que se le cambió la pila."
+        },
+        "when": {
+          "name": "Cuándo",
+          "description": "Cuándo se cambiaron las pilas, si no fue ahora. Como máximo un año atrás."
         }
       }
     },

@@ -28,9 +28,18 @@ import {
 import { WHATS_NEW, type ZigbeeOffer } from './pulse-welcome';
 import { t } from './strings';
 import { shared, tokens } from './styles';
-import type { ManualCandidate, Settings, Snapshot, SnapshotMessage } from './types';
+import type {
+  ManualCandidate,
+  PowerSwitchChoice,
+  Settings,
+  Snapshot,
+  SnapshotMessage,
+} from './types';
 import { detectMode, markSeen, type StorageLike, type WelcomeMode } from './welcome';
 import './pulse-add-sheet';
+import type { BatchMode } from './pulse-batch-sheet';
+import './pulse-batch-sheet';
+import './pulse-switch-sheet';
 import './pulse-device-sheet';
 import './pulse-mark';
 import './pulse-devices';
@@ -49,6 +58,14 @@ interface Route {
 }
 
 /** Erster und größter Abstand zwischen zwei Abo-Versuchen nach einem Fehler (ms). */
+
+/** A switch choice from the server, checked field by field. */
+function isPowerChoice(value: unknown): value is PowerSwitchChoice {
+  if (typeof value !== 'object' || value === null) return false;
+  const id: unknown = Reflect.get(value, 'entity_id');
+  const name: unknown = Reflect.get(value, 'name');
+  return typeof id === 'string' && typeof name === 'string';
+}
 
 /** localStorage, wenn der Browser ihn hergibt – sonst nichts (dann kommt kein Willkommen). */
 function storage(): StorageLike | null {
@@ -100,6 +117,9 @@ export class PulsePanel extends LitElement {
     confirmHealth: { state: true },
     addOpen: { state: true },
     candidates: { state: true },
+    batch: { state: true },
+    powerFor: { state: true },
+    powerChoices: { state: true },
   };
 
   declare hass: HomeAssistant | undefined;
@@ -122,6 +142,11 @@ export class PulsePanel extends LitElement {
   declare addOpen: boolean;
   /** Devices that can be added by hand; null = loading */
   declare candidates: ManualCandidate[] | null;
+  /** Several devices at once (#13): open with its mode and the devices chosen beforehand */
+  declare batch: { open: boolean; mode: BatchMode; ids: string[] };
+  /** Choosing the switch that powers a device (#16): which device, and the switches (null = loading) */
+  declare powerFor: string | null;
+  declare powerChoices: PowerSwitchChoice[] | null;
 
   private unsub: Promise<Unsubscribe> | null = null;
   private clock: number | undefined;
@@ -148,6 +173,9 @@ export class PulsePanel extends LitElement {
     this.confirmHealth = false;
     this.addOpen = false;
     this.candidates = null;
+    this.batch = { open: false, mode: 'replaced', ids: [] };
+    this.powerFor = null;
+    this.powerChoices = null;
   }
 
   private get language(): string {
@@ -337,6 +365,78 @@ export class PulsePanel extends LitElement {
       text: t(lang, 'undo'),
       action: () => void this.onUndoReplaced(id),
     });
+  }
+
+  private onBatchOpen(mode: string, ids: string[]): void {
+    if (this.readonly || (mode !== 'replaced' && mode !== 'battery')) return;
+    // The device detail closes: the batch sheet opens in its place
+    this.openId = null;
+    this.batch = { open: true, mode, ids };
+  }
+
+  private async onReplacedMany(ids: string[], at: number | undefined): Promise<void> {
+    const lang = this.language;
+    this.batch = { ...this.batch, open: false };
+    if (ids.length === 1) {
+      const id = ids[0];
+      const done = await this.call({
+        type: 'pulse/replaced',
+        device_id: id,
+        ...(at === undefined ? {} : { at }),
+      });
+      if (done === undefined) return;
+      showToast(this, t(lang, 'replaced_done'), {
+        text: t(lang, 'undo'),
+        action: () => void this.onUndoReplaced(id),
+      });
+      return;
+    }
+    const result = await this.call({
+      type: 'pulse/replaced_many',
+      device_ids: ids,
+      ...(at === undefined ? {} : { at }),
+    });
+    if (result === undefined) return;
+    const count = Number(Reflect.get(Object(result), 'count')) || 0;
+    showToast(this, t(lang, 'batch_done_replaced', { count }));
+  }
+
+  private async onBatteryMany(ids: string[], changes: Record<string, unknown>): Promise<void> {
+    this.batch = { ...this.batch, open: false };
+    const result = await this.call({ type: 'pulse/devices_battery', device_ids: ids, ...changes });
+    if (result === undefined) return;
+    const count = Number(Reflect.get(Object(result), 'count')) || 0;
+    showToast(this, t(this.language, 'batch_done_battery', { count }));
+  }
+
+  private async onNotesImport(overwrite: boolean): Promise<void> {
+    const result = await this.call({ type: 'pulse/battery_notes_import', overwrite });
+    if (result === undefined) return;
+    const types = Number(Reflect.get(Object(result), 'types')) || 0;
+    const changes = Number(Reflect.get(Object(result), 'changes')) || 0;
+    showToast(this, t(this.language, 'notes_done', { types, changes }));
+  }
+
+  /** Open "Powered by" for a device and load what can power it (fresh each time). */
+  private async onPowerOpen(id: string): Promise<void> {
+    if (this.readonly) return;
+    this.openId = null;
+    this.powerChoices = null;
+    this.powerFor = id;
+    const result = await this.call({ type: 'pulse/power_switch_choices' });
+    const choices: unknown = Reflect.get(Object(result), 'choices');
+    this.powerChoices = Array.isArray(choices) ? choices.filter(isPowerChoice) : [];
+  }
+
+  private async onPowerPick(entity: string | null): Promise<void> {
+    const id = this.powerFor;
+    this.powerFor = null;
+    if (!id) return;
+    await this.call(
+      { type: 'pulse/power_switch', device_id: id, entity_id: entity },
+      t(this.language, entity ? 'power_switch_done' : 'power_switch_removed')
+    );
+    this.openId = id;
   }
 
   private async onUndoReplaced(id: string): Promise<void> {
@@ -536,6 +636,8 @@ export class PulsePanel extends LitElement {
           this.go('devices');
         }}
         @manual-add-open=${() => void this.onAddOpen()}
+        @battery-notes-import=${(e: CustomEvent<{ overwrite: boolean }>) =>
+          void this.onNotesImport(e.detail.overwrite)}
         @manual-remove=${(e: CustomEvent<{ id: string; name: string }>) =>
           void this.onManualRemove(e.detail.id, e.detail.name)}
       ></pulse-settings>`;
@@ -617,6 +719,14 @@ export class PulsePanel extends LitElement {
           this.openId = e.detail.id;
         }}
         @replaced=${(e: CustomEvent<{ id: string }>) => void this.onReplaced(e.detail.id)}
+        @batch-open=${(e: CustomEvent<{ mode: string; ids: string[] }>) =>
+          this.onBatchOpen(e.detail.mode, e.detail.ids)}
+        @power-switch-open=${(e: CustomEvent<{ id: string }>) => void this.onPowerOpen(e.detail.id)}
+        @season=${(e: CustomEvent<{ id: string; off: boolean }>) =>
+          void this.call(
+            { type: 'pulse/season', device_id: e.detail.id, off: e.detail.off },
+            t(lang, e.detail.off ? 'season_off_done' : 'season_on_done')
+          )}
         @later=${(e: CustomEvent<{ id: string; choice: string }>) => {
           const choice = snoozeChoice(e.detail.choice);
           if (choice)
@@ -713,6 +823,35 @@ export class PulsePanel extends LitElement {
                     ${t(lang, 'zigbee_confirm_go')}
                   </button>
                 </pulse-sheet>
+                <pulse-batch-sheet
+                  .open=${this.batch.open}
+                  .mode=${this.batch.mode}
+                  .preselect=${this.batch.ids}
+                  .devices=${snap.devices}
+                  .language=${lang}
+                  .timeZone=${this.timeZone}
+                  .now=${this.now}
+                  .batteryTypes=${snap.battery_types}
+                  .chemistries=${snap.chemistries}
+                  @replaced-many=${(e: CustomEvent<{ ids: string[]; at: number | undefined }>) =>
+                    void this.onReplacedMany(e.detail.ids, e.detail.at)}
+                  @battery-many=${(
+                    e: CustomEvent<{ ids: string[]; changes: Record<string, unknown> }>
+                  ) => void this.onBatteryMany(e.detail.ids, e.detail.changes)}
+                  @closed=${() => {
+                    this.batch = { ...this.batch, open: false };
+                  }}
+                ></pulse-batch-sheet>
+                <pulse-switch-sheet
+                  .open=${this.powerFor !== null}
+                  .language=${lang}
+                  .current=${snap.devices.find((d) => d.id === this.powerFor)?.power_switch ?? null}
+                  .choices=${this.powerChoices}
+                  @pick=${(e: CustomEvent<{ entity: string | null }>) => void this.onPowerPick(e.detail.entity)}
+                  @closed=${() => {
+                    this.powerFor = null;
+                  }}
+                ></pulse-switch-sheet>
                 <pulse-add-sheet
                   .open=${this.addOpen}
                   .language=${lang}

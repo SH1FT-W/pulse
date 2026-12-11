@@ -278,6 +278,22 @@ export class PulseDevices extends LitElement {
           )}
         </ha-dropdown>
         ${
+          this.readonly
+            ? nothing
+            : html`<ha-dropdown placement="bottom-end" @wa-select=${(e: Event) => {
+                const mode = dropdownValue(e);
+                if (mode === 'replaced' || mode === 'battery')
+                  this.fire('batch-open', { mode, ids: [] });
+              }}>
+                <button slot="trigger" class="chip" type="button">
+                  ${t(lang, 'batch_menu')}
+                  <ha-icon icon="mdi:menu-down"></ha-icon>
+                </button>
+                <ha-dropdown-item value="replaced"><ha-icon slot="icon" icon="mdi:battery-sync-outline"></ha-icon>${t(lang, 'batch_menu_replaced')}</ha-dropdown-item>
+                <ha-dropdown-item value="battery"><ha-icon slot="icon" icon="mdi:battery-plus-outline"></ha-icon>${t(lang, 'batch_menu_battery')}</ha-dropdown-item>
+              </ha-dropdown>`
+        }
+        ${
           filterLabel
             ? html`<button class="chip filter" type="button" @click=${() => this.fire('filter-clear', {})} aria-label=${`${filterLabel}, ${t(lang, 'filter_clear')}`}>
                 ${filterLabel}

@@ -134,7 +134,7 @@ class LastReportSensor(PulseDeviceEntity, SensorEntity):
 
 
 class ProblemsSensor(PulseHubEntity, SensorEntity):
-    _unrecorded_attributes = frozenset({"devices"})
+    _unrecorded_attributes = frozenset({"devices", "postponed"})
 
     def __init__(self, monitor: Any) -> None:
         super().__init__(monitor, "problems")
@@ -155,7 +155,11 @@ class ProblemsSensor(PulseHubEntity, SensorEntity):
                     "reason": self.monitor.reason(d),
                 }
                 for d in self.monitor.problems()
-            ]
+            ],
+            # Postponed reminders (#18): still problems, not in the count until they are due
+            "postponed": [
+                {"device_id": d.device_id, "name": d.name, "status": d.status} for d in self.monitor.postponed()
+            ],
         }
 
 

@@ -415,6 +415,13 @@ export class PulseDeviceSheet extends LitElement {
                 <span class="label">${t(lang, 'replaced_now')}</span>
               </button>`
         }
+        ${
+          this.readonly || mains
+            ? nothing
+            : html`<button class="row action" type="button" @click=${() => this.fire('batch-open', { mode: 'replaced', ids: [d.id] })}>
+                <span class="label">${t(lang, 'replaced_earlier')}</span>
+              </button>`
+        }
         ${this.switchRow(
           t(lang, 'important'),
           t(lang, 'important_hint'),
@@ -533,6 +540,10 @@ export class PulseDeviceSheet extends LitElement {
       { value: '', label: t(lang, 'type_unknown') },
       ...this.batteryTypes.map((type) => ({ value: type, label: type })),
     ];
+    // A type from elsewhere (Battery Notes, an older list) still shows as itself
+    const current = d.battery.type;
+    if (current && !typeOptions.some((o) => o.value === current))
+      typeOptions.push({ value: current, label: current });
     const chemOptions: Choice[] = [
       { value: '', label: t(lang, 'chem_unknown') },
       ...this.chemistries.map((c) => ({
@@ -568,6 +579,27 @@ export class PulseDeviceSheet extends LitElement {
             (on) => this.change({ ignored: on }),
             d.label === 'ignore' ? t(lang, 'label_set', { label: 'pulse_ignore' }) : undefined
           )}
+          ${
+            d.seasonal
+              ? this.switchRow(
+                  t(lang, 'season_off'),
+                  t(lang, 'season_off_hint'),
+                  d.season_off !== null && d.season_off !== undefined,
+                  (on) => this.fire('season', { id: d.id, off: on })
+                )
+              : nothing
+          }
+          ${
+            this.readonly
+              ? d.power_switch
+                ? html`<div class="row"><span class="label">${t(lang, 'power_switch')}</span><span class="value">${d.power_switch_name ?? d.power_switch}</span></div>`
+                : nothing
+              : html`<button class="row action" type="button" @click=${() => this.fire('power-switch-open', { id: d.id })}>
+                  <span class="label">${t(lang, 'power_switch')}<small>${t(lang, 'power_switch_hint')}</small></span>
+                  <span class="value">${d.power_switch ? (d.power_switch_name ?? d.power_switch) : t(lang, 'power_switch_none')}</span>
+                  <ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>
+                </button>`
+          }
           ${
             this.readonly
               ? nothing

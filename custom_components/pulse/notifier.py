@@ -16,6 +16,7 @@ from .const import (
     ACTION_LATER,
     ACTION_LATER_WEEK,
     ACTION_REPLACED,
+    ACTION_SEASON_OFF,
     BATTERY_REASONS,
     NOTIFY_DAILY,
     NOTIFY_NOW,
@@ -447,6 +448,13 @@ class Notifier:
             # Mains-powered (beta): there is no battery to change
             # Android shows at most three actions
             data["actions"] = [later, week] if device.spec.mains else [replaced, later, week]
+            if device.spec.seasonal:
+                # Seasonal (#20): "off for the season" first, it is the likely answer
+                season = {
+                    "action": f"{ACTION_SEASON_OFF}{SEP}{device.device_id}",
+                    "title": text(self.language, "action_season_off"),
+                }
+                data["actions"] = [season, *data["actions"][:2]]
         if critical:
             data["push"] = {"sound": {"name": "default", "critical": 1, "volume": 1.0}}
             data["channel"] = "alarm_stream"  # Android: klingelt auch bei „Nicht stören“
@@ -561,3 +569,5 @@ class Notifier:
             self.monitor.snooze(device_id, 24)
         elif kind == ACTION_LATER_WEEK:
             self.monitor.snooze(device_id, SNOOZE_WEEK_HOURS)
+        elif kind == ACTION_SEASON_OFF:
+            self.monitor.set_season_off(device_id, True)

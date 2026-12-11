@@ -117,10 +117,23 @@ def serialize(
         "partner_name": partner.name if partner else None,
         "partner_suggestions": _suggestions(monitor, device),
         "snooze_until": record.get("snooze_until"),
+        # Off on purpose: the switch that powers it (#16), seasonal label and off for the season (#20)
+        "power_switch": record.get("power_switch"),
+        "power_switch_name": _entity_name(monitor, record.get("power_switch")),
+        "powered_off": monitor.powered_off(device),
+        "seasonal": device.spec.seasonal,
+        "season_off": record.get("season_off") if device.spec.seasonal else None,
         "strip": monitor.strip_of(device, starts, now),
         "zigbee": bool(device.spec.ieee),
         "exact": bool(device.spec.ieee and z2m and z2m.last_seen_enabled),
     }
+
+
+def _entity_name(monitor: PulseMonitor, entity_id: Any) -> str | None:
+    if not isinstance(entity_id, str):
+        return None
+    state = monitor.hass.states.get(entity_id)
+    return state.name if state is not None else entity_id
 
 
 def snapshot(monitor: PulseMonitor, language: str | None = None) -> dict[str, Any]:
@@ -145,7 +158,10 @@ def snapshot(monitor: PulseMonitor, language: str | None = None) -> dict[str, An
         "devices": devices,
         "summary": {
             "total": len(monitored),
-            "problems": len([d for d in monitored if d.problem]),
+            "problems": len(monitor.problems()),
+            "postponed": len(monitor.postponed()),
+            # Watched battery devices with a note in Battery Notes (#15)
+            "battery_notes": monitor.notes_count(),
             "watch": len([d for d in monitored if SEVERITY[d.status] == 1]),
             "learning": len([d for d in monitored if d.status == STATUS_LEARNING]),
             "next_battery": notifier.battery_due_text(),
