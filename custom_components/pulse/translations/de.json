@@ -14,6 +14,9 @@
     "binary_sensor": {
       "problem": {
         "name": "Pulse-Problem"
+      },
+      "health_problem": {
+        "name": "Pulse Laufzeit-Problem"
       }
     },
     "sensor": {
@@ -37,6 +40,23 @@
       "monitored": {
         "name": "Überwachte Geräte",
         "unit_of_measurement": "Geräte"
+      },
+      "health_status": {
+        "name": "Pulse Laufzeit-Status",
+        "state": {
+          "ok": "Gut",
+          "learning": "Lernt",
+          "watch": "Im Blick",
+          "check": "Prüfen",
+          "failed": "Ausgefallen"
+        }
+      },
+      "health_runtime": {
+        "name": "Pulse letzter Lauf"
+      },
+      "health_problems": {
+        "name": "Laufzeit-Probleme",
+        "unit_of_measurement": "Geräte"
       }
     }
   },
@@ -44,6 +64,10 @@
     "device_failed": {
       "title": "{name} antwortet nicht",
       "description": "{reason}\n\nMeist ist die Batterie leer. Nach dem Wechsel in Pulse (Seitenleiste) „Batterie gewechselt“ wählen oder warten, bis sich das Gerät wieder meldet. Dann verschwindet dieser Hinweis von selbst."
+    },
+    "load_failed": {
+      "title": "{name} läuft und hört nicht auf",
+      "description": "{reason}\n\nEs läuft viel länger als jemals zuvor – eine Pumpe, die nicht mehr nachkommt, etwas verstopft, oder ein Relais hängt. Läuft es wieder normal, verschwindet dieser Hinweis von selbst. Nach einer Reparatur in Pulse (Seitenleiste) „Gewartet“ wählen: Zählerstand und das, was als normal gilt, fangen dann neu an."
     }
   },
   "exceptions": {
@@ -52,6 +76,9 @@
     },
     "unknown_device": {
       "message": "Dieses Gerät überwacht Pulse nicht."
+    },
+    "unknown_load": {
+      "message": "Pulse überwacht die Laufzeiten dieser Entität nicht."
     }
   },
   "services": {
@@ -100,6 +127,30 @@
     "send_summary": {
       "name": "Zusammenfassung jetzt senden",
       "description": "Schickt die Zusammenfassung sofort statt zur eingestellten Uhrzeit. Ist nichts zu melden, kommt keine."
+    },
+    "health_serviced": {
+      "name": "Gewartet",
+      "description": "Trägt ein, dass ein überwachtes Gerät gewartet oder getauscht wurde: Zählerstand und das, was als normaler Lauf gilt, fangen neu an.",
+      "fields": {
+        "entity_id": {
+          "name": "Entität",
+          "description": "Die Entität, deren Läufe Pulse beobachtet (der Schalter der Pumpe oder ihr Leistungssensor)."
+        }
+      }
+    },
+    "health_snooze": {
+      "name": "Laufzeit-Erinnerung später",
+      "description": "Eine Weile keine Mitteilungen zu den Läufen eines überwachten Geräts.",
+      "fields": {
+        "entity_id": {
+          "name": "Entität",
+          "description": "Die Entität, deren Läufe Pulse beobachtet."
+        },
+        "hours": {
+          "name": "Stunden",
+          "description": "Wie lange still bleiben. 0 hebt das Verschieben auf."
+        }
+      }
     }
   }
 }

@@ -3,6 +3,10 @@
 Home-Assistant-Integration (Python) + Seitenleisten-Panel (Lit). Pulse überwacht Batteriegeräte **rein passiv**:
 es hört nur zu (Zustände, „gemeldet ohne Änderung“, Zigbee2MQTT-Nachrichten) und fragt nie ein Gerät ab.
 
+Zweite Kategorie (Beta `health_beta`, aus bis zum Einschalten): **überwachte Arbeit** („Laufzeiten“) – nicht
+ob ein Gerät meldet, sondern was es tut. Der Besitzer wählt Gerät, Entität und was „läuft“ heißt; Pulse lernt
+Dauer und Takt der Läufe und meldet, wenn das wandert. Ebenfalls rein passiv.
+
 ## Aufbau
 
 **Python** (`custom_components/pulse/`) – ein Eintrag „Pulse“ (single_config_entry):
@@ -10,8 +14,12 @@ es hört nur zu (Zustände, „gemeldet ohne Änderung“, Zigbee2MQTT-Nachricht
 - `__init__.py` Einstieg, `config_flow.py` ein Klick. `monitor.py` = der Wächter: Geräte finden, Meldungen sammeln
   (State-Events, state_reported, Z2M), aus dem Recorder lernen, jede Minute bewerten, Reparatur-Hinweise, Snapshot.
 - Reine Logik ohne HA, hier zuerst testen: `rhythm.py` (Takt, Grenzen, Stille, Ausfälle, Status mit Begründung),
-  `battery.py`, `replacement.py` (Batteriewechsel), `texts.py` (de/en – Panel, Push und Reparatur sagen dasselbe),
+  `cycles.py` (Läufe: Dauer, Streuung, Takt, Befunde der zweiten Kategorie), `battery.py`,
+  `replacement.py` (Batteriewechsel), `texts.py` (de/en – Panel, Push und Reparatur sagen dasselbe),
   `forecast.py`, `partners.py`, `snapshot.py`.
+- `health.py` = der Wächter der zweiten Kategorie: eigene Zustands-Listener je gewählter Entität, Läufe
+  mitschreiben, erste Grundlinie aus dem Recorder, Minutentakt, Befund mit Begründung. Hängt am Monitor
+  (`monitor.health`), rührt den Batterie-Weg nicht an.
 - `discovery.py` (welche Geräte: Batterie, Beta Netzgeräte, von Hand; Kind-Geräte zählen zum Elterngerät), `z2m.py`,
   `history.py` (Recorder), `notifier.py` (Mitteilungen), `store.py` (.storage/pulse.devices), `entity.py`/
   `binary_sensor.py`/`sensor.py` (hängen am Gerät der anderen Integration, kein eigenes Gerät), `services.py`,
@@ -61,6 +69,14 @@ sobald Claude dort arbeitet).
 - `problem_since` übersteht Neustarts, weil Casoras Glocke es als Zeitpunkt nimmt (sonst zählte ein Ausfall als
   schon gelesen).
 - Von Hand hinzugefügte Geräte: der automatische Weg in `discover` darf sich dadurch nie ändern.
+- Überwachte Arbeit wird **nie erraten**: ob ein Schalter von einem Schwimmer oder von seinem Besitzer kommt,
+  steht in keiner Registry – ein falscher Tipp meldete selbstbewussten Unsinn („läuft länger“, weil jemand die
+  Automation geändert hat). Darum wählt der Besitzer Entität und Bedeutung; `discover` kennt die Kategorie nicht.
+- Beurteilt wird nur gegen das Gerät selbst (letzte 3 Tage gegen die 21 davor), nie gegen eine mitgelieferte Zahl:
+  „eine Sumpfpumpe läuft zwölf Sekunden“ ist niemandes allgemeine Wahrheit. Sprung und langsames Wandern geben
+  darum denselben Befund. Dauer und Streuung sind das Gerät, die Häufigkeit ist meist das Wetter – `health_frequent`
+  bleibt „im Blick“ und braucht eine Verdoppelung. Streuung steht für sich: ein hängender Schwimmerschalter macht
+  die Läufe unruhig, lange bevor der Mittelwert wandert. Nur „läuft und hört nicht auf“ ist dringend.
 - Neuladen während des Starts darf keinen zweiten Wächter/Listener hinterlassen (`_stopped` + `_z2m_lock`).
 - Offen: Z2M-Geräte ohne eingeschaltete Entität werden nicht erkannt, auch nicht von Hand wählbar.
 

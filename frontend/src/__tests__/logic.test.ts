@@ -37,13 +37,17 @@ import {
   hoursOf,
   importantCount,
   integrationName,
+  isRunning,
   isSilent,
   isWaiting,
   lastReplaced,
+  lasts,
   learningLine,
+  ledgerLine,
   manualBatteryText,
   manualDevices,
   matchCandidates,
+  matchRunCandidates,
   memoize,
   monitorGroups,
   needsAction,
@@ -51,6 +55,7 @@ import {
   offRhythm,
   parseCandidates,
   parseHeartbeat,
+  parseRunCandidates,
   partnerLine,
   partnerOptions,
   partnerSuggestions,
@@ -63,6 +68,9 @@ import {
   rhythmPill,
   rhythmTone,
   rowTime,
+  runHeights,
+  runLine,
+  runProblems,
   SNOOZE_CHOICES,
   search,
   settingsHero,
@@ -79,6 +87,7 @@ import {
   stripHeights,
   stripIndex,
   subtractSpans,
+  suggestThreshold,
   templateExample,
   tickHeight,
   timeFormatOf,
@@ -88,7 +97,7 @@ import {
   validTimeZone,
 } from '../logic';
 import { t } from '../strings';
-import type { Device, Settings, Snapshot } from '../types';
+import type { Device, HealthLoad, Settings, Snapshot } from '../types';
 
 function device(id: string, extra: Partial<Device> = {}): Device {
   return {
@@ -1253,5 +1262,169 @@ describe('manualBatteryText', () => {
         device('a', { battery_entity: 'sensor.v', manual_battery: { level: 5, voltage: null } })
       )
     ).toBeNull();
+  });
+});
+
+// ── Überwachte Arbeit (zweite Kategorie) ─────────────────────────────────
+
+const load = (over: Partial<HealthLoad> = {}): HealthLoad => ({
+  id: 'abc12345',
+  device_id: 'dev',
+  entity_id: 'switch.pump',
+  name: 'Sump pump',
+  own_name: null,
+  mode: 'state',
+  active: 'on',
+  threshold: null,
+  status: 'ok',
+  reason: 'Runs as usual for 12 seconds.',
+  reason_key: 'health_ok',
+  ignored: false,
+  missing: false,
+  running_since: null,
+  problem_since: null,
+  snooze_until: null,
+  runs_total: 412,
+  seconds_total: 123_000,
+  serviced: [],
+  created: 1000,
+  recent_runs: [],
+  runs: 40,
+  typical: 12,
+  recent: 12,
+  longest: 18,
+  every: 4 * 3600,
+  spread: 0.2,
+  per_day: 6,
+  runs_day: 6,
+  seconds_day: 72,
+  last: 2000,
+  last_duration: 12,
+  ...over,
+});
+
+describe('run times', () => {
+  it('says how long a run lasts, in the unit that fits', () => {
+    expect(lasts('en', 12)).toBe('12 s');
+    expect(lasts('en', 95)).toBe('2 min');
+    expect(lasts('en', 7200)).toBe('2 h');
+    expect(lasts('en', 3 * 86400)).toBe('3 d');
+    expect(lasts('en', null)).toBe(t('en', 'unknown'));
+  });
+
+  it('puts the learned numbers in one line', () => {
+    expect(runLine('en', load())).toBe('12 s · every 4 h · 6× today');
+    expect(runLine('en', load({ typical: null, every: null, runs_day: 0 }))).toBe('');
+  });
+
+  it('scales the bars of the last runs to the longest one', () => {
+    const bars = runHeights(
+      load({
+        recent_runs: [
+          [1, 12],
+          [2, 24],
+          [3, 6],
+        ],
+      })
+    );
+    expect(bars[1]).toBe(1);
+    expect(bars[0]).toBeCloseTo(0.5);
+    expect(runHeights(load())).toEqual([]);
+  });
+
+  it('knows what is running and what needs attention', () => {
+    expect(isRunning(load())).toBe(false);
+    expect(isRunning(load({ running_since: 500 }))).toBe(true);
+    const list = [load(), load({ id: 'b', status: 'check' }), load({ id: 'c', status: 'watch' })];
+    expect(runProblems(list).map((l) => l.id)).toEqual(['b']);
+    expect(runProblems([load({ status: 'failed', ignored: true })])).toEqual([]);
+  });
+
+  it('shows the ledger since the last service', () => {
+    expect(ledgerLine('en', load())).toBe('412 starts · 34 h running');
+    expect(ledgerLine('en', load({ runs_total: 2, seconds_total: 24 }))).toBe('2 starts');
+  });
+
+  it('reads the picker list and ignores what it cannot use', () => {
+    const parsed = parseRunCandidates({
+      devices: [
+        {
+          id: 'dev',
+          name: 'Sump pump',
+          area: 'Cellar',
+          model: 'M53',
+          entities: [
+            { entity_id: 'switch.pump', name: 'Power', state: 'off', mode: 'state' },
+            {
+              entity_id: 'sensor.watt',
+              name: 'Watts',
+              state: '480',
+              unit: 'W',
+              mode: 'above',
+              watched: true,
+            },
+          ],
+        },
+        { id: 'empty', name: 'No entities', entities: [] },
+        { id: 'broken', name: 'Bad', entities: [{ name: 'no id' }] },
+        { name: 'nameless', entities: [] },
+      ],
+    });
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0]?.area).toBe('Cellar');
+    expect(parsed[0]?.entities.map((e) => e.mode)).toEqual(['state', 'above']);
+    expect(parsed[0]?.entities[1]?.watched).toBe(true);
+    expect(parsed[0]?.entities[0]?.watched).toBe(false);
+    expect(parseRunCandidates(null)).toEqual([]);
+    expect(parseRunCandidates({ devices: 'nope' })).toEqual([]);
+  });
+
+  it('searches device, room and entity', () => {
+    const list = parseRunCandidates({
+      devices: [
+        {
+          id: 'dev',
+          name: 'Sump pump',
+          area: 'Cellar',
+          entities: [{ entity_id: 'switch.pump', name: 'Power', mode: 'state' }],
+        },
+      ],
+    });
+    expect(matchRunCandidates(list, 'cellar power')).toHaveLength(1);
+    expect(matchRunCandidates(list, 'kitchen')).toHaveLength(0);
+    expect(matchRunCandidates(list, '')).toHaveLength(1);
+  });
+
+  it('suggests half of what a pump draws as the threshold', () => {
+    expect(
+      suggestThreshold({
+        entity_id: 'x',
+        name: 'x',
+        state: '480',
+        unit: 'W',
+        mode: 'above',
+        watched: false,
+      })
+    ).toBe(240);
+    expect(
+      suggestThreshold({
+        entity_id: 'x',
+        name: 'x',
+        state: '0',
+        unit: 'W',
+        mode: 'above',
+        watched: false,
+      })
+    ).toBe(5);
+    expect(
+      suggestThreshold({
+        entity_id: 'x',
+        name: 'x',
+        state: null,
+        unit: null,
+        mode: 'above',
+        watched: false,
+      })
+    ).toBe(5);
   });
 });

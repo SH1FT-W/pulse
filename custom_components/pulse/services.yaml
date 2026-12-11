@@ -33,5 +33,38 @@ ignore:
       default: true
       selector:
         boolean:
+health_serviced:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain:
+            - switch
+            - binary_sensor
+            - sensor
+            - fan
+            - valve
+            - input_boolean
+health_snooze:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain:
+            - switch
+            - binary_sensor
+            - sensor
+            - fan
+            - valve
+            - input_boolean
+    hours:
+      default: 24
+      selector:
+        number:
+          min: 0
+          max: 8760
+          unit_of_measurement: h
 send_test:
 send_summary:

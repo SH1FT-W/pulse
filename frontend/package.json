@@ -1,6 +1,6 @@
 {
   "name": "@pulse/frontend",
-  "version": "26.12.2",
+  "version": "26.12.3b1",
   "private": true,
   "type": "module",
   "description": "Pulse-Panel für Home Assistant – Lit + HAs eigene Elemente",

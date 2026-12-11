@@ -76,6 +76,7 @@ from .const import (
 )
 from .discovery import DeviceSpec, candidates as discovery_candidates, discover
 from .forecast import Forecast
+from .health import HealthWatcher, load_of as health_load_of
 from .history import async_load_history, async_load_outages, load_forecasts, registry_rewrite
 from .notifier import Notifier
 from .partners import PartnerInput, Suggestion, suggest
@@ -295,6 +296,8 @@ class PulseMonitor:
         self._ieee_map: dict[str, str] = {}
         self._unsubs: list[Callable[[], None]] = []
         self.notifier = Notifier(hass, self)
+        # Second category: what devices *do* (run length, how often), only for workloads the owner picked
+        self.health = HealthWatcher(hass, self)
         self.z2m: Z2MListener | None = None
         self.z2m_active = False
         self.bootstrapped = False
@@ -334,6 +337,9 @@ class PulseMonitor:
         self._z2m_tried = self.started_at
         self._uptime_saved = self.started_at
         self._start_uptime(self.started_at)
+        # Before the first search: it cleans up Pulse entities of devices it no longer watches, and a
+        # workload's entities are only recognisable as such while the watcher knows its workloads
+        self.health.async_start()
         self._rediscover()
         self._unsubs.append(
             self.hass.bus.async_listen(EVENT_STATE_CHANGED, self._state_changed, event_filter=self._tracked)
@@ -369,6 +375,8 @@ class PulseMonitor:
         await self._async_start_z2m()
         if not self._stopped:
             await self.async_bootstrap()
+        if not self._stopped:
+            await self.health.async_bootstrap()
 
     async def _async_start_z2m(self) -> None:
         """(Re)subscribe to Zigbee2MQTT; never two listeners at once, even with quick changes."""
@@ -418,6 +426,7 @@ class PulseMonitor:
         if self.z2m:
             self.z2m.async_stop()
         self.notifier.async_stop()
+        self.health.async_stop()
         self._rediscover_debouncer.async_shutdown()
         self._update_debouncer.async_shutdown()
 
@@ -603,6 +612,13 @@ class PulseMonitor:
         clock = time.monotonic()
         waiting: dict[str, float] = {}
         for entry in er.async_entries_for_config_entry(entities, self.entry.entry_id):
+            if (load_id := health_load_of(entry.unique_id)) is not None:
+                # Entity of a watched workload (second category): the health watcher owns it, whether or
+                # not the device is also a battery device. Only a leftover of a workload that is gone goes
+                # (the store was edited, or the beta was switched off while Pulse was not running).
+                if load_id not in self.health.loads:
+                    entities.async_remove(entry.entity_id)
+                continue
             device_id = entry.unique_id.split("_", 1)[0]
             if not _DEVICE_ID.fullmatch(device_id) or device_id in specs:
                 continue
@@ -1018,6 +1034,10 @@ class PulseMonitor:
         """Own HA starts (from `store.uptime`)."""
         return [float(span[0]) for span in self.store.uptime]
 
+    def starts(self) -> list[float]:
+        """Own HA starts, for the other parts of Pulse (`health.py`)."""
+        return self._starts()
+
     def _reachable_again(self, device: Device, now: float) -> None:
         """Back after "unavailable": mains devices remember the outage (learned availability, `usual_outage`)."""
         self._gone_before.pop(device.spec.device_id, None)  # back: the outage before the restart is over
@@ -1142,6 +1162,9 @@ class PulseMonitor:
                 self._evaluate(device, now)
         finally:
             self.notifier.async_end_tick()
+        # Watched workloads: a run that does not end is only noticed by the clock. After the devices, so a
+        # workload's finding never lands in their collective notification (that one is about a bridge or hub)
+        self.health.async_tick(now)
         self._announce_cloud_outages()
         self.notifier.async_tick_summary()
         if self._vanished_since and time.monotonic() - min(self._vanished_since.values()) >= CLEANUP_GRACE:

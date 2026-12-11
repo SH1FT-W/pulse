@@ -13,10 +13,13 @@ from homeassistant.util import dt as dt_util
 
 from . import battery as batt, forecast as fc
 from .const import (
+    ACTION_HEALTH_LATER,
     ACTION_LATER,
     ACTION_LATER_WEEK,
     ACTION_REPLACED,
+    ACTION_SERVICED,
     BATTERY_REASONS,
+    HEALTH_URGENT_REASONS,
     NOTIFY_DAILY,
     NOTIFY_NOW,
     NOTIFY_OFF,
@@ -29,6 +32,7 @@ from .const import (
 from .texts import render, template_defaults, text
 
 if TYPE_CHECKING:
+    from .health import Load
     from .monitor import Device, PulseMonitor
 
 _LOGGER = logging.getLogger(__name__)
@@ -215,6 +219,89 @@ class Notifier:
         device.record["told"] = False
         self.monitor.store.async_delay_save()
 
+    # ── Gesundheit: Befunde über überwachte Arbeit (eigene Kategorie) ─────
+
+    def health_level(self, load: Load) -> str:
+        """Eigene Stufe („health“) – nur „läuft und hört nicht auf“ geht über „failed“ (das ist dringend)."""
+        levels = self.settings.get("levels") or {}
+        if load.reason.get("key") in HEALTH_URGENT_REASONS:
+            return str(levels.get("failed", NOTIFY_NOW))
+        return str(levels.get("health", NOTIFY_DAILY))
+
+    def health_snoozed(self, load: Load) -> bool:
+        until = load.record.get("snooze_until")
+        return bool(until and until > time.time())
+
+    def maybe_notify_health(self, load: Load) -> None:
+        if load.ignored or not load.problem or self.health_snoozed(load):
+            return
+        if self.health_level(load) != NOTIFY_NOW or not self.targets():
+            return
+        notified = load.record.get("notified")
+        tag = f"pulse-health-{load.load_id}"
+        waiting = any(m["data"].get("tag") == tag for m in self.queue)
+        if notified and SEVERITY.get(notified, 0) >= SEVERITY[load.status] and (load.record.get("told") or waiting):
+            return  # schon gesagt (oder wartet in der Ruhezeit) – keine Wiederholung
+        load.record["notified"] = load.status
+        name = load.name(self.hass)
+        urgent = load.reason.get("key") in HEALTH_URGENT_REASONS
+        self._route(
+            {
+                "title": text(self.language, "push_health_urgent" if urgent else "push_health", name=name),
+                "message": self.monitor.health.reason(load),
+                "data": {
+                    "group": "pulse",
+                    "tag": tag,
+                    "url": "/pulse/health",
+                    "clickAction": "/pulse/health",
+                    "push": {"interruption-level": "time-sensitive" if urgent else "active"},
+                    **({"priority": "high", "ttl": 0} if urgent else {}),
+                    "actions": [
+                        {
+                            "action": f"{ACTION_SERVICED}{SEP}{load.load_id}",
+                            "title": text(self.language, "action_serviced"),
+                        },
+                        {
+                            "action": f"{ACTION_HEALTH_LATER}{SEP}{load.load_id}",
+                            "title": text(self.language, "action_later"),
+                        },
+                    ],
+                },
+                "health_id": load.load_id,
+                "name": name,
+            }
+        )
+        self.monitor.store.async_delay_save()
+
+    def on_health(self, load: Load, previous: str) -> None:
+        """Befund geändert: melden – oder „läuft wieder normal“, wenn er vorbei ist."""
+        if load.problem:
+            self.maybe_notify_health(load)
+            return
+        record = load.record
+        if record.get("notified") and SEVERITY[previous] >= SEVERITY[STATUS_CHECK]:
+            if record.get("told") and self.settings.get("recovered", True):
+                self._route(
+                    {
+                        "title": text(self.language, "push_health_recovered", name=load.name(self.hass)),
+                        "message": text(self.language, "push_health_recovered_msg"),
+                        "data": {"group": "pulse", "tag": f"pulse-health-{load.load_id}", "url": "/pulse/health"},
+                    }
+                )
+            self.forget_health(load)
+
+    def forget_health(self, load: Load) -> None:
+        load.record["notified"] = None
+        load.record["told"] = False
+        self.monitor.store.async_delay_save()
+
+    def summary_health(self) -> list[Load]:
+        return [
+            load
+            for load in self.monitor.health.problems()
+            if not self.health_snoozed(load) and self.health_level(load) == NOTIFY_DAILY
+        ]
+
     def on_replaced(self, device: Device, worth_push: bool, source: str) -> None:
         """Batteriewechsel: still im Panel – eine Mitteilung nur, wenn er ein Problem behoben hat.
 
@@ -400,21 +487,29 @@ class Notifier:
     def send_summary(self, defer: bool = False) -> bool:
         """Zusammenfassung schicken; `defer`: in Ruhezeit/unterwegs bis danach zurückhalten."""
         devices = self.summary_devices()
+        loads = self.summary_health()
         levels = self.settings.get("levels") or {}
         # Die Einkaufsliste (auch „laut Vorhersage in 8 Wochen“) kommt mit – auslösen tut sie die
         # Zusammenfassung aber nur, wenn eine Batterie jetzt fällig ist (sonst käme wochenlang jeden Tag eine)
         due_now = levels.get("battery") == NOTIFY_DAILY and bool(self.due_batteries())
         battery = self.battery_due_text() if due_now else None
-        if not devices and not battery:
+        if not devices and not battery and not loads:
             return False
         count = len(devices)
         title_key = "push_summary" if count == 1 else "push_summary_many"
         lines = [f"{d.name}: {self.monitor.reason(d)}" for d in devices[:4]]
         if count > 4:
             lines.append(text(self.language, "push_summary_more", count=count - 4))
+        # Überwachte Arbeit: eigene Kategorie, eigene Zeilen (nie in der Geräte-Zahl der Überschrift)
+        lines += [f"{load.name(self.hass)}: {self.monitor.health.reason(load)}" for load in loads[:3]]
         if battery:
             lines.append(text(self.language, "push_summary_battery", list=battery))
-        title = text(self.language, title_key, count=count) if count else text(self.language, "push_batteries")
+        if count:
+            title = text(self.language, title_key, count=count)
+        elif loads:
+            title = text(self.language, "push_summary_health", count=len(loads))
+        else:
+            title = text(self.language, "push_batteries")
         msg = {"title": title, "message": "\n".join(lines), "data": {"group": "pulse", "url": "/pulse"}}
         if defer and (self.quiet_now() or self.away()):
             self.queue = [m for m in self.queue if not m.get("summary")]
@@ -525,6 +620,8 @@ class Notifier:
             for device in (self.monitor.devices.get(i) for i in ids):
                 if device is not None:
                     device.record["told"] = True
+        if (health_id := msg.get("health_id")) and (load := self.monitor.health.loads.get(health_id)) is not None:
+            load.record["told"] = True
         if msg.get("summary"):
             self.monitor.store.summary_pending = None
         self.sent.append({**payload, "at": time.time(), "targets": targets})
@@ -561,3 +658,7 @@ class Notifier:
             self.monitor.snooze(device_id, 24)
         elif kind == ACTION_LATER_WEEK:
             self.monitor.snooze(device_id, SNOOZE_WEEK_HOURS)
+        elif kind == ACTION_SERVICED:
+            self.monitor.health.reset(device_id)  # „gewartet/getauscht“: die ID ist die der Arbeit
+        elif kind == ACTION_HEALTH_LATER:
+            self.monitor.health.snooze(device_id, 24)

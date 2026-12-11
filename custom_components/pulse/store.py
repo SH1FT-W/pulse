@@ -59,6 +59,34 @@ def default_record() -> dict[str, Any]:
     }
 
 
+def default_health_record() -> dict[str, Any]:
+    """One watched workload (second category): what the owner picked, its runs and its finding."""
+    return {
+        "device_id": None,  # the device the entity belongs to (the Pulse entities hang on it)
+        "entity_id": None,
+        "name": None,  # own name, None = the entity's
+        "mode": None,  # "state" (a state means running) or "above" (a number above `threshold`)
+        "active": None,  # the state that means running ("on")
+        "threshold": None,  # mode "above": running while the value is above this
+        "runs": [],  # finished runs as [start, duration], sorted by start
+        "running_since": None,  # an open run began then (survives restarts; HA pauses do not count)
+        "created": None,
+        "ignored": False,
+        # Lifetime ledger: a pump's starts and hours, reset when it is serviced or replaced
+        "runs_total": 0,
+        "seconds_total": 0.0,
+        "serviced": [],  # times the owner recorded "serviced/replaced" (the ledger started over)
+        # Notifications and the current finding, as for a device
+        "notified": None,
+        "told": False,
+        "snooze_until": None,
+        "problem_since": None,
+        "problem_of": None,
+        # The recorder was already read for this workload (a first baseline without waiting weeks)
+        "bootstrapped": False,
+    }
+
+
 def merge_settings(base: dict[str, Any], update: dict[str, Any]) -> dict[str, Any]:
     """Merge a partial update into the settings (one level deep for sub-objects)."""
     result = copy.deepcopy(base)
@@ -146,6 +174,10 @@ def migrate(old_minor: int, data: dict[str, Any]) -> dict[str, Any]:
                 record["battery_history"] = {}
             replacement.seed(record, replacement.LEVEL, now, _number(record.get("last_level")))
             replacement.seed(record, replacement.VOLTAGE, now, _number(record.get("last_voltage")))
+    if old_minor < 14:
+        # 26.12.3: watched workloads ("Gesundheit"/health). Nothing to convert – a store without them simply
+        # has none, and the setting stays off until the owner switches it on
+        data.setdefault("health", {})
     return data
 
 
@@ -181,6 +213,9 @@ class PulseStore:
         self._hass = hass
         self._store: Store[dict[str, Any]] = _VersionedStore(hass, STORE_VERSION, STORE_KEY, minor_version=STORE_MINOR)
         self.devices: dict[str, dict[str, Any]] = {}
+        # Watched workloads (second category): own ID → record. Keyed on their own ID, not on the device:
+        # a device may have two (a pump's switch and its power draw)
+        self.health: dict[str, dict[str, Any]] = {}
         self.settings: dict[str, Any] = copy.deepcopy(DEFAULT_SETTINGS)
         self.z2m_enabled_at: float | None = None
         # Own uptime: [start, last seen] per run; shows in the panel when Pulse had no data
@@ -208,6 +243,10 @@ class PulseStore:
             return
         for device_id, record in data.get("devices", {}).items():
             self.devices[device_id] = {**default_record(), **record}
+        for health_id, record in (data.get("health") or {}).items():
+            # Only usable ones: a record without an entity or mode could never judge anything
+            if record.get("entity_id") and record.get("mode"):
+                self.health[health_id] = {**default_health_record(), **record}
         self.settings = merge_settings(copy.deepcopy(DEFAULT_SETTINGS), data.get("settings", {}))
         self.z2m_enabled_at = data.get("z2m_enabled_at")
         self.uptime = [list(span) for span in data.get("uptime", []) if len(span) == 2]
@@ -279,6 +318,7 @@ class PulseStore:
         self.entity_id_changes = _recent(self.entity_id_changes, keep)
         return {
             "devices": self.devices,
+            "health": self.health,
             "settings": self.settings,
             "z2m_enabled_at": self.z2m_enabled_at,
             "uptime": self.uptime,

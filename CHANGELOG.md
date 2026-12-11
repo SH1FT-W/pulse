@@ -4,6 +4,10 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+### Added
+- **Run times: Pulse watches what a device does, not only whether it still reports.** A second, separate category next to the battery devices, off until you switch it on under **Settings › Watch › Watch run times**. Pick a device and the entity that shows it running – a sump pump's switch, a pump's power sensor, a valve, a fan – and Pulse learns from the state changes that entity writes anyway how long a run normally takes and how often one comes. It then reports when that drifts away: **runs longer** or **shorter than it used to** (a step like 12 → 25 seconds and a slow drift of a few tenths a day end up as the same finding), **run times jumping around** (a sticking float switch becomes erratic long before its average moves), **more runs a day than before**, **nothing has run for far longer than usual**, and the only urgent one, **running and not stopping**, which comes right away and also as a repair notice in Home Assistant. Every workload gets three entities on its own device (`Pulse run problem`, `Pulse run status`, `Pulse last run` with the starts and hours since the last service), a `pulse.health_serviced` action that starts the ledger and the learned run time over after a repair, and its own notification level (**Notifications › When › Run times**); only "running and not stopping" goes by the "Failed" level. New events `pulse_health_status_changed` and `pulse_health_run`.
+  Judged against the device itself only, never against a shipped number – "a sump pump runs twelve seconds" is nobody's universal fact. The first baseline comes from the recorder, so a workload has a rhythm the day you add it instead of after three weeks. How often something runs stays at most "Watch": a sump running four times an hour in a storm is not sick. Nothing is ever polled or switched, and Pulse never guesses which entity to watch: whether a switch is driven by a float or by its owner is not in any registry, and a wrong guess would produce confident nonsense.
+
 ## 26.12.2 – 2026-12-10
 
 ### Fixed

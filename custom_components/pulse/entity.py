@@ -14,6 +14,7 @@ from homeassistant.helpers.entity_platform import EntityPlatform
 from homeassistant.util import slugify
 
 from .const import DOMAIN, SIGNAL_UPDATE
+from .health import Load
 from .monitor import Device, PulseMonitor
 
 
@@ -41,10 +42,12 @@ class PulseEntity(Entity):
 class PulseDeviceEntity(PulseEntity):
     """Entität am Gerät, das Pulse überwacht (Gerät gehört der jeweiligen Integration)."""
 
-    def __init__(self, monitor: PulseMonitor, device_id: str, key: str) -> None:
+    def __init__(self, monitor: PulseMonitor, device_id: str, key: str, unique_key: str | None = None) -> None:
         super().__init__(monitor, key)
         self.device_id = device_id
-        self._attr_unique_id = f"{device_id}_{key}"
+        # `unique_key` trennt die unique_id vom Namen: eine überwachte Arbeit braucht eine eigene ID je
+        # Entität (ein Gerät kann zwei haben), heißt im Panel aber einfach „Pulse Laufzeit“
+        self._attr_unique_id = f"{device_id}_{unique_key or key}"
         self._attr_translation_key = key
         # Am Gerät der anderen Integration einhängen (wie HAs Helfer) – ohne eigenes Gerät anzulegen
         self.device_entry = dr.async_get(monitor.hass).async_get(device_id)
@@ -73,6 +76,24 @@ class PulseDeviceEntity(PulseEntity):
     def available(self) -> bool:
         device = self.device
         return device is not None and not device.ignored
+
+
+class PulseLoadEntity(PulseDeviceEntity):
+    """Entität zu einer überwachten Arbeit – am Gerät, dessen Entität beobachtet wird."""
+
+    def __init__(self, monitor: PulseMonitor, health_id: str, kind: str) -> None:
+        load = monitor.health.loads[health_id]
+        super().__init__(monitor, load.device_id, f"health_{kind}", unique_key=f"health_{health_id}_{kind}")
+        self.health_id = health_id
+
+    @property
+    def load(self) -> Load | None:
+        return self.monitor.health.loads.get(self.health_id)
+
+    @property
+    def available(self) -> bool:
+        load = self.load
+        return load is not None and not load.ignored and not load.missing
 
 
 class PulseHubEntity(PulseEntity):

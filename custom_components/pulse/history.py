@@ -12,6 +12,7 @@ from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant, State
 from homeassistant.util import dt as dt_util
 
+from . import cycles
 from .battery import LEVEL_LOW
 from .const import ENTITY_ID_ECHO, REGISTRY_ECHO
 from .forecast import Forecast, predict
@@ -203,6 +204,48 @@ async def async_load_outages(
             outage_spans(states, offline.get(e), starts, shortest),
             running_outage(states, offline.get(e)),
         ),
+    )
+
+
+def run_spans(
+    states: Iterable[Any], mode: str, active: str | None, threshold: float | None
+) -> tuple[list[tuple[float, float]], float | None]:
+    """([start, end] of the finished runs, start of the one still open) for a watched workload.
+
+    A run begins where the entity really went from "not running" to "running". A row whose predecessor was
+    "unavailable" or missing only shows that it is running now, not since when (HA rewrites every state on
+    start, so a device running across a restart would otherwise look like a run beginning at the restart) –
+    that span is skipped. The same goes the other way: a run whose end nobody saw is no finished run.
+    """
+    spans: list[tuple[float, float]] = []
+    since: float | None = None
+    previous: bool | None = None
+    for state in states:
+        if not isinstance(state, State):
+            continue
+        running = cycles.is_active(state.state, mode, active, threshold)
+        at = state.last_updated.timestamp()
+        if running is None:
+            since, previous = None, None  # nothing to tell: drop the open run, its length is unknown
+            continue
+        if running and previous is False:
+            since = at
+        elif not running and previous is True and since is not None:
+            spans.append((since, at))
+            since = None
+        previous = running
+    return cycles.merge_spans(spans), since
+
+
+async def async_load_runs(
+    hass: HomeAssistant, specs: Mapping[str, tuple[str, str | None, float | None]], days: int
+) -> dict[str, tuple[list[tuple[float, float]], float | None]]:
+    """Per watched entity its runs of the last `days` days (`specs`: entity → (mode, active, threshold))."""
+    return await _async_read(
+        hass,
+        list(specs),
+        days,
+        lambda e, states: run_spans(states, *specs[e]),
     )
 
 

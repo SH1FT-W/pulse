@@ -14,6 +14,9 @@
     "binary_sensor": {
       "problem": {
         "name": "Pulse problem"
+      },
+      "health_problem": {
+        "name": "Pulse run problem"
       }
     },
     "sensor": {
@@ -37,6 +40,23 @@
       "monitored": {
         "name": "Monitored devices",
         "unit_of_measurement": "devices"
+      },
+      "health_status": {
+        "name": "Pulse run status",
+        "state": {
+          "ok": "Good",
+          "learning": "Learning",
+          "watch": "Watch",
+          "check": "Check",
+          "failed": "Failed"
+        }
+      },
+      "health_runtime": {
+        "name": "Pulse last run"
+      },
+      "health_problems": {
+        "name": "Run problems",
+        "unit_of_measurement": "devices"
       }
     }
   },
@@ -44,6 +64,10 @@
     "device_failed": {
       "title": "{name} isn't responding",
       "description": "{reason}\n\nUsually the battery is empty. After replacing it, choose “Battery replaced” in Pulse (sidebar) or wait until the device reports again. This notice then disappears by itself."
+    },
+    "load_failed": {
+      "title": "{name} is running and not stopping",
+      "description": "{reason}\n\nIt has been running far longer than it ever did before — a pump that cannot keep up, something blocked, or a relay stuck on. Once it runs normally again, this notice disappears by itself. After a repair, choose “Serviced” in Pulse (sidebar): the counters and what counts as normal then start over."
     }
   },
   "exceptions": {
@@ -52,6 +76,9 @@
     },
     "unknown_device": {
       "message": "Pulse doesn't monitor this device."
+    },
+    "unknown_load": {
+      "message": "Pulse doesn't watch the runs of this entity."
     }
   },
   "services": {
@@ -100,6 +127,30 @@
     "send_summary": {
       "name": "Send summary now",
       "description": "Sends the summary right away instead of at the set time. Nothing to report, nothing is sent."
+    },
+    "health_serviced": {
+      "name": "Serviced",
+      "description": "Records that a watched device was serviced or replaced: its run counters and what counts as a normal run start over.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "The entity whose runs Pulse watches (the pump's switch or its power sensor)."
+        }
+      }
+    },
+    "health_snooze": {
+      "name": "Postpone run reminder",
+      "description": "No notifications about a watched device's runs for a while.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "The entity whose runs Pulse watches."
+        },
+        "hours": {
+          "name": "Hours",
+          "description": "How long to stay quiet. 0 cancels a postponement."
+        }
+      }
     }
   }
 }

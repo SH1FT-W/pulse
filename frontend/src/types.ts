@@ -125,9 +125,75 @@ export interface Device {
   partner_suggestions?: PartnerSuggestion[];
 }
 
+/** Was „läuft“ heißt: ein Zustand („on“) oder eine Zahl über einer Schwelle (Leistung). */
+export type RunMode = 'state' | 'above';
+
+/** Eine überwachte Arbeit – die zweite Kategorie neben den Batteriegeräten (`health.py`). */
+export interface HealthLoad {
+  id: string;
+  device_id: string;
+  entity_id: string;
+  name: string;
+  /** Selbst vergebener Name (sonst der der Entität) */
+  own_name: string | null;
+  mode: RunMode;
+  active: string | null;
+  threshold: number | null;
+  status: Status;
+  reason: string;
+  reason_key: string | null;
+  ignored: boolean;
+  /** Die beobachtete Entität gibt es nicht mehr */
+  missing: boolean;
+  running_since: number | null;
+  problem_since: number | null;
+  snooze_until: number | null;
+  /** Lebenslauf seit dem letzten „gewartet“: Starts und Sekunden */
+  runs_total: number;
+  seconds_total: number;
+  serviced: number[];
+  created: number | null;
+  /** Die letzten Läufe als [Beginn, Dauer] – das Panel zeichnet sie als Balken */
+  recent_runs: [number, number][];
+  /** Zahlen aus `cycles.summary` */
+  runs: number;
+  /** Wie lange ein Lauf normalerweise dauert (Sekunden) */
+  typical: number | null;
+  /** … und in den letzten drei Tagen */
+  recent: number | null;
+  longest: number | null;
+  spread: number | null;
+  /** Üblicher Abstand zwischen zwei Läufen (Sekunden) */
+  every: number | null;
+  per_day: number | null;
+  runs_day: number;
+  seconds_day: number;
+  last: number | null;
+  last_duration: number | null;
+}
+
+/** Eine Entität, auf die sich eine Arbeit legen lässt (`pulse/health_candidates`). */
+export interface RunChoice {
+  entity_id: string;
+  name: string;
+  state: string | null;
+  unit: string | null;
+  mode: RunMode;
+  watched: boolean;
+}
+
+export interface RunCandidate {
+  id: string;
+  name: string;
+  area: string | null;
+  manufacturer: string | null;
+  model: string | null;
+  entities: RunChoice[];
+}
+
 export interface Settings {
   targets: string[] | null;
-  levels: { failed: Level; check: Level; battery: Level };
+  levels: { failed: Level; check: Level; battery: Level; health?: Level };
   summary_time: string;
   quiet: { enabled: boolean; start: string; end: string };
   critical_alerts: boolean;
@@ -138,6 +204,8 @@ export interface Settings {
   z2m_base: string;
   /** Beta: also watch mains-powered devices */
   mains_beta?: boolean;
+  /** Beta: watch what devices *do* (run times) – the second category */
+  health_beta?: boolean;
   /** Device IDs added by hand (changed only through `pulse/manual_device`) */
   manual_devices?: string[];
   /** Own notification texts; null = Pulse's sentence (`template_defaults`) */
@@ -184,6 +252,14 @@ export interface Snapshot {
     /** Health-Prüfung in Zigbee2MQTT aktiv (Zähler kommen an) */
     health?: boolean;
     health_requested_at?: number | null;
+  };
+  /** Zweite Kategorie: überwachte Arbeit (leer, solange die Beta aus ist) */
+  health?: {
+    enabled: boolean;
+    bootstrapped: boolean;
+    max: number;
+    problems: number;
+    loads: HealthLoad[];
   };
   battery_types: string[];
   chemistries: string[];

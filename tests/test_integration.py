@@ -45,8 +45,8 @@ async def test_discovery_and_entities(hass: HomeAssistant, setup):
     assert not door.critical
     reg = er.async_get(hass)
     pulse_entities = [e for e in reg.entities.values() if e.platform == DOMAIN]
-    # 3 pro Gerät + 2 gesamt
-    assert len(pulse_entities) == 14
+    # 3 pro Gerät + 3 gesamt (Probleme, überwachte Geräte, Laufzeit-Probleme)
+    assert len(pulse_entities) == 15
     on_device = [e for e in pulse_entities if e.device_id == devices["door"].device_id]
     assert {e.translation_key for e in on_device} == {"problem", "status", "last_report"}
     # Entity-IDs nach dem Gerät, nicht pulse_pulse_problem_4
@@ -57,6 +57,8 @@ async def test_discovery_and_entities(hass: HomeAssistant, setup):
     }
     assert hass.states.get("sensor.pulse_uberwachte_gerate").state == "4"
     assert hass.states.get("sensor.pulse_probleme").state == "0"
+    # Überwachte Arbeit ist eine eigene Kategorie: ohne eingeschaltete Beta und ohne Auswahl leer
+    assert hass.states.get("sensor.pulse_laufzeit_probleme").state == "0"
 
 
 async def test_excludes_phones_and_power_devices(hass: HomeAssistant, freezer):
@@ -569,7 +571,12 @@ async def test_websocket_api(hass: HomeAssistant, setup, hass_ws_client):
     response = await client.receive_json()
     while response.get("type") == "event":
         response = await client.receive_json()
-    assert response["result"]["settings"]["levels"] == {"failed": "now", "check": "now", "battery": "daily"}
+    assert response["result"]["settings"]["levels"] == {
+        "failed": "now",
+        "check": "now",
+        "battery": "daily",
+        "health": "daily",
+    }
     assert response["result"]["settings"]["quiet"]["start"] == "22:00"
 
     for command in (

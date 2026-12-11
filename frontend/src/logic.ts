@@ -8,8 +8,11 @@ import type {
   DueBattery,
   Forecast,
   ForecastReason,
+  HealthLoad,
   Level,
   ManualCandidate,
+  RunCandidate,
+  RunChoice,
   Settings,
   Snapshot,
   Status,
@@ -1196,7 +1199,8 @@ export function settingsHero(
 ): { line1: string; line2: string; sub: string } {
   const q = settings.quiet;
   // Merge equal levels: "Ausfälle sofort, Prüfen und Batterien in der Zusammenfassung."
-  const names: Record<keyof Settings['levels'], StringKey> = {
+  // Nur die drei Gerätestufen: „Laufzeiten“ sind eine eigene Kategorie und stehen in ihrem Reiter
+  const names: Record<'failed' | 'check' | 'battery', StringKey> = {
     failed: 'set_failed',
     check: 'set_check',
     battery: 'set_battery',
@@ -1426,4 +1430,109 @@ export function candidateLine(c: {
 /** Devices added by hand (also ignored ones: they stay in the list to be removed), by name. */
 export function manualDevices(devices: Device[]): Device[] {
   return devices.filter((d) => d.manual).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// ── Überwachte Arbeit (zweite Kategorie) ─────────────────────────────────
+
+/** Wie lange ein Lauf dauert, als Zahl mit Einheit: 12 s, 4 min, 2 h. Gleiche Grenzen wie texts.py. */
+export function lasts(language: string, seconds: number | null): string {
+  if (seconds === null) return t(language, 'unknown');
+  const s = Math.max(0, seconds);
+  if (Math.round(s) < 60) return t(language, 'lasts_seconds', { n: Math.max(1, Math.round(s)) });
+  if (Math.round(s / 60) < 60) return t(language, 'lasts_minutes', { n: Math.round(s / 60) });
+  if (Math.round(s / 3600) < 48) return t(language, 'lasts_hours', { n: Math.round(s / 3600) });
+  return t(language, 'lasts_days', { n: Math.round(s / 86400) });
+}
+
+/** Zweite Zeile einer überwachten Arbeit: „12 s · alle 4 Stunden · 6× heute“. */
+export function runLine(language: string, load: HealthLoad): string {
+  const parts: string[] = [];
+  if (load.typical !== null) parts.push(lasts(language, load.typical));
+  if (load.every !== null) parts.push(every(language, load.every));
+  if (load.runs_day > 0) parts.push(t(language, 'runs_today', { n: load.runs_day }));
+  return parts.join(' · ');
+}
+
+/** Balkenhöhen der letzten Läufe (0–1), die längste Dauer ist voll ausgeschlagen. */
+export function runHeights(load: HealthLoad): number[] {
+  const durations = load.recent_runs.map(([, duration]) => duration);
+  const top = Math.max(...durations, 1);
+  return durations.map((d) => Math.max(0.06, Math.min(1, d / top)));
+}
+
+/** Arbeiten, die Aufmerksamkeit brauchen – Schlimmstes zuerst (wie bei den Geräten). */
+export function runProblems(loads: HealthLoad[]): HealthLoad[] {
+  return loads.filter((l) => !l.ignored && SEVERITY[l.status] >= 2);
+}
+
+/** Läuft gerade – das Panel zeigt dann, seit wann. */
+export function isRunning(load: HealthLoad): boolean {
+  return load.running_since !== null;
+}
+
+/** Lebenslauf: „412 Starts · 34 Stunden“ seit dem letzten „gewartet“. */
+export function ledgerLine(language: string, load: HealthLoad): string {
+  const hours = Math.round(load.seconds_total / 3600);
+  const parts = [t(language, 'runs_total', { n: load.runs_total })];
+  if (hours >= 1) parts.push(t(language, 'hours_total', { n: hours }));
+  return parts.join(' · ');
+}
+
+/** Die Auswahl für „Arbeit hinzufügen“ (`pulse/health_candidates`). */
+export function parseRunCandidates(value: unknown): RunCandidate[] {
+  if (typeof value !== 'object' || value === null) return [];
+  const raw: unknown = Reflect.get(value, 'devices');
+  if (!Array.isArray(raw)) return [];
+  const result: RunCandidate[] = [];
+  for (const item of raw) {
+    if (typeof item !== 'object' || item === null) continue;
+    const id: unknown = Reflect.get(item, 'id');
+    const name: unknown = Reflect.get(item, 'name');
+    const entities: unknown = Reflect.get(item, 'entities');
+    if (typeof id !== 'string' || typeof name !== 'string' || !Array.isArray(entities)) continue;
+    const choices: RunChoice[] = [];
+    for (const entity of entities) {
+      if (typeof entity !== 'object' || entity === null) continue;
+      const entityId: unknown = Reflect.get(entity, 'entity_id');
+      if (typeof entityId !== 'string') continue;
+      choices.push({
+        entity_id: entityId,
+        name: textOrNull(Reflect.get(entity, 'name')) ?? entityId,
+        state: textOrNull(Reflect.get(entity, 'state')),
+        unit: textOrNull(Reflect.get(entity, 'unit')),
+        mode: Reflect.get(entity, 'mode') === 'above' ? 'above' : 'state',
+        watched: Reflect.get(entity, 'watched') === true,
+      });
+    }
+    if (!choices.length) continue;
+    result.push({
+      id,
+      name,
+      area: textOrNull(Reflect.get(item, 'area')),
+      manufacturer: textOrNull(Reflect.get(item, 'manufacturer')),
+      model: textOrNull(Reflect.get(item, 'model')),
+      entities: choices,
+    });
+  }
+  return result;
+}
+
+/** Suche im Auswahl-Blatt: jedes Wort muss in Name, Raum, Hersteller, Modell oder Entität vorkommen. */
+export function matchRunCandidates(list: RunCandidate[], query: string): RunCandidate[] {
+  const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return list;
+  return list.filter((c) => {
+    const text = [c.name, c.area, c.manufacturer, c.model, ...c.entities.map((e) => e.name)]
+      .filter(Boolean)
+      .join(' ')
+      .toLocaleLowerCase();
+    return words.every((w) => text.includes(w));
+  });
+}
+
+/** Ein sinnvoller Vorschlag für die Schwelle einer Leistungs-Entität (Watt): die Hälfte des Werts, min. 5. */
+export function suggestThreshold(choice: RunChoice): number {
+  const value = Number(choice.state ?? '');
+  if (!Number.isFinite(value) || value <= 0) return 5;
+  return Math.max(5, Math.round(value / 2));
 }

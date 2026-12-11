@@ -14,6 +14,9 @@
     "binary_sensor": {
       "problem": {
         "name": "Problema de Pulse"
+      },
+      "health_problem": {
+        "name": "Problema de duración de Pulse"
       }
     },
     "sensor": {
@@ -37,6 +40,23 @@
       "monitored": {
         "name": "Dispositivos supervisados",
         "unit_of_measurement": "dispositivos"
+      },
+      "health_status": {
+        "name": "Estado de duración de Pulse",
+        "state": {
+          "ok": "Bien",
+          "learning": "Aprendiendo",
+          "watch": "En observación",
+          "check": "Revisar",
+          "failed": "Averiado"
+        }
+      },
+      "health_runtime": {
+        "name": "Último ciclo de Pulse"
+      },
+      "health_problems": {
+        "name": "Problemas de duración",
+        "unit_of_measurement": "dispositivos"
       }
     }
   },
@@ -44,6 +64,10 @@
     "device_failed": {
       "title": "{name} no responde",
       "description": "{reason}\n\nNormalmente la pila está agotada. Después de cambiarla, elige «Pila cambiada» en Pulse (barra lateral) o espera a que el dispositivo vuelva a dar señales. Este aviso desaparecerá solo."
+    },
+    "load_failed": {
+      "title": "{name} funciona y no para",
+      "description": "{reason}\n\nLleva funcionando mucho más de lo que nunca funcionó: una bomba que no da más de sí, algo atascado o un relé pegado. Cuando vuelva a funcionar con normalidad, este aviso desaparecerá solo. Tras una reparación, elige «Revisado» en Pulse (barra lateral): los contadores y lo que cuenta como normal empiezan de nuevo."
     }
   },
   "exceptions": {
@@ -52,6 +76,9 @@
     },
     "unknown_device": {
       "message": "Pulse no supervisa este dispositivo."
+    },
+    "unknown_load": {
+      "message": "Pulse no vigila los ciclos de esta entidad."
     }
   },
   "services": {
@@ -100,6 +127,30 @@
     "send_summary": {
       "name": "Enviar resumen ahora",
       "description": "Envía el resumen al momento en lugar de a la hora fijada. Si no hay nada que informar, no se envía nada."
+    },
+    "health_serviced": {
+      "name": "Revisado",
+      "description": "Registra que un dispositivo vigilado se ha revisado o cambiado: sus contadores y lo que cuenta como ciclo normal empiezan de nuevo.",
+      "fields": {
+        "entity_id": {
+          "name": "Entidad",
+          "description": "La entidad cuyos ciclos vigila Pulse (el interruptor de la bomba o su sensor de potencia)."
+        }
+      }
+    },
+    "health_snooze": {
+      "name": "Posponer aviso de duración",
+      "description": "Sin notificaciones sobre los ciclos de un dispositivo vigilado durante un tiempo.",
+      "fields": {
+        "entity_id": {
+          "name": "Entidad",
+          "description": "La entidad cuyos ciclos vigila Pulse."
+        },
+        "hours": {
+          "name": "Horas",
+          "description": "Cuánto tiempo permanecer en silencio. 0 cancela el aplazamiento."
+        }
+      }
     }
   }
 }
