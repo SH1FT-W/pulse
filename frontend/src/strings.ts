@@ -1,13 +1,24 @@
-/** UI-Texte (en, de, fr, es, nl). Platzhalter: {name}. Begründungen kommen fertig vom Server. */
+/** UI-Texte (en, de, fr, es, nl, it, pl, pt). Platzhalter: {name}. Begründungen kommen fertig vom Server. */
 import { DE } from './strings-de';
 import { EN } from './strings-en';
 import { ES } from './strings-es';
 import { FR } from './strings-fr';
+import { IT } from './strings-it';
 import { NL } from './strings-nl';
+import { PL } from './strings-pl';
+import { PT } from './strings-pt';
 
 export type StringKey = keyof typeof EN;
 
-const TABLES: Record<string, Record<StringKey, string>> = { de: DE, fr: FR, es: ES, nl: NL };
+const TABLES: Record<string, Record<StringKey, string>> = {
+  de: DE,
+  fr: FR,
+  es: ES,
+  nl: NL,
+  it: IT,
+  pl: PL,
+  pt: PT,
+};
 
 export function t(
   language: string,

@@ -7,7 +7,7 @@ from typing import Any
 
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr, label_registry as lr
+from homeassistant.helpers import area_registry as ar, device_registry as dr, label_registry as lr
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 import voluptuous as vol
 
@@ -25,6 +25,7 @@ from .const import (
     WHEN_MAX_DAYS,
 )
 from .monitor import PulseMonitor
+from .snapshot import CARD_MAX_ROWS, card as card_payload
 from .store import merge_settings
 from .texts import TEMPLATE_KEYS
 
@@ -71,6 +72,7 @@ def async_register(hass: HomeAssistant) -> None:
         ws_devices_battery,
         ws_season,
         ws_battery_notes_import,
+        ws_card,
         ws_power_switch,
         ws_power_switch_choices,
         ws_snooze,
@@ -93,6 +95,35 @@ def _without_recipients(payload: dict[str, Any]) -> dict[str, Any]:
     settings["targets"] = None
     settings["arrive_home"] = {**(settings.get("arrive_home") or {}), "persons": []}
     return {**payload, "settings": settings, "targets": [], "persons": []}
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "pulse/card",
+        vol.Optional("language"): vol.All(str, vol.Length(max=35)),
+        vol.Optional("area_id"): vol.Any(None, vol.All(str, vol.Length(max=64))),
+        vol.Optional("limit", default=5): vol.All(int, vol.Range(min=1, max=CARD_MAX_ROWS)),
+    }
+)
+@websocket_api.async_response
+async def ws_card(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Dashboard card: a small payload on every update, for every signed-in user (read only, no recipients)."""
+    language = msg.get("language")
+    area_name: str | None = None
+    if msg.get("area_id"):
+        area = ar.async_get(hass).async_get_area(msg["area_id"])
+        # A removed area shows nothing rather than everything
+        area_name = area.name if area is not None else "\u0000"
+
+    @callback
+    def send() -> None:
+        monitor = _monitor(hass)
+        payload = {"loaded": False} if monitor is None else card_payload(monitor, language, area_name, msg["limit"])
+        connection.send_message(websocket_api.event_message(msg["id"], payload))
+
+    connection.subscriptions[msg["id"]] = async_dispatcher_connect(hass, SIGNAL_UPDATE, send)
+    connection.send_result(msg["id"])
+    send()
 
 
 # Lesen dürfen alle angemeldeten Nutzer (Mitbewohner tippen auf die Mitteilung), Ändern nur Admins

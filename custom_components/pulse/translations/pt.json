@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pulse",
+        "description": "O Pulse encontrou {count} dispositivos a bateria. Ele só escuta o que eles já enviam e nunca os consulta, por isso não gasta bateria. Todo o resto é configurado no painel do Pulse."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "O Pulse já está configurado."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Problema do Pulse"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status do Pulse",
+        "state": {
+          "ok": "Bom",
+          "learning": "Aprendendo",
+          "watch": "Observando",
+          "check": "Verificar",
+          "failed": "Falhou"
+        }
+      },
+      "last_report": {
+        "name": "Último sinal"
+      },
+      "problems": {
+        "name": "Problemas",
+        "unit_of_measurement": "dispositivos"
+      },
+      "monitored": {
+        "name": "Dispositivos monitorados",
+        "unit_of_measurement": "dispositivos"
+      }
+    }
+  },
+  "issues": {
+    "device_failed": {
+      "title": "{name} não está respondendo",
+      "description": "{reason}\n\nNormalmente a bateria acabou. Depois de trocá-la, escolha “Bateria trocada” no Pulse (barra lateral) ou espere até o dispositivo dar sinal de novo. Este aviso some sozinho em seguida."
+    },
+    "device_failed_mains": {
+      "title": "{name} não está respondendo",
+      "description": "{reason}\n\nVerifique se ele tem energia e está conectado à sua rede. Este aviso some sozinho assim que o dispositivo der sinal de novo."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "O Pulse não está configurado."
+    },
+    "unknown_device": {
+      "message": "O Pulse não monitora este dispositivo."
+    },
+    "invalid_date": {
+      "message": "A data de uma troca de bateria precisa estar dentro do último ano e não no futuro."
+    }
+  },
+  "services": {
+    "mark_replaced": {
+      "name": "Bateria trocada",
+      "description": "Registra uma troca de bateria para um dispositivo.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "O dispositivo cuja bateria foi trocada."
+        },
+        "when": {
+          "name": "Quando",
+          "description": "Quando as baterias foram trocadas, se não foi agora. No máximo um ano atrás."
+        }
+      }
+    },
+    "snooze": {
+      "name": "Adiar lembrete",
+      "description": "Nenhuma notificação para um dispositivo por um tempo.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "O dispositivo."
+        },
+        "hours": {
+          "name": "Horas",
+          "description": "Por quanto tempo ficar em silêncio. 0 cancela um adiamento."
+        }
+      }
+    },
+    "ignore": {
+      "name": "Ignorar dispositivo",
+      "description": "O Pulse para de monitorar um dispositivo (ou volta a monitorar).",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "O dispositivo."
+        },
+        "ignored": {
+          "name": "Ignorar",
+          "description": "Desligado volta a monitorar."
+        }
+      }
+    },
+    "send_test": {
+      "name": "Enviar notificação de teste",
+      "description": "Envia uma notificação de teste para todos os destinatários do Pulse."
+    },
+    "send_summary": {
+      "name": "Enviar resumo agora",
+      "description": "Envia o resumo na hora, em vez de no horário definido. Se não houver nada a informar, nada é enviado."
+    }
+  }
+}

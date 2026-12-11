@@ -6,9 +6,11 @@ import time
 from typing import TYPE_CHECKING, Any
 
 from . import battery as batt
-from .const import SEVERITY, STATUS_LEARNING, STRIP_BUCKET_HOURS, STRIP_DAYS, STRIP_PER_DAY
+from .const import SEVERITY, STATUS_LEARNING, STATUS_OK, STRIP_BUCKET_HOURS, STRIP_DAYS, STRIP_PER_DAY
 from .rhythm import BATTERY_MISSING_AFTER
 from .texts import TEMPLATE_VARS, template_defaults
+
+DAY_SECONDS = 86400.0
 
 if TYPE_CHECKING:
     from .monitor import Device, PulseMonitor
@@ -197,4 +199,97 @@ def snapshot(monitor: PulseMonitor, language: str | None = None) -> dict[str, An
             "requested_at": monitor.store.z2m_enabled_at,
             "health_requested_at": monitor.store.z2m_health_at,
         },
+    }
+
+
+# ── Dashboard card (custom:pulse-card) ────────────────────────────────────
+# A small payload for every dashboard that shows the card: no settings, no recipients, only what the three
+# variants draw. Not the panel snapshot, which is ~1.4 KiB per device and goes out up to once a second.
+CARD_MAX_ROWS = 20
+
+
+def _card_days(monitor: PulseMonitor, device: Device, starts: list[float], now: float) -> list[str]:
+    """The last 7 days of a device as one mark each: on (reported), off (nothing), silent (in its silence), none."""
+    strip = monitor.strip_of(device, starts, now)
+    silent_from = monitor.silence_start(device) if device.problem else None
+    days: list[str] = []
+    for i, start in enumerate(starts[:STRIP_DAYS]):
+        bins = strip[i * STRIP_PER_DAY : (i + 1) * STRIP_PER_DAY]
+        known = [b for b in bins if b is not None]
+        if silent_from is not None and start + DAY_SECONDS > silent_from and not any(known):
+            days.append("silent")
+        elif not known:
+            days.append("none")
+        else:
+            days.append("on" if any(known) else "off")
+    return days
+
+
+def card(monitor: PulseMonitor, language: str | None = None, area: str | None = None, limit: int = 5) -> dict[str, Any]:
+    """What the dashboard card shows: counts, the devices that need you, batteries due and the last change."""
+    # Due now means "until" = the time `due_soon` was called: take our own time after it, never before
+    due_all = monitor.notifier.due_soon()
+    now = time.time()
+    starts = monitor.day_starts()
+    limit = max(1, min(limit, CARD_MAX_ROWS))
+    pool = [d for d in monitor.monitored() if area is None or d.spec.area == area]
+    ids = {d.device_id for d in pool}
+    problems = [d for d in monitor.problems() if d.device_id in ids]
+    watch = [d for d in pool if SEVERITY[d.status] == 1 and not d.record.get("snooze_until")]
+    rows = sorted(problems, key=lambda d: (-SEVERITY[d.status], d.name.lower())) + sorted(
+        watch, key=lambda d: d.name.lower()
+    )
+    due = [(d, until) for d, until in due_all if d.device_id in ids]
+    known = [d.battery_info for d, _ in due if d.battery_info is not None]
+    totals: dict[str, int] = {}
+    for info in known:
+        totals[info.type] = totals.get(info.type, 0) + info.count
+    last: tuple[float, Device] | None = None
+    for d in pool:
+        if d.record["replaced"] and (last is None or d.record["replaced"][-1] > last[0]):
+            last = (d.record["replaced"][-1], d)
+    return {
+        "loaded": True,
+        "now": now,
+        "bootstrapped": monitor.bootstrapped,
+        "summary": {
+            "total": len(pool),
+            "ok": len([d for d in pool if d.status == STATUS_OK]),
+            "problems": len(problems),
+            "watch": len(watch),
+            "postponed": len([d for d in monitor.postponed() if d.device_id in ids]),
+            "learning": len([d for d in pool if d.status == STATUS_LEARNING]),
+        },
+        "devices": [
+            {
+                "id": d.device_id,
+                "name": d.name,
+                "area": d.spec.area,
+                "icon": d.spec.icon,
+                "status": d.status,
+                "reason_key": d.reason.get("key"),
+                "reason": monitor.reason(d, language),
+                "silence_start": monitor.silence_start(d) if d.problem else None,
+                "battery": monitor.battery_percent(d),
+                "days": _card_days(monitor, d, starts, now),
+            }
+            for d in rows[:limit]
+        ],
+        "more": max(0, len(rows) - limit),
+        "batteries": [
+            {
+                "id": d.device_id,
+                "name": d.name,
+                "level": monitor.battery_percent(d),
+                "until": until,
+                "type": d.battery_info.type if d.battery_info else None,
+                "count": d.battery_info.count if d.battery_info else None,
+            }
+            for d, until in due[:limit]
+        ],
+        "batteries_due_now": len([1 for _, until in due if until <= now]),
+        "shopping": [
+            {"type": kind, "count": count} for kind, count in sorted(totals.items(), key=lambda kv: (-kv[1], kv[0]))
+        ],
+        "last_replaced": {"id": last[1].device_id, "name": last[1].name, "at": last[0]} if last else None,
     }

@@ -19,7 +19,7 @@ Eine Akzentfarbe: das Panel überschreibt `--primary-color` und HAs Schalter-Far
 ≥ 44 px über `--pu-hit`, Hover nur unter `@media (hover: hover)`. Zigbee-Lebenszeichen nur nach Rückfrage
 (Blatt im Panel), „Batterie gewechselt“ mit Rückgängig (`pulse/replaced_undo`, schließt das Blatt, sonst läge es
 über HAs Hinweis). Kopf ohne Hauptaktion; ⋮ in der App-Leiste. Willkommen/„Neu in Pulse“ in `pulse-welcome.ts` + `welcome.ts` (localStorage
-`pulse.seenVersion`; bei jedem Release WHATS_NEW ersetzen). Anzeige-Logik in `logic.ts` (getestet). Texte nur in `strings-<sprache>.ts` (en, de, fr, es, nl – neue Schlüssel immer in allen fünf; Server-Sätze: `texts.py` de/en + `texts_i18n.py` fr/es/nl, `translations/*.json`). Farben aus
+`pulse.seenVersion`; bei jedem Release WHATS_NEW ersetzen). Anzeige-Logik in `logic.ts` (getestet). Texte nur in `strings-<sprache>.ts` (en, de, fr, es, nl, it, pl, pt – neue Schlüssel immer in allen acht; Server-Sätze: `texts.py` de/en + `texts_i18n.py` fr/es/nl/it/pl/pt, `translations/*.json`). Farben aus
 HA-Theme-Variablen (`styles.ts`, Akzent `--pulse-accent`). `www/pulse-panel.js` ist Build-Ausgabe.
 Schlagzeile stellt Probleme vorn („3 Geräte / brauchen dich.“ rot/orange, „7 von 10 im Takt.“ darunter,
 Verlauf nur wenn alle im Takt; `hero().tone/sub`). Zeiten über `formatWhen(…, now)`: heute nur Uhrzeit, < 6 Tage
@@ -32,3 +32,8 @@ Einzelalarm: grau, „Im Blick“, Sammelhinweis aus `summary.cloud_outages`). V
 Zigbee-Lebenszeichen auch unter Einstellungen → Zigbee2MQTT, nur nach Rückfrage. Partner-Vorschläge im Detail
 (`pulse/device {partner}` / `pulse/partner_suggestion_dismiss`). Abo-Fehler: letzter Stand bleibt + Hinweis.
 Panel-Version kommt aus `manifest.json` (vite.config) – nach dem Versionssprung neu bauen.
+
+**Dashboard-Karte** (`pulse-card.ts`, `card-logic.ts`, `card-strings.ts`): eigenes Modul `pulse-card.js` (zweiter Build
+`vite build --mode card`), das HA auf jedem Dashboard lädt, darum klein halten: nie `strings.ts` oder Panel-Dateien
+importieren. Texte in `card-strings.ts` (erzeugt aus den Panel-Tabellen plus eigenen Kartentexten, acht Sprachen).
+Daten nur über `pulse/card` (schlankes Abo, auch für Nicht-Admins), nie den Panel-Snapshot.

@@ -1165,7 +1165,7 @@ describe('snoozeChoice (#7)', () => {
   });
 
   it('has a label and a confirmation in every language', () => {
-    for (const lang of ['en', 'de', 'fr', 'es', 'nl'])
+    for (const lang of ['en', 'de', 'fr', 'es', 'nl', 'it', 'pl', 'pt'])
       for (const c of SNOOZE_CHOICES) {
         expect(t(lang, c.value)).not.toBe('');
         expect(t(lang, c.done)).not.toBe('');

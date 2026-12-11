@@ -404,8 +404,9 @@ export const DE: Record<keyof typeof EN, string> = {
   new_labels_title: 'Labels statt Klicks',
   new_labels_text:
     'Das HA-Label pulse_important oder pulse_ignore an einem Gerät reicht. Mitteilungen nennen jetzt den Raum.',
-  new_languages_title: 'Fünf Sprachen',
-  new_languages_text: 'Pulse spricht Deutsch, Englisch, Französisch, Spanisch und Niederländisch.',
+  new_languages_title: 'Acht Sprachen',
+  new_languages_text:
+    'Pulse spricht jetzt auch Italienisch, Polnisch und Portugiesisch, dazu Deutsch, Englisch, Französisch, Spanisch und Niederländisch.',
   manual_title: 'Von Hand hinzugefügt',
   manual_add: 'Gerät hinzufügen',
   manual_hint:
@@ -496,4 +497,7 @@ export const DE: Record<keyof typeof EN, string> = {
   news_notes_title: 'Arbeitet mit Battery Notes',
   news_notes_text:
     'Batterietypen, Anzahl und letzten Wechsel aus Battery Notes übernehmen; dort eingetragene Wechsel landen auch in Pulse.',
+  news_card_title: 'Eine Karte fürs Dashboard',
+  news_card_text:
+    'Pulse auf jedem Dashboard: als Kachel, als Übersicht der Geräte, die dich brauchen, oder als Batterie-Einkaufszettel.',
 };

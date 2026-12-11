@@ -4,6 +4,10 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+### Added
+- A dashboard card. Choose **Add card** and **Pulse** on any dashboard and pick one of three variants in the card editor: a tile ("All in rhythm" or "3 devices need you"), an overview with the devices that need you and their last 7 days, or the batteries with a shopping list and what runs out next. A card can show only one area. Tap it to open Pulse, or a device to open its details. The card is a small module of its own and gets only the few numbers it shows, also for users who are not admins.
+- Pulse speaks Italian, Polish and Portuguese (Brazil and Portugal): the panel, the notifications, the repair notices and the reasons. The language follows your Home Assistant profile as before.
+
 ## 26.12.3 – 2026-12-11
 
 ### Added

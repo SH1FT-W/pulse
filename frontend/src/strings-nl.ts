@@ -407,8 +407,9 @@ export const NL: Record<keyof typeof EN, string> = {
   new_labels_title: 'Labels in plaats van klikken',
   new_labels_text:
     'Het HA-label pulse_important of pulse_ignore op een apparaat is genoeg. Meldingen noemen nu de ruimte.',
-  new_languages_title: 'Vijf talen',
-  new_languages_text: 'Pulse spreekt Engels, Duits, Frans, Spaans en Nederlands.',
+  new_languages_title: 'Acht talen',
+  new_languages_text:
+    'Pulse spreekt nu ook Italiaans, Pools en Portugees, naast Engels, Duits, Frans, Spaans en Nederlands.',
   manual_title: 'Met de hand toegevoegd',
   manual_add: 'Apparaat toevoegen',
   manual_hint:
@@ -499,4 +500,7 @@ export const NL: Record<keyof typeof EN, string> = {
   news_notes_title: 'Werkt met Battery Notes',
   news_notes_text:
     'Neem types, aantallen en de laatste wissel over uit Battery Notes; daar genoteerde wissels komen ook in Pulse.',
+  news_card_title: 'Een kaart voor je dashboards',
+  news_card_text:
+    'Zet Pulse op elk dashboard: als tegel, als overzicht van de apparaten die je nodig hebben of als boodschappenlijst voor batterijen.',
 };

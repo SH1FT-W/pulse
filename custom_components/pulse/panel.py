@@ -12,7 +12,10 @@ from .const import DOMAIN
 
 STATIC_URL = "/pulse-static"
 PANEL_FILE = "pulse-panel.js"
+# Dashboard card (custom:pulse-card): its own small module, loaded on every dashboard through HA's extra JS
+CARD_FILE = "pulse-card.js"
 DATA_STATIC = "pulse_static_registered"
+DATA_CARD_URL = "pulse_card_url"
 
 
 def _panel_version(path: Path) -> int | None:
@@ -44,8 +47,17 @@ async def async_register_panel(hass: HomeAssistant) -> None:
         require_admin=False,  # lesen dürfen alle, ändern nur Admins (WebSocket prüft)
         config={},
     )
+    card_version = await hass.async_add_executor_job(_panel_version, www / CARD_FILE)
+    if card_version is not None:
+        url = f"{STATIC_URL}/{CARD_FILE}?v={card_version}"
+        if (old := hass.data.pop(DATA_CARD_URL, None)) is not None:
+            frontend.remove_extra_js_url(hass, old)
+        frontend.add_extra_js_url(hass, url)
+        hass.data[DATA_CARD_URL] = url
 
 
 def async_unregister_panel(hass: HomeAssistant) -> None:
+    if (url := hass.data.pop(DATA_CARD_URL, None)) is not None:
+        frontend.remove_extra_js_url(hass, url)
     if DOMAIN in hass.data.get(frontend.DATA_PANELS, {}):
         frontend.async_remove_panel(hass, DOMAIN)

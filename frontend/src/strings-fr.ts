@@ -412,8 +412,9 @@ export const FR: Record<keyof typeof EN, string> = {
   new_labels_title: 'Des labels plutôt que des clics',
   new_labels_text:
     'Le label HA pulse_important ou pulse_ignore sur un appareil suffit. Les notifications indiquent désormais la pièce.',
-  new_languages_title: 'Cinq langues',
-  new_languages_text: 'Pulse parle anglais, allemand, français, espagnol et néerlandais.',
+  new_languages_title: 'Huit langues',
+  new_languages_text:
+    'Pulse parle désormais aussi italien, polonais et portugais, en plus de l’anglais, l’allemand, le français, l’espagnol et le néerlandais.',
   manual_title: 'Ajoutés à la main',
   manual_add: 'Ajouter un appareil',
   manual_hint:
@@ -505,4 +506,7 @@ export const FR: Record<keyof typeof EN, string> = {
   news_notes_title: 'Fonctionne avec Battery Notes',
   news_notes_text:
     'Reprenez types, nombres et dernier remplacement depuis Battery Notes ; les remplacements notés là-bas arrivent aussi dans Pulse.',
+  news_card_title: 'Une carte pour vos tableaux de bord',
+  news_card_text:
+    'Ajoute Pulse à n’importe quel tableau de bord : en tuile, en vue des appareils à traiter ou en liste d’achat de piles.',
 };

@@ -402,8 +402,9 @@ export const EN = {
   new_labels_title: 'Labels instead of clicks',
   new_labels_text:
     'The HA label pulse_important or pulse_ignore on a device is enough. Notifications now name the room.',
-  new_languages_title: 'Five languages',
-  new_languages_text: 'Pulse speaks English, German, French, Spanish and Dutch.',
+  new_languages_title: 'Eight languages',
+  new_languages_text:
+    'Pulse now also speaks Italian, Polish and Portuguese, next to English, German, French, Spanish and Dutch.',
   manual_title: 'Added by hand',
   manual_add: 'Add device',
   manual_hint:
@@ -494,4 +495,7 @@ export const EN = {
   news_notes_title: 'Works with Battery Notes',
   news_notes_text:
     'Take battery types, counts and the last change over from Battery Notes, and changes recorded there show up in Pulse too.',
+  news_card_title: 'A card for your dashboards',
+  news_card_text:
+    'Add Pulse to any dashboard: as a tile, an overview of the devices that need you, or your battery shopping list.',
 };

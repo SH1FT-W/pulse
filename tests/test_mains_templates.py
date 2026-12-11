@@ -198,11 +198,21 @@ async def test_own_templates(hass: HomeAssistant, setup, hass_ws_client):
     assert not (await client.receive_json())["success"]
 
 
-def test_five_languages():
+def test_eight_languages():
     from custom_components.pulse.texts import TEXTS, lang, reason_text
 
-    assert [lang(x) for x in ("fr-FR", "es", "nl", "de-CH", "it", None)] == ["fr", "es", "nl", "de", "en", "en"]
-    assert all(set(TEXTS[code]) == set(TEXTS["en"]) for code in ("de", "fr", "es", "nl"))
+    assert [lang(x) for x in ("fr-FR", "es", "nl", "de-CH", "it", "pl", "pt-BR", "ja", None)] == [
+        "fr",
+        "es",
+        "nl",
+        "de",
+        "it",
+        "pl",
+        "pt",
+        "en",
+        "en",
+    ]
+    assert all(set(TEXTS[code]) == set(TEXTS["en"]) for code in ("de", "fr", "es", "nl", "it", "pl", "pt"))
     sentence = reason_text("fr", {"key": "silent", "params": {"since": 7 * HOUR, "every": 1800.0}})
     assert "7 heures" in sentence
     assert template_defaults("nl")["failed_title"] != template_defaults("en")["failed_title"]

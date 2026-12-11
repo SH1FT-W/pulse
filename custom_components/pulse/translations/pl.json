@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pulse",
+        "description": "Pulse znalazł urządzenia na baterie: {count}. Tylko słucha tego, co i tak wysyłają, i nigdy ich nie odpytuje, więc nie zużywa baterii. Wszystko inne ustawisz w panelu Pulse."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Pulse jest już skonfigurowany."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Problem Pulse"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status Pulse",
+        "state": {
+          "ok": "Dobrze",
+          "learning": "Uczy się",
+          "watch": "Pod obserwacją",
+          "check": "Sprawdź",
+          "failed": "Awaria"
+        }
+      },
+      "last_report": {
+        "name": "Ostatnie zgłoszenie"
+      },
+      "problems": {
+        "name": "Problemy",
+        "unit_of_measurement": "urządz."
+      },
+      "monitored": {
+        "name": "Monitorowane urządzenia",
+        "unit_of_measurement": "urządz."
+      }
+    }
+  },
+  "issues": {
+    "device_failed": {
+      "title": "{name} nie odpowiada",
+      "description": "{reason}\n\nZwykle bateria jest pusta. Po wymianie wybierz „Bateria wymieniona” w Pulse (pasek boczny) albo poczekaj, aż urządzenie znów się zgłosi. Ten komunikat zniknie wtedy sam."
+    },
+    "device_failed_mains": {
+      "title": "{name} nie odpowiada",
+      "description": "{reason}\n\nSprawdź, czy ma zasilanie i jest połączone ze swoją siecią. Ten komunikat zniknie sam, gdy urządzenie znów się zgłosi."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Pulse nie jest skonfigurowany."
+    },
+    "unknown_device": {
+      "message": "Pulse nie monitoruje tego urządzenia."
+    },
+    "invalid_date": {
+      "message": "Data wymiany baterii musi przypadać w ciągu ostatniego roku i nie może być w przyszłości."
+    }
+  },
+  "services": {
+    "mark_replaced": {
+      "name": "Bateria wymieniona",
+      "description": "Zapisuje wymianę baterii w urządzeniu.",
+      "fields": {
+        "device_id": {
+          "name": "Urządzenie",
+          "description": "Urządzenie, w którym wymieniono baterię."
+        },
+        "when": {
+          "name": "Kiedy",
+          "description": "Kiedy wymieniono baterie, jeśli nie teraz. Najwyżej rok wstecz."
+        }
+      }
+    },
+    "snooze": {
+      "name": "Odłóż przypomnienie",
+      "description": "Przez pewien czas brak powiadomień o urządzeniu.",
+      "fields": {
+        "device_id": {
+          "name": "Urządzenie",
+          "description": "Urządzenie."
+        },
+        "hours": {
+          "name": "Godziny",
+          "description": "Jak długo zachować ciszę. 0 anuluje odłożenie."
+        }
+      }
+    },
+    "ignore": {
+      "name": "Ignoruj urządzenie",
+      "description": "Pulse przestaje monitorować urządzenie (lub wznawia monitorowanie).",
+      "fields": {
+        "device_id": {
+          "name": "Urządzenie",
+          "description": "Urządzenie."
+        },
+        "ignored": {
+          "name": "Ignoruj",
+          "description": "Wyłączenie wznawia monitorowanie."
+        }
+      }
+    },
+    "send_test": {
+      "name": "Wyślij powiadomienie testowe",
+      "description": "Wysyła powiadomienie testowe do wszystkich odbiorców Pulse."
+    },
+    "send_summary": {
+      "name": "Wyślij podsumowanie teraz",
+      "description": "Wysyła podsumowanie od razu zamiast o ustawionej godzinie. Jeśli nie ma nic do zgłoszenia, nic nie zostanie wysłane."
+    }
+  }
+}

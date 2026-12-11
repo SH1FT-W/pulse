@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pulse",
+        "description": "Pulse ha trovato {count} dispositivi a batteria. Ascolta solo ciò che inviano comunque e non li interroga mai, quindi non consuma batteria. Tutto il resto si configura nel pannello di Pulse."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Pulse è già configurato."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problem": {
+        "name": "Problema Pulse"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stato Pulse",
+        "state": {
+          "ok": "Regolare",
+          "learning": "In apprendimento",
+          "watch": "Da tenere d’occhio",
+          "check": "Da controllare",
+          "failed": "Guasto"
+        }
+      },
+      "last_report": {
+        "name": "Ultimo segnale"
+      },
+      "problems": {
+        "name": "Problemi",
+        "unit_of_measurement": "dispositivi"
+      },
+      "monitored": {
+        "name": "Dispositivi sorvegliati",
+        "unit_of_measurement": "dispositivi"
+      }
+    }
+  },
+  "issues": {
+    "device_failed": {
+      "title": "{name} non risponde",
+      "description": "{reason}\n\nDi solito la batteria è scarica. Dopo averla sostituita, scegli “Batteria sostituita” in Pulse (barra laterale) oppure aspetta che il dispositivo si faccia sentire di nuovo. Questo avviso poi sparisce da solo."
+    },
+    "device_failed_mains": {
+      "title": "{name} non risponde",
+      "description": "{reason}\n\nControlla che sia alimentato e connesso alla sua rete. Questo avviso sparisce da solo appena il dispositivo si fa sentire di nuovo."
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Pulse non è configurato."
+    },
+    "unknown_device": {
+      "message": "Pulse non sorveglia questo dispositivo."
+    },
+    "invalid_date": {
+      "message": "La data di un cambio batteria deve cadere nell’ultimo anno e non nel futuro."
+    }
+  },
+  "services": {
+    "mark_replaced": {
+      "name": "Batteria sostituita",
+      "description": "Registra un cambio batteria per un dispositivo.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "Il dispositivo di cui è stata sostituita la batteria."
+        },
+        "when": {
+          "name": "Quando",
+          "description": "Quando sono state cambiate le batterie, se non adesso. Al massimo un anno fa."
+        }
+      }
+    },
+    "snooze": {
+      "name": "Rimanda promemoria",
+      "description": "Nessuna notifica per un dispositivo per un po’.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "Il dispositivo."
+        },
+        "hours": {
+          "name": "Ore",
+          "description": "Per quanto tempo restare in silenzio. 0 annulla un rinvio."
+        }
+      }
+    },
+    "ignore": {
+      "name": "Ignora dispositivo",
+      "description": "Pulse smette di sorvegliare un dispositivo (o riprende).",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "Il dispositivo."
+        },
+        "ignored": {
+          "name": "Ignora",
+          "description": "Disattivato riprende la sorveglianza."
+        }
+      }
+    },
+    "send_test": {
+      "name": "Invia notifica di prova",
+      "description": "Invia una notifica di prova a tutti i destinatari di Pulse."
+    },
+    "send_summary": {
+      "name": "Invia il riepilogo ora",
+      "description": "Invia subito il riepilogo invece che all’orario impostato. Se non c’è nulla da segnalare, non viene inviato nulla."
+    }
+  }
+}

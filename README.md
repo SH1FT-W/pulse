@@ -59,7 +59,7 @@ Which devices Pulse watches:
 - **Anything else by hand** under **Settings > Added by hand > Add device**: cameras, speakers, TVs, robot vacuums, a NAS. A connectivity sensor or a router's device tracker (UniFi, FRITZ!Box, Nmap) decides whether it is there, otherwise its main entities, and it is gone only while all of them are unavailable.
   - **Its battery:** a device added by hand that reports its battery only as a voltage (a Tibber Pulse on two AA cells) or as a percentage Pulse skips on purpose: open it, **Device settings > Battery > Battery sensor**. Offered are its sensors with the device class `voltage` or `battery`, and sensors without a device class whose unit is V or mV. The value is only shown in the device and changes nothing: no battery status, no shopping list, no forecast, no battery change detection.
 
-Pulse speaks English, German, French, Spanish and Dutch.
+Pulse speaks English, German, French, Spanish, Dutch, Italian, Polish and Portuguese.
 
 <details>
 <summary>Install by hand</summary>
@@ -90,6 +90,16 @@ Under **Notifications > Texts** you can rewrite title and text of each kind, wit
 </p>
 
 <a id="zigbee2mqtt"></a>
+## Dashboard card
+
+Pulse brings its own card for any dashboard. Edit a dashboard, choose **Add card** and pick **Pulse**, then choose a variant in the card editor:
+
+- **Tile**: one sentence and a heartbeat, "All in rhythm" or "3 devices need you".
+- **Overview**: the headline of the Pulse panel, the devices that need you with their last 7 days, and the battery state.
+- **Batteries**: what to buy and which batteries run out next.
+
+You can limit a card to one area and choose how many devices it lists. Tap the card to open Pulse, or a device to open its details. In YAML: `type: custom:pulse-card` with `variant: tile`, `overview` or `batteries`, and optionally `area_id`, `rows` (1 to 10) and `show_watch: false`.
+
 ## Zigbee2MQTT
 
 Many sensors only send when a value changes. With one switch Pulse turns on `last_seen` and availability in the Zigbee2MQTT bridge, so it also sees reports that changed nothing. A second switch turns on the health check of Zigbee2MQTT 2.x: Pulse then notices devices that still talk to the network but no longer send values (at most *Check*).

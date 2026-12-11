@@ -407,8 +407,9 @@ export const ES: Record<keyof typeof EN, string> = {
   new_labels_title: 'Etiquetas en vez de clics',
   new_labels_text:
     'Basta con la etiqueta de HA pulse_important o pulse_ignore en un dispositivo. Las notificaciones ya indican el área.',
-  new_languages_title: 'Cinco idiomas',
-  new_languages_text: 'Pulse habla inglés, alemán, francés, español y neerlandés.',
+  new_languages_title: 'Ocho idiomas',
+  new_languages_text:
+    'Pulse ahora también habla italiano, polaco y portugués, además de inglés, alemán, francés, español y neerlandés.',
   manual_title: 'Añadidos a mano',
   manual_add: 'Añadir dispositivo',
   manual_hint:
@@ -500,4 +501,7 @@ export const ES: Record<keyof typeof EN, string> = {
   news_notes_title: 'Funciona con Battery Notes',
   news_notes_text:
     'Toma tipos, cantidades y el último cambio de Battery Notes; los cambios anotados allí también llegan a Pulse.',
+  news_card_title: 'Una tarjeta para tus paneles',
+  news_card_text:
+    'Añade Pulse a cualquier panel: como mosaico, como resumen de los dispositivos que te necesitan o como lista de compra de pilas.',
 };
