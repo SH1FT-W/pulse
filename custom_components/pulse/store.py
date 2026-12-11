@@ -11,7 +11,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.storage import Store
 
-from . import replacement
+from . import replacement, stock
 from .const import (
     DEFAULT_SETTINGS,
     HISTORY_DAYS,
@@ -195,6 +195,8 @@ class PulseStore:
         self.pause_since: float | None = None
         self.pause_until: float | None = None
         self.pauses: list[list[float]] = []
+        # Spare batteries per type (#25, `stock.py`); only types with an entry are tracked
+        self.stock: dict[str, dict[str, Any]] = {}
         # Entity → times of its registry changes (rename, icon, unit, new entity ID, device renamed) within the
         # history window: HA rewrites the state right after, that row is no report (live and from the recorder)
         # Kept for every entity with a device (not only watched ones): a device added later, or an entity ID that
@@ -222,6 +224,7 @@ class PulseStore:
         self.pause_since = data.get("pause_since")
         self.pause_until = data.get("pause_until")
         self.pauses = [list(span) for span in data.get("pauses", []) if len(span) == 2]
+        self.stock = stock.clean(data.get("stock"))
         keep = time.time() - HISTORY_DAYS * DAY
         self.registry_changes = _recent(data.get("registry_changes"), keep)
         self.entity_id_changes = _recent(data.get("entity_id_changes"), keep)
@@ -296,6 +299,7 @@ class PulseStore:
             "pause_since": self.pause_since,
             "pause_until": self.pause_until,
             "pauses": self.pauses,
+            "stock": self.stock,
             "registry_changes": self.registry_changes,
             "entity_id_changes": self.entity_id_changes,
         }

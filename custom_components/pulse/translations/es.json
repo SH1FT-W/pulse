@@ -125,6 +125,38 @@
     "resume": {
       "name": "Reanudar Pulse",
       "description": "Termina una pausa al instante."
+    },
+    "set_stock": {
+      "name": "Fijar reserva de pilas",
+      "description": "Indica cuántas pilas de repuesto de un tipo tienes; desde entonces Pulse sigue ese tipo, las descuenta en cada cambio de pila y avisa cuando quedan pocas.",
+      "fields": {
+        "battery_type": {
+          "name": "Tipo de pila",
+          "description": "Por ejemplo CR2032 o AA, como en los ajustes de pila del dispositivo."
+        },
+        "count": {
+          "name": "Cantidad",
+          "description": "Pilas de repuesto de este tipo. Déjalo vacío para mantener la cantidad actual."
+        },
+        "minimum": {
+          "name": "Reserva",
+          "description": "Cuántas deben quedar tras los cambios de las próximas semanas. 0 para ninguna, vacío para mantenerla."
+        }
+      }
+    },
+    "add_stock": {
+      "name": "Añadir a la reserva de pilas",
+      "description": "Suma pilas compradas a la reserva de un tipo (una cantidad negativa las quita).",
+      "fields": {
+        "battery_type": {
+          "name": "Tipo de pila",
+          "description": "Por ejemplo CR2032 o AA, como en los ajustes de pila del dispositivo."
+        },
+        "count": {
+          "name": "Cantidad",
+          "description": "Pilas a añadir, negativo para quitar."
+        }
+      }
     }
   }
 }

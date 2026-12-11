@@ -521,4 +521,25 @@ export const ES: Record<keyof typeof EN, string> = {
   news_pause_title: 'Pausa para mantenimiento',
   news_pause_text:
     '¿Rehaces la red Zigbee o cambias el router de sitio? Pausa Pulse en el menú ⋮ o con pulse.pause: sin avisos, y ese tiempo no cuenta como silencio.',
+  stock: 'Reserva de pilas',
+  stock_intro:
+    'Indica cuántas pilas de repuesto tienes. Pulse las descuenta en cada cambio de pila y te avisa cuando toca comprar más.',
+  stock_none: 'Sin contar',
+  stock_tap: 'Toca para anotar tu reserva',
+  stock_ok: 'Reserva suficiente',
+  stock_buy: 'Comprar más',
+  stock_spare: '{count} de reserva',
+  stock_count: 'Contar',
+  stock_stop: 'Dejar de contar',
+  stock_reserve: 'Mínimo',
+  stock_reserve_hint: 'Cuántas deben quedar tras los cambios de las próximas 8 semanas',
+  stock_info: '{installed} en dispositivos · {need} necesarias en 8 semanas',
+  stock_to_buy: 'Comprar {count}',
+  stock_other: 'Otro tipo',
+  stock_add: 'Añadir',
+  stock_fewer: 'Menos',
+  stock_more: 'Más',
+  news_stock_title: 'Reserva de pilas',
+  news_stock_text:
+    'Anota tus pilas de repuesto en Resumen > Reserva de pilas. Pulse las descuenta en cada cambio, la lista de compra solo muestra lo que falta y te avisa cuando un tipo escasea.',
 };

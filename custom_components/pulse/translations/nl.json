@@ -125,6 +125,38 @@
     "resume": {
       "name": "Pulse hervatten",
       "description": "Beëindigt een pauze meteen."
+    },
+    "set_stock": {
+      "name": "Batterijvoorraad instellen",
+      "description": "Legt vast hoeveel reservebatterijen van een type je hebt; daarna volgt Pulse dat type, haalt bij elke batterijwissel batterijen uit de voorraad en meldt wanneer die bijna op is.",
+      "fields": {
+        "battery_type": {
+          "name": "Batterijtype",
+          "description": "Bijvoorbeeld CR2032 of AA, zoals in de batterij-instellingen van het apparaat."
+        },
+        "count": {
+          "name": "Aantal",
+          "description": "Reservebatterijen van dit type. Leeg laten om het aantal te houden."
+        },
+        "minimum": {
+          "name": "Reserve",
+          "description": "Hoeveel er na de wissels van de komende weken over moeten blijven. 0 voor geen reserve, leeg laten om die te houden."
+        }
+      }
+    },
+    "add_stock": {
+      "name": "Batterijvoorraad aanvullen",
+      "description": "Telt gekochte batterijen bij de voorraad van een type op (een negatief aantal haalt er uit).",
+      "fields": {
+        "battery_type": {
+          "name": "Batterijtype",
+          "description": "Bijvoorbeeld CR2032 of AA, zoals in de batterij-instellingen van het apparaat."
+        },
+        "count": {
+          "name": "Aantal",
+          "description": "Toe te voegen batterijen, negatief om eruit te halen."
+        }
+      }
     }
   }
 }

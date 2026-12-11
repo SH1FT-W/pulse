@@ -521,4 +521,25 @@ export const IT: Record<keyof typeof EN, string> = {
   news_pause_title: 'Pausa per la manutenzione',
   news_pause_text:
     'Ricostruisci la rete Zigbee o sposti il router? Metti in pausa Pulse dal menu ⋮ o con pulse.pause: nessuna notifica, e il tempo non conta come silenzio.',
+  stock: 'Scorta di batterie',
+  stock_intro:
+    'Indica quante batterie di ricambio hai. Pulse le scala a ogni cambio batteria e ti avvisa quando conviene ricomprarle.',
+  stock_none: 'Non conteggiato',
+  stock_tap: 'Tocca per inserire la scorta',
+  stock_ok: 'Scorta sufficiente',
+  stock_buy: 'Da ricomprare',
+  stock_spare: '{count} di scorta',
+  stock_count: 'Conta',
+  stock_stop: 'Non contare più',
+  stock_reserve: 'Riserva',
+  stock_reserve_hint: 'Quante devono restare dopo i cambi delle prossime 8 settimane',
+  stock_info: '{installed} nei dispositivi · {need} necessarie in 8 settimane',
+  stock_to_buy: 'Comprane {count}',
+  stock_other: 'Altro tipo',
+  stock_add: 'Aggiungi',
+  stock_fewer: 'Meno',
+  stock_more: 'Più',
+  news_stock_title: 'Scorta di batterie',
+  news_stock_text:
+    'Inserisci le batterie di ricambio in Panoramica > Scorta di batterie. Pulse le scala a ogni cambio, la lista della spesa mostra solo ciò che manca, e vieni avvisato quando un tipo scarseggia.',
 };

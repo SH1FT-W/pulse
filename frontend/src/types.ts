@@ -173,8 +173,21 @@ export interface PowerSwitchChoice {
 export type TemplateKind = 'failed' | 'check' | 'battery' | 'recovered';
 export type TemplateKey = `${TemplateKind}_${'title' | 'message'}`;
 
+/** Battery stock of one type (#25); untracked types only show what is installed and needed. */
+export interface StockRow {
+  type: string;
+  tracked: boolean;
+  count: number | null;
+  min: number | null;
+  installed: number;
+  need: number;
+  buy: number | null;
+}
+
 export interface Snapshot {
   loaded?: true;
+  /** Battery types in use or in stock; older servers: missing */
+  stock?: StockRow[];
   /** Pulse paused (maintenance): since, until (null: until resumed); null when not paused */
   pause?: { since: number; until: number | null } | null;
   now: number;

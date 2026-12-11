@@ -4,6 +4,12 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+### Added
+- Battery stock (#25). Under Overview > Battery stock you count spare batteries per battery type, optionally with a reserve to keep. Every battery change takes its batteries from the stock (Undo puts them back; a change dated back more than a week takes nothing), the shopping list of the dashboard card and the daily summary only name what is missing ("Buy: 3× CR2032"), and one notification comes when a counted type runs short, again only after it was enough in between. Actions `pulse.set_stock` and `pulse.add_stock` for automations. Types you do not count behave as before.
+
+### Changed
+- Repair notices in Settings name the area next to the device, "Motion sensor (Kitchen)", because device names need not be unique across rooms. Not when the name already contains the area. (#24)
+
 ## 26.12.5 – 2026-12-11
 
 ### Added

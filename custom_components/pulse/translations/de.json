@@ -125,6 +125,38 @@
     "resume": {
       "name": "Pulse fortsetzen",
       "description": "Beendet eine Pause sofort."
+    },
+    "set_stock": {
+      "name": "Batterievorrat setzen",
+      "description": "Legt fest, wie viele Ersatzbatterien eines Typs du hast; ab dann verfolgt Pulse diesen Typ, nimmt bei jedem Batteriewechsel Batterien aus dem Vorrat und sagt Bescheid, wenn er knapp wird.",
+      "fields": {
+        "battery_type": {
+          "name": "Batterietyp",
+          "description": "Zum Beispiel CR2032 oder AA, wie in den Batterie-Einstellungen des Geräts."
+        },
+        "count": {
+          "name": "Anzahl",
+          "description": "Ersatzbatterien dieses Typs. Leer lassen, um die Anzahl zu behalten."
+        },
+        "minimum": {
+          "name": "Reserve",
+          "description": "Wie viele nach den Wechseln der nächsten Wochen noch übrig bleiben sollen. 0 für keine Reserve, leer lassen, um sie zu behalten."
+        }
+      }
+    },
+    "add_stock": {
+      "name": "Batterievorrat auffüllen",
+      "description": "Zählt gekaufte Batterien zum Vorrat eines Typs (eine negative Anzahl nimmt welche heraus).",
+      "fields": {
+        "battery_type": {
+          "name": "Batterietyp",
+          "description": "Zum Beispiel CR2032 oder AA, wie in den Batterie-Einstellungen des Geräts."
+        },
+        "count": {
+          "name": "Anzahl",
+          "description": "Hinzuzufügende Batterien, negativ zum Herausnehmen."
+        }
+      }
     }
   }
 }

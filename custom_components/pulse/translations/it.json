@@ -125,6 +125,38 @@
     "resume": {
       "name": "Riprendi Pulse",
       "description": "Termina subito una pausa."
+    },
+    "set_stock": {
+      "name": "Imposta scorta di batterie",
+      "description": "Indica quante batterie di ricambio di un tipo hai; da allora Pulse segue quel tipo, le scala a ogni cambio batteria e avvisa quando la scorta è bassa.",
+      "fields": {
+        "battery_type": {
+          "name": "Tipo di batteria",
+          "description": "Per esempio CR2032 o AA, come nelle impostazioni batteria del dispositivo."
+        },
+        "count": {
+          "name": "Quantità",
+          "description": "Batterie di ricambio di questo tipo. Lascia vuoto per mantenere la quantità attuale."
+        },
+        "minimum": {
+          "name": "Riserva",
+          "description": "Quante devono restare dopo i cambi delle prossime settimane. 0 per nessuna riserva, vuoto per mantenerla."
+        }
+      }
+    },
+    "add_stock": {
+      "name": "Aggiungi alla scorta di batterie",
+      "description": "Aggiunge batterie acquistate alla scorta di un tipo (una quantità negativa ne toglie).",
+      "fields": {
+        "battery_type": {
+          "name": "Tipo di batteria",
+          "description": "Per esempio CR2032 o AA, come nelle impostazioni batteria del dispositivo."
+        },
+        "count": {
+          "name": "Quantità",
+          "description": "Batterie da aggiungere, negativo per toglierne."
+        }
+      }
     }
   }
 }

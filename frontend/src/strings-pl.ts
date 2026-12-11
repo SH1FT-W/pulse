@@ -517,4 +517,25 @@ export const PL: Record<keyof typeof EN, string> = {
   news_pause_title: 'Przerwa na konserwację',
   news_pause_text:
     'Budujesz od nowa sieć Zigbee albo przenosisz router? Wstrzymaj Pulse w menu ⋮ lub przez pulse.pause: bez powiadomień, a ten czas nie liczy się jako cisza.',
+  stock: 'Zapas baterii',
+  stock_intro:
+    'Wpisz, ile masz zapasowych baterii. Pulse odejmuje je przy każdej wymianie i daje znać, kiedy trzeba dokupić.',
+  stock_none: 'Nie liczone',
+  stock_tap: 'Dotknij, aby wpisać zapas',
+  stock_ok: 'Zapas wystarczy',
+  stock_buy: 'Dokupić',
+  stock_spare: '{count} w zapasie',
+  stock_count: 'Licz',
+  stock_stop: 'Przestań liczyć',
+  stock_reserve: 'Rezerwa',
+  stock_reserve_hint: 'Tyle ma zostać po wymianach w najbliższych 8 tygodniach',
+  stock_info: '{installed} w urządzeniach · {need} potrzebne w 8 tygodni',
+  stock_to_buy: 'Kup {count}',
+  stock_other: 'Inny typ',
+  stock_add: 'Dodaj',
+  stock_fewer: 'Mniej',
+  stock_more: 'Więcej',
+  news_stock_title: 'Zapas baterii',
+  news_stock_text:
+    'Wpisz zapasowe baterie w Przegląd > Zapas baterii. Pulse odejmuje je przy każdej wymianie, lista zakupów pokazuje tylko braki, a gdy jakiegoś typu zaczyna brakować, dostajesz powiadomienie.',
 };

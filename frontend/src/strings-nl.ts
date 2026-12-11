@@ -519,4 +519,25 @@ export const NL: Record<keyof typeof EN, string> = {
   news_pause_title: 'Pauze voor onderhoud',
   news_pause_text:
     'Zigbee-netwerk opnieuw opbouwen of de router verhuizen? Pauzeer Pulse in het ⋮-menu of met pulse.pause: geen meldingen, en die tijd telt niet als stilte.',
+  stock: 'Batterijvoorraad',
+  stock_intro:
+    'Vul in hoeveel reservebatterijen je hebt. Pulse trekt ze bij elke batterijwissel af en laat weten wanneer je moet bijkopen.',
+  stock_none: 'Niet geteld',
+  stock_tap: 'Tik om je voorraad in te vullen',
+  stock_ok: 'Voorraad volstaat',
+  stock_buy: 'Bijkopen',
+  stock_spare: '{count} op voorraad',
+  stock_count: 'Tellen',
+  stock_stop: 'Niet meer tellen',
+  stock_reserve: 'Reserve',
+  stock_reserve_hint: 'Zoveel moeten er na de wissels van de komende 8 weken over zijn',
+  stock_info: '{installed} in apparaten · {need} nodig in 8 weken',
+  stock_to_buy: '{count} kopen',
+  stock_other: 'Ander type',
+  stock_add: 'Toevoegen',
+  stock_fewer: 'Minder',
+  stock_more: 'Meer',
+  news_stock_title: 'Batterijvoorraad',
+  news_stock_text:
+    'Vul je reservebatterijen in onder Overzicht > Batterijvoorraad. Pulse trekt bij elke wissel af, het boodschappenlijstje toont alleen wat ontbreekt, en je hoort het als een type bijna op is.',
 };

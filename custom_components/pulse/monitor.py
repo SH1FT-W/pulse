@@ -47,7 +47,7 @@ from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.start import async_at_started
 from homeassistant.util import dt as dt_util
 
-from . import battery as batt, replacement
+from . import battery as batt, replacement, stock
 from .const import (
     BATTERY_NOTES,
     DEFAULT_SETTINGS,
@@ -220,6 +220,17 @@ class Device:
     @property
     def name(self) -> str:
         return self.spec.name
+
+    @property
+    def area_hint(self) -> str | None:
+        """The area, unless the name already contains it ("Lecksensor Bad"): never twice."""
+        area = self.spec.area
+        return area if area and area.casefold() not in self.name.casefold() else None
+
+    @property
+    def full_name(self) -> str:
+        """Name with area: device names need not be unique across rooms (#24)."""
+        return f"{self.name} ({self.area_hint})" if self.area_hint else self.name
 
     @property
     def ignored(self) -> bool:
@@ -1443,7 +1454,7 @@ class PulseMonitor:
                 is_persistent=False,
                 severity=ir.IssueSeverity.WARNING,
                 translation_key="device_failed_mains" if device.spec.mains else "device_failed",
-                translation_placeholders={"name": device.name, "reason": self.reason(device)},
+                translation_placeholders={"name": device.full_name, "reason": self.reason(device)},
             )
         else:
             ir.async_delete_issue(self.hass, DOMAIN, f"failed_{device.device_id}")
@@ -1493,6 +1504,8 @@ class PulseMonitor:
             _LOGGER.exception("Forecast/partner suggestions failed")
         finally:
             self._daily_running = False
+        # New forecasts change what the next weeks need: is a stock running short now?
+        self.check_stock()
         self.async_update()
 
     async def _async_forecasts(self) -> None:
@@ -1594,9 +1607,107 @@ class PulseMonitor:
             EVENT_BATTERY_REPLACED, {"device_id": device_id, "name": device.name, "source": source}
         )
         self.notifier.on_replaced(device, worth_push, source)
+        self._take_from_stock(device, at, now)
         self._evaluate(device, now)
         self.store.async_delay_save()
         self.async_update()
+
+    # ── Battery stock (#25) ───────────────────────────────────────────────
+
+    def stock_need(self) -> dict[str, int]:
+        """Batteries per type the next weeks need: due now or by forecast (the shopping list's devices)."""
+        infos = [d.battery_info for d, _ in self.notifier.due_soon()]
+        return stock.totals((i.type, i.count) for i in infos if i is not None)
+
+    def stock_installed(self) -> dict[str, int]:
+        """Batteries per type in the watched devices."""
+        infos = [d.battery_info for d in self.monitored() if not d.spec.mains]
+        return stock.totals((i.type, i.count) for i in infos if i is not None)
+
+    def stock_rows(self) -> list[dict[str, Any]]:
+        """For the panel: every type in use or in stock, with stock, reserve, installed, needed and to buy."""
+        need, installed, kept = self.stock_need(), self.stock_installed(), self.store.stock
+        rows = []
+        for kind in sorted(set(installed) | set(kept), key=lambda k: (-installed.get(k, 0), k.casefold())):
+            entry = kept.get(kind)
+            rows.append(
+                {
+                    "type": kind,
+                    "tracked": entry is not None,
+                    "count": entry["count"] if entry else None,
+                    "min": entry["min"] if entry else None,
+                    "installed": installed.get(kind, 0),
+                    "need": need.get(kind, 0),
+                    "buy": stock.to_buy(entry, need.get(kind, 0)) if entry else None,
+                }
+            )
+        return rows
+
+    def set_stock(
+        self, kind: str, count: int | None = None, minimum: int | None = None, *, keep_min: bool = True
+    ) -> None:
+        """Set the stock of a type (starts tracking it); `count` None keeps it, `keep_min` False sets the reserve."""
+        kind = kind.strip()
+        entry = self.store.stock.get(kind) or {"count": 0, "min": None, "warned": False}
+        if count is not None:
+            entry["count"] = max(0, min(stock.STOCK_MAX, count))
+        if not keep_min:
+            entry["min"] = minimum if minimum else None
+        self.store.stock[kind] = entry
+        self._stock_changed()
+
+    def add_stock(self, kind: str, amount: int) -> None:
+        """Bought (positive) or taken out (negative) batteries of a type."""
+        current = (self.store.stock.get(kind.strip()) or {}).get("count", 0)
+        self.set_stock(kind, int(current) + amount)
+
+    def remove_stock(self, kind: str) -> None:
+        """Stop tracking a type."""
+        if self.store.stock.pop(kind.strip(), None) is not None:
+            self._stock_changed()
+
+    def _take_from_stock(self, device: Device, at: float, now: float) -> None:
+        """A battery change takes the batteries from the stock, if that type is tracked."""
+        info = device.battery_info
+        entry = self.store.stock.get(info.type) if info is not None else None
+        if info is None or entry is None or now - at > stock.DEDUCT_WITHIN:
+            return
+        taken = min(info.count, int(entry["count"]))
+        entry["count"] -= taken
+        # For "Rückgängig" (undo): which change, and how many went back
+        device.record["stock_taken"] = [at, info.type, taken]
+        self._stock_changed()
+
+    def _return_to_stock(self, device: Device, ts: float) -> None:
+        taken = device.record.pop("stock_taken", None)
+        if not (isinstance(taken, list) and len(taken) == 3 and taken[0] == ts):
+            return
+        if (entry := self.store.stock.get(taken[1])) is not None:
+            entry["count"] = min(stock.STOCK_MAX, int(entry["count"]) + int(taken[2]))
+            self._stock_changed()
+
+    def _stock_changed(self) -> None:
+        self.check_stock()
+        self.store.async_delay_save()
+        self.async_update()
+
+    def check_stock(self) -> None:
+        """Tell once when a tracked type runs short; once enough is back, the next shortage is told again."""
+        if not self.bootstrapped:
+            return  # before history the forecasts and levels are not known yet
+        need = self.stock_need()
+        short: dict[str, int] = {}
+        changed = False
+        for kind, entry in self.store.stock.items():
+            buy = stock.to_buy(entry, need.get(kind, 0))
+            if buy and not entry["warned"]:
+                short[kind] = buy
+            if entry["warned"] != bool(buy):
+                entry["warned"], changed = bool(buy), True
+        if short:
+            self.notifier.on_stock_short(short)
+        if changed:
+            self.store.async_delay_save()
 
     # ── Off on purpose: power switch (#16), season (#20) ──────────────────
 
@@ -1885,6 +1996,7 @@ class PulseMonitor:
             if idx < len(events) and events[idx] == ts:
                 del events[idx]
         device.record["notified"] = device.record.get("notified_before_replace")
+        self._return_to_stock(device, ts)
         self._evaluate(device, time.time(), announce=False)
         self.store.async_delay_save()
         self.async_update()

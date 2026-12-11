@@ -11,7 +11,7 @@ from homeassistant.const import STATE_HOME
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.util import dt as dt_util
 
-from . import battery as batt, forecast as fc
+from . import battery as batt, forecast as fc, stock
 from .const import (
     ACTION_LATER,
     ACTION_LATER_WEEK,
@@ -205,11 +205,9 @@ class Notifier:
         own = self.settings.get("templates") or {}
         defaults = template_defaults(self.language)
         spec = device.spec
-        area = spec.area
         values = {
             "name": device.name,
-            # Already in the name ("Lecksensor Bad"): not twice
-            "area": area if area and area.casefold() not in device.name.casefold() else None,
+            "area": device.area_hint,
             "reason": self.monitor.reason(device),
             "model": spec.model,
             "manufacturer": spec.manufacturer,
@@ -339,6 +337,31 @@ class Notifier:
             }
         )
 
+    def on_stock_short(self, short: dict[str, int]) -> None:
+        """A tracked battery type runs short (#25): what to buy, once (never critical)."""
+        if str((self.settings.get("levels") or {}).get("battery", NOTIFY_DAILY)) == NOTIFY_OFF or not self.targets():
+            return
+        self._route(
+            {
+                "title": text(self.language, "push_stock"),
+                "message": text(self.language, "push_stock_msg", list=stock.text(short)),
+                "data": {
+                    "group": "pulse",
+                    "tag": "pulse-stock",
+                    "url": "/pulse",
+                    "push": {"interruption-level": "active"},
+                },
+                "critical": False,
+            }
+        )
+
+    def stock_buy_text(self) -> str | None:
+        """What to buy for the tracked types (untracked ones are already in "due soon")."""
+        need = self.monitor.stock_need()
+        kept = self.monitor.store.stock
+        buy = {k: n for k, e in kept.items() if (n := stock.to_buy(e, need.get(k, 0)))}
+        return stock.text(buy) or None
+
     @callback
     def async_tick(self, now: float) -> None:
         self._flush_replaced(now)
@@ -428,6 +451,8 @@ class Notifier:
             lines.append(text(self.language, "push_summary_more", count=count - 4))
         if battery:
             lines.append(text(self.language, "push_summary_battery", list=battery))
+            if buy := self.stock_buy_text():
+                lines.append(text(self.language, "push_summary_buy", list=buy))
         title = text(self.language, title_key, count=count) if count else text(self.language, "push_batteries")
         msg = {"title": title, "message": "\n".join(lines), "data": {"group": "pulse", "url": "/pulse"}}
         if defer and (self.quiet_now() or self.away()):

@@ -125,6 +125,38 @@
     "resume": {
       "name": "Retomar o Pulse",
       "description": "Encerra uma pausa na hora."
+    },
+    "set_stock": {
+      "name": "Definir stock de pilhas",
+      "description": "Indica quantas pilhas de reserva de um tipo tens; a partir daí o Pulse acompanha esse tipo, desconta-as em cada troca de pilha e avisa quando estiver a acabar.",
+      "fields": {
+        "battery_type": {
+          "name": "Tipo de pilha",
+          "description": "Por exemplo CR2032 ou AA, como nas definições de pilha do dispositivo."
+        },
+        "count": {
+          "name": "Quantidade",
+          "description": "Pilhas de reserva deste tipo. Deixa vazio para manter a quantidade atual."
+        },
+        "minimum": {
+          "name": "Reserva",
+          "description": "Quantas devem ficar depois das trocas das próximas semanas. 0 para nenhuma, vazio para a manter."
+        }
+      }
+    },
+    "add_stock": {
+      "name": "Adicionar ao stock de pilhas",
+      "description": "Soma pilhas compradas ao stock de um tipo (uma quantidade negativa retira).",
+      "fields": {
+        "battery_type": {
+          "name": "Tipo de pilha",
+          "description": "Por exemplo CR2032 ou AA, como nas definições de pilha do dispositivo."
+        },
+        "count": {
+          "name": "Quantidade",
+          "description": "Pilhas a adicionar, negativo para retirar."
+        }
+      }
     }
   }
 }

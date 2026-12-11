@@ -43,6 +43,8 @@ import './pulse-add-sheet';
 import type { BatchMode } from './pulse-batch-sheet';
 import './pulse-batch-sheet';
 import './pulse-switch-sheet';
+import type { StockChange } from './pulse-stock-sheet';
+import './pulse-stock-sheet';
 import './pulse-device-sheet';
 import './pulse-mark';
 import './pulse-devices';
@@ -119,6 +121,7 @@ export class PulsePanel extends LitElement {
     confirmZigbee: { state: true },
     confirmHealth: { state: true },
     addOpen: { state: true },
+    stockOpen: { state: true },
     candidates: { state: true },
     batch: { state: true },
     powerFor: { state: true },
@@ -143,6 +146,8 @@ export class PulsePanel extends LitElement {
   declare confirmHealth: boolean;
   /** Sheet "Add device" open (Settings → Added by hand) */
   declare addOpen: boolean;
+  /** Sheet "Battery stock" open (#25) */
+  declare stockOpen: boolean;
   /** Devices that can be added by hand; null = loading */
   declare candidates: ManualCandidate[] | null;
   /** Several devices at once (#13): open with its mode and the devices chosen beforehand */
@@ -175,6 +180,7 @@ export class PulsePanel extends LitElement {
     this.confirmZigbee = false;
     this.confirmHealth = false;
     this.addOpen = false;
+    this.stockOpen = false;
     this.candidates = null;
     this.batch = { open: false, mode: 'replaced', ids: [] };
     this.powerFor = null;
@@ -771,6 +777,9 @@ export class PulsePanel extends LitElement {
         @replaced=${(e: CustomEvent<{ id: string }>) => void this.onReplaced(e.detail.id)}
         @batch-open=${(e: CustomEvent<{ mode: string; ids: string[] }>) =>
           this.onBatchOpen(e.detail.mode, e.detail.ids)}
+        @stock-open=${() => {
+          if (!this.readonly) this.stockOpen = true;
+        }}
         @power-switch-open=${(e: CustomEvent<{ id: string }>) => void this.onPowerOpen(e.detail.id)}
         @season=${(e: CustomEvent<{ id: string; off: boolean }>) =>
           void this.call(
@@ -902,6 +911,16 @@ export class PulsePanel extends LitElement {
                     this.powerFor = null;
                   }}
                 ></pulse-switch-sheet>
+                <pulse-stock-sheet
+                  .open=${this.stockOpen}
+                  .language=${lang}
+                  .rows=${snap.stock ?? []}
+                  .types=${snap.battery_types}
+                  @stock=${(e: CustomEvent<StockChange>) => void this.call({ type: 'pulse/stock', ...e.detail })}
+                  @closed=${() => {
+                    this.stockOpen = false;
+                  }}
+                ></pulse-stock-sheet>
                 <pulse-add-sheet
                   .open=${this.addOpen}
                   .language=${lang}

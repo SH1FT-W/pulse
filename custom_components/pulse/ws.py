@@ -26,6 +26,7 @@ from .const import (
 )
 from .monitor import PulseMonitor
 from .snapshot import CARD_MAX_ROWS, card as card_payload
+from .stock import STOCK_MAX
 from .store import merge_settings
 from .texts import TEMPLATE_KEYS
 
@@ -82,6 +83,7 @@ def async_register(hass: HomeAssistant) -> None:
         ws_partner_dismiss,
         ws_test,
         ws_pause,
+        ws_stock,
         ws_summary,
         ws_heartbeat,
         ws_manual_candidates,
@@ -471,6 +473,29 @@ def ws_pause(hass: HomeAssistant, connection: websocket_api.ActiveConnection, ms
         monitor.resume()
     else:
         monitor.pause(msg.get("hours"))
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "pulse/stock",
+        vol.Required("battery_type"): vol.All(str, vol.Strip, vol.Length(min=1, max=32)),
+        vol.Optional("count"): vol.All(int, vol.Range(min=0, max=STOCK_MAX)),
+        # Present: set the reserve (None or 0 = none); missing: keep it
+        vol.Optional("minimum"): vol.Any(None, vol.All(int, vol.Range(min=0, max=STOCK_MAX))),
+        vol.Optional("remove", default=False): bool,
+    }
+)
+@websocket_api.require_admin
+@callback
+def ws_stock(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Battery stock of one type (#25): set count and reserve, or stop tracking it."""
+    if (monitor := _need(hass, connection, msg)) is None:
+        return
+    if msg["remove"]:
+        monitor.remove_stock(msg["battery_type"])
+    else:
+        monitor.set_stock(msg["battery_type"], msg.get("count"), msg.get("minimum"), keep_min="minimum" not in msg)
     connection.send_result(msg["id"])
 
 

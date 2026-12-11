@@ -125,6 +125,38 @@
     "resume": {
       "name": "Reprendre Pulse",
       "description": "Termine une pause tout de suite."
+    },
+    "set_stock": {
+      "name": "Définir le stock de piles",
+      "description": "Indique combien de piles de rechange d'un type vous avez ; Pulse suit alors ce type, en retire à chaque changement de pile et vous prévient quand il devient bas.",
+      "fields": {
+        "battery_type": {
+          "name": "Type de pile",
+          "description": "Par exemple CR2032 ou AA, comme dans les réglages de pile de l'appareil."
+        },
+        "count": {
+          "name": "Nombre",
+          "description": "Piles de rechange de ce type. Laisser vide pour garder le nombre actuel."
+        },
+        "minimum": {
+          "name": "Réserve",
+          "description": "Combien doivent rester en stock après les changements des prochaines semaines. 0 pour aucune réserve, laisser vide pour la garder."
+        }
+      }
+    },
+    "add_stock": {
+      "name": "Ajouter au stock de piles",
+      "description": "Ajoute des piles achetées au stock d'un type (un nombre négatif en retire).",
+      "fields": {
+        "battery_type": {
+          "name": "Type de pile",
+          "description": "Par exemple CR2032 ou AA, comme dans les réglages de pile de l'appareil."
+        },
+        "count": {
+          "name": "Nombre",
+          "description": "Piles à ajouter, négatif pour en retirer."
+        }
+      }
     }
   }
 }

@@ -1,0 +1,259 @@
+import { css, html, LitElement, nothing } from 'lit';
+import { defineOnce } from './ha';
+import { t } from './strings';
+import { shared, tokens } from './styles';
+import type { StockRow } from './types';
+import './pulse-sheet';
+
+export interface StockChange {
+  battery_type: string;
+  count?: number;
+  minimum?: number | null;
+  remove?: boolean;
+}
+
+/**
+ * Battery stock (#25): one row per battery type in use or in stock. A counted type has steppers for the count
+ * and the reserve; the others a "Count" button. Every change sends `stock` with a `StockChange`; the panel saves
+ * it, and the new snapshot brings the rows back.
+ */
+export class PulseStockSheet extends LitElement {
+  static properties = {
+    open: { type: Boolean },
+    language: { type: String },
+    rows: { attribute: false },
+    types: { attribute: false },
+    other: { state: true },
+  };
+
+  declare open: boolean;
+  declare language: string;
+  declare rows: StockRow[];
+  /** Known battery types, for the "Another type" field */
+  declare types: string[];
+  declare other: string;
+
+  constructor() {
+    super();
+    this.open = false;
+    this.language = 'en';
+    this.rows = [];
+    this.types = [];
+    this.other = '';
+  }
+
+  private send(change: StockChange): void {
+    this.dispatchEvent(new CustomEvent('stock', { detail: change }));
+  }
+
+  private stepper(value: number, label: string, set: (next: number) => void) {
+    const lang = this.language;
+    return html`<span class="stepper" role="group" aria-label=${label}>
+      <button type="button" class="step" aria-label=${t(lang, 'stock_fewer')} ?disabled=${value <= 0} @click=${() => set(value - 1)}>
+        <ha-icon icon="mdi:minus"></ha-icon>
+      </button>
+      <input
+        class="num"
+        type="number"
+        inputmode="numeric"
+        min="0"
+        max="9999"
+        aria-label=${label}
+        .value=${String(value)}
+        @change=${(e: Event) => {
+          const raw = (e.target as HTMLInputElement).value;
+          const next = Math.max(0, Math.min(9999, Math.round(Number(raw) || 0)));
+          set(next);
+        }}
+      />
+      <button type="button" class="step" aria-label=${t(lang, 'stock_more')} ?disabled=${value >= 9999} @click=${() => set(value + 1)}>
+        <ha-icon icon="mdi:plus"></ha-icon>
+      </button>
+    </span>`;
+  }
+
+  private renderRow(row: StockRow) {
+    const lang = this.language;
+    const info = t(lang, 'stock_info', { installed: row.installed, need: row.need });
+    if (!row.tracked) {
+      return html`<div class="row">
+        <span class="label">${row.type}<small>${info}</small></span>
+        <button type="button" class="pbtn" @click=${() => this.send({ battery_type: row.type, count: 0 })}>
+          ${t(lang, 'stock_count')}
+        </button>
+      </div>`;
+    }
+    const count = row.count ?? 0;
+    const reserve = row.min ?? 0;
+    return html`<div class="row tracked">
+      <div class="head">
+        <span class="label">${row.type}<small>${info}</small></span>
+        ${row.buy ? html`<span class="buy t-warn">${t(lang, 'stock_to_buy', { count: row.buy })}</span>` : nothing}
+        ${this.stepper(count, `${row.type} ${t(lang, 'stock_count')}`, (next) =>
+          this.send({ battery_type: row.type, count: next })
+        )}
+      </div>
+      <div class="head sub">
+        <span class="label"><span class="muted">${t(lang, 'stock_reserve')}</span><small>${t(lang, 'stock_reserve_hint')}</small></span>
+        ${this.stepper(reserve, `${row.type} ${t(lang, 'stock_reserve')}`, (next) =>
+          this.send({ battery_type: row.type, minimum: next || null })
+        )}
+      </div>
+      <button type="button" class="stop" @click=${() => this.send({ battery_type: row.type, remove: true })}>
+        ${t(lang, 'stock_stop')}
+      </button>
+    </div>`;
+  }
+
+  private addOther(): void {
+    const kind = this.other.trim();
+    if (!kind) return;
+    this.send({ battery_type: kind, count: 0 });
+    this.other = '';
+  }
+
+  render() {
+    const lang = this.language;
+    const shown = new Set(this.rows.map((r) => r.type));
+    return html`<pulse-sheet
+      .open=${this.open}
+      .heading=${t(lang, 'stock')}
+      .language=${lang}
+      @closed=${() => this.dispatchEvent(new CustomEvent('closed'))}
+    >
+      <p class="intro muted">${t(lang, 'stock_intro')}</p>
+      ${this.rows.length ? html`<div class="list">${this.rows.map((r) => this.renderRow(r))}</div>` : nothing}
+      <form
+        class="other"
+        @submit=${(e: Event) => {
+          e.preventDefault();
+          this.addOther();
+        }}
+      >
+        <input
+          class="field"
+          list="pulse-stock-types"
+          maxlength="32"
+          autocomplete="off"
+          .placeholder=${t(lang, 'stock_other')}
+          aria-label=${t(lang, 'stock_other')}
+          .value=${this.other}
+          @input=${(e: Event) => {
+            this.other = (e.target as HTMLInputElement).value;
+          }}
+        />
+        <datalist id="pulse-stock-types">
+          ${this.types.filter((k) => !shown.has(k)).map((k) => html`<option value=${k}></option>`)}
+        </datalist>
+        <button type="submit" class="pbtn" ?disabled=${!this.other.trim()}>${t(lang, 'stock_add')}</button>
+      </form>
+    </pulse-sheet>`;
+  }
+
+  static styles = [
+    tokens,
+    shared,
+    css`
+      .intro {
+        margin: 0 0 12px;
+        line-height: 1.5;
+      }
+      .row.tracked {
+        display: grid;
+        gap: 4px;
+        padding-block: 10px;
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .head.sub .label {
+        font-size: var(--pu-fs-13);
+      }
+      .buy {
+        flex: none;
+        font-size: var(--pu-fs-13);
+        font-weight: 600;
+      }
+      .stepper {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 12px;
+        background: var(--pu-fill);
+      }
+      .step {
+        display: grid;
+        place-items: center;
+        width: var(--pu-hit);
+        height: var(--pu-hit);
+        border: 0;
+        background: none;
+        color: var(--primary-text-color);
+        cursor: pointer;
+        --mdc-icon-size: 18px;
+      }
+      .step:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .stepper .num {
+        width: 3.2em;
+        border: 0;
+        background: none;
+        color: var(--primary-text-color);
+        font: inherit;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+        -moz-appearance: textfield;
+      }
+      .stepper .num::-webkit-inner-spin-button,
+      .stepper .num::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      .stop {
+        justify-self: start;
+        padding: 4px 0;
+        border: 0;
+        background: none;
+        color: var(--pu-muted);
+        font: inherit;
+        font-size: var(--pu-fs-13);
+        cursor: pointer;
+      }
+      .other {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .field {
+        flex: 1;
+        min-width: 0;
+        min-height: var(--pu-hit);
+        padding: 0 14px;
+        box-sizing: border-box;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        background: var(--pu-fill);
+        color: var(--primary-text-color);
+        font: inherit;
+        font-size: var(--pu-fs-15);
+      }
+      .field:focus,
+      .stepper .num:focus {
+        outline: none;
+        border-color: var(--pu-accent);
+      }
+    `,
+  ];
+}
+
+defineOnce('pulse-stock-sheet', PulseStockSheet);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'pulse-stock-sheet': PulseStockSheet;
+  }
+}

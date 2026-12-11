@@ -48,3 +48,36 @@ pause:
           step: 0.25
           unit_of_measurement: h
 resume:
+set_stock:
+  fields:
+    battery_type:
+      required: true
+      example: CR2032
+      selector:
+        text:
+    count:
+      selector:
+        number:
+          min: 0
+          max: 9999
+          mode: box
+    minimum:
+      selector:
+        number:
+          min: 0
+          max: 9999
+          mode: box
+add_stock:
+  fields:
+    battery_type:
+      required: true
+      example: CR2032
+      selector:
+        text:
+    count:
+      required: true
+      selector:
+        number:
+          min: -9999
+          max: 9999
+          mode: box

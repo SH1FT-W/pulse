@@ -82,6 +82,7 @@ Through the Companion app (`notify.mobile_app_*`). New phones are added automati
 - **Quiet hours and "only when someone is home".** Only the latest message per device is kept; a device that failed and recovered at night sends nothing.
 - **Critical alerts** break through Do Not Disturb when an important device fails.
 - **Buttons in the notification:** Battery replaced, Remind tomorrow, Remind in a week.
+- **Battery stock.** Tap **Battery stock** in the overview and count your spare batteries per type, with a reserve if you like. Pulse takes them off with every battery change (and puts them back on Undo), the shopping list only shows what is missing, and you get one message when a type runs short. Types you do not count stay as before.
 - **One message for an outage.** Three or more devices silent in the same minute is a hub or bridge, not the batteries. The same for a cloud outage.
 
 Under **Notifications > Texts** you can rewrite title and text of each kind, with a live preview and placeholders `{name}`, `{area}`, `{reason}`, `{model}`, `{manufacturer}`, `{integration}`.
@@ -128,7 +129,7 @@ Attached as diagnostic entities to the monitored device itself:
 <summary>Events, actions, labels and reason keys</summary>
 
 - **Events:** `pulse_device_status_changed` (`device_id`, `name`, `status`, `previous`, `reason`, `reason_key`; not for the first evaluation after a start) and `pulse_battery_replaced` (`device_id`, `name`, `source`: `manual`, `auto` or `announce`).
-- **Actions:** `pulse.mark_replaced`, `pulse.snooze` (`hours`, 0 cancels), `pulse.ignore`, `pulse.send_test`, `pulse.send_summary` (response `sent`), `pulse.pause` (`hours`, without it until resumed) and `pulse.resume`. `ignore`, `send_test`, `send_summary`, `pause` and `resume` need an admin, like the panel; automations and scripts can always call them.
+- **Actions:** `pulse.mark_replaced`, `pulse.snooze` (`hours`, 0 cancels), `pulse.ignore`, `pulse.send_test`, `pulse.send_summary` (response `sent`), `pulse.pause` (`hours`, without it until resumed), `pulse.resume`, `pulse.set_stock` (`battery_type`, `count`, `minimum`) and `pulse.add_stock` (`battery_type`, `count`, negative takes out). `ignore`, `send_test`, `send_summary`, `pause`, `resume` and the stock actions need an admin, like the panel; automations and scripts can always call them.
 - **Labels:** the Home Assistant label `pulse_important` or `pulse_ignore` on a device or one of its entities wins over the panel switch; `pulse_ignore` wins over `pulse_important`. Ignored devices have no Pulse entities; watched again, they get them back with the same entity IDs. A `pulse_ignore` label on one of the Pulse entities themselves keeps them, shown as unavailable.
 - **`reason_key`:** `ok_rhythm`, `ok_reachable`, `learning`, `silent`, `silent_new`, `silent_strays`, `unavailable`, `partner`, `battery_low`, `battery_low_flag`, `battery_soon`, `battery_missing`, `radio_only`, `cloud_outage`, `startup_waiting`, `waiting_first`.
 

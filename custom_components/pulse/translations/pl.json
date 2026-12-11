@@ -125,6 +125,38 @@
     "resume": {
       "name": "Wznów Pulse",
       "description": "Od razu kończy wstrzymanie."
+    },
+    "set_stock": {
+      "name": "Ustaw zapas baterii",
+      "description": "Określa, ile zapasowych baterii danego typu masz; od tej chwili Pulse śledzi ten typ, odejmuje baterie przy każdej wymianie i powiadamia, gdy zapas się kończy.",
+      "fields": {
+        "battery_type": {
+          "name": "Typ baterii",
+          "description": "Na przykład CR2032 lub AA, jak w ustawieniach baterii urządzenia."
+        },
+        "count": {
+          "name": "Liczba",
+          "description": "Zapasowe baterie tego typu. Zostaw puste, aby zachować obecną liczbę."
+        },
+        "minimum": {
+          "name": "Rezerwa",
+          "description": "Ile ma zostać po wymianach w najbliższych tygodniach. 0 bez rezerwy, puste, aby ją zachować."
+        }
+      }
+    },
+    "add_stock": {
+      "name": "Uzupełnij zapas baterii",
+      "description": "Dodaje kupione baterie do zapasu danego typu (liczba ujemna je odejmuje).",
+      "fields": {
+        "battery_type": {
+          "name": "Typ baterii",
+          "description": "Na przykład CR2032 lub AA, jak w ustawieniach baterii urządzenia."
+        },
+        "count": {
+          "name": "Liczba",
+          "description": "Baterie do dodania, ujemna liczba, aby odjąć."
+        }
+      }
     }
   }
 }

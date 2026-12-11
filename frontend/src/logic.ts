@@ -14,6 +14,7 @@ import type {
   Settings,
   Snapshot,
   Status,
+  StockRow,
 } from './types';
 
 /**
@@ -1572,3 +1573,20 @@ export const PAUSE_CHOICES: { hours: number | null; label: StringKey }[] = [
   { hours: 4, label: 'pause_4h' },
   { hours: null, label: 'pause_open_menu' },
 ];
+
+/** Overview tile "Battery stock" (#25): what to buy, or that it is enough, or an invitation to count. */
+export function stockTile(rows: StockRow[]): {
+  key: 'stock_none' | 'stock_ok' | 'stock_buy';
+  buy: string;
+  spare: number;
+} {
+  const tracked = rows.filter((r) => r.tracked);
+  const spare = tracked.reduce((sum, r) => sum + (r.count ?? 0), 0);
+  const buy = tracked
+    .filter((r) => (r.buy ?? 0) > 0)
+    .sort((a, b) => (b.buy ?? 0) - (a.buy ?? 0) || a.type.localeCompare(b.type))
+    .map((r) => `${r.buy}× ${r.type}`)
+    .join(', ');
+  if (!tracked.length) return { key: 'stock_none', buy: '', spare: 0 };
+  return { key: buy ? 'stock_buy' : 'stock_ok', buy, spare };
+}

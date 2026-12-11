@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING, Any
 
-from . import battery as batt
+from . import battery as batt, stock
 from .const import SEVERITY, STATUS_LEARNING, STATUS_OK, STRIP_BUCKET_HOURS, STRIP_DAYS, STRIP_PER_DAY
 from .rhythm import BATTERY_MISSING_AFTER
 from .texts import TEMPLATE_VARS, template_defaults
@@ -184,6 +184,7 @@ def snapshot(monitor: PulseMonitor, language: str | None = None) -> dict[str, An
             ],
         },
         "settings": monitor.store.settings,
+        "stock": monitor.stock_rows(),
         "pause": {"since": monitor.store.pause_since, "until": monitor.store.pause_until} if monitor.paused() else None,
         # Own notification texts start from these (in the language of the notifications, not of the panel)
         "template_defaults": template_defaults(monitor.notifier.language),
@@ -243,9 +244,10 @@ def card(monitor: PulseMonitor, language: str | None = None, area: str | None = 
     )
     due = [(d, until) for d, until in due_all if d.device_id in ids]
     known = [d.battery_info for d, _ in due if d.battery_info is not None]
-    totals: dict[str, int] = {}
-    for info in known:
-        totals[info.type] = totals.get(info.type, 0) + info.count
+    totals = stock.totals((info.type, info.count) for info in known)
+    # The whole home: only what the stock does not cover (#25); an area alone cannot share the stock
+    if area is None:
+        totals = stock.shopping(monitor.store.stock, totals)
     last: tuple[float, Device] | None = None
     for d in pool:
         if d.record["replaced"] and (last is None or d.record["replaced"][-1] > last[0]):

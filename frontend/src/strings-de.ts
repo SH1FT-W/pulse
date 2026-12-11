@@ -516,4 +516,25 @@ export const DE: Record<keyof typeof EN, string> = {
   news_pause_title: 'Pause für Wartungsarbeiten',
   news_pause_text:
     'Zigbee-Netz neu aufbauen oder Router umziehen? Pulse im ⋮-Menü oder mit pulse.pause pausieren: keine Mitteilungen, und die Zeit zählt nicht als Stille.',
+  stock: 'Batterievorrat',
+  stock_intro:
+    'Trag ein, wie viele Ersatzbatterien du hast. Pulse zieht sie bei jedem Batteriewechsel ab und sagt Bescheid, wenn du nachkaufen solltest.',
+  stock_none: 'Nicht gezählt',
+  stock_tap: 'Antippen, um den Vorrat einzutragen',
+  stock_ok: 'Vorrat reicht',
+  stock_buy: 'Nachkaufen',
+  stock_spare: '{count} auf Vorrat',
+  stock_count: 'Zählen',
+  stock_stop: 'Nicht mehr zählen',
+  stock_reserve: 'Reserve',
+  stock_reserve_hint: 'So viele sollen nach den Wechseln der nächsten 8 Wochen übrig sein',
+  stock_info: '{installed} in Geräten · {need} in 8 Wochen gebraucht',
+  stock_to_buy: '{count} kaufen',
+  stock_other: 'Anderer Typ',
+  stock_add: 'Hinzufügen',
+  stock_fewer: 'Weniger',
+  stock_more: 'Mehr',
+  news_stock_title: 'Batterievorrat',
+  news_stock_text:
+    'Trag deine Ersatzbatterien unter Übersicht > Batterievorrat ein. Pulse zieht bei jedem Wechsel ab, der Einkaufszettel zeigt nur noch, was fehlt, und du hörst, wenn ein Typ knapp wird.',
 };

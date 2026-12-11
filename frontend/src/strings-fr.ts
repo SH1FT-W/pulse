@@ -524,4 +524,25 @@ export const FR: Record<keyof typeof EN, string> = {
   news_pause_title: 'Pause pour la maintenance',
   news_pause_text:
     'Tu reconstruis le réseau Zigbee ou déplaces le routeur ? Mets Pulse en pause dans le menu ⋮ ou avec pulse.pause : aucune notification, et ce temps ne compte pas comme silence.',
+  stock: 'Stock de piles',
+  stock_intro:
+    'Indique combien de piles de rechange tu as. Pulse les déduit à chaque changement de pile et te prévient quand il faut en racheter.',
+  stock_none: 'Non compté',
+  stock_tap: 'Touche pour saisir ton stock',
+  stock_ok: 'Stock suffisant',
+  stock_buy: 'À racheter',
+  stock_spare: '{count} en stock',
+  stock_count: 'Compter',
+  stock_stop: 'Ne plus compter',
+  stock_reserve: 'Réserve',
+  stock_reserve_hint: 'À garder après les changements des 8 prochaines semaines',
+  stock_info: '{installed} dans les appareils · {need} nécessaires en 8 semaines',
+  stock_to_buy: 'En acheter {count}',
+  stock_other: 'Autre type',
+  stock_add: 'Ajouter',
+  stock_fewer: 'Moins',
+  stock_more: 'Plus',
+  news_stock_title: 'Stock de piles',
+  news_stock_text:
+    'Saisis tes piles de rechange sous Aperçu > Stock de piles. Pulse les déduit à chaque changement, la liste de courses ne montre que ce qui manque, et tu es prévenu quand un type vient à manquer.',
 };

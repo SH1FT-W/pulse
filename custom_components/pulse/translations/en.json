@@ -125,6 +125,38 @@
     "resume": {
       "name": "Resume Pulse",
       "description": "Ends a pause right away."
+    },
+    "set_stock": {
+      "name": "Set battery stock",
+      "description": "Sets how many spare batteries of a type you have; from then on Pulse tracks that type, takes batteries from the stock on every battery change and tells you when it runs short.",
+      "fields": {
+        "battery_type": {
+          "name": "Battery type",
+          "description": "For example CR2032 or AA, as in the device's battery settings."
+        },
+        "count": {
+          "name": "Count",
+          "description": "Spare batteries of this type. Leave empty to keep the current count."
+        },
+        "minimum": {
+          "name": "Reserve",
+          "description": "How many should stay in stock after the changes of the next weeks. 0 for no reserve, leave empty to keep it."
+        }
+      }
+    },
+    "add_stock": {
+      "name": "Add to battery stock",
+      "description": "Adds bought batteries to the stock of a type (a negative count takes some out).",
+      "fields": {
+        "battery_type": {
+          "name": "Battery type",
+          "description": "For example CR2032 or AA, as in the device's battery settings."
+        },
+        "count": {
+          "name": "Count",
+          "description": "Batteries to add, negative to take out."
+        }
+      }
     }
   }
 }

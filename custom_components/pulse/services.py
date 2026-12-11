@@ -13,6 +13,7 @@ from homeassistant.util import dt as dt_util
 import voluptuous as vol
 
 from .const import DOMAIN, SNOOZE_MAX_HOURS, WHEN_MAX_DAYS
+from .stock import STOCK_MAX
 
 if TYPE_CHECKING:
     from .monitor import PulseMonitor
@@ -60,6 +61,22 @@ def _when(value: datetime | date | None) -> float | None:
 # Without hours: until pulse.resume
 PAUSE_SCHEMA = vol.Schema({vol.Optional("hours"): vol.All(vol.Coerce(float), vol.Range(min=0.25, max=24 * 30))})
 
+STOCK_TYPE = vol.All(cv.string, vol.Strip, vol.Length(min=1, max=32))
+SET_STOCK_SCHEMA = vol.Schema(
+    {
+        vol.Required("battery_type"): STOCK_TYPE,
+        vol.Optional("count"): vol.All(vol.Coerce(int), vol.Range(min=0, max=STOCK_MAX)),
+        # 0 = no reserve
+        vol.Optional("minimum"): vol.All(vol.Coerce(int), vol.Range(min=0, max=STOCK_MAX)),
+    }
+)
+ADD_STOCK_SCHEMA = vol.Schema(
+    {
+        vol.Required("battery_type"): STOCK_TYPE,
+        vol.Required("count"): vol.All(vol.Coerce(int), vol.Range(min=-STOCK_MAX, max=STOCK_MAX)),
+    }
+)
+
 
 @callback
 def async_register_services(hass: HomeAssistant) -> None:
@@ -85,6 +102,15 @@ def async_register_services(hass: HomeAssistant) -> None:
     async def resume(call: ServiceCall) -> None:
         get_monitor(hass).resume()
 
+    async def set_stock(call: ServiceCall) -> None:
+        minimum = call.data.get("minimum")
+        get_monitor(hass).set_stock(
+            call.data["battery_type"], call.data.get("count"), minimum, keep_min="minimum" not in call.data
+        )
+
+    async def add_stock(call: ServiceCall) -> None:
+        get_monitor(hass).add_stock(call.data["battery_type"], call.data["count"])
+
     async def send_summary(call: ServiceCall) -> ServiceResponse:
         return {"sent": get_monitor(hass).notifier.send_summary()}
 
@@ -98,6 +124,8 @@ def async_register_services(hass: HomeAssistant) -> None:
     )
     async_register_admin_service(hass, DOMAIN, "pause", pause, schema=PAUSE_SCHEMA)
     async_register_admin_service(hass, DOMAIN, "resume", resume, schema=vol.Schema({}))
+    async_register_admin_service(hass, DOMAIN, "set_stock", set_stock, schema=SET_STOCK_SCHEMA)
+    async_register_admin_service(hass, DOMAIN, "add_stock", add_stock, schema=ADD_STOCK_SCHEMA)
     async_register_admin_service(
         hass, DOMAIN, "send_summary", send_summary, schema=vol.Schema({}), supports_response=SupportsResponse.OPTIONAL
     )

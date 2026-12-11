@@ -522,4 +522,25 @@ export const PT: Record<keyof typeof EN, string> = {
   news_pause_title: 'Pausa para manutenção',
   news_pause_text:
     'Vai refazer a rede Zigbee ou mudar o roteador de lugar? Pause o Pulse no menu ⋮ ou com pulse.pause: nenhum aviso, e esse tempo não conta como silêncio.',
+  stock: 'Estoque de baterias',
+  stock_intro:
+    'Informe quantas baterias de reserva você tem. O Pulse desconta a cada troca de bateria e avisa quando é hora de comprar mais.',
+  stock_none: 'Não contado',
+  stock_tap: 'Toque para informar seu estoque',
+  stock_ok: 'Estoque suficiente',
+  stock_buy: 'Comprar mais',
+  stock_spare: '{count} em estoque',
+  stock_count: 'Contar',
+  stock_stop: 'Parar de contar',
+  stock_reserve: 'Reserva',
+  stock_reserve_hint: 'Quantas devem sobrar depois das trocas das próximas 8 semanas',
+  stock_info: '{installed} nos dispositivos · {need} necessárias em 8 semanas',
+  stock_to_buy: 'Comprar {count}',
+  stock_other: 'Outro tipo',
+  stock_add: 'Adicionar',
+  stock_fewer: 'Menos',
+  stock_more: 'Mais',
+  news_stock_title: 'Estoque de baterias',
+  news_stock_text:
+    'Informe suas baterias de reserva em Visão geral > Estoque de baterias. O Pulse desconta a cada troca, a lista de compras mostra só o que falta, e você é avisado quando um tipo está acabando.',
 };

@@ -25,6 +25,7 @@ import {
   shortDate,
   silentIndex,
   statusWord,
+  stockTile,
   type TimeFormat,
 } from './logic';
 import { t } from './strings';
@@ -276,6 +277,27 @@ export class PulseOverview extends LitElement {
     return html`<button class="fact tappable" type="button" @click=${go}>${body}</button>`;
   }
 
+  /** Battery stock tile (#25): only with battery types; admins tap it to count their spare batteries. */
+  private renderStock() {
+    const lang = this.language;
+    const rows = this.snapshot.stock ?? [];
+    if (!rows.length) return nothing;
+    const tile = stockTile(rows);
+    const sub =
+      tile.key === 'stock_buy'
+        ? tile.buy
+        : tile.key === 'stock_ok'
+          ? t(lang, 'stock_spare', { count: tile.spare })
+          : this.readonly
+            ? ''
+            : t(lang, 'stock_tap');
+    const body = html`<span class="cap">${t(lang, 'stock')}</span>
+      <b class=${tile.key === 'stock_buy' ? 't-warn' : ''}>${t(lang, tile.key)}</b>
+      <span class="sub">${sub}</span>`;
+    if (this.readonly) return html`<div class="fact">${body}</div>`;
+    return html`<button class="fact tappable" type="button" @click=${() => this.fire('stock-open')}>${body}</button>`;
+  }
+
   private renderFacts() {
     const lang = this.language;
     const snap = this.snapshot;
@@ -283,6 +305,7 @@ export class PulseOverview extends LitElement {
     const ignored = snap.devices.filter((d) => d.ignored).length;
     return html`<section class="facts">
       ${this.renderBattery()}
+      ${this.renderStock()}
       ${
         last
           ? html`<button class="fact tappable" type="button" @click=${() => this.fire('open', { id: last.device.id })}>

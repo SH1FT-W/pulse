@@ -514,4 +514,25 @@ export const EN = {
   news_pause_title: 'Pause for maintenance',
   news_pause_text:
     'Rebuilding the Zigbee network or moving the router? Pause Pulse in the ⋮ menu or with pulse.pause: no notifications, and the time does not count as silence.',
+  stock: 'Battery stock',
+  stock_intro:
+    'Enter how many spare batteries you have. Pulse takes them off with every battery change and tells you when to buy more.',
+  stock_none: 'Not counted',
+  stock_tap: 'Tap to enter your spare batteries',
+  stock_ok: 'Enough in stock',
+  stock_buy: 'Buy more',
+  stock_spare: '{count} spare',
+  stock_count: 'Count',
+  stock_stop: 'Stop counting',
+  stock_reserve: 'Reserve',
+  stock_reserve_hint: 'Keep this many after the changes of the next 8 weeks',
+  stock_info: '{installed} in devices · {need} needed in 8 weeks',
+  stock_to_buy: 'Buy {count}',
+  stock_other: 'Another type',
+  stock_add: 'Add',
+  stock_fewer: 'Fewer',
+  stock_more: 'More',
+  news_stock_title: 'Battery stock',
+  news_stock_text:
+    'Enter your spare batteries under Overview > Battery stock. Pulse takes them off with every battery change, the shopping list only shows what is missing, and you hear when a type runs short.',
 };
