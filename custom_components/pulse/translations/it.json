@@ -111,6 +111,20 @@
     "send_summary": {
       "name": "Invia il riepilogo ora",
       "description": "Invia subito il riepilogo invece che all’orario impostato. Se non c’è nulla da segnalare, non viene inviato nulla."
+    },
+    "pause": {
+      "name": "Metti in pausa Pulse",
+      "description": "Per la manutenzione: nessuna notifica, nemmeno critica, e il tempo non conta come silenzio. Senza ore fino a Riprendi Pulse. I messaggi trattenuti partono dopo, salvo che il dispositivo funzioni di nuovo.",
+      "fields": {
+        "hours": {
+          "name": "Ore",
+          "description": "Quanto dura la pausa. Lascia vuoto per una pausa fino a Riprendi Pulse."
+        }
+      }
+    },
+    "resume": {
+      "name": "Riprendi Pulse",
+      "description": "Termina subito una pausa."
     }
   }
 }

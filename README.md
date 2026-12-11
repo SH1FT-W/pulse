@@ -74,6 +74,8 @@ Pulse speaks English, German, French, Spanish, Dutch, Italian, Polish and Portug
 
 Through the Companion app (`notify.mobile_app_*`). New phones are added automatically as long as you don't change the recipient list.
 
+**Pause for maintenance.** Rebuilding the Zigbee network, moving the router or on holiday with the power off? Pause Pulse in the ⋮ menu (1 hour, 4 hours or until you resume) or with `pulse.pause`. While paused nothing is sent, critical alerts neither, and the time does not count as silence. Messages held back go out afterwards, unless the device is fine again. A device that has not reported since the pause waits for its next report, like after a restart.
+
 **Telegram, Discord, mail or a group?** Every notify service and notify entity in Home Assistant shows up under **Notifications > Recipients**. Switch it on there; Pulse never turns these on by itself. They get title and text, the buttons and links stay on the phone. A notify group (Settings > Helpers > Group > Notify group) sends to several at once.
 
 - **Failed, Check and Battery** each go right away, in a daily summary, or not at all. Important devices send Check right away.
@@ -126,7 +128,7 @@ Attached as diagnostic entities to the monitored device itself:
 <summary>Events, actions, labels and reason keys</summary>
 
 - **Events:** `pulse_device_status_changed` (`device_id`, `name`, `status`, `previous`, `reason`, `reason_key`; not for the first evaluation after a start) and `pulse_battery_replaced` (`device_id`, `name`, `source`: `manual`, `auto` or `announce`).
-- **Actions:** `pulse.mark_replaced`, `pulse.snooze` (`hours`, 0 cancels), `pulse.ignore`, `pulse.send_test`, `pulse.send_summary` (response `sent`). `ignore`, `send_test` and `send_summary` need an admin, like the panel; automations and scripts can always call them.
+- **Actions:** `pulse.mark_replaced`, `pulse.snooze` (`hours`, 0 cancels), `pulse.ignore`, `pulse.send_test`, `pulse.send_summary` (response `sent`), `pulse.pause` (`hours`, without it until resumed) and `pulse.resume`. `ignore`, `send_test`, `send_summary`, `pause` and `resume` need an admin, like the panel; automations and scripts can always call them.
 - **Labels:** the Home Assistant label `pulse_important` or `pulse_ignore` on a device or one of its entities wins over the panel switch; `pulse_ignore` wins over `pulse_important`. Ignored devices have no Pulse entities; watched again, they get them back with the same entity IDs. A `pulse_ignore` label on one of the Pulse entities themselves keeps them, shown as unavailable.
 - **`reason_key`:** `ok_rhythm`, `ok_reachable`, `learning`, `silent`, `silent_new`, `silent_strays`, `unavailable`, `partner`, `battery_low`, `battery_low_flag`, `battery_soon`, `battery_missing`, `radio_only`, `cloud_outage`, `startup_waiting`, `waiting_first`.
 

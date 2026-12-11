@@ -38,3 +38,13 @@ ignore:
         boolean:
 send_test:
 send_summary:
+pause:
+  fields:
+    hours:
+      selector:
+        number:
+          min: 0.25
+          max: 720
+          step: 0.25
+          unit_of_measurement: h
+resume:

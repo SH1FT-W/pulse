@@ -286,6 +286,7 @@ export const EN = {
   sent_strays_since: '{name} has barely checked in since {day}, last {last}.',
   sent_strays_for: '{name} has barely checked in for {span}, last {last}.',
   sent_startup: '{name} hasn’t checked in since the restart.',
+  sent_pause: '{name} hasn’t checked in since the pause.',
   sent_radio_only: '{name} is on the air but sends no values.',
   sent_battery_missing: '{name} no longer reports its battery.',
   flag_strays: 'Barely any for {span}',
@@ -293,6 +294,7 @@ export const EN = {
   dh_strays: 'Barely any for {span}.',
   dh_cloud: 'Cloud not responding.',
   dh_startup: 'No report since the restart.',
+  dh_pause: 'No report since the pause.',
   dh_radio_only: 'On the air, no values.',
   dh_battery_missing: 'Battery level missing.',
   forecast_too_short: 'Not observed long enough for a forecast',
@@ -499,4 +501,17 @@ export const EN = {
   news_card_title: 'A card for your dashboards',
   news_card_text:
     'Add Pulse to any dashboard: as a tile, an overview of the devices that need you, or your battery shopping list.',
+  pause_1h: 'Pause for 1 hour',
+  pause_4h: 'Pause for 4 hours',
+  pause_open_menu: 'Pause until I resume',
+  pause_resume: 'Resume Pulse',
+  pause_done: 'Pulse is paused',
+  pause_resumed: 'Pulse is listening again',
+  pause_until: 'Paused until {when}',
+  pause_open: 'Paused until you resume',
+  pause_text:
+    'No notifications, critical ones neither, and this time does not count as silence. Messages held back go out afterwards, unless the device is fine again.',
+  news_pause_title: 'Pause for maintenance',
+  news_pause_text:
+    'Rebuilding the Zigbee network or moving the router? Pause Pulse in the ⋮ menu or with pulse.pause: no notifications, and the time does not count as silence.',
 };

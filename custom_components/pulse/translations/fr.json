@@ -111,6 +111,20 @@
     "send_summary": {
       "name": "Envoyer le résumé maintenant",
       "description": "Envoie le résumé tout de suite au lieu de l’heure définie. S’il n’y a rien à signaler, rien n’est envoyé."
+    },
+    "pause": {
+      "name": "Mettre Pulse en pause",
+      "description": "Pour une maintenance : aucune notification, même critique, et ce temps ne compte pas comme silence. Sans heures, jusqu’à Reprendre Pulse. Les messages retenus partent ensuite, sauf si l’appareil fonctionne de nouveau.",
+      "fields": {
+        "hours": {
+          "name": "Heures",
+          "description": "Durée de la pause. Laisser vide pour une pause jusqu’à Reprendre Pulse."
+        }
+      }
+    },
+    "resume": {
+      "name": "Reprendre Pulse",
+      "description": "Termine une pause tout de suite."
     }
   }
 }

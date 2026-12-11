@@ -175,6 +175,8 @@ export type TemplateKey = `${TemplateKind}_${'title' | 'message'}`;
 
 export interface Snapshot {
   loaded?: true;
+  /** Pulse paused (maintenance): since, until (null: until resumed); null when not paused */
+  pause?: { since: number; until: number | null } | null;
   now: number;
   strip_start: number;
   /** Echte lokale Mitternächte (HA-Zeitzone), strip_days + 1 Einträge; der letzte = Ende von heute */

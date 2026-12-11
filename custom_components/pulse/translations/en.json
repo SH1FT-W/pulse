@@ -111,6 +111,20 @@
     "send_summary": {
       "name": "Send summary now",
       "description": "Sends the summary right away instead of at the set time. Nothing to report, nothing is sent."
+    },
+    "pause": {
+      "name": "Pause Pulse",
+      "description": "For maintenance: no notifications, critical ones neither, and the time does not count as silence. Without hours until Resume Pulse. Held back messages go out afterwards, unless the device recovered.",
+      "fields": {
+        "hours": {
+          "name": "Hours",
+          "description": "How long to pause. Leave empty to pause until Resume Pulse."
+        }
+      }
+    },
+    "resume": {
+      "name": "Resume Pulse",
+      "description": "Ends a pause right away."
     }
   }
 }

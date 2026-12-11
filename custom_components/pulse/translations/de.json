@@ -111,6 +111,20 @@
     "send_summary": {
       "name": "Zusammenfassung jetzt senden",
       "description": "Schickt die Zusammenfassung sofort statt zur eingestellten Uhrzeit. Ist nichts zu melden, kommt keine."
+    },
+    "pause": {
+      "name": "Pulse pausieren",
+      "description": "Für Wartungsarbeiten: keine Mitteilungen, auch keine kritischen, und die Zeit zählt nicht als Stille. Ohne Stunden bis „Pulse fortsetzen“. Zurückgehaltene Mitteilungen kommen danach, außer das Gerät läuft wieder.",
+      "fields": {
+        "hours": {
+          "name": "Stunden",
+          "description": "Wie lange pausieren. Leer lassen, um bis „Pulse fortsetzen“ zu pausieren."
+        }
+      }
+    },
+    "resume": {
+      "name": "Pulse fortsetzen",
+      "description": "Beendet eine Pause sofort."
     }
   }
 }

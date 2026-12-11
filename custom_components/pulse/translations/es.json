@@ -111,6 +111,20 @@
     "send_summary": {
       "name": "Enviar resumen ahora",
       "description": "Envía el resumen al momento en lugar de a la hora fijada. Si no hay nada que informar, no se envía nada."
+    },
+    "pause": {
+      "name": "Pausar Pulse",
+      "description": "Para mantenimiento: sin avisos, ni siquiera críticos, y ese tiempo no cuenta como silencio. Sin horas, hasta Reanudar Pulse. Los avisos retenidos se envían después, salvo que el dispositivo vuelva a funcionar.",
+      "fields": {
+        "hours": {
+          "name": "Horas",
+          "description": "Cuánto dura la pausa. Déjalo vacío para pausar hasta Reanudar Pulse."
+        }
+      }
+    },
+    "resume": {
+      "name": "Reanudar Pulse",
+      "description": "Termina una pausa al instante."
     }
   }
 }

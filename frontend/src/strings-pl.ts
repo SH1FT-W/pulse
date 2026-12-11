@@ -290,6 +290,7 @@ export const PL: Record<keyof typeof EN, string> = {
   sent_strays_since: '{name} prawie się nie zgłasza (początek: {day}), ostatnio {last}.',
   sent_strays_for: '{name} prawie się nie zgłasza od {span}, ostatnio {last}.',
   sent_startup: '{name}: brak zgłoszenia od restartu.',
+  sent_pause: '{name} nie odezwał się od wstrzymania.',
   sent_radio_only: '{name} nadaje, ale nie wysyła wartości.',
   sent_battery_missing: '{name} nie podaje już poziomu baterii.',
   flag_strays: 'Prawie cisza od {span}',
@@ -297,6 +298,7 @@ export const PL: Record<keyof typeof EN, string> = {
   dh_strays: 'Prawie cisza od {span}.',
   dh_cloud: 'Chmura nie odpowiada.',
   dh_startup: 'Brak zgłoszenia od restartu.',
+  dh_pause: 'Brak zgłoszenia od wstrzymania.',
   dh_radio_only: 'Nadaje, ale bez wartości.',
   dh_battery_missing: 'Brak poziomu baterii.',
   forecast_too_short: 'Za krótka obserwacja na prognozę',
@@ -502,4 +504,17 @@ export const PL: Record<keyof typeof EN, string> = {
   news_card_title: 'Karta na pulpit',
   news_card_text:
     'Dodaj Pulse do dowolnego pulpitu: jako kafelek, przegląd urządzeń wymagających uwagi albo listę baterii do kupienia.',
+  pause_1h: 'Wstrzymaj na 1 godzinę',
+  pause_4h: 'Wstrzymaj na 4 godziny',
+  pause_open_menu: 'Wstrzymaj do wznowienia',
+  pause_resume: 'Wznów Pulse',
+  pause_done: 'Pulse jest wstrzymany',
+  pause_resumed: 'Pulse znów słucha',
+  pause_until: 'Wstrzymany do {when}',
+  pause_open: 'Wstrzymany do wznowienia',
+  pause_text:
+    'Bez powiadomień, także krytycznych, a ten czas nie liczy się jako cisza. Wstrzymane wiadomości wyjdą potem, chyba że urządzenie znów działa.',
+  news_pause_title: 'Przerwa na konserwację',
+  news_pause_text:
+    'Budujesz od nowa sieć Zigbee albo przenosisz router? Wstrzymaj Pulse w menu ⋮ lub przez pulse.pause: bez powiadomień, a ten czas nie liczy się jako cisza.',
 };

@@ -24,6 +24,8 @@
     "snooze": { "service": "mdi:bell-sleep" },
     "ignore": { "service": "mdi:eye-off" },
     "send_test": { "service": "mdi:bell-ring-outline" },
-    "send_summary": { "service": "mdi:email-fast-outline" }
+    "send_summary": { "service": "mdi:email-fast-outline" },
+    "pause": { "service": "mdi:pause-circle-outline" },
+    "resume": { "service": "mdi:play-circle-outline" }
   }
 }

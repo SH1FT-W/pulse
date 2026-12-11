@@ -1156,6 +1156,8 @@ class PulseMonitor:
             if now - self._uptime_saved >= UPTIME_SAVE_EVERY:
                 self._uptime_saved = now
                 self.store.async_delay_save()
+        if self.store.pause_until is not None and now >= self.store.pause_until:
+            self.resume()
         # Notifier first (expired "Später" (later), quiet time over), then evaluate; so a tick reports nothing twice
         self.notifier.async_tick(now)
         self._cloud_pass(now)
@@ -1279,6 +1281,7 @@ class PulseMonitor:
             own_last_action=own_last_action,
             name=device.name,
             downtime=overlap(gaps, ref, now) if ref is not None and gaps else 0.0,
+            after_pause=ref is not None and overlap(self.pause_spans(), ref, now) > 0,
             strays=strays,
             last_report=device.last_activity,
             cloud=device.cloud,
@@ -1613,11 +1616,45 @@ class PulseMonitor:
         return state.last_changed.timestamp()
 
     def _power_pauses(self, device: Device) -> list[tuple[float, float]]:
-        """Times its power switch was off (#16): no gap of the rhythm and no silence."""
+        """Times its power switch was off (#16) and times Pulse was paused: no gap of the rhythm and no silence."""
         spans = [(float(a), float(b)) for a, b in device.record.get("power_off") or ()]
         if (off := self.powered_off(device)) is not None:
             spans.append((off, time.time()))
+        return spans + self.pause_spans()
+
+    # ── Pause (maintenance) ───────────────────────────────────────────────
+
+    def paused(self) -> bool:
+        return self.store.pause_since is not None
+
+    def pause_spans(self) -> list[tuple[float, float]]:
+        spans = [(float(a), float(b)) for a, b in self.store.pauses]
+        if self.store.pause_since is not None:
+            spans.append((float(self.store.pause_since), time.time()))
         return spans
+
+    def pause(self, hours: float | None) -> None:
+        """Pause Pulse: no notifications (critical ones neither) and the time does not count as silence.
+        `hours` None: until `resume`. A pause while paused only moves its end."""
+        now = time.time()
+        if self.store.pause_since is None:
+            self.store.pause_since = now
+        self.store.pause_until = now + hours * 3600 if hours else None
+        self.store.async_delay_save()
+        self.async_update()
+
+    def resume(self) -> None:
+        """End the pause: messages held back go out now, unless their device recovered meanwhile."""
+        since = self.store.pause_since
+        if since is None:
+            return
+        now = time.time()
+        spans = [*self.store.pauses, [since, now]]
+        self.store.pauses = [s for s in spans if s[1] >= now - KEEP_DAYS * DAY][-50:]
+        self.store.pause_since = self.store.pause_until = None
+        self.store.async_delay_save()
+        self.rhythms = RhythmCache()  # learnt without this pause: learn again with it
+        self.async_update()
 
     def _power_changed(self, event: Event[EventStateChangedData]) -> None:
         """A power switch went off or on: remember the off time, judge its devices at once (#16)."""

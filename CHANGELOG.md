@@ -5,6 +5,7 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 ## Unreleased
 
 ### Added
+- Pause for maintenance. The ⋮ menu of the panel pauses Pulse for 1 hour, 4 hours or until you resume, and so do the actions `pulse.pause` (`hours`, without it until `pulse.resume`) and `pulse.resume`. While paused nothing is sent, critical alerts neither, a note at the top shows until when, and the paused time does not count as silence or as a gap in the rhythm. Messages held back go out when the pause ends, unless the device is fine again. A device without a report since the pause waits for its next one ("No report since the pause yet"), like after a restart.
 - Notifications to any notify service or notify entity: Telegram, Discord, mail, notify groups and more show up under Notifications > Recipients next to the phones. They stay off until you switch them on and get title and text (the buttons stay on the phone).
 
 ## 26.12.4 – 2026-12-11

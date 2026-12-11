@@ -184,6 +184,7 @@ def snapshot(monitor: PulseMonitor, language: str | None = None) -> dict[str, An
             ],
         },
         "settings": monitor.store.settings,
+        "pause": {"since": monitor.store.pause_since, "until": monitor.store.pause_until} if monitor.paused() else None,
         # Own notification texts start from these (in the language of the notifications, not of the panel)
         "template_defaults": template_defaults(monitor.notifier.language),
         "template_vars": list(TEMPLATE_VARS),

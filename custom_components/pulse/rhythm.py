@@ -445,6 +445,7 @@ class Facts:
     name: str = ""
     waiting_first: bool = False  # "Batterie gewechselt" (battery changed) recorded, no report since
     downtime: float = 0.0  # time since `last_activity` (or `observed_since`) during which HA was not running
+    after_pause: bool = False  # part of that time was a pause of Pulse (maintenance), not a restart
     strays: int = 0  # sporadic reports since `last_activity` (stray rule)
     last_report: float | None = None  # actual last report (with strays later than last_activity)
     cloud: bool = False  # rhythm of the cloud, not of the device
@@ -537,7 +538,8 @@ def evaluate(facts: Facts) -> Verdict:
     if silent is not None:
         verdict = _worse(verdict, silent)
     elif waiting and facts.downtime > 0:
-        verdict = _worse(verdict, Verdict(STATUS_WATCH, {"key": "startup_waiting", "params": {}}))
+        key = "pause_waiting" if facts.after_pause else "startup_waiting"
+        verdict = _worse(verdict, Verdict(STATUS_WATCH, {"key": key, "params": {}}))
 
     # 2. Not reachable (Zigbee availability, Matter). Being unreachable explains a silence: at the same level
     # "nicht erreichbar" (unreachable) is the reason shown, not "still" (silent)

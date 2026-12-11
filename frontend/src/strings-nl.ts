@@ -290,6 +290,7 @@ export const NL: Record<keyof typeof EN, string> = {
   sent_strays_since: '{name} meldt zich sinds {day} nauwelijks nog, laatst {last}.',
   sent_strays_for: '{name} meldt zich al {span} nauwelijks nog, laatst {last}.',
   sent_startup: '{name} heeft zich sinds de herstart nog niet gemeld.',
+  sent_pause: '{name} heeft zich sinds de pauze nog niet gemeld.',
   sent_radio_only: '{name} zendt, maar stuurt geen waarden.',
   sent_battery_missing: '{name} meldt zijn batterijniveau niet meer.',
   flag_strays: 'Al {span} nauwelijks iets',
@@ -297,6 +298,7 @@ export const NL: Record<keyof typeof EN, string> = {
   dh_strays: 'Al {span} nauwelijks iets.',
   dh_cloud: 'Cloud reageert niet.',
   dh_startup: 'Geen melding sinds de herstart.',
+  dh_pause: 'Nog geen melding sinds de pauze.',
   dh_radio_only: 'Zendt zonder waarden.',
   dh_battery_missing: 'Batterijniveau ontbreekt.',
   forecast_too_short: 'Nog te kort bekeken voor een voorspelling',
@@ -504,4 +506,17 @@ export const NL: Record<keyof typeof EN, string> = {
   news_card_title: 'Een kaart voor je dashboards',
   news_card_text:
     'Zet Pulse op elk dashboard: als tegel, als overzicht van de apparaten die je nodig hebben of als boodschappenlijst voor batterijen.',
+  pause_1h: '1 uur pauzeren',
+  pause_4h: '4 uur pauzeren',
+  pause_open_menu: 'Pauzeren tot ik hervat',
+  pause_resume: 'Pulse hervatten',
+  pause_done: 'Pulse is gepauzeerd',
+  pause_resumed: 'Pulse luistert weer',
+  pause_until: 'Gepauzeerd tot {when}',
+  pause_open: 'Gepauzeerd tot je hervat',
+  pause_text:
+    'Geen meldingen, ook geen kritieke, en deze tijd telt niet als stilte. Tegengehouden meldingen gaan daarna, tenzij het apparaat weer goed werkt.',
+  news_pause_title: 'Pauze voor onderhoud',
+  news_pause_text:
+    'Zigbee-netwerk opnieuw opbouwen of de router verhuizen? Pauzeer Pulse in het ⋮-menu of met pulse.pause: geen meldingen, en die tijd telt niet als stilte.',
 };

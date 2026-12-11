@@ -111,6 +111,20 @@
     "send_summary": {
       "name": "Wyślij podsumowanie teraz",
       "description": "Wysyła podsumowanie od razu zamiast o ustawionej godzinie. Jeśli nie ma nic do zgłoszenia, nic nie zostanie wysłane."
+    },
+    "pause": {
+      "name": "Wstrzymaj Pulse",
+      "description": "Na czas konserwacji: bez powiadomień, także krytycznych, a ten czas nie liczy się jako cisza. Bez godzin do Wznów Pulse. Wstrzymane wiadomości wyjdą potem, chyba że urządzenie znów działa.",
+      "fields": {
+        "hours": {
+          "name": "Godziny",
+          "description": "Jak długo wstrzymać. Zostaw puste, by wstrzymać do Wznów Pulse."
+        }
+      }
+    },
+    "resume": {
+      "name": "Wznów Pulse",
+      "description": "Od razu kończy wstrzymanie."
     }
   }
 }

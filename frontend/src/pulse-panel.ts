@@ -15,9 +15,11 @@ import type { DeviceFilter, GroupBy } from './logic';
 import {
   canEdit,
   dayStartsOf,
+  formatWhen,
   memoize,
   monitored,
   nextRetryDelay,
+  PAUSE_CHOICES,
   parseCandidates,
   parseSpans,
   RETRY_FIRST,
@@ -530,6 +532,16 @@ export class PulsePanel extends LitElement {
     if (value === 'summary' && !this.readonly) void this.onSummary();
     else if (value === 'welcome') this.welcome = 'welcome';
     else if (value === 'integration') navigateTo('/config/integrations/integration/pulse');
+    else if (this.readonly) return;
+    else if (value === 'resume')
+      void this.call({ type: 'pulse/pause', resume: true }, t(this.language, 'pause_resumed'));
+    else if (value?.startsWith('pause:')) {
+      const raw = value.slice('pause:'.length);
+      void this.call(
+        { type: 'pulse/pause', hours: raw === 'open' ? null : Number(raw) },
+        t(this.language, 'pause_done')
+      );
+    }
   }
 
   private welcomeDone(): void {
@@ -699,7 +711,30 @@ export class PulsePanel extends LitElement {
     if (!snap) return this.error ? lost : html`<p class="muted center">${t(lang, 'loading')}</p>`;
     if (snap.loaded === false)
       return html`${lost}<ha-alert alert-type="info">${t(lang, 'not_loaded')}</ha-alert>`;
-    return html`${lost}${this.renderView(snap)}`;
+    return html`${lost}${this.renderPause(snap)}${this.renderView(snap)}`;
+  }
+
+  /** While paused: when it ends, what that means, and a way back. */
+  private renderPause(snap: Snapshot) {
+    const pause = snap.pause;
+    if (!pause) return nothing;
+    const lang = this.language;
+    const title = pause.until
+      ? t(lang, 'pause_until', {
+          when: formatWhen(lang, pause.until, snap.now, this.timeZone, this.timeFormat),
+        })
+      : t(lang, 'pause_open');
+    return html`<ha-alert class="pause" alert-type="info" title=${title}>
+      ${t(lang, 'pause_text')}
+      ${
+        this.readonly
+          ? nothing
+          : html`<ha-button slot="action" appearance="plain" @click=${() =>
+              void this.call({ type: 'pulse/pause', resume: true }, t(lang, 'pause_resumed'))}
+              >${t(lang, 'pause_resume')}</ha-button
+            >`
+      }
+    </ha-alert>`;
   }
 
   render() {
@@ -716,6 +751,16 @@ export class PulsePanel extends LitElement {
           </ha-icon-button>
           ${this.readonly || this.view === 'settings' ? nothing : html`<ha-dropdown-item value="summary"><ha-icon slot="icon" icon="mdi:text-box-outline"></ha-icon>${t(lang, 'summary_now')}</ha-dropdown-item>`}
           <ha-dropdown-item value="welcome"><ha-icon slot="icon" icon="mdi:hand-wave-outline"></ha-icon>${t(lang, 'show_welcome')}</ha-dropdown-item>
+          ${
+            this.readonly || !snap
+              ? nothing
+              : snap.pause
+                ? html`<ha-dropdown-item value="resume"><ha-icon slot="icon" icon="mdi:play-circle-outline"></ha-icon>${t(lang, 'pause_resume')}</ha-dropdown-item>`
+                : PAUSE_CHOICES.map(
+                    (c) =>
+                      html`<ha-dropdown-item value=${`pause:${c.hours ?? 'open'}`}><ha-icon slot="icon" icon="mdi:pause-circle-outline"></ha-icon>${t(lang, c.label)}</ha-dropdown-item>`
+                  )
+          }
           ${this.readonly ? nothing : html`<ha-dropdown-item value="integration"><ha-icon slot="icon" icon="mdi:cog-outline"></ha-icon>${t(lang, 'open_integration')}</ha-dropdown-item>`}
         </ha-dropdown>
       </div>

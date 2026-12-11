@@ -123,6 +123,8 @@ class Notifier:
     # ── Wann darf zugestellt werden ──────────────────────────────────────
 
     def quiet_now(self) -> bool:
+        if self.monitor.paused():
+            return True
         quiet = self.settings.get("quiet") or {}
         if not quiet.get("enabled"):
             return False
@@ -491,7 +493,7 @@ class Notifier:
 
     def _route(self, msg: dict[str, Any]) -> None:
         """Sofort zustellen – oder in Ruhezeit/unterwegs zurückhalten (kritische nie)."""
-        if not msg.get("critical") and (self.quiet_now() or self.away()):
+        if (not msg.get("critical") or self.monitor.paused()) and (self.quiet_now() or self.away()):
             # Je Gerät zählt nur die neueste wartende Mitteilung (auch aus einer älteren gemeinsamen)
             ids = msg.get("device_ids") or [msg.get("device_id") or ""]
             for device in (self.monitor.devices.get(i) for i in ids):

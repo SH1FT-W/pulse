@@ -286,6 +286,7 @@ export const DE: Record<keyof typeof EN, string> = {
   sent_strays_since: '{name} meldet sich seit {day} kaum noch, zuletzt {last}.',
   sent_strays_for: '{name} meldet sich seit {span} kaum noch, zuletzt {last}.',
   sent_startup: '{name} hat sich seit dem Neustart noch nicht gemeldet.',
+  sent_pause: '{name} hat sich seit der Pause noch nicht gemeldet.',
   sent_radio_only: '{name} funkt, schickt aber keine Werte.',
   sent_battery_missing: '{name} meldet keinen Batteriestand mehr.',
   flag_strays: 'Seit {span} kaum noch',
@@ -293,6 +294,7 @@ export const DE: Record<keyof typeof EN, string> = {
   dh_strays: 'Seit {span} kaum noch.',
   dh_cloud: 'Cloud antwortet nicht.',
   dh_startup: 'Seit dem Neustart noch keine Meldung.',
+  dh_pause: 'Seit der Pause noch keine Meldung.',
   dh_radio_only: 'Funkt ohne Werte.',
   dh_battery_missing: 'Batteriestand fehlt.',
   forecast_too_short: 'Für eine Vorhersage noch zu kurz beobachtet',
@@ -501,4 +503,17 @@ export const DE: Record<keyof typeof EN, string> = {
   news_card_title: 'Eine Karte fürs Dashboard',
   news_card_text:
     'Pulse auf jedem Dashboard: als Kachel, als Übersicht der Geräte, die dich brauchen, oder als Batterie-Einkaufszettel.',
+  pause_1h: '1 Stunde pausieren',
+  pause_4h: '4 Stunden pausieren',
+  pause_open_menu: 'Pausieren, bis ich fortsetze',
+  pause_resume: 'Pulse fortsetzen',
+  pause_done: 'Pulse ist pausiert',
+  pause_resumed: 'Pulse hört wieder zu',
+  pause_until: 'Pausiert bis {when}',
+  pause_open: 'Pausiert, bis du fortsetzt',
+  pause_text:
+    'Keine Mitteilungen, auch keine kritischen, und die Zeit zählt nicht als Stille. Zurückgehaltenes kommt danach, außer das Gerät läuft wieder.',
+  news_pause_title: 'Pause für Wartungsarbeiten',
+  news_pause_text:
+    'Zigbee-Netz neu aufbauen oder Router umziehen? Pulse im ⋮-Menü oder mit pulse.pause pausieren: keine Mitteilungen, und die Zeit zählt nicht als Stille.',
 };

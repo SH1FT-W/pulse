@@ -57,6 +57,10 @@ def _when(value: datetime | date | None) -> float | None:
     return min(at, now)
 
 
+# Without hours: until pulse.resume
+PAUSE_SCHEMA = vol.Schema({vol.Optional("hours"): vol.All(vol.Coerce(float), vol.Range(min=0.25, max=24 * 30))})
+
+
 @callback
 def async_register_services(hass: HomeAssistant) -> None:
     async def mark_replaced(call: ServiceCall) -> None:
@@ -75,6 +79,12 @@ def async_register_services(hass: HomeAssistant) -> None:
         targets: list[Any] = list(get_monitor(hass).notifier.send_test())
         return {"targets": targets}
 
+    async def pause(call: ServiceCall) -> None:
+        get_monitor(hass).pause(call.data.get("hours"))
+
+    async def resume(call: ServiceCall) -> None:
+        get_monitor(hass).resume()
+
     async def send_summary(call: ServiceCall) -> ServiceResponse:
         return {"sent": get_monitor(hass).notifier.send_summary()}
 
@@ -86,6 +96,8 @@ def async_register_services(hass: HomeAssistant) -> None:
     async_register_admin_service(
         hass, DOMAIN, "send_test", send_test, schema=vol.Schema({}), supports_response=SupportsResponse.OPTIONAL
     )
+    async_register_admin_service(hass, DOMAIN, "pause", pause, schema=PAUSE_SCHEMA)
+    async_register_admin_service(hass, DOMAIN, "resume", resume, schema=vol.Schema({}))
     async_register_admin_service(
         hass, DOMAIN, "send_summary", send_summary, schema=vol.Schema({}), supports_response=SupportsResponse.OPTIONAL
     )

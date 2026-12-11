@@ -81,6 +81,7 @@ def async_register(hass: HomeAssistant) -> None:
         ws_enable_z2m_health,
         ws_partner_dismiss,
         ws_test,
+        ws_pause,
         ws_summary,
         ws_heartbeat,
         ws_manual_candidates,
@@ -451,6 +452,26 @@ def ws_test(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg
     if (monitor := _need(hass, connection, msg)) is None:
         return
     connection.send_result(msg["id"], {"targets": monitor.notifier.send_test()})
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "pulse/pause",
+        # hours: None until resumed; resume: end the pause
+        vol.Optional("hours"): vol.Any(None, vol.All(vol.Coerce(float), vol.Range(min=0.25, max=24 * 30))),
+        vol.Optional("resume", default=False): bool,
+    }
+)
+@websocket_api.require_admin
+@callback
+def ws_pause(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    if (monitor := _need(hass, connection, msg)) is None:
+        return
+    if msg["resume"]:
+        monitor.resume()
+    else:
+        monitor.pause(msg.get("hours"))
+    connection.send_result(msg["id"])
 
 
 @websocket_api.websocket_command({vol.Required("type"): "pulse/summary"})

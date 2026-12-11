@@ -831,6 +831,7 @@ export function heroSentences(
       return mention(language, 'sent_unavailable', d, {});
     if (key === 'unavailable_often') return mention(language, 'sent_unavailable_often', d, {});
     if (key === 'startup_waiting') return mention(language, 'sent_startup', d, {});
+    if (key === 'pause_waiting') return mention(language, 'sent_pause', d, {});
     if (key === 'radio_only') return mention(language, 'sent_radio_only', d, {});
     if (key === 'battery_missing') return mention(language, 'sent_battery_missing', d, {});
     if (key === 'partner')
@@ -992,6 +993,7 @@ export function detailHeadline(
   if (isCloudOutage(device)) return { text: t(language, 'dh_cloud'), tone: 'muted' };
   if (isWaiting(device)) return { text: t(language, 'dh_waiting'), tone: 'warn' };
   if (key === 'startup_waiting') return { text: t(language, 'dh_startup'), tone: 'warn' };
+  if (key === 'pause_waiting') return { text: t(language, 'dh_pause'), tone: 'warn' };
   if (key === 'radio_only')
     return { text: t(language, 'dh_radio_only'), tone: tone(device.status) };
   if (key === 'battery_missing')
@@ -1563,3 +1565,10 @@ export function targetIcon(target: string): string {
 export function targetFallbackName(target: string): string {
   return target.replace(/^(mobile_app_|notify\.)/, '').replaceAll('_', ' ');
 }
+
+/** Pause choices in the panel menu; hours null = until resumed. */
+export const PAUSE_CHOICES: { hours: number | null; label: StringKey }[] = [
+  { hours: 1, label: 'pause_1h' },
+  { hours: 4, label: 'pause_4h' },
+  { hours: null, label: 'pause_open_menu' },
+];

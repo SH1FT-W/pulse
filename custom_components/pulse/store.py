@@ -191,6 +191,10 @@ class PulseStore:
         # Cloud integrations whose outage was already reported (integration → since)
         self.cloud_notified: dict[str, float] = {}
         self.z2m_health_at: float | None = None
+        # Pause (maintenance): since when, until when (None: until resumed), and the past pauses [start, end]
+        self.pause_since: float | None = None
+        self.pause_until: float | None = None
+        self.pauses: list[list[float]] = []
         # Entity → times of its registry changes (rename, icon, unit, new entity ID, device renamed) within the
         # history window: HA rewrites the state right after, that row is no report (live and from the recorder)
         # Kept for every entity with a device (not only watched ones): a device added later, or an entity ID that
@@ -215,6 +219,9 @@ class PulseStore:
         self.summary_pending = data.get("summary_pending")
         self.cloud_notified = dict(data.get("cloud_notified") or {})
         self.z2m_health_at = data.get("z2m_health_at")
+        self.pause_since = data.get("pause_since")
+        self.pause_until = data.get("pause_until")
+        self.pauses = [list(span) for span in data.get("pauses", []) if len(span) == 2]
         keep = time.time() - HISTORY_DAYS * DAY
         self.registry_changes = _recent(data.get("registry_changes"), keep)
         self.entity_id_changes = _recent(data.get("entity_id_changes"), keep)
@@ -286,6 +293,9 @@ class PulseStore:
             "summary_pending": self.summary_pending,
             "cloud_notified": self.cloud_notified,
             "z2m_health_at": self.z2m_health_at,
+            "pause_since": self.pause_since,
+            "pause_until": self.pause_until,
+            "pauses": self.pauses,
             "registry_changes": self.registry_changes,
             "entity_id_changes": self.entity_id_changes,
         }

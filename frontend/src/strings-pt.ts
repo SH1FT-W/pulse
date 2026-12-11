@@ -292,6 +292,7 @@ export const PT: Record<keyof typeof EN, string> = {
   sent_strays_since: '{name} quase não deu sinal desde {day}, o último {last}.',
   sent_strays_for: '{name} quase não deu sinal há {span}, o último {last}.',
   sent_startup: '{name} não deu sinal desde a reinicialização.',
+  sent_pause: '{name} ainda não deu sinal desde a pausa.',
   sent_radio_only: '{name} está no ar, mas não envia valores.',
   sent_battery_missing: '{name} não informa mais a bateria.',
   flag_strays: 'Quase nada há {span}',
@@ -299,6 +300,7 @@ export const PT: Record<keyof typeof EN, string> = {
   dh_strays: 'Quase nada há {span}.',
   dh_cloud: 'A nuvem não responde.',
   dh_startup: 'Nenhum sinal desde a reinicialização.',
+  dh_pause: 'Sem sinal desde a pausa.',
   dh_radio_only: 'No ar, sem valores.',
   dh_battery_missing: 'Nível de bateria ausente.',
   forecast_too_short: 'Observado por pouco tempo para uma previsão',
@@ -507,4 +509,17 @@ export const PT: Record<keyof typeof EN, string> = {
   news_card_title: 'Um cartão para seus painéis',
   news_card_text:
     'Adicione o Pulse a qualquer painel: como bloco, como visão geral dos dispositivos que precisam de você ou como lista de compras de baterias.',
+  pause_1h: 'Pausar por 1 hora',
+  pause_4h: 'Pausar por 4 horas',
+  pause_open_menu: 'Pausar até eu retomar',
+  pause_resume: 'Retomar o Pulse',
+  pause_done: 'O Pulse está pausado',
+  pause_resumed: 'O Pulse voltou a escutar',
+  pause_until: 'Pausado até {when}',
+  pause_open: 'Pausado até você retomar',
+  pause_text:
+    'Nenhum aviso, nem os críticos, e esse tempo não conta como silêncio. O que ficou retido sai depois, a menos que o dispositivo volte a funcionar.',
+  news_pause_title: 'Pausa para manutenção',
+  news_pause_text:
+    'Vai refazer a rede Zigbee ou mudar o roteador de lugar? Pause o Pulse no menu ⋮ ou com pulse.pause: nenhum aviso, e esse tempo não conta como silêncio.',
 };

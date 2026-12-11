@@ -111,6 +111,20 @@
     "send_summary": {
       "name": "Samenvatting nu sturen",
       "description": "Stuurt de samenvatting meteen in plaats van op het ingestelde tijdstip. Niets te melden, dan wordt niets gestuurd."
+    },
+    "pause": {
+      "name": "Pulse pauzeren",
+      "description": "Voor onderhoud: geen meldingen, ook geen kritieke, en die tijd telt niet als stilte. Zonder uren tot Pulse hervatten. Tegengehouden meldingen gaan daarna alsnog, tenzij het apparaat weer werkt.",
+      "fields": {
+        "hours": {
+          "name": "Uren",
+          "description": "Hoe lang pauzeren. Leeg laten om te pauzeren tot Pulse hervatten."
+        }
+      }
+    },
+    "resume": {
+      "name": "Pulse hervatten",
+      "description": "Beëindigt een pauze meteen."
     }
   }
 }

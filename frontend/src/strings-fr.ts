@@ -294,6 +294,7 @@ export const FR: Record<keyof typeof EN, string> = {
   sent_strays_since: '{name} ne se signale presque plus depuis {day}, dernier signal {last}.',
   sent_strays_for: '{name} ne se signale presque plus depuis {span}, dernier signal {last}.',
   sent_startup: '{name} ne s’est pas signalé depuis le redémarrage.',
+  sent_pause: '{name} ne s’est pas manifesté depuis la pause.',
   sent_radio_only: '{name} émet, mais n’envoie aucune valeur.',
   sent_battery_missing: '{name} n’indique plus son niveau de pile.',
   flag_strays: 'Presque rien depuis {span}',
@@ -301,6 +302,7 @@ export const FR: Record<keyof typeof EN, string> = {
   dh_strays: 'Presque rien depuis {span}.',
   dh_cloud: 'Le cloud ne répond pas.',
   dh_startup: 'Aucun signal depuis le redémarrage.',
+  dh_pause: 'Aucun signal depuis la pause.',
   dh_radio_only: 'Émet, sans valeurs.',
   dh_battery_missing: 'Niveau de pile manquant.',
   forecast_too_short: 'Pas encore observé assez longtemps pour une prévision',
@@ -509,4 +511,17 @@ export const FR: Record<keyof typeof EN, string> = {
   news_card_title: 'Une carte pour vos tableaux de bord',
   news_card_text:
     'Ajoute Pulse à n’importe quel tableau de bord : en tuile, en vue des appareils à traiter ou en liste d’achat de piles.',
+  pause_1h: 'Pause d’une heure',
+  pause_4h: 'Pause de 4 heures',
+  pause_open_menu: 'Pause jusqu’à la reprise',
+  pause_resume: 'Reprendre Pulse',
+  pause_done: 'Pulse est en pause',
+  pause_resumed: 'Pulse écoute de nouveau',
+  pause_until: 'En pause jusqu’à {when}',
+  pause_open: 'En pause jusqu’à la reprise',
+  pause_text:
+    'Aucune notification, même critique, et ce temps ne compte pas comme silence. Les messages retenus partent ensuite, sauf si l’appareil va de nouveau bien.',
+  news_pause_title: 'Pause pour la maintenance',
+  news_pause_text:
+    'Tu reconstruis le réseau Zigbee ou déplaces le routeur ? Mets Pulse en pause dans le menu ⋮ ou avec pulse.pause : aucune notification, et ce temps ne compte pas comme silence.',
 };

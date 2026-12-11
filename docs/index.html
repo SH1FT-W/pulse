@@ -430,6 +430,7 @@ footer .fine { flex-basis: 100%; }
           <li><b><span class="en">Critical alerts</span><span class="de">Kritische Mitteilungen</span></b> <span class="en">break through Do Not Disturb when an important device fails.</span><span class="de">durchbrechen „Nicht stören“, wenn ein wichtiges Gerät ausfällt.</span></li>
           <li><b><span class="en">Buttons</span><span class="de">Knöpfe</span></b> <span class="en">in the notification: Battery replaced, Remind tomorrow, Remind in a week.</span><span class="de">in der Mitteilung: Batterie gewechselt, Morgen erinnern, In einer Woche erinnern.</span></li>
           <li><b><span class="en">One message for an outage.</span><span class="de">Eine Mitteilung bei Ausfall.</span></b> <span class="en">If a hub or bridge takes many devices down at once, you get one message naming them, not forty.</span><span class="de">Reißt eine Bridge viele Geräte auf einmal mit, kommt eine Mitteilung mit den Namen, nicht vierzig.</span></li>
+          <li><b><span class="en">Pause for maintenance.</span><span class="de">Pause für Wartungsarbeiten.</span></b> <span class="en">Rebuilding the Zigbee network? Pause Pulse for an hour or until you resume: nothing is sent, and the time does not count as silence.</span><span class="de">Zigbee-Netz neu aufbauen? Pulse eine Stunde oder bis zum Fortsetzen pausieren: Es kommt nichts, und die Zeit zählt nicht als Stille.</span></li>
           <li><b><span class="en">Telegram, Discord, mail or a group</span><span class="de">Telegram, Discord, Mail oder eine Gruppe</span></b> <span class="en">as well: every notify service and notify entity can be switched on as a recipient next to the phones.</span><span class="de">geht auch: jeder notify-Dienst und jede notify-Entität lässt sich neben den Handys als Empfänger einschalten.</span></li>
           <li><b><span class="en">Batteries to buy</span><span class="de">Batterien zum Kaufen</span></b> <span class="en">in the daily summary, from the forecast.</span><span class="de">in der täglichen Zusammenfassung, aus der Vorhersage.</span></li>
         </ul>
@@ -493,10 +494,11 @@ pulse_battery_replaced</pre>
       <div class="tile reveal d2">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
         <h3><span class="en">Actions</span><span class="de">Aktionen</span></h3>
-        <p><span class="en">Record a battery change, snooze a device for a few hours, ignore it for good, or send a test notification.</span><span class="de">Einen Batteriewechsel eintragen, ein Gerät für ein paar Stunden stummschalten, dauerhaft ignorieren oder eine Test-Mitteilung schicken.</span></p>
+        <p><span class="en">Record a battery change, snooze a device for a few hours, ignore it for good, pause all of Pulse for maintenance, or send a test notification.</span><span class="de">Einen Batteriewechsel eintragen, ein Gerät für ein paar Stunden stummschalten, dauerhaft ignorieren, ganz Pulse für Wartungsarbeiten pausieren oder eine Test-Mitteilung schicken.</span></p>
         <pre>pulse.mark_replaced
 pulse.snooze
 pulse.ignore
+pulse.pause
 pulse.send_test</pre>
       </div>
     </div>
