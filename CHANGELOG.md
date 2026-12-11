@@ -4,6 +4,11 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+## 26.12.7 – 2026-12-11
+
+### Changed
+- Battery stock: "Add a type" picks from the known battery types, like the battery settings of a device. "Other …" at the end opens a field for a type of your own.
+
 ## 26.12.6 – 2026-12-11
 
 ### Added
