@@ -299,7 +299,7 @@ footer .fine { flex-basis: 100%; }
           <a class="btn ghost" href="https://github.com/SH1FT-W/pulse#readme"><span class="en">Read the docs</span><span class="de">Zur Dokumentation</span></a>
         </div>
         <p class="meta reveal d3">
-          <span class="pill"><i></i><span id="pulse-version">Version 26.12.5</span></span>
+          <span class="pill"><i></i><span id="pulse-version">Version 26.12.6</span></span>
           <span class="en">Home Assistant 2026.9 or newer &middot; Free and open source</span><span class="de">Home Assistant 2026.9 oder neuer &middot; Kostenlos und quelloffen</span>
         </p>
       </div>
@@ -338,23 +338,23 @@ footer .fine { flex-basis: 100%; }
     <div class="bento">
       <div class="b s4 reveal">
         <div class="txt">
-          <span class="k ok">26.12.4</span>
-          <h3><span class="en">A card for your dashboards</span><span class="de">Eine Karte fürs Dashboard</span></h3>
-          <p><span class="en">Add card, Pulse: a tile with one sentence and a heartbeat, an overview of the devices that need you with their last 7 days, or your batteries with a shopping list. You pick the variant in the card editor.</span><span class="de">Karte hinzufügen, Pulse: eine Kachel mit einem Satz und einem Herzschlag, eine Übersicht der Geräte, die dich brauchen, mit ihren letzten 7 Tagen, oder deine Batterien mit Einkaufszettel. Die Variante wählst du im Karten-Editor.</span></p>
+          <span class="k ok">26.12.6</span>
+          <h3><span class="en">Battery stock</span><span class="de">Batterievorrat</span></h3>
+          <p><span class="en">Count your spare batteries per type. Every battery change takes them off, the shopping list only names what is missing, and Pulse tells you once when a type runs short.</span><span class="de">Zähl deine Ersatzbatterien je Typ. Jeder Batteriewechsel zieht ab, der Einkaufszettel nennt nur, was fehlt, und Pulse sagt einmal Bescheid, wenn ein Typ knapp wird.</span></p>
         </div>
       </div>
       <div class="b s4 reveal d1">
         <div class="txt">
           <span class="k ok">26.12.4</span>
-          <h3><span class="en">Eight languages</span><span class="de">Acht Sprachen</span></h3>
-          <p><span class="en">Pulse now also speaks Italian, Polish and Portuguese, next to English, German, French, Spanish and Dutch: the panel, the notifications and the reasons.</span><span class="de">Pulse spricht jetzt auch Italienisch, Polnisch und Portugiesisch, neben Englisch, Deutsch, Französisch, Spanisch und Niederländisch: Panel, Mitteilungen und Begründungen.</span></p>
+          <h3><span class="en">A card for your dashboards</span><span class="de">Eine Karte fürs Dashboard</span></h3>
+          <p><span class="en">Add card, Pulse: a tile with one sentence and a heartbeat, an overview of the devices that need you with their last 7 days, or your batteries with a shopping list. You pick the variant in the card editor.</span><span class="de">Karte hinzufügen, Pulse: eine Kachel mit einem Satz und einem Herzschlag, eine Übersicht der Geräte, die dich brauchen, mit ihren letzten 7 Tagen, oder deine Batterien mit Einkaufszettel. Die Variante wählst du im Karten-Editor.</span></p>
         </div>
       </div>
       <div class="b s4 reveal d2">
         <div class="txt">
-          <span class="k ok">26.12.3</span>
-          <h3><span class="en">Batteries for many devices</span><span class="de">Batterien für viele Geräte</span></h3>
-          <p><span class="en">Record a battery round for every device you pick, with the real date. Battery Notes fills in type and count, labels can mark seasonal devices, and a device behind a switched off plug stays quiet.</span><span class="de">Eine Batterierunde für alle gewählten Geräte eintragen, mit dem echten Datum. Battery Notes füllt Typ und Anzahl, Labels markieren Saisongeräte, und ein Gerät hinter einer ausgeschalteten Steckdose bleibt still.</span></p>
+          <span class="k ok">26.12.4</span>
+          <h3><span class="en">Eight languages</span><span class="de">Acht Sprachen</span></h3>
+          <p><span class="en">Pulse now also speaks Italian, Polish and Portuguese, next to English, German, French, Spanish and Dutch: the panel, the notifications and the reasons.</span><span class="de">Pulse spricht jetzt auch Italienisch, Polnisch und Portugiesisch, neben Englisch, Deutsch, Französisch, Spanisch und Niederländisch: Panel, Mitteilungen und Begründungen.</span></p>
         </div>
       </div>
     </div>
@@ -494,11 +494,12 @@ pulse_battery_replaced</pre>
       <div class="tile reveal d2">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
         <h3><span class="en">Actions</span><span class="de">Aktionen</span></h3>
-        <p><span class="en">Record a battery change, snooze a device for a few hours, ignore it for good, pause all of Pulse for maintenance, or send a test notification.</span><span class="de">Einen Batteriewechsel eintragen, ein Gerät für ein paar Stunden stummschalten, dauerhaft ignorieren, ganz Pulse für Wartungsarbeiten pausieren oder eine Test-Mitteilung schicken.</span></p>
+        <p><span class="en">Record a battery change, snooze a device for a few hours, ignore it for good, pause all of Pulse for maintenance, keep count of your spare batteries, or send a test notification.</span><span class="de">Einen Batteriewechsel eintragen, ein Gerät für ein paar Stunden stummschalten, dauerhaft ignorieren, ganz Pulse für Wartungsarbeiten pausieren, den Batterievorrat führen oder eine Test-Mitteilung schicken.</span></p>
         <pre>pulse.mark_replaced
 pulse.snooze
 pulse.ignore
 pulse.pause
+pulse.add_stock
 pulse.send_test</pre>
       </div>
     </div>
