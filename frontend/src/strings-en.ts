@@ -92,7 +92,7 @@ export const EN = {
   unknown: '—',
   today: 'today',
   // Notifications
-  recipients_none: 'No phone with the Home Assistant app found.',
+  recipients_none: 'No phone with the Home Assistant app and no notify service found.',
   when: 'When to notify',
   level_failed: 'Failed',
   level_check: 'Check',
@@ -260,7 +260,8 @@ export const EN = {
   read_only: 'Only admins can make changes.',
   levels_hint:
     'Failed: silent much longer than usual or unreachable. Check: unusually quiet or battery below 10%. “Watching” stays in the panel.',
-  recipients_hint: 'New phones are added automatically until you change something here.',
+  recipients_hint:
+    'New phones are added automatically until you change something here. Other services such as Telegram, mail or groups only get messages once you switch them on.',
   recovered_hint: 'Also detected battery changes.',
   arrive_hint:
     'Notifications wait until one of the selected people is home. Applies to all recipients.',

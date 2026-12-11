@@ -95,7 +95,7 @@ export const NL: Record<keyof typeof EN, string> = {
   unknown: '—',
   today: 'vandaag',
   // Notifications
-  recipients_none: 'Geen telefoon met de Home Assistant-app gevonden.',
+  recipients_none: 'Geen telefoon met de Home Assistant-app en geen notify-dienst gevonden.',
   when: 'Wanneer melden',
   level_failed: 'Uitgevallen',
   level_check: 'Controleren',
@@ -264,7 +264,8 @@ export const NL: Record<keyof typeof EN, string> = {
   read_only: 'Alleen beheerders kunnen iets wijzigen.',
   levels_hint:
     'Uitgevallen: veel langer stil dan normaal of onbereikbaar. Controleren: opvallend stil of batterij onder 10%. ‘In de gaten’ blijft in het paneel.',
-  recipients_hint: 'Nieuwe telefoons komen er automatisch bij, tot je hier iets wijzigt.',
+  recipients_hint:
+    'Nieuwe telefoons komen er vanzelf bij tot je hier iets wijzigt. Andere diensten zoals Telegram, mail of groepen krijgen pas meldingen als je ze aanzet.',
   recovered_hint: 'Ook herkende batterijwissels.',
   arrive_hint:
     'Meldingen wachten tot een van de gekozen personen thuis is. Geldt voor alle ontvangers.',

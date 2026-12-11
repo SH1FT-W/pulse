@@ -74,6 +74,8 @@ Pulse speaks English, German, French, Spanish, Dutch, Italian, Polish and Portug
 
 Through the Companion app (`notify.mobile_app_*`). New phones are added automatically as long as you don't change the recipient list.
 
+**Telegram, Discord, mail or a group?** Every notify service and notify entity in Home Assistant shows up under **Notifications > Recipients**. Switch it on there; Pulse never turns these on by itself. They get title and text, the buttons and links stay on the phone. A notify group (Settings > Helpers > Group > Notify group) sends to several at once.
+
 - **Failed, Check and Battery** each go right away, in a daily summary, or not at all. Important devices send Check right away.
 - **Quiet hours and "only when someone is home".** Only the latest message per device is kept; a device that failed and recovered at night sends nothing.
 - **Critical alerts** break through Do Not Disturb when an important device fails.
@@ -89,7 +91,7 @@ Under **Notifications > Texts** you can rewrite title and text of each kind, wit
 </picture>
 </p>
 
-<a id="zigbee2mqtt"></a>
+<a id="dashboard-card"></a>
 ## Dashboard card
 
 Pulse brings its own card for any dashboard. Edit a dashboard, choose **Add card** and pick **Pulse**, then choose a variant in the card editor:
@@ -100,6 +102,7 @@ Pulse brings its own card for any dashboard. Edit a dashboard, choose **Add card
 
 You can limit a card to one area and choose how many devices it lists. Tap the card to open Pulse, or a device to open its details. In YAML: `type: custom:pulse-card` with `variant: tile`, `overview` or `batteries`, and optionally `area_id`, `rows` (1 to 10) and `show_watch: false`.
 
+<a id="zigbee2mqtt"></a>
 ## Zigbee2MQTT
 
 Many sensors only send when a value changes. With one switch Pulse turns on `last_seen` and availability in the Zigbee2MQTT bridge, so it also sees reports that changed nothing. A second switch turns on the health check of Zigbee2MQTT 2.x: Pulse then notices devices that still talk to the network but no longer send values (at most *Check*).

@@ -96,7 +96,7 @@ export const FR: Record<keyof typeof EN, string> = {
   unknown: '—',
   today: 'aujourd’hui',
   // Notifications
-  recipients_none: 'Aucun téléphone avec l’app Home Assistant trouvé.',
+  recipients_none: 'Aucun téléphone avec l’app Home Assistant ni service notify trouvé.',
   when: 'Quand notifier',
   level_failed: 'En panne',
   level_check: 'À vérifier',
@@ -269,7 +269,7 @@ export const FR: Record<keyof typeof EN, string> = {
   levels_hint:
     'En panne : silencieux bien plus longtemps que d’habitude ou injoignable. À vérifier : inhabituellement calme ou pile sous 10 %. « À surveiller » reste dans le panneau.',
   recipients_hint:
-    'Les nouveaux téléphones sont ajoutés automatiquement tant que vous ne changez rien ici.',
+    'Les nouveaux téléphones sont ajoutés automatiquement tant que tu ne changes rien ici. Les autres services comme Telegram, le mail ou les groupes ne reçoivent des messages qu’une fois activés.',
   recovered_hint: 'Aussi les changements de pile détectés.',
   arrive_hint:
     'Les notifications attendent qu’une des personnes choisies soit à la maison. S’applique à tous les destinataires.',

@@ -4,6 +4,9 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+### Added
+- Notifications to any notify service or notify entity: Telegram, Discord, mail, notify groups and more show up under Notifications > Recipients next to the phones. They stay off until you switch them on and get title and text (the buttons stay on the phone).
+
 ## 26.12.4 – 2026-12-11
 
 ### Added

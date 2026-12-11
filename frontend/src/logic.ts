@@ -1553,3 +1553,13 @@ export function matchSwitches(list: PowerSwitchChoice[], query: string): PowerSw
     return words.every((w) => text.includes(w));
   });
 }
+
+/** Icon of a recipient: a phone for the companion app, a message bubble for Telegram, groups, mail and the like. */
+export function targetIcon(target: string): string {
+  return target.startsWith('mobile_app_') ? 'mdi:cellphone' : 'mdi:message-text-outline';
+}
+
+/** Name of a recipient without a friendly name: "mobile_app_alex" → "alex", "notify.telegram_home" → "telegram home". */
+export function targetFallbackName(target: string): string {
+  return target.replace(/^(mobile_app_|notify\.)/, '').replaceAll('_', ' ');
+}

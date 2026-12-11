@@ -95,7 +95,7 @@ export const PT: Record<keyof typeof EN, string> = {
   unknown: '—',
   today: 'hoje',
   // Notifications
-  recipients_none: 'Nenhum celular com o app do Home Assistant encontrado.',
+  recipients_none: 'Nenhum celular com o app Home Assistant nem serviço notify encontrado.',
   when: 'Quando notificar',
   level_failed: 'Falhou',
   level_check: 'Verificar',
@@ -266,7 +266,8 @@ export const PT: Record<keyof typeof EN, string> = {
   read_only: 'Só administradores podem fazer alterações.',
   levels_hint:
     'Falhou: em silêncio por muito mais tempo que o normal ou inacessível. Verificar: quieto demais ou bateria abaixo de 10%. “Observando” fica só no painel.',
-  recipients_hint: 'Celulares novos são adicionados automaticamente até você mudar algo aqui.',
+  recipients_hint:
+    'Celulares novos entram sozinhos até você mudar algo aqui. Outros serviços como Telegram, e-mail ou grupos só recebem avisos depois que você os ativa.',
   recovered_hint: 'Também trocas de bateria detectadas.',
   arrive_hint:
     'As notificações esperam até que uma das pessoas selecionadas esteja em casa. Vale para todos os destinatários.',

@@ -8,6 +8,8 @@ import {
   manualDevices,
   monitored,
   settingsHero,
+  targetFallbackName,
+  targetIcon,
   templateExample,
   timeOptions,
 } from './logic';
@@ -119,11 +121,12 @@ export class PulseSettings extends LitElement {
   }
 
   private targetLabel(service: string): string {
-    return this.names[service] ?? service.replace(/^mobile_app_/, '').replaceAll('_', ' ');
+    return this.names[service] ?? targetFallbackName(service);
   }
 
   private toggleTarget(service: string, on: boolean): void {
-    const current = this.snapshot.settings.targets ?? this.snapshot.targets;
+    const current =
+      this.snapshot.settings.targets ?? this.snapshot.default_targets ?? this.snapshot.targets;
     const next = on ? [...new Set([...current, service])] : current.filter((x) => x !== service);
     this.save({ targets: next });
   }
@@ -376,7 +379,7 @@ export class PulseSettings extends LitElement {
     const lang = this.language;
     const snap = this.snapshot;
     const s = snap.settings;
-    const chosen = s.targets ?? snap.targets;
+    const chosen = s.targets ?? snap.default_targets ?? snap.targets;
     const levels: Choice[] = [
       { value: 'now', label: t(lang, 'level_now') },
       { value: 'daily', label: t(lang, 'level_daily') },
@@ -420,7 +423,7 @@ export class PulseSettings extends LitElement {
             snap.targets.length
               ? snap.targets.map((service) =>
                   this.toggleRow(
-                    html`<ha-icon class="ico" icon="mdi:cellphone"></ha-icon>
+                    html`<ha-icon class="ico" icon=${targetIcon(service)}></ha-icon>
                       <span class=${this.names[service] ? 'label' : 'label capname'}>${this.targetLabel(service)}</span>`,
                     chosen.includes(service),
                     (on) => this.toggleTarget(service, on),

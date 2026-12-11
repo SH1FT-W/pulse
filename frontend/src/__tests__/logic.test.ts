@@ -1255,3 +1255,14 @@ describe('manualBatteryText', () => {
     ).toBeNull();
   });
 });
+
+import { targetFallbackName, targetIcon } from '../logic';
+
+describe('recipients', () => {
+  it('tells phones from other notify services', () => {
+    expect(targetIcon('mobile_app_alex')).toBe('mdi:cellphone');
+    expect(targetIcon('telegram_family')).toBe('mdi:message-text-outline');
+    expect(targetFallbackName('mobile_app_alex_phone')).toBe('alex phone');
+    expect(targetFallbackName('notify.discord_home')).toBe('discord home');
+  });
+});

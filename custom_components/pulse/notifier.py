@@ -32,6 +32,10 @@ from .texts import render, template_defaults, text
 if TYPE_CHECKING:
     from .monitor import Device, PulseMonitor
 
+
+PHONE_PREFIX = "mobile_app_"
+# Services of the notify domain itself, not a recipient
+GENERIC_SERVICES = frozenset({"send_message", "persistent_notification", "notify"})
 _LOGGER = logging.getLogger(__name__)
 
 SEP = "::"
@@ -99,14 +103,21 @@ class Notifier:
     # ── Empfänger ────────────────────────────────────────────────────────
 
     def available_targets(self) -> list[str]:
-        services = self.hass.services.async_services_for_domain("notify")
-        return sorted(name for name in services if name.startswith("mobile_app_"))
+        """Phones first, then other notify services (Telegram, groups, mail …), then notify entities."""
+        services = [n for n in self.hass.services.async_services_for_domain("notify") if n not in GENERIC_SERVICES]
+        phones = sorted(n for n in services if n.startswith(PHONE_PREFIX))
+        others = sorted(n for n in services if not n.startswith(PHONE_PREFIX))
+        return phones + others + sorted(self.hass.states.async_entity_ids("notify"))
+
+    def default_targets(self) -> list[str]:
+        """Until someone picks recipients, only phones: a Telegram bot or a mail service is switched on by hand."""
+        return [t for t in self.available_targets() if t.startswith(PHONE_PREFIX)]
 
     def targets(self) -> list[str]:
         chosen = self.settings.get("targets")
-        available = self.available_targets()
         if chosen is None:
-            return available
+            return self.default_targets()
+        available = self.available_targets()
         return [t for t in chosen if t in available]
 
     # ── Wann darf zugestellt werden ──────────────────────────────────────
@@ -542,8 +553,17 @@ class Notifier:
             self.hass.async_create_task(self._async_call(target, payload), eager_start=True)
 
     async def _async_call(self, target: str, payload: dict[str, Any]) -> None:
+        plain = {"title": payload["title"], "message": payload["message"]}
         try:
-            await self.hass.services.async_call("notify", target, payload, blocking=True)
+            if target.startswith("notify."):
+                # A notify entity takes only title and message
+                await self.hass.services.async_call(
+                    "notify", "send_message", {"entity_id": target, **plain}, blocking=True
+                )
+            else:
+                # Actions, group and link are for the companion app: other services may reject unknown data
+                data = payload if target.startswith(PHONE_PREFIX) else plain
+                await self.hass.services.async_call("notify", target, data, blocking=True)
         except Exception:  # Ein Empfänger, der gerade nicht geht, darf die anderen nicht stören
             _LOGGER.warning("Notification to %s failed", target, exc_info=True)
 

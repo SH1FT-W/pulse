@@ -94,7 +94,7 @@ def _without_recipients(payload: dict[str, Any]) -> dict[str, Any]:
     settings = dict(payload.get("settings") or {})
     settings["targets"] = None
     settings["arrive_home"] = {**(settings.get("arrive_home") or {}), "persons": []}
-    return {**payload, "settings": settings, "targets": [], "persons": []}
+    return {**payload, "settings": settings, "targets": [], "default_targets": [], "persons": []}
 
 
 @websocket_api.websocket_command(

@@ -659,7 +659,7 @@ var Ke = {
 	every_days: "alle {n} Tage",
 	unknown: "—",
 	today: "heute",
-	recipients_none: "Kein Handy mit der Home-Assistant-App gefunden.",
+	recipients_none: "Kein Handy mit der Home-Assistant-App und kein notify-Dienst gefunden.",
 	when: "Wann benachrichtigen",
 	level_failed: "Ausgefallen",
 	level_check: "Prüfen",
@@ -817,7 +817,7 @@ var Ke = {
 	snooze_cancelled: "Erinnerung aufgehoben",
 	read_only: "Ändern können nur Admins.",
 	levels_hint: "Ausgefallen: viel länger still als sonst oder nicht erreichbar. Prüfen: auffällig still oder Batterie unter 10 %. „Im Blick“ bleibt im Panel.",
-	recipients_hint: "Neue Handys kommen automatisch dazu, bis du hier etwas änderst.",
+	recipients_hint: "Neue Handys kommen automatisch dazu, bis du hier etwas änderst. Andere Dienste wie Telegram, Mail oder Gruppen bekommen erst Mitteilungen, wenn du sie einschaltest.",
 	recovered_hint: "Auch erkannte Batteriewechsel.",
 	arrive_hint: "Mitteilungen warten, bis jemand der Gewählten zu Hause ist. Gilt für alle Empfänger.",
 	persons_none: "Keine Person in Home Assistant gefunden.",
@@ -1107,7 +1107,7 @@ var Ke = {
 	every_days: "every {n} days",
 	unknown: "—",
 	today: "today",
-	recipients_none: "No phone with the Home Assistant app found.",
+	recipients_none: "No phone with the Home Assistant app and no notify service found.",
 	when: "When to notify",
 	level_failed: "Failed",
 	level_check: "Check",
@@ -1264,7 +1264,7 @@ var Ke = {
 	snooze_cancelled: "Reminder cancelled",
 	read_only: "Only admins can make changes.",
 	levels_hint: "Failed: silent much longer than usual or unreachable. Check: unusually quiet or battery below 10%. “Watching” stays in the panel.",
-	recipients_hint: "New phones are added automatically until you change something here.",
+	recipients_hint: "New phones are added automatically until you change something here. Other services such as Telegram, mail or groups only get messages once you switch them on.",
 	recovered_hint: "Also detected battery changes.",
 	arrive_hint: "Notifications wait until one of the selected people is home. Applies to all recipients.",
 	persons_none: "No person found in Home Assistant.",
@@ -1556,7 +1556,7 @@ var Ke = {
 		every_days: "tous les {n} jours",
 		unknown: "—",
 		today: "aujourd’hui",
-		recipients_none: "Aucun téléphone avec l’app Home Assistant trouvé.",
+		recipients_none: "Aucun téléphone avec l’app Home Assistant ni service notify trouvé.",
 		when: "Quand notifier",
 		level_failed: "En panne",
 		level_check: "À vérifier",
@@ -1713,7 +1713,7 @@ var Ke = {
 		snooze_cancelled: "Rappel annulé",
 		read_only: "Seuls les administrateurs peuvent modifier.",
 		levels_hint: "En panne : silencieux bien plus longtemps que d’habitude ou injoignable. À vérifier : inhabituellement calme ou pile sous 10 %. « À surveiller » reste dans le panneau.",
-		recipients_hint: "Les nouveaux téléphones sont ajoutés automatiquement tant que vous ne changez rien ici.",
+		recipients_hint: "Les nouveaux téléphones sont ajoutés automatiquement tant que tu ne changes rien ici. Les autres services comme Telegram, le mail ou les groupes ne reçoivent des messages qu’une fois activés.",
 		recovered_hint: "Aussi les changements de pile détectés.",
 		arrive_hint: "Les notifications attendent qu’une des personnes choisies soit à la maison. S’applique à tous les destinataires.",
 		persons_none: "Aucune personne trouvée dans Home Assistant.",
@@ -2004,7 +2004,7 @@ var Ke = {
 		every_days: "cada {n} días",
 		unknown: "—",
 		today: "hoy",
-		recipients_none: "No se encontró ningún teléfono con la app de Home Assistant.",
+		recipients_none: "No se encontró ningún móvil con la app de Home Assistant ni ningún servicio notify.",
 		when: "Cuándo notificar",
 		level_failed: "Sin respuesta",
 		level_check: "Revisar",
@@ -2161,7 +2161,7 @@ var Ke = {
 		snooze_cancelled: "Recordatorio cancelado",
 		read_only: "Solo los administradores pueden hacer cambios.",
 		levels_hint: "Sin respuesta: en silencio mucho más tiempo de lo habitual o no disponible. Revisar: inusualmente callado o pila por debajo del 10 %. «En observación» se queda en el panel.",
-		recipients_hint: "Los teléfonos nuevos se añaden solos hasta que cambies algo aquí.",
+		recipients_hint: "Los móviles nuevos se añaden solos hasta que cambies algo aquí. Otros servicios como Telegram, correo o grupos solo reciben avisos cuando los activas.",
 		recovered_hint: "También los cambios de pila detectados.",
 		arrive_hint: "Las notificaciones esperan hasta que una de las personas elegidas esté en casa. Se aplica a todos los destinatarios.",
 		persons_none: "No se encontró ninguna persona en Home Assistant.",
@@ -2452,7 +2452,7 @@ var Ke = {
 		every_days: "elke {n} dagen",
 		unknown: "—",
 		today: "vandaag",
-		recipients_none: "Geen telefoon met de Home Assistant-app gevonden.",
+		recipients_none: "Geen telefoon met de Home Assistant-app en geen notify-dienst gevonden.",
 		when: "Wanneer melden",
 		level_failed: "Uitgevallen",
 		level_check: "Controleren",
@@ -2609,7 +2609,7 @@ var Ke = {
 		snooze_cancelled: "Herinnering geannuleerd",
 		read_only: "Alleen beheerders kunnen iets wijzigen.",
 		levels_hint: "Uitgevallen: veel langer stil dan normaal of onbereikbaar. Controleren: opvallend stil of batterij onder 10%. ‘In de gaten’ blijft in het paneel.",
-		recipients_hint: "Nieuwe telefoons komen er automatisch bij, tot je hier iets wijzigt.",
+		recipients_hint: "Nieuwe telefoons komen er vanzelf bij tot je hier iets wijzigt. Andere diensten zoals Telegram, mail of groepen krijgen pas meldingen als je ze aanzet.",
 		recovered_hint: "Ook herkende batterijwissels.",
 		arrive_hint: "Meldingen wachten tot een van de gekozen personen thuis is. Geldt voor alle ontvangers.",
 		persons_none: "Geen persoon gevonden in Home Assistant.",
@@ -2900,7 +2900,7 @@ var Ke = {
 		every_days: "ogni {n} giorni",
 		unknown: "—",
 		today: "oggi",
-		recipients_none: "Nessun telefono con l’app Home Assistant trovato.",
+		recipients_none: "Nessun telefono con l’app Home Assistant e nessun servizio notify trovato.",
 		when: "Quando avvisare",
 		level_failed: "Guasto",
 		level_check: "Da controllare",
@@ -3057,7 +3057,7 @@ var Ke = {
 		snooze_cancelled: "Promemoria annullato",
 		read_only: "Solo gli amministratori possono fare modifiche.",
 		levels_hint: "Guasto: tace molto più a lungo del solito o è irraggiungibile. Da controllare: insolitamente silenzioso o batteria sotto il 10%. “Da tenere d’occhio” resta nel pannello.",
-		recipients_hint: "I nuovi telefoni vengono aggiunti automaticamente finché non cambi qualcosa qui.",
+		recipients_hint: "I nuovi telefoni vengono aggiunti da soli finché non cambi qualcosa qui. Altri servizi come Telegram, e-mail o gruppi ricevono notifiche solo quando li attivi.",
 		recovered_hint: "Anche i cambi batteria rilevati.",
 		arrive_hint: "Le notifiche aspettano finché una delle persone scelte è a casa. Vale per tutti i destinatari.",
 		persons_none: "Nessuna persona trovata in Home Assistant.",
@@ -3348,7 +3348,7 @@ var Ke = {
 		every_days: "co {n} dni",
 		unknown: "—",
 		today: "dziś",
-		recipients_none: "Nie znaleziono telefonu z aplikacją Home Assistant.",
+		recipients_none: "Nie znaleziono telefonu z aplikacją Home Assistant ani usługi notify.",
 		when: "Kiedy powiadamiać",
 		level_failed: "Awaria",
 		level_check: "Sprawdź",
@@ -3505,7 +3505,7 @@ var Ke = {
 		snooze_cancelled: "Przypomnienie anulowane",
 		read_only: "Tylko administratorzy mogą wprowadzać zmiany.",
 		levels_hint: "Awaria: cisza znacznie dłuższa niż zwykle albo brak połączenia. Sprawdź: niezwykle cicho albo bateria poniżej 10%. „Pod obserwacją” zostaje w panelu.",
-		recipients_hint: "Nowe telefony są dodawane automatycznie, dopóki czegoś tu nie zmienisz.",
+		recipients_hint: "Nowe telefony dochodzą automatycznie, dopóki niczego tu nie zmienisz. Inne usługi, jak Telegram, e-mail czy grupy, dostają powiadomienia dopiero po włączeniu.",
 		recovered_hint: "Także wykryte wymiany baterii.",
 		arrive_hint: "Powiadomienia czekają, aż któraś z wybranych osób będzie w domu. Dotyczy wszystkich odbiorców.",
 		persons_none: "Nie znaleziono żadnej osoby w Home Assistant.",
@@ -3796,7 +3796,7 @@ var Ke = {
 		every_days: "a cada {n} dias",
 		unknown: "—",
 		today: "hoje",
-		recipients_none: "Nenhum celular com o app do Home Assistant encontrado.",
+		recipients_none: "Nenhum celular com o app Home Assistant nem serviço notify encontrado.",
 		when: "Quando notificar",
 		level_failed: "Falhou",
 		level_check: "Verificar",
@@ -3953,7 +3953,7 @@ var Ke = {
 		snooze_cancelled: "Lembrete cancelado",
 		read_only: "Só administradores podem fazer alterações.",
 		levels_hint: "Falhou: em silêncio por muito mais tempo que o normal ou inacessível. Verificar: quieto demais ou bateria abaixo de 10%. “Observando” fica só no painel.",
-		recipients_hint: "Celulares novos são adicionados automaticamente até você mudar algo aqui.",
+		recipients_hint: "Celulares novos entram sozinhos até você mudar algo aqui. Outros serviços como Telegram, e-mail ou grupos só recebem avisos depois que você os ativa.",
 		recovered_hint: "Também trocas de bateria detectadas.",
 		arrive_hint: "As notificações esperam até que uma das pessoas selecionadas esteja em casa. Vale para todos os destinatários.",
 		persons_none: "Nenhuma pessoa encontrada no Home Assistant.",
@@ -5120,6 +5120,12 @@ function $n(e, t) {
 		return n.every((e) => t.includes(e));
 	}) : e;
 }
+function er(e) {
+	return e.startsWith("mobile_app_") ? "mdi:cellphone" : "mdi:message-text-outline";
+}
+function tr(e) {
+	return e.replace(/^(mobile_app_|notify\.)/, "").replaceAll("_", " ");
+}
 // src/styles.ts
 var q = o`
   :host {
@@ -5391,7 +5397,7 @@ var q = o`
   .t-muted {
     color: var(--pu-muted);
   }
-`, er = o`
+`, nr = o`
   .axis,
   .rowgrid {
     display: grid;
@@ -5567,7 +5573,7 @@ var q = o`
       content: none;
     }
   }
-`, tr = [
+`, rr = [
 	{
 		icon: "mdi:chart-timeline-variant",
 		title: "welcome_rhythm_title",
@@ -5583,7 +5589,7 @@ var q = o`
 		title: "welcome_notify_title",
 		text: "welcome_notify_text"
 	}
-], nr = [
+], ir = [
 	{
 		icon: "mdi:view-dashboard-outline",
 		title: "news_card_title",
@@ -5614,7 +5620,7 @@ var q = o`
 		title: "new_languages_title",
 		text: "new_languages_text"
 	}
-], rr = "https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md";
+], ar = "https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md";
 j("pulse-welcome", class extends k {
 	static {
 		this.properties = {
@@ -5688,7 +5694,7 @@ j("pulse-welcome", class extends k {
 	}
 	render() {
 		if (!this.mode) return E;
-		let e = this.language, t = this.mode === "welcome", n = t ? tr : nr;
+		let e = this.language, t = this.mode === "welcome", n = t ? rr : ir;
 		return C`<ha-dialog open @closed=${() => this.close()}>
       <div class="sheet">
         <div class="glow" aria-hidden="true"></div>
@@ -5706,7 +5712,7 @@ j("pulse-welcome", class extends k {
       <div slot="footer" class="foot">
         ${t && this.zigbee !== "none" ? this.renderZigbee() : E}
         <button class="go" type="button" @click=${() => this.close()}>${N(e, "continue")}</button>
-        ${t ? E : C`<a class="all" href=${rr} target="_blank" rel="noreferrer">${N(e, "whats_new_all")}</a>`}
+        ${t ? E : C`<a class="all" href=${ar} target="_blank" rel="noreferrer">${N(e, "whats_new_all")}</a>`}
       </div>
     </ha-dialog>`;
 	}
@@ -5899,19 +5905,19 @@ j("pulse-welcome", class extends k {
 	}
 });
 // src/welcome.ts
-var ir = "pulse.seenVersion", ar = "", or = "pulse.welcome";
-function sr(e, t, n = !0) {
-	let r = e.getItem(ir);
-	return r === t ? null : r === ar ? "welcome" : r !== null || e.getItem(or) !== null ? n ? "whatsNew" : (cr(e, t), null) : (e.setItem(ir, ar), "welcome");
+var or = "pulse.seenVersion", sr = "", cr = "pulse.welcome";
+function lr(e, t, n = !0) {
+	let r = e.getItem(or);
+	return r === t ? null : r === sr ? "welcome" : r !== null || e.getItem(cr) !== null ? n ? "whatsNew" : (ur(e, t), null) : (e.setItem(or, sr), "welcome");
 }
-function cr(e, t) {
-	e.setItem(ir, t);
+function ur(e, t) {
+	e.setItem(or, t);
 }
 // src/pulse-sheet.ts
-var lr = "(pointer: coarse), (max-width: 600px)", ur = 6, dr = 0, fr = "";
-function pr(e) {
+var dr = "(pointer: coarse), (max-width: 600px)", fr = 6, pr = 0, mr = "";
+function hr(e) {
 	let t = document.documentElement;
-	e ? (dr === 0 && (fr = t.style.overflow, t.style.overflow = "hidden"), dr += 1) : dr > 0 && (--dr, dr === 0 && (t.style.overflow = fr));
+	e ? (pr === 0 && (mr = t.style.overflow, t.style.overflow = "hidden"), pr += 1) : pr > 0 && (--pr, pr === 0 && (t.style.overflow = mr));
 }
 j("pulse-sheet", class extends k {
 	static {
@@ -5930,7 +5936,7 @@ j("pulse-sheet", class extends k {
 		};
 	}
 	setLocked(e) {
-		e !== this.locked && (this.locked = e, pr(e));
+		e !== this.locked && (this.locked = e, hr(e));
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this.setLocked(!1);
@@ -5969,7 +5975,7 @@ j("pulse-sheet", class extends k {
 		t !== null && e.composedPath().includes(t) || e.preventDefault();
 	}
 	sheetMode() {
-		return window.matchMedia(lr).matches;
+		return window.matchMedia(dr).matches;
 	}
 	onPointerDown(e) {
 		this.sheetMode() && e.button === 0 && (this.drag = {
@@ -5985,7 +5991,7 @@ j("pulse-sheet", class extends k {
 		if (!t || t.id !== e.pointerId || !n) return;
 		let r = e.clientY - t.startY;
 		if (!t.active) {
-			if (Math.abs(r) < ur) return;
+			if (Math.abs(r) < fr) return;
 			t.active = !0;
 			let i = e.currentTarget;
 			i instanceof HTMLElement && i.setPointerCapture(e.pointerId), n.style.transition = "none";
@@ -6285,7 +6291,7 @@ j("pulse-sheet", class extends k {
 	}
 });
 // src/pulse-picker.ts
-var mr = 12;
+var gr = 12;
 j("pulse-picker", class extends k {
 	static {
 		this.properties = {
@@ -6346,7 +6352,7 @@ j("pulse-picker", class extends k {
       </pulse-sheet>`;
 	}
 	render() {
-		return this.options.length > mr ? this.renderSheet() : C`<ha-dropdown placement="bottom-end" @wa-select=${(e) => this.pick(M(e))}>
+		return this.options.length > gr ? this.renderSheet() : C`<ha-dropdown placement="bottom-end" @wa-select=${(e) => this.pick(M(e))}>
       ${this.trigger(!0)}
       ${this.options.map((e) => C`<ha-dropdown-item .value=${e.value}>
           <ha-icon
@@ -6423,7 +6429,7 @@ j("pulse-picker", class extends k {
 	}
 });
 // src/pulse-batch-sheet.ts
-var hr = {
+var _r = {
 	nimh: "chem_nimh",
 	alkaline: "chem_alkaline",
 	lithium: "chem_lithium"
@@ -6550,7 +6556,7 @@ j("pulse-batch-sheet", class extends k {
 			},
 			...this.chemistries.map((t) => ({
 				value: t,
-				label: N(e, hr[t] ?? "chem_unknown")
+				label: N(e, _r[t] ?? "chem_unknown")
 			}))
 		];
 		return C`<section class="section">
@@ -6608,7 +6614,7 @@ j("pulse-batch-sheet", class extends k {
 			r = e === void 0 ? N(t, "batch_confirm_today") : N(t, "batch_confirm_day", { day: _t(t, e ?? this.now, this.timeZone) });
 		} else {
 			let e = this.changes(), n = [];
-			"battery_type" in e && n.push(`${N(t, "battery_type")}: ${e.battery_type ?? N(t, "type_unknown")}`), "battery_count" in e && n.push(`${N(t, "battery_count")}: ${e.battery_count ?? N(t, "type_unknown")}`), "chemistry" in e && n.push(`${N(t, "chemistry")}: ${e.chemistry ? N(t, hr[String(e.chemistry)] ?? "chem_unknown") : N(t, "chem_unknown")}`), r = n.join(" · ");
+			"battery_type" in e && n.push(`${N(t, "battery_type")}: ${e.battery_type ?? N(t, "type_unknown")}`), "battery_count" in e && n.push(`${N(t, "battery_count")}: ${e.battery_count ?? N(t, "type_unknown")}`), "chemistry" in e && n.push(`${N(t, "chemistry")}: ${e.chemistry ? N(t, _r[String(e.chemistry)] ?? "chem_unknown") : N(t, "chem_unknown")}`), r = n.join(" · ");
 		}
 		return C`<p class="confirm">${r}</p>
       <div class="list">
@@ -6823,7 +6829,7 @@ j("pulse-batch-sheet", class extends k {
 	}
 });
 // src/pulse-heartbeat.ts
-var gr = 1e3, _r = 24, vr = [
+var vr = 1e3, yr = 24, br = [
 	3,
 	6,
 	9,
@@ -6832,7 +6838,7 @@ var gr = 1e3, _r = 24, vr = [
 	18,
 	21
 ];
-function yr(e) {
+function xr(e) {
 	return e.reduce((e, t) => e + t.reduce((e, t) => e + (t ?? 0), 0), 0);
 }
 j("pulse-heartbeat", class extends k {
@@ -6866,14 +6872,14 @@ j("pulse-heartbeat", class extends k {
 	willUpdate(e) {
 		if (!e.has("bins")) return;
 		let t = e.get("bins");
-		Array.isArray(t) && t.length === this.bins.length && yr(this.bins) > yr(t) && (this.beating = !0);
+		Array.isArray(t) && t.length === this.bins.length && xr(this.bins) > xr(t) && (this.beating = !0);
 	}
 	row(e, t, n) {
-		let r = n - t, i = (e) => `${(e / r * 100).toFixed(2)}%`, a = (e) => (e / r * gr).toFixed(1), o = gt(t, n, vr, this.timeZone).map((e) => {
-			let t = (e * gr).toFixed(1);
+		let r = n - t, i = (e) => `${(e / r * 100).toFixed(2)}%`, a = (e) => (e / r * vr).toFixed(1), o = gt(t, n, br, this.timeZone).map((e) => {
+			let t = (e * vr).toFixed(1);
 			return w`<line class="grid" x1=${t} x2=${t} y1="3" y2=${21}></line>`;
 		}), s = E;
-		this.silentSince > 0 && this.silentSince < n && this.now > t && (s = jn(Math.max(this.silentSince, t) - t, Math.min(this.now, n) - t, this.noData.map(([e, n]) => [e - t, n - t])).map(([e, t]) => w`<line class="silent" x1=${a(e)} x2=${a(t)} y1=${_r / 2} y2=${_r / 2}></line>`));
+		this.silentSince > 0 && this.silentSince < n && this.now > t && (s = jn(Math.max(this.silentSince, t) - t, Math.min(this.now, n) - t, this.noData.map(([e, n]) => [e - t, n - t])).map(([e, t]) => w`<line class="silent" x1=${a(e)} x2=${a(t)} y1=${yr / 2} y2=${yr / 2}></line>`));
 		let c = Sn(this.bins[e] ?? [], r, this.binMinutes).map((e) => C`<i class="tk" style=${`left: ${(e.at * 100).toFixed(2)}%; height: ${Cn(e.count)}px`}></i>`), l = this.noData.map(([e, r]) => [Math.max(e, t), Math.min(r, n)]).filter(([e, t]) => t > e).map(([e, n]) => C`<span class="gap" style=${`left: ${i(e - t)}; width: ${i(n - e)}`}></span>`), u = this.now >= t && this.now < n, d = u ? C`<span
           class=${[
 			"now",
@@ -6892,14 +6898,14 @@ j("pulse-heartbeat", class extends k {
       <span class=${u ? "mono today" : "mono"}>${f}</span>
       <div class="track">
         ${l}
-        <svg viewBox="0 0 ${gr} ${_r}" preserveAspectRatio="none" aria-hidden="true">${o}${s}</svg>
+        <svg viewBox="0 0 ${vr} ${yr}" preserveAspectRatio="none" aria-hidden="true">${o}${s}</svg>
         <div class="ticks">${c}</div>
         ${d}
       </div>
     </div>`;
 	}
 	render() {
-		let e = Math.max(0, this.dayStarts.length - 1), t = yr(this.bins), n = Array.from({ length: e }, (e, t) => this.row(t, this.dayStarts[t] ?? 0, this.dayStarts[t + 1] ?? 0));
+		let e = Math.max(0, this.dayStarts.length - 1), t = xr(this.bins), n = Array.from({ length: e }, (e, t) => this.row(t, this.dayStarts[t] ?? 0, this.dayStarts[t + 1] ?? 0));
 		return C`<div class="cal" role="img" aria-label=${N(this.language, "heartbeat_aria", {
 			count: t,
 			days: e
@@ -7037,14 +7043,14 @@ j("pulse-heartbeat", class extends k {
 	}
 });
 // src/pulse-rhythm.ts
-var br = 480, xr = 1e3, Sr = 26;
-function Cr(e, t) {
+var Sr = 480, Cr = 1e3, wr = 26;
+function Tr(e, t) {
 	return e === t ? !0 : !Array.isArray(e) || !Array.isArray(t) || e.length !== t.length ? !1 : e.every((e, n) => {
 		let r = t[n];
-		return Array.isArray(e) ? Cr(e, r) : e === r;
+		return Array.isArray(e) ? Tr(e, r) : e === r;
 	});
 }
-function wr(e) {
+function Er(e) {
 	return e.reduce((e, t) => e + (t ?? 0), 0);
 }
 j("pulse-rhythm", class extends k {
@@ -7052,7 +7058,7 @@ j("pulse-rhythm", class extends k {
 		this.properties = {
 			buckets: {
 				attribute: !1,
-				hasChanged: (e, t) => !Cr(e, t)
+				hasChanged: (e, t) => !Tr(e, t)
 			},
 			tone: {
 				type: String,
@@ -7069,7 +7075,7 @@ j("pulse-rhythm", class extends k {
 			flag: { type: String },
 			gaps: {
 				attribute: !1,
-				hasChanged: (e, t) => !Cr(e, t)
+				hasChanged: (e, t) => !Tr(e, t)
 			},
 			days: { type: Number },
 			narrow: { state: !0 },
@@ -7081,7 +7087,7 @@ j("pulse-rhythm", class extends k {
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.observer = new ResizeObserver((e) => {
-			let t = e[0]?.contentRect.width ?? 0, n = t > 0 && t < br;
+			let t = e[0]?.contentRect.width ?? 0, n = t > 0 && t < Sr;
 			n !== this.narrow && (this.narrow = n), Math.abs(t - this.width) >= 8 && (this.width = t);
 		}), this.observer.observe(this);
 	}
@@ -7091,10 +7097,10 @@ j("pulse-rhythm", class extends k {
 	willUpdate(e) {
 		if (!e.has("buckets")) return;
 		let t = e.get("buckets");
-		Array.isArray(t) && t.length === this.buckets.length ? wr(this.buckets) > wr(t) && (this.growAt = this.buckets.findLastIndex((e) => (e ?? 0) > 0)) : this.growAt = -1;
+		Array.isArray(t) && t.length === this.buckets.length ? Er(this.buckets) > Er(t) && (this.growAt = this.buckets.findLastIndex((e) => (e ?? 0) > 0)) : this.growAt = -1;
 	}
 	render() {
-		let e = this.narrow && this.buckets.length > 48 ? 2 : 1, t = e > 1 ? un(this.buckets, Math.ceil(this.buckets.length / 2)) : this.buckets, n = t.length || 1, r = this.silentFrom >= 0 ? Math.ceil(this.silentFrom / e) : -1, i = rt(t), a = xr / n, o = a * .56, s = i.indexOf(null), c = s < 0 ? n : s, l = this.tone === "warn" || this.tone === "crit", u = this.growAt >= 0 ? Math.floor(this.growAt / e) : -1, d = -1;
+		let e = this.narrow && this.buckets.length > 48 ? 2 : 1, t = e > 1 ? un(this.buckets, Math.ceil(this.buckets.length / 2)) : this.buckets, n = t.length || 1, r = this.silentFrom >= 0 ? Math.ceil(this.silentFrom / e) : -1, i = rt(t), a = Cr / n, o = a * .56, s = i.indexOf(null), c = s < 0 ? n : s, l = this.tone === "warn" || this.tone === "crit", u = this.growAt >= 0 ? Math.floor(this.growAt / e) : -1, d = -1;
 		if (l && r >= 0) for (let e = 0; e < Math.min(r, n); e++) (i[e] ?? 0) > 0 && (d = e);
 		let f = l && r < 0 && c > 0 ? c - 1 : -1, p = (e) => {
 			let t = (e + .5) / n;
@@ -7104,21 +7110,21 @@ j("pulse-rhythm", class extends k {
 			if (e === null || t === f || r >= 0 && t >= r && e === 0 || e === 0 && p(t)) return;
 			let n = (t * a + (a - o) / 2).toFixed(1);
 			if (e === 0) {
-				m.push(w`<rect class="zero" x=${n} y=${(Sr / 2 - 1.5).toFixed(1)} width=${o.toFixed(1)} height="3" rx="1.5"></rect>`);
+				m.push(w`<rect class="zero" x=${n} y=${(wr / 2 - 1.5).toFixed(1)} width=${o.toFixed(1)} height="3" rx="1.5"></rect>`);
 				return;
 			}
 			let i = Math.max(4, 6 + e * 20), s = l ? t === d || r >= 0 && t >= r : this.tone === "ok", c = w`<rect class=${[
 				l && !s ? "n" : "",
 				this.learning ? "dash" : "",
 				t === u ? "grow" : ""
-			].join(" ")} x=${n} y=${((Sr - i) / 2).toFixed(1)} width=${o.toFixed(1)} height=${i.toFixed(1)} rx=${(o / 2).toFixed(1)}></rect>`;
+			].join(" ")} x=${n} y=${((wr - i) / 2).toFixed(1)} width=${o.toFixed(1)} height=${i.toFixed(1)} rx=${(o / 2).toFixed(1)}></rect>`;
 			(s ? h : m).push(c);
-		}), f >= 0 && h.push(w`<rect class="mark" x=${(f * a + (a - o) / 2).toFixed(1)} y="1" width=${o.toFixed(1)} height=${24} rx=${(o / 2).toFixed(1)}></rect>`), r >= 0 && r < c) for (let [e, t] of jn(r / n, c / n, this.gaps)) h.push(w`<line class="silent" x1=${(e * xr).toFixed(1)} x2=${(t * xr).toFixed(1)} y1=${Sr / 2} y2=${Sr / 2}></line>`);
+		}), f >= 0 && h.push(w`<rect class="mark" x=${(f * a + (a - o) / 2).toFixed(1)} y="1" width=${o.toFixed(1)} height=${24} rx=${(o / 2).toFixed(1)}></rect>`), r >= 0 && r < c) for (let [e, t] of jn(r / n, c / n, this.gaps)) h.push(w`<line class="silent" x1=${(e * Cr).toFixed(1)} x2=${(t * Cr).toFixed(1)} y1=${wr / 2} y2=${wr / 2}></line>`);
 		let ee = Array.from({ length: Math.max(0, this.days - 1) }, (e, t) => {
-			let n = ((t + 1) / this.days * xr).toFixed(1);
+			let n = ((t + 1) / this.days * Cr).toFixed(1);
 			return w`<line class="day" x1=${n} x2=${n} y1="1" y2=${25}></line>`;
 		});
-		return C`${this.gaps.map(([e, t]) => C`<span class="gap" style=${`left: ${(e * 100).toFixed(2)}%; width: ${((t - e) * 100).toFixed(2)}%`}></span>`)}<svg class="base" viewBox="0 0 ${xr} ${Sr}" preserveAspectRatio="none" aria-hidden="true">${ee}${m}</svg><svg class="hot" viewBox="0 0 ${xr} ${Sr}" preserveAspectRatio="none" aria-hidden="true">${h}</svg>${this.renderFlag(r, c, n, (e) => `${(e / n * 100).toFixed(2)}%`)}`;
+		return C`${this.gaps.map(([e, t]) => C`<span class="gap" style=${`left: ${(e * 100).toFixed(2)}%; width: ${((t - e) * 100).toFixed(2)}%`}></span>`)}<svg class="base" viewBox="0 0 ${Cr} ${wr}" preserveAspectRatio="none" aria-hidden="true">${ee}${m}</svg><svg class="hot" viewBox="0 0 ${Cr} ${wr}" preserveAspectRatio="none" aria-hidden="true">${h}</svg>${this.renderFlag(r, c, n, (e) => `${(e / n * 100).toFixed(2)}%`)}`;
 	}
 	renderFlag(e, t, n, r) {
 		return this.flag ? e >= 0 ? (t - e) / n * this.width < 140 ? E : C`<span class="flag-area" style=${`left: max(0px, min(${r(e)}, calc(${r(t)} - 176px))); right: calc(100% - ${r(t)})`}>
@@ -7249,17 +7255,17 @@ j("pulse-rhythm", class extends k {
 	}
 });
 // src/pulse-device-sheet.ts
-var Tr = 260;
-function Er(e) {
+var Dr = 260;
+function Or(e) {
 	return I(e.status) === "warn" ? "warn" : "crit";
 }
-function Dr(e) {
+function kr(e) {
 	return e.ignored ? "muted" : I(e.status) === "ok" ? "ok" : "neutral";
 }
-var Or = Array.from({ length: 12 }, (e, t) => ({
+var Ar = Array.from({ length: 12 }, (e, t) => ({
 	value: String(t + 1),
 	label: String(t + 1)
-})), kr = {
+})), jr = {
 	nimh: "chem_nimh",
 	alkaline: "chem_alkaline",
 	lithium: "chem_lithium"
@@ -7296,7 +7302,7 @@ j("pulse-device-sheet", class extends k {
 			window.setTimeout(() => t.scrollIntoView({
 				block: "nearest",
 				behavior: "smooth"
-			}), n ? Tr : 0);
+			}), n ? Dr : 0);
 		}, this.device = null, this.devices = [], this.language = "en", this.now = 0, this.stripStart = 0, this.stripDays = 7, this.dayStarts = [], this.timeZone = void 0, this.timeFormat = void 0, this.bucketHours = 2, this.fetchHeartbeat = null, this.beat = null, this.batteryTypes = [], this.chemistries = [], this.noData = [], this.open = !1, this.readonly = !1, this.settingsOpen = !1, this.beatError = !1;
 	}
 	willUpdate(e) {
@@ -7422,9 +7428,9 @@ j("pulse-device-sheet", class extends k {
                 .now=${this.now}
                 .silentSince=${En(e, d, u.dayStarts, u.binMinutes)}
                 .noData=${f}
-                silence=${Er(e)}
+                silence=${Or(e)}
                 .language=${t}
-                tone=${Dr(e)}
+                tone=${kr(e)}
               ></pulse-heartbeat>` : this.beatError ? C`<div class="cal-err">
                   <span class="muted">${N(t, "heartbeat_failed")}</span>
                   <button class="pbtn" type="button" @click=${() => this.reloadBeat(e.id)}>${N(t, "reload")}</button>
@@ -7515,7 +7521,7 @@ j("pulse-device-sheet", class extends k {
         <h4 class="section-title">${N(r, "battery")}</h4>
         <div class="list">
           ${this.picker(N(r, "battery_type"), i.type ?? "", t, (e) => this.change({ battery_type: e || null }))}
-          ${this.picker(N(r, "battery_count"), String(i.count ?? 1), Or, (e) => this.change({ battery_count: Number(e) }))}
+          ${this.picker(N(r, "battery_count"), String(i.count ?? 1), Ar, (e) => this.change({ battery_count: Number(e) }))}
           ${this.picker(N(r, "chemistry"), i.chemistry ?? "", n, (e) => this.change({ chemistry: e || null }), i.trusted ? void 0 : N(r, "level_unreliable"))}
           ${i.voltage === null ? E : C`<div class="row"><span class="label">${N(r, "voltage")}</span><span class="value">${xt(r, i.voltage)}</span></div>`}
         </div>
@@ -7545,7 +7551,7 @@ j("pulse-device-sheet", class extends k {
 			label: N(t, "chem_unknown")
 		}, ...this.chemistries.map((e) => ({
 			value: e,
-			label: N(t, kr[e] ?? "chem_unknown")
+			label: N(t, jr[e] ?? "chem_unknown")
 		}))], a = [{
 			value: "",
 			label: N(t, "partner_none")
@@ -7964,10 +7970,10 @@ var Z = {
 	BOOLEAN_ATTRIBUTE: 4,
 	EVENT: 5,
 	ELEMENT: 6
-}, Ar = (e) => (...t) => ({
+}, Mr = (e) => (...t) => ({
 	_$litDirective$: e,
 	values: t
-}), jr = class {
+}), Nr = class {
 	constructor(e) {}
 	get _$AU() {
 		return this._$AM._$AU;
@@ -7981,9 +7987,9 @@ var Z = {
 	update(e, t) {
 		return this.render(...t);
 	}
-}, { I: Mr } = Pe, Nr = (e) => e, Pr = (e) => e.strings === void 0, Fr = () => document.createComment(""), Ir = (e, t, n) => {
+}, { I: Pr } = Pe, Fr = (e) => e, Ir = (e) => e.strings === void 0, Lr = () => document.createComment(""), Rr = (e, t, n) => {
 	let r = e._$AA.parentNode, i = t === void 0 ? e._$AB : t._$AA;
-	if (n === void 0) n = new Mr(r.insertBefore(Fr(), i), r.insertBefore(Fr(), i), e, e.options);
+	if (n === void 0) n = new Pr(r.insertBefore(Lr(), i), r.insertBefore(Lr(), i), e, e.options);
 	else {
 		let t = n._$AB.nextSibling, a = n._$AM, o = a !== e;
 		if (o) {
@@ -7993,19 +7999,19 @@ var Z = {
 		if (t !== i || o) {
 			let e = n._$AA;
 			for (; e !== t;) {
-				let t = Nr(e).nextSibling;
-				Nr(r).insertBefore(e, i), e = t;
+				let t = Fr(e).nextSibling;
+				Fr(r).insertBefore(e, i), e = t;
 			}
 		}
 	}
 	return n;
-}, Q = (e, t, n = e) => (e._$AI(t, n), e), Lr = {}, Rr = (e, t = Lr) => e._$AH = t, zr = (e) => e._$AH, Br = (e) => {
+}, Q = (e, t, n = e) => (e._$AI(t, n), e), zr = {}, Br = (e, t = zr) => e._$AH = t, Vr = (e) => e._$AH, Hr = (e) => {
 	e._$AR(), e._$AA.remove();
-}, Vr = (e, t, n) => {
+}, Ur = (e, t, n) => {
 	let r = /* @__PURE__ */ new Map();
 	for (let i = t; i <= n; i++) r.set(e[i], i);
 	return r;
-}, $ = Ar(class extends jr {
+}, $ = Mr(class extends Nr {
 	constructor(e) {
 		if (super(e), e.type !== Z.CHILD) throw Error("repeat() can only be used in text expressions");
 	}
@@ -8023,36 +8029,36 @@ var Z = {
 		return this.dt(e, t, n).values;
 	}
 	update(e, [t, n, r]) {
-		let i = zr(e), { values: a, keys: o } = this.dt(t, n, r);
+		let i = Vr(e), { values: a, keys: o } = this.dt(t, n, r);
 		if (!Array.isArray(i)) return this.ut = o, a;
 		let s = this.ut ??= [], c = [], l, u, d = 0, f = i.length - 1, p = 0, m = a.length - 1;
 		for (; d <= f && p <= m;) if (i[d] === null) d++;
 		else if (i[f] === null) f--;
 		else if (s[d] === o[p]) c[p] = Q(i[d], a[p]), d++, p++;
 		else if (s[f] === o[m]) c[m] = Q(i[f], a[m]), f--, m--;
-		else if (s[d] === o[m]) c[m] = Q(i[d], a[m]), Ir(e, c[m + 1], i[d]), d++, m--;
-		else if (s[f] === o[p]) c[p] = Q(i[f], a[p]), Ir(e, i[d], i[f]), f--, p++;
-		else if (l === void 0 && (l = Vr(o, p, m), u = Vr(s, d, f)), l.has(s[d])) {
+		else if (s[d] === o[m]) c[m] = Q(i[d], a[m]), Rr(e, c[m + 1], i[d]), d++, m--;
+		else if (s[f] === o[p]) c[p] = Q(i[f], a[p]), Rr(e, i[d], i[f]), f--, p++;
+		else if (l === void 0 && (l = Ur(o, p, m), u = Ur(s, d, f)), l.has(s[d])) {
 			if (l.has(s[f])) {
 				let t = u.get(o[p]), n = t === void 0 ? null : i[t];
 				if (n === null) {
-					let t = Ir(e, i[d]);
+					let t = Rr(e, i[d]);
 					Q(t, a[p]), c[p] = t;
-				} else c[p] = Q(n, a[p]), Ir(e, i[d], n), i[t] = null;
+				} else c[p] = Q(n, a[p]), Rr(e, i[d], n), i[t] = null;
 				p++;
-			} else Br(i[f]), f--;
-		} else Br(i[d]), d++;
+			} else Hr(i[f]), f--;
+		} else Hr(i[d]), d++;
 		for (; p <= m;) {
-			let t = Ir(e, c[m + 1]);
+			let t = Rr(e, c[m + 1]);
 			Q(t, a[p]), c[p++] = t;
 		}
 		for (; d <= f;) {
 			let e = i[d++];
-			e !== null && Br(e);
+			e !== null && Hr(e);
 		}
-		return this.ut = o, Rr(e, c), T;
+		return this.ut = o, Br(e, c), T;
 	}
-}), Hr = {
+}), Wr = {
 	area: "group_area",
 	status: "group_status",
 	none: "group_none"
@@ -8184,7 +8190,7 @@ j("pulse-devices", class extends k {
         </label>
         <ha-dropdown placement="bottom-end" @wa-select=${(e) => this.setGroup(M(e) ?? "")}>
           <button slot="trigger" class="chip" type="button">
-            ${N(e, "group_by", { what: N(e, Hr[this.groupBy]) })}
+            ${N(e, "group_by", { what: N(e, Wr[this.groupBy]) })}
             <ha-icon icon="mdi:menu-down"></ha-icon>
           </button>
           ${[
@@ -8193,7 +8199,7 @@ j("pulse-devices", class extends k {
 			"none"
 		].map((t) => C`<ha-dropdown-item value=${t}>
               <ha-icon slot="icon" class=${t === this.groupBy ? "check" : "check hidden"} icon="mdi:check"></ha-icon>
-              ${N(e, Hr[t])}
+              ${N(e, Wr[t])}
             </ha-dropdown-item>`)}
         </ha-dropdown>
         ${this.readonly ? E : C`<ha-dropdown placement="bottom-end" @wa-select=${(e) => {
@@ -8234,7 +8240,7 @@ j("pulse-devices", class extends k {
 			q,
 			J,
 			Y,
-			er,
+			nr,
 			o`
       :host {
         display: block;
@@ -8425,7 +8431,7 @@ j("pulse-devices", class extends k {
 	}
 });
 // src/pulse-dayband.ts
-var Ur = (e) => `${(e / 24 * 100).toFixed(2)}%`;
+var Gr = (e) => `${(e / 24 * 100).toFixed(2)}%`;
 j("pulse-dayband", class extends k {
 	static {
 		this.properties = {
@@ -8448,9 +8454,9 @@ j("pulse-dayband", class extends k {
       <p class="line">${a}</p>
       <div class="band" role="img" aria-label=${`${N(e, "day_title")}: ${a}`}>
         <div class="track" aria-hidden="true">
-          ${i.map(([e, t]) => C`<span class="quiet" style=${`left: ${Ur(e)}; width: ${Ur(t - e)}`}></span>`)}
-          <span class="nowline" style=${`left: ${Ur(n)}`}></span>
-          <span class="dot" style=${`left: ${Ur(r)}`}></span>
+          ${i.map(([e, t]) => C`<span class="quiet" style=${`left: ${Gr(e)}; width: ${Gr(t - e)}`}></span>`)}
+          <span class="nowline" style=${`left: ${Gr(n)}`}></span>
+          <span class="dot" style=${`left: ${Gr(r)}`}></span>
         </div>
         <div class="hours mono" aria-hidden="true">
           ${[
@@ -8545,19 +8551,19 @@ j("pulse-dayband", class extends k {
 	}
 });
 // src/pulse-overview.ts
-var Wr = "pulse.closedRooms";
-function Gr() {
+var Kr = "pulse.closedRooms";
+function qr() {
 	try {
-		let e = JSON.parse(window.localStorage.getItem(Wr) ?? "[]");
+		let e = JSON.parse(window.localStorage.getItem(Kr) ?? "[]");
 		return new Set(Array.isArray(e) ? e.filter((e) => typeof e == "string") : []);
 	} catch {
 		return /* @__PURE__ */ new Set();
 	}
 }
-var Kr = "\0snoozed-open";
-function qr(e) {
+var Jr = "\0snoozed-open";
+function Yr(e) {
 	try {
-		window.localStorage.setItem(Wr, JSON.stringify([...e]));
+		window.localStorage.setItem(Kr, JSON.stringify([...e]));
 	} catch {}
 }
 j("pulse-overview", class extends k {
@@ -8576,7 +8582,7 @@ j("pulse-overview", class extends k {
 		};
 	}
 	constructor() {
-		super(), this.gapsOf = P(vn), this.gaps = [], this.language = "en", this.now = 0, this.recipients = "", this.timeZone = void 0, this.timeFormat = void 0, this.dayStarts = [], this.noData = [], this.readonly = !1, this.closed = Gr();
+		super(), this.gapsOf = P(vn), this.gaps = [], this.language = "en", this.now = 0, this.recipients = "", this.timeZone = void 0, this.timeFormat = void 0, this.dayStarts = [], this.noData = [], this.readonly = !1, this.closed = qr();
 	}
 	fire(e, t = {}) {
 		this.dispatchEvent(new CustomEvent(e, {
@@ -8590,7 +8596,7 @@ j("pulse-overview", class extends k {
 	}
 	toggleRoom(e) {
 		let t = new Set(this.closed);
-		t.has(e) ? t.delete(e) : t.add(e), this.closed = t, qr(t);
+		t.has(e) ? t.delete(e) : t.add(e), this.closed = t, Yr(t);
 	}
 	renderRow(e, t = !0) {
 		let n = this.language, r = ln(n, e, this.now), i = Gt(n, e, this.now, this.timeZone, this.timeFormat);
@@ -8619,8 +8625,8 @@ j("pulse-overview", class extends k {
 	renderSection(e, t) {
 		let n = this.language;
 		if (e === "snoozed") {
-			let r = this.closed.has(Kr);
-			return C`<button class="grp grp-toggle" type="button" aria-expanded=${r ? "true" : "false"} @click=${() => this.toggleRoom(Kr)}>
+			let r = this.closed.has(Jr);
+			return C`<button class="grp grp-toggle" type="button" aria-expanded=${r ? "true" : "false"} @click=${() => this.toggleRoom(Jr)}>
           <ha-icon icon=${r ? "mdi:chevron-down" : "mdi:chevron-right"}></ha-icon>
           <span>${N(n, an(e))}</span><span class="count">${t.length}</span>
         </button>
@@ -8749,7 +8755,7 @@ j("pulse-overview", class extends k {
 			q,
 			J,
 			Y,
-			er,
+			nr,
 			o`
       :host {
         display: block;
@@ -9152,10 +9158,10 @@ j("pulse-overview", class extends k {
 	}
 });
 // node_modules/lit-html/directives/live.js
-var Jr = Ar(class extends jr {
+var Xr = Mr(class extends Nr {
 	constructor(e) {
 		if (super(e), e.type !== Z.PROPERTY && e.type !== Z.ATTRIBUTE && e.type !== Z.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
-		if (!Pr(e)) throw Error("`live` bindings can only contain a single expression");
+		if (!Ir(e)) throw Error("`live` bindings can only contain a single expression");
 	}
 	render(e) {
 		return e;
@@ -9168,14 +9174,14 @@ var Jr = Ar(class extends jr {
 		} else if (e.type === Z.BOOLEAN_ATTRIBUTE) {
 			if (!!t === n.hasAttribute(r)) return T;
 		} else if (e.type === Z.ATTRIBUTE && n.getAttribute(r) === t + "") return T;
-		return Rr(e), t;
+		return Br(e), t;
 	}
-}), Yr = [
+}), Zr = [
 	"failed",
 	"check",
 	"battery",
 	"recovered"
-], Xr = {
+], Qr = {
 	failed: "tpl_failed",
 	check: "tpl_check",
 	battery: "tpl_battery",
@@ -9236,7 +9242,7 @@ j("pulse-template-sheet", class extends k {
 		return C`<pulse-sheet
       no-close
       .open=${this.open}
-      .heading=${N(e, Xr[this.kind])}
+      .heading=${N(e, Qr[this.kind])}
       .language=${e}
       @closed=${() => this.close()}
     >
@@ -9246,7 +9252,7 @@ j("pulse-template-sheet", class extends k {
           <input
             type="text"
             maxlength="300"
-            .value=${Jr(this.draftTitle)}
+            .value=${Xr(this.draftTitle)}
             @focus=${() => {
 			this.focused = "title";
 		}}
@@ -9260,7 +9266,7 @@ j("pulse-template-sheet", class extends k {
           <textarea
             rows="3"
             maxlength="300"
-            .value=${Jr(this.draftMessage)}
+            .value=${Xr(this.draftMessage)}
             @focus=${() => {
 			this.focused = "message";
 		}}
@@ -9362,7 +9368,7 @@ j("pulse-template-sheet", class extends k {
 	}
 });
 // src/pulse-settings.ts
-var Zr = [
+var $r = [
 	2,
 	5,
 	10,
@@ -9416,10 +9422,10 @@ j("pulse-settings", class extends k {
 		r === null ? (A(this, N(this.language, "z2m_base_invalid")), t.value = n) : (t.value = r, r !== n && this.save({ z2m_base: r }));
 	}
 	targetLabel(e) {
-		return this.names[e] ?? e.replace(/^mobile_app_/, "").replaceAll("_", " ");
+		return this.names[e] ?? tr(e);
 	}
 	toggleTarget(e, t) {
-		let n = this.snapshot.settings.targets ?? this.snapshot.targets, r = t ? [.../* @__PURE__ */ new Set([...n, e])] : n.filter((t) => t !== e);
+		let n = this.snapshot.settings.targets ?? this.snapshot.default_targets ?? this.snapshot.targets, r = t ? [.../* @__PURE__ */ new Set([...n, e])] : n.filter((t) => t !== e);
 		this.save({ targets: r });
 	}
 	times(e) {
@@ -9613,7 +9619,7 @@ j("pulse-settings", class extends k {
     `;
 	}
 	render() {
-		let e = this.language, t = this.snapshot, n = t.settings, r = n.targets ?? t.targets, i = [
+		let e = this.language, t = this.snapshot, n = t.settings, r = n.targets ?? t.default_targets ?? t.targets, i = [
 			{
 				value: "now",
 				label: N(e, "level_now")
@@ -9650,7 +9656,7 @@ j("pulse-settings", class extends k {
       <section class="section">
         <h3 class="section-title">${N(e, "recipients")}</h3>
         <div class="list">
-          ${t.targets.length ? t.targets.map((e) => this.toggleRow(C`<ha-icon class="ico" icon="mdi:cellphone"></ha-icon>
+          ${t.targets.length ? t.targets.map((e) => this.toggleRow(C`<ha-icon class="ico" icon=${er(e)}></ha-icon>
                       <span class=${this.names[e] ? "label" : "label capname"}>${this.targetLabel(e)}</span>`, r.includes(e), (t) => this.toggleTarget(e, t), !0)) : C`<div class="row"><span class="label muted">${N(e, "recipients_none")}</span></div>`}
         </div>
         ${t.targets.length ? C`<p class="section-foot">${N(e, "recipients_hint")}</p>` : E}
@@ -9682,7 +9688,7 @@ j("pulse-settings", class extends k {
         <div class="list">
           ${this.switchRow("critical", n.critical_alerts, (e) => this.save({ critical_alerts: e }), "critical_hint")}
           ${this.linkRow(N(e, "important_devices"), String(c), () => this.fire("show-devices", { filter: "important" }))}
-          ${this.pickerRow("important_unreachable", String(n.important_unreachable_minutes ?? 10), Zr.map((t) => ({
+          ${this.pickerRow("important_unreachable", String(n.important_unreachable_minutes ?? 10), $r.map((t) => ({
 			value: String(t),
 			label: N(e, "after_minutes", { n: t })
 		})), (e) => this.save({ important_unreachable_minutes: Number(e) }))}
@@ -9699,7 +9705,7 @@ j("pulse-settings", class extends k {
       <section class="section">
         <h3 class="section-title">${N(e, "texts")}</h3>
         <div class="list">
-          ${Yr.map((t) => this.linkRow(N(e, Xr[t]), N(e, l[`${t}_title`] != null || l[`${t}_message`] != null ? "tpl_custom" : "tpl_default"), () => {
+          ${Zr.map((t) => this.linkRow(N(e, Qr[t]), N(e, l[`${t}_title`] != null || l[`${t}_message`] != null ? "tpl_custom" : "tpl_default"), () => {
 			this.editing = t;
 		}))}
         </div>
@@ -9918,28 +9924,28 @@ j("pulse-settings", class extends k {
 	}
 });
 // src/pulse-panel.ts
-function Qr(e) {
+function ei(e) {
 	if (typeof e != "object" || !e) return !1;
 	let t = Reflect.get(e, "entity_id"), n = Reflect.get(e, "name");
 	return typeof t == "string" && typeof n == "string";
 }
-function $r() {
+function ti() {
 	try {
 		return window.localStorage;
 	} catch {
 		return null;
 	}
 }
-function ei() {
-	let e = $r();
+function ni() {
+	let e = ti();
 	if (!e) return null;
 	try {
-		return sr(e, "26.12.4", nr.length > 0);
+		return lr(e, "26.12.4", ir.length > 0);
 	} catch {
 		return null;
 	}
 }
-function ti(e) {
+function ri(e) {
 	return [
 		e.language,
 		e.themes?.darkMode,
@@ -9950,7 +9956,7 @@ function ti(e) {
 		e.user?.is_admin
 	].join("|");
 }
-var ni = class extends k {
+var ii = class extends k {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -9982,7 +9988,7 @@ var ni = class extends k {
 		}, this.deepLink = "", this.subscribedLanguage = "", this.fetchHeartbeat = async (e) => this.hass ? await this.hass.callWS({
 			type: "pulse/heartbeat",
 			device_ids: e
-		}) : null, this.dueIds = P((e) => (e.summary.due_batteries ?? []).map((e) => e.id)), this.narrow = !1, this.snapshot = null, this.now = Date.now() / 1e3, this.openId = null, this.welcome = ei(), this.error = null, this.groupBy = "area", this.filter = null, this.confirmZigbee = !1, this.confirmHealth = !1, this.addOpen = !1, this.candidates = null, this.batch = {
+		}) : null, this.dueIds = P((e) => (e.summary.due_batteries ?? []).map((e) => e.id)), this.narrow = !1, this.snapshot = null, this.now = Date.now() / 1e3, this.openId = null, this.welcome = ni(), this.error = null, this.groupBy = "area", this.filter = null, this.confirmZigbee = !1, this.confirmHealth = !1, this.addOpen = !1, this.candidates = null, this.batch = {
 			open: !1,
 			mode: "replaced",
 			ids: []
@@ -10028,7 +10034,7 @@ var ni = class extends k {
 		let t = e.get("hass");
 		if (!t || !this.hass) return !0;
 		let n = this.namesCache.value;
-		return ti(t) !== ti(this.hass) || this.names() !== n;
+		return ri(t) !== ri(this.hass) || this.names() !== n;
 	}
 	updated() {
 		this.toggleAttribute("dark", this.hass?.themes?.darkMode === !0);
@@ -10158,7 +10164,7 @@ var ni = class extends k {
 		if (this.readonly) return;
 		this.openId = null, this.powerChoices = null, this.powerFor = e;
 		let t = await this.call({ type: "pulse/power_switch_choices" }), n = Reflect.get(Object(t), "choices");
-		this.powerChoices = Array.isArray(n) ? n.filter(Qr) : [];
+		this.powerChoices = Array.isArray(n) ? n.filter(ei) : [];
 	}
 	async onPowerPick(e) {
 		let t = this.powerFor;
@@ -10227,9 +10233,9 @@ var ni = class extends k {
 	}
 	welcomeDone() {
 		this.welcome = null;
-		let e = $r();
+		let e = ti();
 		try {
-			e && cr(e, "26.12.4");
+			e && ur(e, "26.12.4");
 		} catch {}
 	}
 	zigbeeOffer(e) {
@@ -10238,7 +10244,7 @@ var ni = class extends k {
 	names() {
 		let e = {}, t = this.hass?.states ?? {}, n = this.loaded();
 		for (let r of n?.targets ?? []) {
-			let n = t[`device_tracker.${r.replace(/^mobile_app_/, "")}`]?.attributes.friendly_name;
+			let n = (r.startsWith("notify.") ? t[r] : t[`device_tracker.${r.replace(/^mobile_app_/, "")}`])?.attributes.friendly_name;
 			typeof n == "string" && (e[r] = n);
 		}
 		for (let r of n?.persons ?? []) {
@@ -10254,9 +10260,9 @@ var ni = class extends k {
 	recipients(e, t) {
 		let n = this.language;
 		if (this.readonly) return "";
-		let r = (e.settings.targets ?? e.targets).filter((t) => e.targets.includes(t));
+		let r = (e.settings.targets ?? e.default_targets ?? e.targets).filter((t) => e.targets.includes(t));
 		if (!r.length) return N(n, "day_nobody");
-		let i = r.slice(0, 2).map((e) => t[e] ?? e.replace(/^mobile_app_/, "").replaceAll("_", " ")).join(", ");
+		let i = r.slice(0, 2).map((e) => t[e] ?? tr(e)).join(", ");
 		return N(n, "day_to", { names: r.length > 2 ? `${i} +${r.length - 2}` : i });
 	}
 	renderHead() {
@@ -10653,5 +10659,5 @@ var ni = class extends k {
 		];
 	}
 };
-j("pulse-panel", ni);
-export { ni as PulsePanel };
+j("pulse-panel", ii);
+export { ii as PulsePanel };

@@ -95,7 +95,7 @@ export const PL: Record<keyof typeof EN, string> = {
   unknown: '—',
   today: 'dziś',
   // Notifications
-  recipients_none: 'Nie znaleziono telefonu z aplikacją Home Assistant.',
+  recipients_none: 'Nie znaleziono telefonu z aplikacją Home Assistant ani usługi notify.',
   when: 'Kiedy powiadamiać',
   level_failed: 'Awaria',
   level_check: 'Sprawdź',
@@ -264,7 +264,8 @@ export const PL: Record<keyof typeof EN, string> = {
   read_only: 'Tylko administratorzy mogą wprowadzać zmiany.',
   levels_hint:
     'Awaria: cisza znacznie dłuższa niż zwykle albo brak połączenia. Sprawdź: niezwykle cicho albo bateria poniżej 10%. „Pod obserwacją” zostaje w panelu.',
-  recipients_hint: 'Nowe telefony są dodawane automatycznie, dopóki czegoś tu nie zmienisz.',
+  recipients_hint:
+    'Nowe telefony dochodzą automatycznie, dopóki niczego tu nie zmienisz. Inne usługi, jak Telegram, e-mail czy grupy, dostają powiadomienia dopiero po włączeniu.',
   recovered_hint: 'Także wykryte wymiany baterii.',
   arrive_hint:
     'Powiadomienia czekają, aż któraś z wybranych osób będzie w domu. Dotyczy wszystkich odbiorców.',

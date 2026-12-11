@@ -96,7 +96,7 @@ export const IT: Record<keyof typeof EN, string> = {
   unknown: '—',
   today: 'oggi',
   // Notifications
-  recipients_none: 'Nessun telefono con l’app Home Assistant trovato.',
+  recipients_none: 'Nessun telefono con l’app Home Assistant e nessun servizio notify trovato.',
   when: 'Quando avvisare',
   level_failed: 'Guasto',
   level_check: 'Da controllare',
@@ -268,7 +268,7 @@ export const IT: Record<keyof typeof EN, string> = {
   levels_hint:
     'Guasto: tace molto più a lungo del solito o è irraggiungibile. Da controllare: insolitamente silenzioso o batteria sotto il 10%. “Da tenere d’occhio” resta nel pannello.',
   recipients_hint:
-    'I nuovi telefoni vengono aggiunti automaticamente finché non cambi qualcosa qui.',
+    'I nuovi telefoni vengono aggiunti da soli finché non cambi qualcosa qui. Altri servizi come Telegram, e-mail o gruppi ricevono notifiche solo quando li attivi.',
   recovered_hint: 'Anche i cambi batteria rilevati.',
   arrive_hint:
     'Le notifiche aspettano finché una delle persone scelte è a casa. Vale per tutti i destinatari.',

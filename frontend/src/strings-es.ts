@@ -95,7 +95,8 @@ export const ES: Record<keyof typeof EN, string> = {
   unknown: '—',
   today: 'hoy',
   // Notifications
-  recipients_none: 'No se encontró ningún teléfono con la app de Home Assistant.',
+  recipients_none:
+    'No se encontró ningún móvil con la app de Home Assistant ni ningún servicio notify.',
   when: 'Cuándo notificar',
   level_failed: 'Sin respuesta',
   level_check: 'Revisar',
@@ -264,7 +265,8 @@ export const ES: Record<keyof typeof EN, string> = {
   read_only: 'Solo los administradores pueden hacer cambios.',
   levels_hint:
     'Sin respuesta: en silencio mucho más tiempo de lo habitual o no disponible. Revisar: inusualmente callado o pila por debajo del 10 %. «En observación» se queda en el panel.',
-  recipients_hint: 'Los teléfonos nuevos se añaden solos hasta que cambies algo aquí.',
+  recipients_hint:
+    'Los móviles nuevos se añaden solos hasta que cambies algo aquí. Otros servicios como Telegram, correo o grupos solo reciben avisos cuando los activas.',
   recovered_hint: 'También los cambios de pila detectados.',
   arrive_hint:
     'Las notificaciones esperan hasta que una de las personas elegidas esté en casa. Se aplica a todos los destinatarios.',

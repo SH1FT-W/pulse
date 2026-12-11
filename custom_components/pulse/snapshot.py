@@ -188,6 +188,7 @@ def snapshot(monitor: PulseMonitor, language: str | None = None) -> dict[str, An
         "template_defaults": template_defaults(monitor.notifier.language),
         "template_vars": list(TEMPLATE_VARS),
         "targets": notifier.available_targets(),
+        "default_targets": notifier.default_targets(),
         "persons": sorted(monitor.hass.states.async_entity_ids("person")),
         "z2m": {
             "present": bool(z2m and z2m.present),

@@ -22,6 +22,7 @@ import {
   parseSpans,
   RETRY_FIRST,
   snoozeChoice,
+  targetFallbackName,
   timeFormatOf,
   validTimeZone,
 } from './logic';
@@ -555,8 +556,11 @@ export class PulsePanel extends LitElement {
     const states = this.hass?.states ?? {};
     const snap = this.loaded();
     for (const target of snap?.targets ?? []) {
-      const name =
-        states[`device_tracker.${target.replace(/^mobile_app_/, '')}`]?.attributes.friendly_name;
+      const name = (
+        target.startsWith('notify.')
+          ? states[target]
+          : states[`device_tracker.${target.replace(/^mobile_app_/, '')}`]
+      )?.attributes.friendly_name;
       if (typeof name === 'string') names[target] = name;
     }
     for (const person of snap?.persons ?? []) {
@@ -573,10 +577,11 @@ export class PulsePanel extends LitElement {
     const lang = this.language;
     // Nicht-Admins bekommen vom Server keine Empfänger (Mitteilungen gehören den Admins)
     if (this.readonly) return '';
-    const chosen = (snap.settings.targets ?? snap.targets).filter((x) => snap.targets.includes(x));
+    const chosen = (snap.settings.targets ?? snap.default_targets ?? snap.targets).filter((x) =>
+      snap.targets.includes(x)
+    );
     if (!chosen.length) return t(lang, 'day_nobody');
-    const label = (service: string) =>
-      names[service] ?? service.replace(/^mobile_app_/, '').replaceAll('_', ' ');
+    const label = (service: string) => names[service] ?? targetFallbackName(service);
     const first = chosen.slice(0, 2).map(label).join(', ');
     return t(lang, 'day_to', {
       names: chosen.length > 2 ? `${first} +${chosen.length - 2}` : first,

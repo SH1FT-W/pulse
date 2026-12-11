@@ -203,6 +203,8 @@ export interface Snapshot {
   };
   settings: Settings;
   targets: string[];
+  /** Recipients while nobody has picked any: the phones */
+  default_targets?: string[];
   persons: string[];
   z2m: {
     present: boolean;

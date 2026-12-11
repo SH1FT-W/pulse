@@ -92,7 +92,7 @@ export const DE: Record<keyof typeof EN, string> = {
   every_days: 'alle {n} Tage',
   unknown: '—',
   today: 'heute',
-  recipients_none: 'Kein Handy mit der Home-Assistant-App gefunden.',
+  recipients_none: 'Kein Handy mit der Home-Assistant-App und kein notify-Dienst gefunden.',
   when: 'Wann benachrichtigen',
   level_failed: 'Ausgefallen',
   level_check: 'Prüfen',
@@ -260,7 +260,8 @@ export const DE: Record<keyof typeof EN, string> = {
   read_only: 'Ändern können nur Admins.',
   levels_hint:
     'Ausgefallen: viel länger still als sonst oder nicht erreichbar. Prüfen: auffällig still oder Batterie unter 10 %. „Im Blick“ bleibt im Panel.',
-  recipients_hint: 'Neue Handys kommen automatisch dazu, bis du hier etwas änderst.',
+  recipients_hint:
+    'Neue Handys kommen automatisch dazu, bis du hier etwas änderst. Andere Dienste wie Telegram, Mail oder Gruppen bekommen erst Mitteilungen, wenn du sie einschaltest.',
   recovered_hint: 'Auch erkannte Batteriewechsel.',
   arrive_hint:
     'Mitteilungen warten, bis jemand der Gewählten zu Hause ist. Gilt für alle Empfänger.',
