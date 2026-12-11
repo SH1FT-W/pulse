@@ -45,6 +45,26 @@ TEXTS: dict[str, dict[str, str]] = {
         "since_hour": "einer Stunde",
         "since_days": "{n} Tagen",
         "since_day": "einem Tag",
+        # Überwachte Arbeit (eigene Kategorie): wie lange und wie oft ein Gerät läuft
+        "health_learning": "Lernt noch, wie lange dieses Gerät normalerweise läuft ({count} Läufe bisher).",
+        "health_ok": "Läuft wie gewohnt {typical}, etwa {every}.",
+        "health_ok_plain": "Läuft wie gewohnt {typical}.",
+        "health_longer": "Läuft {typical} statt {before} – deutlich länger als sonst.",
+        "health_shorter": "Läuft nur {typical} statt {before} – deutlich kürzer als sonst.",
+        "health_erratic": "Die Laufzeiten schwanken stark, im Schnitt {typical}.",
+        "health_frequent": "Läuft {per_day}× am Tag statt {before_per_day}× – deutlich öfter als sonst.",
+        "health_idle": "Seit {since} nicht gelaufen. Läuft sonst etwa {every}.",
+        "health_running": "Läuft seit {since} und hört nicht auf, sonst längstens {before}.",
+        "health_running_new": "Läuft seit {since} ohne Pause.",
+        "health_gone": "Die überwachte Entität gibt es nicht mehr.",
+        "lasts_second": "eine Sekunde",
+        "lasts_seconds": "{n} Sekunden",
+        "lasts_minute": "eine Minute",
+        "lasts_minutes": "{n} Minuten",
+        "lasts_hour": "eine Stunde",
+        "lasts_hours": "{n} Stunden",
+        "lasts_day": "einen Tag",
+        "lasts_days": "{n} Tage",
         # Notifications
         "push_failed": "{name} antwortet nicht",
         "push_check": "{name} prüfen",
@@ -67,7 +87,13 @@ TEXTS: dict[str, dict[str, str]] = {
         "push_batteries": "Batterien bald fällig",
         "push_test": "Pulse-Testmitteilung",
         "push_test_msg": "So sehen Mitteilungen von Pulse aus.",
+        "push_health": "{name} prüfen",
+        "push_health_urgent": "{name} läuft und hört nicht auf",
+        "push_health_recovered": "{name} läuft wieder normal",
+        "push_health_recovered_msg": "Die Laufzeiten sind wieder wie gewohnt.",
+        "push_summary_health": "Laufzeiten prüfen",
         "action_replaced": "Batterie gewechselt",
+        "action_serviced": "Gewartet",
         "action_later": "Morgen erinnern",
         "action_later_week": "In einer Woche erinnern",
     },
@@ -104,6 +130,25 @@ TEXTS: dict[str, dict[str, str]] = {
         "since_hour": "an hour",
         "since_days": "{n} days",
         "since_day": "a day",
+        "health_learning": "Still learning how long this device normally runs ({count} runs so far).",
+        "health_ok": "Runs as usual for {typical}, about {every}.",
+        "health_ok_plain": "Runs as usual for {typical}.",
+        "health_longer": "Runs {typical} instead of {before} – clearly longer than it used to.",
+        "health_shorter": "Runs only {typical} instead of {before} – clearly shorter than it used to.",
+        "health_erratic": "The run times jump around, on average {typical}.",
+        "health_frequent": "Runs {per_day}× a day instead of {before_per_day}× – clearly more often than before.",
+        "health_idle": "Hasn't run for {since}. Usually runs about {every}.",
+        "health_running": "Running for {since} and not stopping; the longest normal run is {before}.",
+        "health_running_new": "Running for {since} without a break.",
+        "health_gone": "The watched entity is gone.",
+        "lasts_second": "a second",
+        "lasts_seconds": "{n} seconds",
+        "lasts_minute": "a minute",
+        "lasts_minutes": "{n} minutes",
+        "lasts_hour": "an hour",
+        "lasts_hours": "{n} hours",
+        "lasts_day": "a day",
+        "lasts_days": "{n} days",
         "push_failed": "{name} isn't responding",
         "push_check": "Check {name}",
         "push_battery": "{name}: battery almost empty",
@@ -125,7 +170,13 @@ TEXTS: dict[str, dict[str, str]] = {
         "push_batteries": "Batteries due soon",
         "push_test": "Pulse test notification",
         "push_test_msg": "This is what notifications from Pulse look like.",
+        "push_health": "Check {name}",
+        "push_health_urgent": "{name} is running and not stopping",
+        "push_health_recovered": "{name} runs normally again",
+        "push_health_recovered_msg": "The run times are back to normal.",
+        "push_summary_health": "Run times to check",
         "action_replaced": "Battery replaced",
+        "action_serviced": "Serviced",
         "action_later": "Remind tomorrow",
         "action_later_week": "Remind in a week",
     },
@@ -163,15 +214,42 @@ def since(language: str | None, seconds: float) -> str:
     return text(language, f"since_{unit}" if n == 1 else f"since_{unit}s", n=n)
 
 
+def _lasts_unit(seconds: float) -> tuple[str, int]:
+    """A run's length counts in seconds (a pump runs twelve of them), unlike a reporting rhythm.
+
+    Limits after rounding, as in `_unit`: 59.6 seconds are "eine Minute", not "60 Sekunden".
+    """
+    if round(seconds) < 60:
+        return "second", max(1, round(seconds))
+    if round(seconds / 60) < 60:
+        return "minute", round(seconds / 60)
+    if round(seconds / 3600) < 48:
+        return "hour", round(seconds / 3600)
+    return "day", round(seconds / 86400)
+
+
+def lasts(language: str | None, seconds: float) -> str:
+    """How long something runs, as a plain length ("12 Sekunden", "a minute")."""
+    unit, n = _lasts_unit(seconds)
+    return text(language, f"lasts_{unit}" if n == 1 else f"lasts_{unit}s", n=n)
+
+
 def reason_text(language: str | None, reason: Mapping[str, Any]) -> str:
     """Reason (key + values) as a sentence."""
     key = str(reason["key"])
     params: dict[str, Any] = dict(reason.get("params", {}))
     if key == "silent" and params.get("strays") and "last" in params:
         key = "silent_strays"  # same reason, just more precise: a dying sensor reports sporadically
+    if key == "health_ok" and params.get("every") is None:
+        key = "health_ok_plain"  # too few runs for a rhythm: only say how long it runs
+    if key == "health_running" and params.get("before") is None:
+        key = "health_running_new"  # nothing learned yet, so there is no "longest normal" to name
     for name in ("since", "every", "last"):
         if name in params and isinstance(params[name], int | float):
             params[name] = (every if name == "every" else since)(language, float(params[name]))
+    for name in ("typical", "before"):
+        if name in params and isinstance(params[name], int | float):
+            params[name] = lasts(language, float(params[name]))
     return text(language, key, **params)
 
 

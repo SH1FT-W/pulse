@@ -32,3 +32,10 @@ Einzelalarm: grau, „Im Blick“, Sammelhinweis aus `summary.cloud_outages`). V
 Zigbee-Lebenszeichen auch unter Einstellungen → Zigbee2MQTT, nur nach Rückfrage. Partner-Vorschläge im Detail
 (`pulse/device {partner}` / `pulse/partner_suggestion_dismiss`). Abo-Fehler: letzter Stand bleibt + Hinweis.
 Panel-Version kommt aus `manifest.json` (vite.config) – nach dem Versionssprung neu bauen.
+Zweite Kategorie „Laufzeiten“ (`/pulse/runs`, `pulse-runs.ts` + `pulse-runs-sheet.ts`): eigener Reiter, immer
+sichtbar, solange der Server die Kategorie kennt – ausgeschaltet erklärt er sich und führt in die Einstellungen
+(Einschalten: Einstellungen → Überwachen → `runs_beta`). Je Arbeit eine Karte mit Befund, den gelernten Zahlen
+und den letzten Läufen als Balken (`runHeights`, hoch = lang), ⋮ mit Gewartet/Pausieren/Später/Entfernen.
+Das Blatt wählt in zwei Schritten: erst die Entität (Geräte mit Schalter, Ventil, Lüfter, Leistungssensor),
+dann was „läuft“ heißt (Zustand oder Schwelle, Vorschlag `suggestThreshold`) – nie geraten. Begriffe (Texte
+`runs_*`, `run_*`, `lasts_*`): „Laufzeiten“, nicht „Health“ – `health_*` gehört der Z2M-Funk-Prüfung.

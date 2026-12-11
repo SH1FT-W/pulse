@@ -6,13 +6,16 @@ from typing import Any
 
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import config_validation as cv, device_registry as dr, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 import voluptuous as vol
 
 from .battery import BATTERY_TYPES, CHEMISTRIES
 from .const import (
     DOMAIN,
+    HEALTH_MODE_ABOVE,
+    HEALTH_MODE_STATE,
+    HEALTH_MODES,
     IMPORTANT_UNREACHABLE_CHOICES,
     NOTIFY_DAILY,
     NOTIFY_NOW,
@@ -73,6 +76,12 @@ def async_register(hass: HomeAssistant) -> None:
         ws_heartbeat,
         ws_manual_candidates,
         ws_manual_device,
+        ws_health_candidates,
+        ws_health_add,
+        ws_health_update,
+        ws_health_remove,
+        ws_health_serviced,
+        ws_health_snooze,
     ):
         websocket_api.async_register_command(hass, handler)
 
@@ -186,6 +195,7 @@ SETTINGS_SCHEMA = vol.Schema(
             vol.Optional("failed"): LEVEL,
             vol.Optional("check"): LEVEL,
             vol.Optional("battery"): LEVEL,
+            vol.Optional("health"): LEVEL,
         },
         vol.Optional("summary_time"): TIME,
         vol.Optional("quiet"): {
@@ -199,6 +209,7 @@ SETTINGS_SCHEMA = vol.Schema(
         vol.Optional("important_unreachable_minutes"): vol.In(IMPORTANT_UNREACHABLE_CHOICES),
         vol.Optional("z2m_base"): TOPIC,
         vol.Optional("mains_beta"): bool,
+        vol.Optional("health_beta"): bool,
         vol.Optional("templates"): {vol.Optional(key): vol.Any(None, TEMPLATE) for key in TEMPLATE_KEYS},
     }
 )
@@ -212,10 +223,14 @@ def ws_settings(hass: HomeAssistant, connection: websocket_api.ActiveConnection,
         return
     base = monitor.store.settings.get("z2m_base")
     mains = monitor.store.settings.get("mains_beta")
+    health = monitor.store.settings.get("health_beta")
     monitor.store.settings = merge_settings(monitor.store.settings, msg["settings"])
     monitor.store.async_delay_save()
     if monitor.store.settings.get("mains_beta") != mains:
         monitor.async_rediscover()
+    if monitor.store.settings.get("health_beta") != health:
+        # Switched off: nothing is watched any more (the workloads stay stored, their entities go)
+        monitor.health.async_refresh()
     if monitor.store.settings.get("z2m_base") != base:
         # Im Hintergrund: ohne Broker wartet das Abonnieren bis zu 30 s
         hass.async_create_task(monitor.async_restart_z2m(), eager_start=True)
@@ -322,6 +337,123 @@ def ws_manual_candidates(hass: HomeAssistant, connection: websocket_api.ActiveCo
     ]
     devices.sort(key=lambda d: (str(d["area"] or "~").lower(), str(d["name"]).lower()))
     connection.send_result(msg["id"], {"devices": devices})
+
+
+# ── Gesundheit: überwachte Arbeit (eigene Kategorie) ─────────────────────
+
+
+def _need_load(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> PulseMonitor | None:
+    monitor = _need(hass, connection, msg)
+    if monitor is not None and msg["health_id"] not in monitor.health.loads:
+        connection.send_error(msg["id"], "unknown_load", "Pulse doesn't watch this")
+        return None
+    return monitor
+
+
+@websocket_api.websocket_command({vol.Required("type"): "pulse/health_candidates"})
+@websocket_api.require_admin
+@callback
+def ws_health_candidates(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Geräte mit Entitäten, auf die sich eine Arbeit legen lässt (auf Anfrage, für die Auswahl)."""
+    if (monitor := _need(hass, connection, msg)) is None:
+        return
+    connection.send_result(msg["id"], {"devices": monitor.health.candidates()})
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "pulse/health_add",
+        vol.Required("device_id"): str,
+        vol.Required("entity_id"): cv.entity_id,
+        vol.Optional("mode", default=HEALTH_MODE_STATE): vol.In(HEALTH_MODES),
+        vol.Optional("active"): vol.Any(None, vol.All(str, vol.Length(max=60))),
+        vol.Optional("threshold"): vol.Any(None, vol.Coerce(float)),
+        vol.Optional("name"): vol.Any(None, vol.All(str, vol.Strip, vol.Length(max=80))),
+    }
+)
+@websocket_api.require_admin
+@callback
+def ws_health_add(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Eine Arbeit überwachen: Gerät, Entität und was „läuft“ heißt (Zustand oder Schwelle)."""
+    if (monitor := _need(hass, connection, msg)) is None:
+        return
+    if dr.async_get(hass).async_get(msg["device_id"]) is None:
+        connection.send_error(msg["id"], "unknown_device", "Unknown device")
+        return
+    entry = er.async_get(hass).async_get(msg["entity_id"])
+    if entry is None or entry.device_id != msg["device_id"]:
+        connection.send_error(msg["id"], "invalid_entity", "Not an entity of this device")
+        return
+    if msg["mode"] == HEALTH_MODE_ABOVE and msg.get("threshold") is None:
+        connection.send_error(msg["id"], "missing_threshold", "A threshold is needed")
+        return
+    health_id = monitor.health.add(
+        msg["device_id"],
+        msg["entity_id"],
+        msg["mode"],
+        msg.get("active"),
+        msg.get("threshold"),
+        msg.get("name"),
+    )
+    if health_id is None:
+        connection.send_error(msg["id"], "health_full", "Already watched, or too many")
+        return
+    connection.send_result(msg["id"], {"health_id": health_id})
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "pulse/health_update",
+        vol.Required("health_id"): str,
+        vol.Optional("name"): vol.Any(None, vol.All(str, vol.Strip, vol.Length(max=80))),
+        vol.Optional("active"): vol.Any(None, vol.All(str, vol.Length(max=60))),
+        vol.Optional("threshold"): vol.Any(None, vol.Coerce(float)),
+        vol.Optional("ignored"): bool,
+    }
+)
+@websocket_api.require_admin
+@callback
+def ws_health_update(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    if (monitor := _need_load(hass, connection, msg)) is None:
+        return
+    changes = {k: v for k, v in msg.items() if k not in ("id", "type", "health_id")}
+    monitor.health.update(msg["health_id"], changes)
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({vol.Required("type"): "pulse/health_remove", vol.Required("health_id"): str})
+@websocket_api.require_admin
+@callback
+def ws_health_remove(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    if (monitor := _need(hass, connection, msg)) is None:
+        return
+    connection.send_result(msg["id"], {"removed": monitor.health.remove(msg["health_id"])})
+
+
+@websocket_api.websocket_command({vol.Required("type"): "pulse/health_serviced", vol.Required("health_id"): str})
+@callback
+def ws_health_serviced(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """„Gewartet/getauscht“: Zählerstand und Takt fangen neu an – offen wie „Batterie gewechselt“."""
+    if (monitor := _need_load(hass, connection, msg)) is None:
+        return
+    connection.send_result(msg["id"], {"reset": monitor.health.reset(msg["health_id"])})
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "pulse/health_snooze",
+        vol.Required("health_id"): str,
+        vol.Required("hours"): vol.All(vol.Coerce(float), vol.Range(min=0, max=SNOOZE_MAX_HOURS)),
+    }
+)
+@callback
+def ws_health_snooze(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    if (monitor := _need_load(hass, connection, msg)) is None:
+        return
+    monitor.health.snooze(msg["health_id"], msg["hours"])
+    connection.send_result(msg["id"])
 
 
 @websocket_api.websocket_command(

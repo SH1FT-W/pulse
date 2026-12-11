@@ -14,6 +14,9 @@
     "binary_sensor": {
       "problem": {
         "name": "Pulse-probleem"
+      },
+      "health_problem": {
+        "name": "Pulse looptijdprobleem"
       }
     },
     "sensor": {
@@ -37,6 +40,23 @@
       "monitored": {
         "name": "Bewaakte apparaten",
         "unit_of_measurement": "apparaten"
+      },
+      "health_status": {
+        "name": "Pulse looptijdstatus",
+        "state": {
+          "ok": "Goed",
+          "learning": "Leert",
+          "watch": "In het oog",
+          "check": "Controleren",
+          "failed": "Uitgevallen"
+        }
+      },
+      "health_runtime": {
+        "name": "Pulse laatste cyclus"
+      },
+      "health_problems": {
+        "name": "Looptijdproblemen",
+        "unit_of_measurement": "apparaten"
       }
     }
   },
@@ -44,6 +64,10 @@
     "device_failed": {
       "title": "{name} reageert niet",
       "description": "{reason}\n\nMeestal is de batterij leeg. Kies na het vervangen ‘Batterij vervangen’ in Pulse (zijbalk) of wacht tot het apparaat zich weer meldt. Deze melding verdwijnt dan vanzelf."
+    },
+    "load_failed": {
+      "title": "{name} loopt en stopt niet",
+      "description": "{reason}\n\nHet loopt veel langer dan ooit eerder – een pomp die het niet meer bijhoudt, iets verstopt, of een relais dat blijft hangen. Zodra het weer normaal loopt, verdwijnt deze melding van zelf. Kies na een reparatie „Onderhouden” in Pulse (zijbalk): de tellers en wat als normaal geldt beginnen dan opnieuw."
     }
   },
   "exceptions": {
@@ -52,6 +76,9 @@
     },
     "unknown_device": {
       "message": "Pulse bewaakt dit apparaat niet."
+    },
+    "unknown_load": {
+      "message": "Pulse bewaakt de looptijden van deze entiteit niet."
     }
   },
   "services": {
@@ -100,6 +127,30 @@
     "send_summary": {
       "name": "Samenvatting nu sturen",
       "description": "Stuurt de samenvatting meteen in plaats van op het ingestelde tijdstip. Niets te melden, dan wordt niets gestuurd."
+    },
+    "health_serviced": {
+      "name": "Onderhouden",
+      "description": "Legt vast dat een bewaakt apparaat is onderhouden of vervangen: de tellers en wat als normale cyclus geldt beginnen opnieuw.",
+      "fields": {
+        "entity_id": {
+          "name": "Entiteit",
+          "description": "De entiteit waarvan Pulse de cycli bewaakt (de schakelaar van de pomp of de vermogenssensor)."
+        }
+      }
+    },
+    "health_snooze": {
+      "name": "Looptijdherinnering uitstellen",
+      "description": "Een tijdje geen meldingen over de cycli van een bewaakt apparaat.",
+      "fields": {
+        "entity_id": {
+          "name": "Entiteit",
+          "description": "De entiteit waarvan Pulse de cycli bewaakt."
+        },
+        "hours": {
+          "name": "Uren",
+          "description": "Hoe lang stil blijven. 0 heft het uitstellen op."
+        }
+      }
     }
   }
 }

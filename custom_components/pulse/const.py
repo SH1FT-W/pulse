@@ -16,8 +16,9 @@ STORE_VERSION: Final = 1
 # 5: summary day (summary_sent/summary_pending), 6: dismissed partner suggestions, battery missing since,
 # cloud outage reported, Z2M health requested, 7: restart echoes dropped, cloud reports rebuilt, 8: outages,
 # 9: registry changes (`registry_changes`), 10: entity ID changes (`entity_id_changes`), 11/12: pending battery
-# jumps/falls, 13: battery history (`battery_history`, replaces the pending pairs)
-STORE_MINOR: Final = 13
+# jumps/falls, 13: battery history (`battery_history`, replaces the pending pairs), 14: watched workloads
+# (`health`, the second category next to the battery devices)
+STORE_MINOR: Final = 14
 
 # Dispatcher: something changed (resend the panel, update entities)
 SIGNAL_UPDATE: Final = "pulse_update"
@@ -28,6 +29,13 @@ SIGNAL_REMOVED_DEVICES: Final = "pulse_removed_devices"
 
 EVENT_STATUS_CHANGED: Final = "pulse_device_status_changed"
 EVENT_BATTERY_REPLACED: Final = "pulse_battery_replaced"
+# Watched workloads (second category): a finding changed, and one finished run
+EVENT_HEALTH_CHANGED: Final = "pulse_health_status_changed"
+EVENT_HEALTH_RUN: Final = "pulse_health_run"
+
+# Watched workloads: new ones (the platforms create their entities) and removed ones (they forget them)
+SIGNAL_NEW_HEALTH: Final = "pulse_new_health"
+SIGNAL_REMOVED_HEALTH: Final = "pulse_removed_health"
 
 # Status, sorted by severity
 STATUS_OK: Final = "ok"
@@ -217,14 +225,37 @@ NOTIFY_NOW: Final = "now"
 NOTIFY_DAILY: Final = "daily"
 NOTIFY_OFF: Final = "off"
 
+# ── Watched workloads (second category: "Gesundheit"/health) ─────────────
+# Not battery devices and not discovered: the owner picks a device, one of its entities and the state that
+# means "running" (a sump pump's switch is driven by its float, a lamp's by its owner – unguessable).
+# Which entities may be picked: a switch/plug, a running/power/current sensor, a valve, a fan
+HEALTH_DOMAINS: Final = frozenset({"switch", "binary_sensor", "sensor", "fan", "valve", "input_boolean"})
+# Numeric sensors worth watching above a threshold (a pump's power draw)
+HEALTH_NUMERIC_CLASSES: Final = frozenset({"power", "current", "apparent_power", "speed", "volume_flow_rate"})
+# "Läuft" (running) is either a state ("on") or a numeric value above a threshold
+HEALTH_MODE_STATE: Final = "state"
+HEALTH_MODE_ABOVE: Final = "above"
+HEALTH_MODES: Final = (HEALTH_MODE_STATE, HEALTH_MODE_ABOVE)
+# At most this many workloads: each one keeps its own runs and gets its own entities
+HEALTH_MAX: Final = 25
+# Read this far back from the recorder for a first baseline (the default purge keeps 10 days)
+HEALTH_HISTORY_DAYS: Final = 10
+# Findings that mean "it ran too long and is still running" – the only urgent one
+HEALTH_URGENT_REASONS: Final = frozenset({"health_running"})
+
 ACTION_REPLACED: Final = "PULSE_REPLACED"
+# Watched workloads: "gewartet/getauscht" (serviced/replaced) and "morgen erinnern" (remind tomorrow)
+ACTION_SERVICED: Final = "PULSE_SERVICED"
+ACTION_HEALTH_LATER: Final = "PULSE_HEALTH_LATER"
 ACTION_LATER: Final = "PULSE_LATER"
 ACTION_LATER_WEEK: Final = "PULSE_LATER_WEEK"  # "remind in a week" (#7)
 SNOOZE_WEEK_HOURS: Final = 7 * 24
 
 DEFAULT_SETTINGS: Final[dict[str, Any]] = {
     "targets": None,  # None = all mobile_app services
-    "levels": {"failed": NOTIFY_NOW, "check": NOTIFY_DAILY, "battery": NOTIFY_DAILY},
+    # "health": findings about a watched workload (own category, own level); the urgent one ("läuft und hört
+    # nicht auf", runs and does not stop) goes by "failed", like an unresponsive device
+    "levels": {"failed": NOTIFY_NOW, "check": NOTIFY_DAILY, "battery": NOTIFY_DAILY, "health": NOTIFY_DAILY},
     "summary_time": "18:00",
     "quiet": {"enabled": True, "start": "22:00", "end": "07:30"},
     "critical_alerts": True,
@@ -236,6 +267,10 @@ DEFAULT_SETTINGS: Final[dict[str, Any]] = {
     "mains_beta": True,  # beta (on since 26.10.9): also watch mains-powered devices (see MAINS_DOMAINS)
     # Device IDs added by hand in the panel: always watched (`discovery._manual`), also with `mains_beta` off
     "manual_devices": [],
+    # Beta "Gesundheit" (health): watch what a device *does* (run length, how often) instead of whether it
+    # reports. Off until switched on, and then still nothing is watched until the owner picks a workload –
+    # the automatic way in `discovery.discover` never changes because of this.
+    "health_beta": False,
     # Own notification texts, None = Pulse's sentence in the user's language (texts.TEMPLATE_KEYS)
     "templates": {
         "failed_title": None,

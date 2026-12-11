@@ -6,14 +6,20 @@ from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
-from homeassistant.const import EntityCategory
+from homeassistant.const import EntityCategory, UnitOfTime
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
-from .const import SIGNAL_NEW_DEVICES, SIGNAL_REMOVED_DEVICES, STATUSES
-from .entity import PulseDeviceEntity, PulseHubEntity
+from .const import (
+    SIGNAL_NEW_DEVICES,
+    SIGNAL_NEW_HEALTH,
+    SIGNAL_REMOVED_DEVICES,
+    SIGNAL_REMOVED_HEALTH,
+    STATUSES,
+)
+from .entity import PulseDeviceEntity, PulseHubEntity, PulseLoadEntity
 
 if TYPE_CHECKING:
     from . import PulseConfigEntry
@@ -37,7 +43,7 @@ async def async_setup_entry(
             entities += [StatusSensor(monitor, device_id), LastReportSensor(monitor, device_id)]
         async_add_entities(entities)
 
-    async_add_entities([ProblemsSensor(monitor), MonitoredSensor(monitor)])
+    async_add_entities([ProblemsSensor(monitor), MonitoredSensor(monitor), HealthProblemsSensor(monitor)])
     add(list(monitor.devices))
 
     @callback
@@ -47,6 +53,26 @@ async def async_setup_entry(
 
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_NEW_DEVICES, add))
     entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_REMOVED_DEVICES, removed))
+
+    known_loads: set[str] = set()
+
+    @callback
+    def add_loads(health_ids: list[str]) -> None:
+        fresh = [h for h in health_ids if h not in known_loads and h in monitor.health.loads]
+        known_loads.update(fresh)
+        loads: list[SensorEntity] = []
+        for health_id in fresh:
+            loads += [LoadStatusSensor(monitor, health_id), LoadRuntimeSensor(monitor, health_id)]
+        async_add_entities(loads)
+
+    add_loads(list(monitor.health.loads))
+
+    @callback
+    def removed_loads(health_ids: list[str]) -> None:
+        known_loads.difference_update(health_ids)
+
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_NEW_HEALTH, add_loads))
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_REMOVED_HEALTH, removed_loads))
 
 
 # Reasons where `silent_since` is the start of a silence or outage (not just the last report)
@@ -166,3 +192,111 @@ class MonitoredSensor(PulseHubEntity, SensorEntity):
     @property
     def native_value(self) -> int:
         return len(self.monitor.monitored())
+
+
+class HealthProblemsSensor(PulseHubEntity, SensorEntity):
+    """Wie viele überwachte Arbeiten auffällig sind (eigene Kategorie, darum ein eigener Zähler)."""
+
+    _unrecorded_attributes = frozenset({"loads"})
+
+    def __init__(self, monitor: Any) -> None:
+        super().__init__(monitor, "health_problems")
+
+    @property
+    def native_value(self) -> int:
+        return len(self.monitor.health.problems())
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        return {
+            "loads": [
+                {
+                    "health_id": load.load_id,
+                    "device_id": load.device_id,
+                    "entity_id": load.entity_id,
+                    "name": load.name(self.monitor.hass),
+                    "status": load.status,
+                    "reason_key": load.reason.get("key"),
+                    "reason": self.monitor.health.reason(load),
+                }
+                for load in self.monitor.health.problems()
+            ]
+        }
+
+
+class LoadStatusSensor(PulseLoadEntity, SensorEntity):
+    """Befund zu einer überwachten Arbeit. Attribute bleiben im Takt stehen (sonst eine Recorder-Zeile je Lauf)."""
+
+    _unrecorded_attributes = frozenset({"reason_key", "problem_since", "typical", "every", "snoozed_until"})
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = STATUSES
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, monitor: Any, health_id: str) -> None:
+        super().__init__(monitor, health_id, "status")
+
+    @property
+    def native_value(self) -> str | None:
+        load = self.load
+        return None if load is None else load.status
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        load = self.load
+        if load is None:
+            return {}
+        since = load.record.get("problem_since")
+        snooze = load.record.get("snooze_until")
+        typical = load.stats.get("typical")
+        every = load.stats.get("every")
+        return {
+            "reason_key": load.reason.get("key"),
+            # Grob gerundet: der gelernte Takt wandert bei jedem Lauf ein wenig, das Attribut bleibt stehen
+            "typical": _rough(typical) if isinstance(typical, int | float) else None,
+            "every": _rough(every) if isinstance(every, int | float) else None,
+            "problem_since": dt_util.utc_from_timestamp(since).isoformat() if since else None,
+            "snoozed_until": dt_util.utc_from_timestamp(snooze).isoformat() if snooze else None,
+        }
+
+
+class LoadRuntimeSensor(PulseLoadEntity, SensorEntity):
+    """Wie lange der letzte Lauf dauerte – eine Recorder-Zeile je Lauf, das ist der Sinn der Sache."""
+
+    _unrecorded_attributes = frozenset(
+        {"running_since", "recent", "longest", "runs_day", "seconds_day", "runs_total", "hours_total", "last_run"}
+    )
+    _attr_device_class = SensorDeviceClass.DURATION
+    _attr_native_unit_of_measurement = UnitOfTime.SECONDS
+    _attr_suggested_display_precision = 0
+
+    def __init__(self, monitor: Any, health_id: str) -> None:
+        super().__init__(monitor, health_id, "runtime")
+
+    @property
+    def native_value(self) -> float | None:
+        load = self.load
+        if load is None:
+            return None
+        last = load.stats.get("last_duration")
+        return round(float(last), 1) if isinstance(last, int | float) else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        load = self.load
+        if load is None:
+            return {}
+        stats = load.stats
+        running = load.running_since
+        last = stats.get("last")
+        seconds = float(load.record.get("seconds_total") or 0.0)
+        return {
+            "running_since": dt_util.utc_from_timestamp(running).isoformat() if running else None,
+            "last_run": dt_util.utc_from_timestamp(last).isoformat() if isinstance(last, int | float) else None,
+            "recent": stats.get("recent"),
+            "longest": stats.get("longest"),
+            "runs_day": stats.get("runs_day"),
+            "seconds_day": stats.get("seconds_day"),
+            # Lebenslauf des Geräts: Starts und Stunden seit dem letzten „gewartet/getauscht“
+            "runs_total": int(load.record.get("runs_total") or 0),
+            "hours_total": round(seconds / 3600, 1),
+        }

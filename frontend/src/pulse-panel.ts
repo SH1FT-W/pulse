@@ -19,6 +19,7 @@ import {
   monitored,
   nextRetryDelay,
   parseCandidates,
+  parseRunCandidates,
   parseSpans,
   RETRY_FIRST,
   snoozeChoice,
@@ -28,20 +29,22 @@ import {
 import { WHATS_NEW, type ZigbeeOffer } from './pulse-welcome';
 import { t } from './strings';
 import { shared, tokens } from './styles';
-import type { ManualCandidate, Settings, Snapshot, SnapshotMessage } from './types';
+import type { ManualCandidate, RunCandidate, Settings, Snapshot, SnapshotMessage } from './types';
 import { detectMode, markSeen, type StorageLike, type WelcomeMode } from './welcome';
 import './pulse-add-sheet';
 import './pulse-device-sheet';
 import './pulse-mark';
 import './pulse-devices';
 import './pulse-overview';
+import './pulse-runs';
+import './pulse-runs-sheet';
 import './pulse-segmented';
 import './pulse-settings';
 import './pulse-sheet';
 
 declare const __PULSE_VERSION__: string;
 
-type View = 'overview' | 'devices' | 'settings' | 'options';
+type View = 'overview' | 'devices' | 'runs' | 'settings' | 'options';
 
 interface Route {
   path: string;
@@ -100,6 +103,8 @@ export class PulsePanel extends LitElement {
     confirmHealth: { state: true },
     addOpen: { state: true },
     candidates: { state: true },
+    runsOpen: { state: true },
+    runCandidates: { state: true },
   };
 
   declare hass: HomeAssistant | undefined;
@@ -122,6 +127,10 @@ export class PulsePanel extends LitElement {
   declare addOpen: boolean;
   /** Devices that can be added by hand; null = loading */
   declare candidates: ManualCandidate[] | null;
+  /** Sheet "Watch a device" open (tab "Run times") */
+  declare runsOpen: boolean;
+  /** Devices whose runs can be watched; null = loading */
+  declare runCandidates: RunCandidate[] | null;
 
   private unsub: Promise<Unsubscribe> | null = null;
   private clock: number | undefined;
@@ -148,6 +157,8 @@ export class PulsePanel extends LitElement {
     this.confirmHealth = false;
     this.addOpen = false;
     this.candidates = null;
+    this.runsOpen = false;
+    this.runCandidates = null;
   }
 
   private get language(): string {
@@ -173,7 +184,17 @@ export class PulsePanel extends LitElement {
     if (path.startsWith('/settings')) return this.readonly ? 'overview' : 'settings';
     if (path.startsWith('/options')) return this.readonly ? 'overview' : 'options';
     if (path.startsWith('/devices')) return 'devices';
+    // Laufzeiten: eigene Kategorie, eigener Reiter – ohne eingeschaltete Beta kein Reiter
+    if (path.startsWith('/runs')) return this.runsTab ? 'runs' : 'overview';
     return 'overview';
+  }
+
+  /**
+   * Reiter „Laufzeiten“ zeigen: sobald der Server die Kategorie kennt – auch ausgeschaltet, denn sonst
+   * fände niemand sie. Der Reiter erklärt dann, dass sie aus ist, und führt in die Einstellungen.
+   */
+  private get runsTab(): boolean {
+    return this.loaded()?.health !== undefined;
   }
 
   private readonly onMenuHidden = (e: Event): void => {
@@ -390,6 +411,43 @@ export class PulsePanel extends LitElement {
     );
   }
 
+  // ── Laufzeiten (zweite Kategorie) ──────────────────────────────────────
+
+  /** „Gerät überwachen“ öffnen und laden, was sich überwachen lässt (jedes Mal frisch). */
+  private async onRunsOpen(): Promise<void> {
+    if (this.readonly) return;
+    this.runCandidates = null;
+    this.runsOpen = true;
+    const result = await this.call({ type: 'pulse/health_candidates' });
+    this.runCandidates = parseRunCandidates(result);
+  }
+
+  private async onRunAdd(detail: Record<string, unknown>): Promise<void> {
+    const name = typeof detail.label === 'string' ? detail.label : '';
+    this.runsOpen = false;
+    const { label: _label, ...rest } = detail;
+    await this.call(
+      { type: 'pulse/health_add', ...rest },
+      t(this.language, 'runs_added', { name })
+    );
+  }
+
+  private async onRunRemove(id: string, name: string): Promise<void> {
+    if (this.readonly) return;
+    await this.call(
+      { type: 'pulse/health_remove', health_id: id },
+      t(this.language, 'runs_removed', { name })
+    );
+  }
+
+  private async onRunServiced(id: string): Promise<void> {
+    if (this.readonly) return;
+    await this.call(
+      { type: 'pulse/health_serviced', health_id: id },
+      t(this.language, 'runs_serviced_done')
+    );
+  }
+
   private onPartnerDismiss(id: string, partner: string): void {
     if (this.readonly) return;
     void this.call({
@@ -488,6 +546,7 @@ export class PulsePanel extends LitElement {
     const tabs = [
       { value: 'overview', label: t(lang, 'tab_overview') },
       { value: 'devices', label: t(lang, 'tab_devices') },
+      ...(this.runsTab ? [{ value: 'runs', label: t(lang, 'tab_runs') }] : []),
       ...(this.readonly
         ? []
         : [
@@ -506,7 +565,13 @@ export class PulsePanel extends LitElement {
         .label=${t(lang, 'title')}
         @change=${(e: CustomEvent<{ value: string }>) => {
           const v = e.detail.value;
-          if (v === 'overview' || v === 'devices' || v === 'settings' || v === 'options')
+          if (
+            v === 'overview' ||
+            v === 'devices' ||
+            v === 'runs' ||
+            v === 'settings' ||
+            v === 'options'
+          )
             this.go(v);
         }}
       ></pulse-segmented>
@@ -535,10 +600,25 @@ export class PulsePanel extends LitElement {
           this.filter = e.detail.filter;
           this.go('devices');
         }}
+        @show-runs=${() => this.go('runs')}
         @manual-add-open=${() => void this.onAddOpen()}
         @manual-remove=${(e: CustomEvent<{ id: string; name: string }>) =>
           void this.onManualRemove(e.detail.id, e.detail.name)}
       ></pulse-settings>`;
+    }
+    if (this.view === 'runs') {
+      const health = snap.health;
+      return html`<pulse-runs
+        .loads=${health?.loads ?? []}
+        .enabled=${health?.enabled === true}
+        .max=${health?.max ?? 25}
+        .language=${lang}
+        .timeZone=${zone}
+        .timeFormat=${this.timeFormat}
+        .now=${now}
+        .readonly=${this.readonly}
+        @show-settings=${() => this.go('options')}
+      ></pulse-runs>`;
     }
     if (this.view === 'devices') {
       return html`<pulse-devices
@@ -640,6 +720,26 @@ export class PulsePanel extends LitElement {
         }}
         @partner-dismiss=${(e: CustomEvent<{ id: string; partner: string }>) =>
           this.onPartnerDismiss(e.detail.id, e.detail.partner)}
+        @run-add-open=${() => void this.onRunsOpen()}
+        @run-remove=${(e: CustomEvent<{ id: string; name: string }>) =>
+          void this.onRunRemove(e.detail.id, e.detail.name)}
+        @run-serviced=${(e: CustomEvent<{ id: string }>) => void this.onRunServiced(e.detail.id)}
+        @run-change=${(e: CustomEvent<{ id: string; changes: Record<string, unknown> }>) => {
+          if (!this.readonly)
+            void this.call({
+              type: 'pulse/health_update',
+              health_id: e.detail.id,
+              ...e.detail.changes,
+            });
+        }}
+        @run-later=${(e: CustomEvent<{ id: string; choice: string }>) => {
+          const choice = snoozeChoice(e.detail.choice);
+          if (choice)
+            void this.call(
+              { type: 'pulse/health_snooze', health_id: e.detail.id, hours: choice.hours },
+              t(lang, choice.done)
+            );
+        }}
       >
         ${this.renderHead()} ${this.renderContent()}
         <p class="version muted">${t(lang, 'version', { version: __PULSE_VERSION__ })}</p>
@@ -721,7 +821,16 @@ export class PulsePanel extends LitElement {
                   @closed=${() => {
                     this.addOpen = false;
                   }}
-                ></pulse-add-sheet>`
+                ></pulse-add-sheet>
+                <pulse-runs-sheet
+                  .open=${this.runsOpen}
+                  .language=${lang}
+                  .candidates=${this.runCandidates}
+                  @add=${(e: CustomEvent<Record<string, unknown>>) => void this.onRunAdd(e.detail)}
+                  @closed=${() => {
+                    this.runsOpen = false;
+                  }}
+                ></pulse-runs-sheet>`
             : nothing
         }
       </main>

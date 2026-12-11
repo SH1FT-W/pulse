@@ -14,6 +14,9 @@
     "binary_sensor": {
       "problem": {
         "name": "Problème Pulse"
+      },
+      "health_problem": {
+        "name": "Problème de durée Pulse"
       }
     },
     "sensor": {
@@ -37,6 +40,23 @@
       "monitored": {
         "name": "Appareils surveillés",
         "unit_of_measurement": "appareils"
+      },
+      "health_status": {
+        "name": "État de durée Pulse",
+        "state": {
+          "ok": "Bon",
+          "learning": "Apprentissage",
+          "watch": "À surveiller",
+          "check": "À vérifier",
+          "failed": "En panne"
+        }
+      },
+      "health_runtime": {
+        "name": "Dernier cycle Pulse"
+      },
+      "health_problems": {
+        "name": "Problèmes de durée",
+        "unit_of_measurement": "appareils"
       }
     }
   },
@@ -44,6 +64,10 @@
     "device_failed": {
       "title": "{name} ne répond pas",
       "description": "{reason}\n\nLe plus souvent, la pile est vide. Après l’avoir remplacée, choisissez « Pile remplacée » dans Pulse (barre latérale) ou attendez que l’appareil se signale à nouveau. Ce message disparaît alors de lui-même."
+    },
+    "load_failed": {
+      "title": "{name} fonctionne sans s’arrêter",
+      "description": "{reason}\n\nIl fonctionne bien plus longtemps que jamais : une pompe qui n’y arrive plus, quelque chose de bouché, ou un relais bloqué. Dès qu’il fonctionne de nouveau normalement, cet avis disparaît tout seul. Après une réparation, choisissez « Entretenu » dans Pulse (barre latérale) : les compteurs et ce qui compte comme normal repartent de zéro."
     }
   },
   "exceptions": {
@@ -52,6 +76,9 @@
     },
     "unknown_device": {
       "message": "Pulse ne surveille pas cet appareil."
+    },
+    "unknown_load": {
+      "message": "Pulse ne surveille pas les cycles de cette entité."
     }
   },
   "services": {
@@ -100,6 +127,30 @@
     "send_summary": {
       "name": "Envoyer le résumé maintenant",
       "description": "Envoie le résumé tout de suite au lieu de l’heure définie. S’il n’y a rien à signaler, rien n’est envoyé."
+    },
+    "health_serviced": {
+      "name": "Entretenu",
+      "description": "Note qu’un appareil surveillé a été entretenu ou remplacé : ses compteurs et ce qui compte comme cycle normal repartent de zéro.",
+      "fields": {
+        "entity_id": {
+          "name": "Entité",
+          "description": "L’entité dont Pulse surveille les cycles (l’interrupteur de la pompe ou son capteur de puissance)."
+        }
+      }
+    },
+    "health_snooze": {
+      "name": "Reporter le rappel de durée",
+      "description": "Pas de notifications sur les cycles d’un appareil surveillé pendant un moment.",
+      "fields": {
+        "entity_id": {
+          "name": "Entité",
+          "description": "L’entité dont Pulse surveille les cycles."
+        },
+        "hours": {
+          "name": "Heures",
+          "description": "Combien de temps rester silencieux. 0 annule le report."
+        }
+      }
     }
   }
 }

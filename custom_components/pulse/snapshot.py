@@ -6,7 +6,7 @@ import time
 from typing import TYPE_CHECKING, Any
 
 from . import battery as batt
-from .const import SEVERITY, STATUS_LEARNING, STRIP_BUCKET_HOURS, STRIP_DAYS, STRIP_PER_DAY
+from .const import HEALTH_MAX, SEVERITY, STATUS_LEARNING, STRIP_BUCKET_HOURS, STRIP_DAYS, STRIP_PER_DAY
 from .rhythm import BATTERY_MISSING_AFTER
 from .texts import TEMPLATE_VARS, template_defaults
 
@@ -164,6 +164,14 @@ def snapshot(monitor: PulseMonitor, language: str | None = None) -> dict[str, An
                 {"integration": outage["name"], "count": outage["count"], "since": outage["since"]}
                 for outage in monitor.cloud_outages.values()
             ],
+        },
+        # Second category: the watched workloads (empty list while the beta switch is off)
+        "health": {
+            "enabled": monitor.health.enabled,
+            "bootstrapped": monitor.health.bootstrapped,
+            "max": HEALTH_MAX,
+            "problems": len(monitor.health.problems()),
+            "loads": monitor.health.serialize(language),
         },
         "settings": monitor.store.settings,
         # Own notification texts start from these (in the language of the notifications, not of the panel)

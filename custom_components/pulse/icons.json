@@ -1,7 +1,8 @@
 {
   "entity": {
     "binary_sensor": {
-      "problem": { "default": "mdi:pulse" }
+      "problem": { "default": "mdi:pulse" },
+      "health_problem": { "default": "mdi:engine-outline" }
     },
     "sensor": {
       "status": {
@@ -16,12 +17,26 @@
       },
       "last_report": { "default": "mdi:clock-check-outline" },
       "problems": { "default": "mdi:heart-broken-outline" },
-      "monitored": { "default": "mdi:battery-heart-variant" }
+      "monitored": { "default": "mdi:battery-heart-variant" },
+      "health_status": {
+        "default": "mdi:engine-outline",
+        "state": {
+          "ok": "mdi:engine-outline",
+          "learning": "mdi:school-outline",
+          "watch": "mdi:eye-outline",
+          "check": "mdi:alert-circle-outline",
+          "failed": "mdi:engine-off-outline"
+        }
+      },
+      "health_runtime": { "default": "mdi:timer-outline" },
+      "health_problems": { "default": "mdi:engine-off-outline" }
     }
   },
   "services": {
     "mark_replaced": { "service": "mdi:battery-sync" },
     "snooze": { "service": "mdi:bell-sleep" },
+    "health_serviced": { "service": "mdi:wrench-clock" },
+    "health_snooze": { "service": "mdi:bell-sleep-outline" },
     "ignore": { "service": "mdi:eye-off" },
     "send_test": { "service": "mdi:bell-ring-outline" },
     "send_summary": { "service": "mdi:email-fast-outline" }

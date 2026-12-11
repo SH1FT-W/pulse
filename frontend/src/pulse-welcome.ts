@@ -26,8 +26,7 @@ const WELCOME: Feature[] = [
  * (1 to 4 entries). As of 26.12.2.
  */
 export const WHATS_NEW: Feature[] = [
-  { icon: 'mdi:sleep', title: 'news_sleepy_title', text: 'news_sleepy_text' },
-  { icon: 'mdi:battery-check-outline', title: 'news_ends_title', text: 'news_ends_text' },
+  { icon: 'mdi:engine-outline', title: 'news_runs_title', text: 'news_runs_text' },
 ];
 
 const CHANGELOG_URL = 'https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md';

@@ -257,6 +257,17 @@ export class PulseSettings extends LitElement {
                 )
               : nothing
           }
+          ${/* Zweite Kategorie: was Geräte tun (Laufzeiten). Ausgewählt wird im eigenen Reiter. */ ''}
+          ${this.switchRow('runs_beta', s.health_beta === true, (on) => this.save({ health_beta: on }), 'runs_beta_hint')}
+          ${
+            s.health_beta
+              ? this.linkRow(
+                  t(lang, 'runs_title'),
+                  String(this.snapshot.health?.loads.length ?? 0),
+                  () => this.fire('show-runs')
+                )
+              : nothing
+          }
         </div>
       </section>
 
@@ -314,10 +325,16 @@ export class PulseSettings extends LitElement {
       { value: 'off', label: t(lang, 'level_off') },
     ];
     const level = (key: LevelKey, label: StringKey, icon: string, iconTone: string) =>
-      this.pickerRow(label, s.levels[key], levels, (v) => this.save({ levels: { [key]: v } }), {
-        icon,
-        tone: iconTone,
-      });
+      this.pickerRow(
+        label,
+        s.levels[key] ?? 'daily',
+        levels,
+        (v) => this.save({ levels: { [key]: v } }),
+        {
+          icon,
+          tone: iconTone,
+        }
+      );
     const persons = arrivePersons(s);
     const head = settingsHero(lang, s);
     const important = importantCount(snap.devices);
@@ -370,6 +387,8 @@ export class PulseSettings extends LitElement {
           ${level('failed', 'level_failed', 'mdi:heart-broken-outline', 't-crit')}
           ${level('check', 'level_check', 'mdi:alert-circle-outline', 't-warn')}
           ${level('battery', 'level_battery', 'mdi:battery-low', '')}
+          ${/* Eigene Stufe, solange die Kategorie eingeschaltet ist */ ''}
+          ${s.health_beta ? level('health', 'level_health', 'mdi:engine-outline', '') : nothing}
         </div>
         <p class="section-foot">${t(lang, 'levels_hint')}</p>
       </section>
