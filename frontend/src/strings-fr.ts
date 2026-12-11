@@ -545,4 +545,7 @@ export const FR: Record<keyof typeof EN, string> = {
   news_stock_title: 'Stock de piles',
   news_stock_text:
     'Saisis tes piles de rechange sous Aperçu > Stock de piles. Pulse les déduit à chaque changement, la liste de courses ne montre que ce qui manque, et tu es prévenu quand un type vient à manquer.',
+  stock_add_type: 'Ajouter un type',
+  stock_pick: 'Choisir',
+  stock_other_type: 'Autre …',
 };

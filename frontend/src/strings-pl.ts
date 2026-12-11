@@ -538,4 +538,7 @@ export const PL: Record<keyof typeof EN, string> = {
   news_stock_title: 'Zapas baterii',
   news_stock_text:
     'Wpisz zapasowe baterie w Przegląd > Zapas baterii. Pulse odejmuje je przy każdej wymianie, lista zakupów pokazuje tylko braki, a gdy jakiegoś typu zaczyna brakować, dostajesz powiadomienie.',
+  stock_add_type: 'Dodaj typ',
+  stock_pick: 'Wybierz',
+  stock_other_type: 'Inny …',
 };

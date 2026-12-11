@@ -542,4 +542,7 @@ export const IT: Record<keyof typeof EN, string> = {
   news_stock_title: 'Scorta di batterie',
   news_stock_text:
     'Inserisci le batterie di ricambio in Panoramica > Scorta di batterie. Pulse le scala a ogni cambio, la lista della spesa mostra solo ciò che manca, e vieni avvisato quando un tipo scarseggia.',
+  stock_add_type: 'Aggiungi un tipo',
+  stock_pick: 'Scegli',
+  stock_other_type: 'Altro …',
 };

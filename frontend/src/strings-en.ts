@@ -535,4 +535,7 @@ export const EN = {
   news_stock_title: 'Battery stock',
   news_stock_text:
     'Enter your spare batteries under Overview > Battery stock. Pulse takes them off with every battery change, the shopping list only shows what is missing, and you hear when a type runs short.',
+  stock_add_type: 'Add a type',
+  stock_pick: 'Choose',
+  stock_other_type: 'Other …',
 };

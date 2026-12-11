@@ -543,4 +543,7 @@ export const PT: Record<keyof typeof EN, string> = {
   news_stock_title: 'Estoque de baterias',
   news_stock_text:
     'Informe suas baterias de reserva em Visão geral > Estoque de baterias. O Pulse desconta a cada troca, a lista de compras mostra só o que falta, e você é avisado quando um tipo está acabando.',
+  stock_add_type: 'Adicionar um tipo',
+  stock_pick: 'Escolher',
+  stock_other_type: 'Outro …',
 };

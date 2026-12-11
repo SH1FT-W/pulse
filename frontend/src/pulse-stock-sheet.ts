@@ -1,9 +1,14 @@
 import { css, html, LitElement, nothing } from 'lit';
 import { defineOnce } from './ha';
+import type { Choice } from './pulse-picker';
 import { t } from './strings';
 import { shared, tokens } from './styles';
+import './pulse-picker';
 import type { StockRow } from './types';
 import './pulse-sheet';
+
+/** Picker value for 'Other …' (no battery type is called this) */
+const OTHER = '\u0000other';
 
 export interface StockChange {
   battery_type: string;
@@ -24,6 +29,7 @@ export class PulseStockSheet extends LitElement {
     rows: { attribute: false },
     types: { attribute: false },
     other: { state: true },
+    typing: { state: true },
   };
 
   declare open: boolean;
@@ -32,6 +38,8 @@ export class PulseStockSheet extends LitElement {
   /** Known battery types, for the "Another type" field */
   declare types: string[];
   declare other: string;
+  /** 'Other …' chosen: the text field shows */
+  declare typing: boolean;
 
   constructor() {
     super();
@@ -40,6 +48,7 @@ export class PulseStockSheet extends LitElement {
     this.rows = [];
     this.types = [];
     this.other = '';
+    this.typing = false;
   }
 
   private send(change: StockChange): void {
@@ -110,6 +119,64 @@ export class PulseStockSheet extends LitElement {
     if (!kind) return;
     this.send({ battery_type: kind, count: 0 });
     this.other = '';
+    this.typing = false;
+  }
+
+  /** "Add a type": the known types not listed yet, and "Other …" for a type of its own. */
+  private renderAdd(shown: Set<string>) {
+    const lang = this.language;
+    const options: Choice[] = [
+      { value: '', label: t(lang, 'stock_pick') },
+      ...this.types.filter((k) => !shown.has(k)).map((k) => ({ value: k, label: k })),
+      { value: OTHER, label: t(lang, 'stock_other_type') },
+    ];
+    return html`<div class="list add">
+      <div class="row">
+        <span class="label">${t(lang, 'stock_add_type')}</span>
+        <pulse-picker
+          .language=${lang}
+          .label=${t(lang, 'stock_add_type')}
+          .value=${this.typing ? OTHER : ''}
+          .options=${options}
+          @change=${(e: CustomEvent<{ value: string }>) => {
+            const value = e.detail.value;
+            if (value === OTHER) {
+              this.typing = true;
+              void this.updateComplete.then(() =>
+                this.renderRoot.querySelector<HTMLInputElement>('.field')?.focus()
+              );
+            } else if (value) {
+              this.typing = false;
+              this.send({ battery_type: value, count: 0 });
+            }
+          }}
+        ></pulse-picker>
+      </div>
+      ${
+        this.typing
+          ? html`<form
+              class="row other"
+              @submit=${(e: Event) => {
+                e.preventDefault();
+                this.addOther();
+              }}
+            >
+              <input
+                class="field"
+                maxlength="32"
+                autocomplete="off"
+                .placeholder=${t(lang, 'stock_other')}
+                aria-label=${t(lang, 'stock_other')}
+                .value=${this.other}
+                @input=${(e: Event) => {
+                  this.other = (e.target as HTMLInputElement).value;
+                }}
+              />
+              <button type="submit" class="pbtn primary" ?disabled=${!this.other.trim()}>${t(lang, 'stock_add')}</button>
+            </form>`
+          : nothing
+      }
+    </div>`;
   }
 
   render() {
@@ -119,34 +186,15 @@ export class PulseStockSheet extends LitElement {
       .open=${this.open}
       .heading=${t(lang, 'stock')}
       .language=${lang}
-      @closed=${() => this.dispatchEvent(new CustomEvent('closed'))}
+      @closed=${() => {
+        this.typing = false;
+        this.other = '';
+        this.dispatchEvent(new CustomEvent('closed'));
+      }}
     >
       <p class="intro muted">${t(lang, 'stock_intro')}</p>
       ${this.rows.length ? html`<div class="list">${this.rows.map((r) => this.renderRow(r))}</div>` : nothing}
-      <form
-        class="other"
-        @submit=${(e: Event) => {
-          e.preventDefault();
-          this.addOther();
-        }}
-      >
-        <input
-          class="field"
-          list="pulse-stock-types"
-          maxlength="32"
-          autocomplete="off"
-          .placeholder=${t(lang, 'stock_other')}
-          aria-label=${t(lang, 'stock_other')}
-          .value=${this.other}
-          @input=${(e: Event) => {
-            this.other = (e.target as HTMLInputElement).value;
-          }}
-        />
-        <datalist id="pulse-stock-types">
-          ${this.types.filter((k) => !shown.has(k)).map((k) => html`<option value=${k}></option>`)}
-        </datalist>
-        <button type="submit" class="pbtn" ?disabled=${!this.other.trim()}>${t(lang, 'stock_add')}</button>
-      </form>
+      ${this.renderAdd(shown)}
     </pulse-sheet>`;
   }
 
@@ -223,10 +271,11 @@ export class PulseStockSheet extends LitElement {
         font-size: var(--pu-fs-13);
         cursor: pointer;
       }
-      .other {
-        display: flex;
-        gap: 8px;
+      .add {
         margin-top: 12px;
+      }
+      .row.other {
+        gap: 8px;
       }
       .field {
         flex: 1;

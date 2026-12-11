@@ -540,4 +540,7 @@ export const NL: Record<keyof typeof EN, string> = {
   news_stock_title: 'Batterijvoorraad',
   news_stock_text:
     'Vul je reservebatterijen in onder Overzicht > Batterijvoorraad. Pulse trekt bij elke wissel af, het boodschappenlijstje toont alleen wat ontbreekt, en je hoort het als een type bijna op is.',
+  stock_add_type: 'Type toevoegen',
+  stock_pick: 'Kiezen',
+  stock_other_type: 'Ander …',
 };

@@ -537,4 +537,7 @@ export const DE: Record<keyof typeof EN, string> = {
   news_stock_title: 'Batterievorrat',
   news_stock_text:
     'Trag deine Ersatzbatterien unter Übersicht > Batterievorrat ein. Pulse zieht bei jedem Wechsel ab, der Einkaufszettel zeigt nur noch, was fehlt, und du hörst, wenn ein Typ knapp wird.',
+  stock_add_type: 'Typ hinzufügen',
+  stock_pick: 'Wählen',
+  stock_other_type: 'Anderer …',
 };

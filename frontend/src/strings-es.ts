@@ -542,4 +542,7 @@ export const ES: Record<keyof typeof EN, string> = {
   news_stock_title: 'Reserva de pilas',
   news_stock_text:
     'Anota tus pilas de repuesto en Resumen > Reserva de pilas. Pulse las descuenta en cada cambio, la lista de compra solo muestra lo que falta y te avisa cuando un tipo escasea.',
+  stock_add_type: 'Añadir un tipo',
+  stock_pick: 'Elegir',
+  stock_other_type: 'Otro …',
 };
