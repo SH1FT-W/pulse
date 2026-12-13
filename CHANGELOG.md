@@ -4,6 +4,15 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+## 26.12.9 – 2026-12-13
+
+### Added
+- Battery stock: tap "13 in devices" to see which devices use that battery type, with area and number of batteries; tapping one opens its details. (#29)
+- "Built-in rechargeable" as a kind of battery, for keypads or sirens that are charged in the device. Level, forecast and history stay, a battery type is no longer asked for. (#29)
+
+### Changed
+- Rechargeable batteries no longer count in the battery stock and the shopping list: they are charged, not bought. This also applies to IKEA PARASOLL, BADRING and VALLHORN, which Pulse knows as NiMH. If you use disposable batteries in them, set the kind to Alkaline in the device settings. (#29)
+
 ## 26.12.8 – 2026-12-13
 
 ### Fixed

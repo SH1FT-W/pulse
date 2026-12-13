@@ -23,9 +23,14 @@ const WELCOME: Feature[] = [
 
 /**
  * After an update: what is new in this version, in the user's words. Replace on every release
- * (1 to 4 entries). As of 26.12.2.
+ * (1 to 4 entries). As of 26.12.9.
  */
 export const WHATS_NEW: Feature[] = [
+  {
+    icon: 'mdi:battery-charging-outline',
+    title: 'news_recharge_title',
+    text: 'news_recharge_text',
+  },
   { icon: 'mdi:package-variant', title: 'news_stock_title', text: 'news_stock_text' },
   { icon: 'mdi:pause-circle-outline', title: 'news_pause_title', text: 'news_pause_text' },
   { icon: 'mdi:view-dashboard-outline', title: 'news_card_title', text: 'news_card_text' },
@@ -33,7 +38,6 @@ export const WHATS_NEW: Feature[] = [
   { icon: 'mdi:power-plug-off-outline', title: 'news_off_title', text: 'news_off_text' },
   { icon: 'mdi:bell-sleep-outline', title: 'news_later_title', text: 'news_later_text' },
   { icon: 'mdi:notebook-outline', title: 'news_notes_title', text: 'news_notes_text' },
-  { icon: 'mdi:translate', title: 'new_languages_title', text: 'new_languages_text' },
 ];
 
 const CHANGELOG_URL = 'https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md';
