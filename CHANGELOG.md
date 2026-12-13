@@ -6,6 +6,7 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ### Fixed
 - Home Assistant ran out of memory on every start when a watched device writes very many states, e.g. a presence radar with several per second. Pulse now reads the history in small pages and needs the same little memory however much there is. (#28)
+- "New battery" although none was changed: a Zigbee2MQTT device that had been silent and joined the network again counted as a battery change. If the device reports its battery level or voltage, only these decide now.
 
 ## 26.12.7 – 2026-12-11
 

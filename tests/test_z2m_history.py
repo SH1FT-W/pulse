@@ -122,7 +122,14 @@ async def test_z2m_last_seen_echo_availability_announce(hass: HomeAssistant, mqt
     assert replaced == []
     monitor.started_at = time.time() - 600
 
-    # Neuanmeldung nach echter Stille = neue Batterie
+    # Re-announce after real silence, but the device reports a level: that decides, a lost route is no new battery
+    announce = json.dumps({"type": "device_announce", "data": {"ieee_address": "0x0002"}})
+    async_fire_mqtt_message(hass, "zigbee2mqtt/bridge/event", announce)
+    await hass.async_block_till_done()
+    assert replaced == [] and door.record["replaced"] == []
+
+    # Without level and voltage the re-announce is the only sign there is: new battery
+    door.record["battery_history"] = {}
     async_fire_mqtt_message(
         hass, "zigbee2mqtt/bridge/event", json.dumps({"type": "device_announce", "data": {"ieee_address": "0x0002"}})
     )

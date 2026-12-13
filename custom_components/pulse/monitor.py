@@ -1147,7 +1147,10 @@ class PulseMonitor:
         # A bridge restart or HA start makes many devices re-announce; that is no change
         if (self.z2m and self.z2m.in_echo_window) or not self._settled(time.time()):
             return
-        # Re-announce after real silence: almost always a new battery
+        # A device that lost its route re-announces too. If it reports a level or voltage, that decides (see
+        # `replacement`); only without one the re-announce after real silence is the best sign of a new battery
+        if any(replacement.current(device.record, kind) is not None for kind in replacement.KINDS):
+            return
         self.mark_replaced(device.device_id, "announce")
 
     # ── Evaluate ─────────────────────────────────────────────────────────
