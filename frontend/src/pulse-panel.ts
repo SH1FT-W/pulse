@@ -916,6 +916,11 @@ export class PulsePanel extends LitElement {
                   .language=${lang}
                   .rows=${snap.stock ?? []}
                   .types=${snap.battery_types}
+                  .devices=${snap.devices}
+                  @device=${(e: CustomEvent<{ id: string }>) => {
+                    this.stockOpen = false;
+                    this.openId = e.detail.id;
+                  }}
                   @stock=${(e: CustomEvent<StockChange>) => void this.call({ type: 'pulse/stock', ...e.detail })}
                   @closed=${() => {
                     this.stockOpen = false;

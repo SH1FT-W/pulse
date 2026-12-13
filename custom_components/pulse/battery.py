@@ -7,7 +7,9 @@ from dataclasses import dataclass
 NIMH = "nimh"
 ALKALINE = "alkaline"
 LITHIUM = "lithium"
-CHEMISTRIES = (NIMH, ALKALINE, LITHIUM)
+# A rechargeable battery that is part of the device (#29): charged in the device, never bought or changed
+BUILTIN = "builtin"
+CHEMISTRIES = (NIMH, ALKALINE, LITHIUM, BUILTIN)
 
 BATTERY_TYPES = (
     "AAA",
@@ -31,6 +33,11 @@ class BatteryInfo:
     type: str
     count: int
     chemistry: str | None = None
+
+    @property
+    def stocked(self) -> bool:
+        """Bought and used up: rechargeables are charged instead and stay out of stock and shopping list (#29)."""
+        return self.chemistry not in (NIMH, BUILTIN)
 
 
 # Nur Modelle, deren Batterie sicher bekannt ist. Schlüssel: Hersteller-Teil, Modell-Teil (klein geschrieben).

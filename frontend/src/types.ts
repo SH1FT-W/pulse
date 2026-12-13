@@ -180,6 +180,8 @@ export interface StockRow {
   count: number | null;
   min: number | null;
   installed: number;
+  /** Devices using this type with their number of batteries (#29); older servers: missing */
+  devices?: { id: string; count: number }[];
   need: number;
   buy: number | null;
 }

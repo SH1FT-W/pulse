@@ -244,7 +244,7 @@ def card(monitor: PulseMonitor, language: str | None = None, area: str | None = 
     )
     due = [(d, until) for d, until in due_all if d.device_id in ids]
     known = [d.battery_info for d, _ in due if d.battery_info is not None]
-    totals = stock.totals((info.type, info.count) for info in known)
+    totals = stock.totals((info.type, info.count) for info in known if info.stocked)
     # The whole home: only what the stock does not cover (#25); an area alone cannot share the stock
     if area is None:
         totals = stock.shopping(monitor.store.stock, totals)

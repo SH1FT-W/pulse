@@ -1,10 +1,11 @@
 import { css, html, LitElement, nothing } from 'lit';
 import { defineOnce } from './ha';
+import { stockDevices } from './logic';
 import type { Choice } from './pulse-picker';
 import { t } from './strings';
 import { shared, tokens } from './styles';
 import './pulse-picker';
-import type { StockRow } from './types';
+import type { Device, StockRow } from './types';
 import './pulse-sheet';
 
 /** Picker value for 'Other …' (no battery type is called this) */
@@ -20,7 +21,8 @@ export interface StockChange {
 /**
  * Battery stock (#25): one row per battery type in use or in stock. A counted type has steppers for the count
  * and the reserve; the others a "Count" button. Every change sends `stock` with a `StockChange`; the panel saves
- * it, and the new snapshot brings the rows back.
+ * it, and the new snapshot brings the rows back. Tapping "13 in devices" unfolds these devices (#29); tapping one
+ * sends `device` with its ID.
  */
 export class PulseStockSheet extends LitElement {
   static properties = {
@@ -28,6 +30,8 @@ export class PulseStockSheet extends LitElement {
     language: { type: String },
     rows: { attribute: false },
     types: { attribute: false },
+    devices: { attribute: false },
+    shown: { state: true },
     other: { state: true },
     typing: { state: true },
   };
@@ -37,6 +41,9 @@ export class PulseStockSheet extends LitElement {
   declare rows: StockRow[];
   /** Known battery types, for the "Another type" field */
   declare types: string[];
+  declare devices: Device[];
+  /** Battery type whose devices are unfolded */
+  declare shown: string | null;
   declare other: string;
   /** 'Other …' chosen: the text field shows */
   declare typing: boolean;
@@ -47,6 +54,8 @@ export class PulseStockSheet extends LitElement {
     this.language = 'en';
     this.rows = [];
     this.types = [];
+    this.devices = [];
+    this.shown = null;
     this.other = '';
     this.typing = false;
   }
@@ -81,22 +90,57 @@ export class PulseStockSheet extends LitElement {
     </span>`;
   }
 
-  private renderRow(row: StockRow) {
+  /** Battery type with "13 in devices · 2 needed": tappable when the server names the devices. */
+  private renderType(row: StockRow) {
     const lang = this.language;
     const info = t(lang, 'stock_info', { installed: row.installed, need: row.need });
+    if (!row.devices?.length)
+      return html`<span class="label">${row.type}<small>${info}</small></span>`;
+    const open = this.shown === row.type;
+    return html`<button
+      type="button"
+      class="label unfold"
+      aria-expanded=${open ? 'true' : 'false'}
+      aria-label=${`${t(lang, 'stock_devices', { type: row.type })}, ${info}`}
+      @click=${() => {
+        this.shown = open ? null : row.type;
+      }}
+    >
+      ${row.type}<small>${info}<ha-icon class=${open ? 'open' : ''} icon="mdi:chevron-down"></ha-icon></small>
+    </button>`;
+  }
+
+  private renderDevices(row: StockRow) {
+    if (this.shown !== row.type) return nothing;
+    const lang = this.language;
+    return stockDevices(row, this.devices).map(
+      (d) => html`<button
+        type="button"
+        class="row device"
+        @click=${() => this.dispatchEvent(new CustomEvent('device', { detail: { id: d.id } }))}
+      >
+        <span class="label">${d.name}${d.area ? html`<small>${d.area}</small>` : nothing}</span>
+        <span class="value">${d.count === 1 ? t(lang, 'stock_batteries_one') : t(lang, 'stock_batteries', { count: d.count })}</span>
+        <ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>
+      </button>`
+    );
+  }
+
+  private renderRow(row: StockRow) {
+    const lang = this.language;
     if (!row.tracked) {
       return html`<div class="row">
-        <span class="label">${row.type}<small>${info}</small></span>
+        ${this.renderType(row)}
         <button type="button" class="pbtn" @click=${() => this.send({ battery_type: row.type, count: 0 })}>
           ${t(lang, 'stock_count')}
         </button>
-      </div>`;
+      </div>${this.renderDevices(row)}`;
     }
     const count = row.count ?? 0;
     const reserve = row.min ?? 0;
     return html`<div class="row tracked">
       <div class="head">
-        <span class="label">${row.type}<small>${info}</small></span>
+        ${this.renderType(row)}
         ${row.buy ? html`<span class="buy t-warn">${t(lang, 'stock_to_buy', { count: row.buy })}</span>` : nothing}
         ${this.stepper(count, `${row.type} ${t(lang, 'stock_count')}`, (next) =>
           this.send({ battery_type: row.type, count: next })
@@ -111,7 +155,7 @@ export class PulseStockSheet extends LitElement {
       <button type="button" class="stop" @click=${() => this.send({ battery_type: row.type, remove: true })}>
         ${t(lang, 'stock_stop')}
       </button>
-    </div>`;
+    </div>${this.renderDevices(row)}`;
   }
 
   private addOther(): void {
@@ -189,6 +233,7 @@ export class PulseStockSheet extends LitElement {
       @closed=${() => {
         this.typing = false;
         this.other = '';
+        this.shown = null;
         this.dispatchEvent(new CustomEvent('closed'));
       }}
     >
@@ -218,6 +263,36 @@ export class PulseStockSheet extends LitElement {
       }
       .head.sub .label {
         font-size: var(--pu-fs-13);
+      }
+      .unfold {
+        min-height: var(--pu-hit);
+        align-content: center;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: start;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .unfold:focus-visible {
+        outline: 2px solid var(--pu-accent);
+        outline-offset: 2px;
+        border-radius: 8px;
+      }
+      .unfold ha-icon {
+        display: inline-flex;
+        margin-inline-start: 2px;
+        vertical-align: -3px;
+        --mdc-icon-size: 16px;
+      }
+      .unfold ha-icon.open {
+        transform: rotate(180deg);
+      }
+      .row.device {
+        padding-inline-start: 32px;
+        font-size: var(--pu-fs-15);
       }
       .buy {
         flex: none;

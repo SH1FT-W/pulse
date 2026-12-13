@@ -253,8 +253,8 @@ class Device:
     @property
     def battery_info(self) -> batt.BatteryInfo | None:
         kind = self.record.get("battery_type")
-        if not kind:
-            return None
+        if not kind or self.record.get("chemistry") == batt.BUILTIN:
+            return None  # built in: it has no type to buy or change (a type set earlier is kept)
         return batt.BatteryInfo(kind, int(self.record.get("battery_count") or 1), self.record.get("chemistry"))
 
     @property
@@ -1620,16 +1620,21 @@ class PulseMonitor:
     def stock_need(self) -> dict[str, int]:
         """Batteries per type the next weeks need: due now or by forecast (the shopping list's devices)."""
         infos = [d.battery_info for d, _ in self.notifier.due_soon()]
-        return stock.totals((i.type, i.count) for i in infos if i is not None)
+        return stock.totals((i.type, i.count) for i in infos if i is not None and i.stocked)
 
-    def stock_installed(self) -> dict[str, int]:
-        """Batteries per type in the watched devices."""
-        infos = [d.battery_info for d in self.monitored() if not d.spec.mains]
-        return stock.totals((i.type, i.count) for i in infos if i is not None)
+    def stock_devices(self) -> dict[str, list[tuple[str, int]]]:
+        """Per type the watched devices using it, as (device, number of batteries) (#29)."""
+        result: dict[str, list[tuple[str, int]]] = {}
+        for device in self.monitored():
+            info = device.battery_info
+            if info is not None and info.stocked and not device.spec.mains:
+                result.setdefault(info.type, []).append((device.device_id, info.count))
+        return result
 
     def stock_rows(self) -> list[dict[str, Any]]:
         """For the panel: every type in use or in stock, with stock, reserve, installed, needed and to buy."""
-        need, installed, kept = self.stock_need(), self.stock_installed(), self.store.stock
+        need, users, kept = self.stock_need(), self.stock_devices(), self.store.stock
+        installed = {kind: sum(count for _, count in used) for kind, used in users.items()}
         rows = []
         for kind in sorted(set(installed) | set(kept), key=lambda k: (-installed.get(k, 0), k.casefold())):
             entry = kept.get(kind)
@@ -1640,6 +1645,7 @@ class PulseMonitor:
                     "count": entry["count"] if entry else None,
                     "min": entry["min"] if entry else None,
                     "installed": installed.get(kind, 0),
+                    "devices": [{"id": i, "count": count} for i, count in users.get(kind, [])],
                     "need": need.get(kind, 0),
                     "buy": stock.to_buy(entry, need.get(kind, 0)) if entry else None,
                 }
@@ -1672,7 +1678,7 @@ class PulseMonitor:
     def _take_from_stock(self, device: Device, at: float, now: float) -> None:
         """A battery change takes the batteries from the stock, if that type is tracked."""
         info = device.battery_info
-        entry = self.store.stock.get(info.type) if info is not None else None
+        entry = self.store.stock.get(info.type) if info is not None and info.stocked else None
         if info is None or entry is None or now - at > stock.DEDUCT_WITHIN:
             return
         taken = min(info.count, int(entry["count"]))

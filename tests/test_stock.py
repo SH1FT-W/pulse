@@ -19,6 +19,7 @@ def _types(monitor, devices) -> None:
     for key, kind, count in (("thermo", "CR2032", 1), ("door", "CR2032", 1), ("leak", "AAA", 2)):
         record = monitor.devices[devices[key].device_id].record
         record["battery_type"], record["battery_count"] = kind, count
+        record["chemistry"] = None  # the library knows some of them as NiMH (#29)
 
 
 async def _due(hass: HomeAssistant, setup) -> None:
@@ -110,12 +111,52 @@ async def test_shopping_list_and_panel_rows(hass: HomeAssistant, setup):
         "count": 3,
         "min": 3,
         "installed": 2,
+        "devices": [{"id": devices[key].device_id, "count": 1} for key in ("thermo", "door")],
         "need": 1,
         "buy": 1,
     }
     assert rows["AAA"]["tracked"] is False and rows["AAA"]["installed"] == 2
     monitor.remove_stock("CR2032")
     assert "CR2032" not in monitor.store.stock
+
+
+@pytest.mark.parametrize("chemistry", ["nimh", "builtin"])
+async def test_rechargeables_stay_out_of_the_stock(hass: HomeAssistant, setup, hass_ws_client, chemistry):
+    """#29: charged, not bought: neither installed nor needed nor taken, but watched and due as before."""
+    monitor, devices = setup["monitor"], setup["devices"]
+    _types(monitor, devices)
+    await _due(hass, setup)
+    monitor.set_stock("CR2032", 3)
+    thermo_id = devices["thermo"].device_id
+    client = await hass_ws_client(hass)
+    await client.send_json_auto_id({"type": "pulse/device", "device_id": thermo_id, "chemistry": chemistry})
+    assert (await client.receive_json())["success"]
+    rows = {r["type"]: r for r in snapshot(monitor)["stock"]}
+    assert rows["CR2032"]["devices"] == [{"id": devices["door"].device_id, "count": 1}]
+    assert (rows["CR2032"]["installed"], rows["CR2032"]["need"]) == (1, 0)
+    assert card(monitor)["shopping"] == []
+    monitor.remove_stock("CR2032")
+    assert card(monitor)["shopping"] == []  # also when the type is not counted
+    monitor.set_stock("CR2032", 3)
+    monitor.mark_replaced(thermo_id)
+    assert monitor.store.stock["CR2032"]["count"] == 3
+    device = monitor.devices[thermo_id]
+    shown = next(d for d in snapshot(monitor)["devices"] if d["id"] == thermo_id)["battery"]
+    assert shown["level"] == 12 and len(shown["replaced"]) == 1
+    # The type is kept for the day it is a disposable battery again
+    assert device.record["battery_type"] == "CR2032"
+    assert shown["type"] == (None if chemistry == "builtin" else "CR2032")
+
+
+async def test_built_in_battery_still_warns(hass: HomeAssistant, setup):
+    """#29: a built-in battery reports its level as usual, so it is still due when it runs low."""
+    monitor, devices = setup["monitor"], setup["devices"]
+    _types(monitor, devices)
+    device = monitor.devices[devices["thermo"].device_id]
+    device.record["chemistry"] = "builtin"
+    await _due(hass, setup)
+    assert device in monitor.notifier.due_batteries()
+    assert device.reason["key"] == "battery_soon"
 
 
 async def test_summary_says_what_to_buy(hass: HomeAssistant, setup):

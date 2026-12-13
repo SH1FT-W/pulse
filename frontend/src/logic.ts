@@ -1574,6 +1574,20 @@ export const PAUSE_CHOICES: { hours: number | null; label: StringKey }[] = [
   { hours: null, label: 'pause_open_menu' },
 ];
 
+/** The devices behind "13 in devices" of a battery type (#29), by name; ones gone meanwhile are left out. */
+export function stockDevices(
+  row: StockRow,
+  devices: Pick<Device, 'id' | 'name' | 'area'>[]
+): { id: string; name: string; area: string | null; count: number }[] {
+  const byId = new Map(devices.map((d) => [d.id, d]));
+  return (row.devices ?? [])
+    .flatMap(({ id, count }) => {
+      const d = byId.get(id);
+      return d ? [{ id, name: d.name, area: d.area, count }] : [];
+    })
+    .sort((a, b) => a.name.localeCompare(b.name) || (a.area ?? '').localeCompare(b.area ?? ''));
+}
+
 /** Overview tile "Battery stock" (#25): what to buy, or that it is enough, or an invitation to count. */
 export function stockTile(rows: StockRow[]): {
   key: 'stock_none' | 'stock_ok' | 'stock_buy';

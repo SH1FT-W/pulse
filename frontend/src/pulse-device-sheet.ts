@@ -64,6 +64,7 @@ const CHEM_KEYS: Record<string, StringKey> = {
   nimh: 'chem_nimh',
   alkaline: 'chem_alkaline',
   lithium: 'chem_lithium',
+  builtin: 'chem_builtin',
 };
 
 /**
@@ -267,7 +268,7 @@ export class PulseDeviceSheet extends LitElement {
       ? (b.count ?? 1) > 1
         ? t(lang, 'battery_count_type', { count: b.count ?? 1, type: b.type })
         : b.type
-      : t(lang, 'unknown');
+      : t(lang, b.chemistry === 'builtin' ? 'stat_builtin' : 'unknown');
     const zone = this.timeZone;
     const head = detailHeadline(lang, d, this.now);
     const partner = d.partner ? (this.devices.find((p) => p.id === d.partner) ?? null) : null;
@@ -508,8 +509,12 @@ export class PulseDeviceSheet extends LitElement {
     return html`<section class="section">
         <h4 class="section-title">${t(lang, 'battery')}</h4>
         <div class="list">
-          ${this.picker(t(lang, 'battery_type'), b.type ?? '', typeOptions, (v) => this.change({ battery_type: v || null }))}
-          ${this.picker(t(lang, 'battery_count'), String(b.count ?? 1), COUNT_OPTIONS, (v) => this.change({ battery_count: Number(v) }))}
+          ${
+            b.chemistry === 'builtin'
+              ? nothing // part of the device (#29): no type to buy, nothing to count
+              : html`${this.picker(t(lang, 'battery_type'), b.type ?? '', typeOptions, (v) => this.change({ battery_type: v || null }))}
+                ${this.picker(t(lang, 'battery_count'), String(b.count ?? 1), COUNT_OPTIONS, (v) => this.change({ battery_count: Number(v) }))}`
+          }
           ${this.picker(t(lang, 'chemistry'), b.chemistry ?? '', chemOptions, (v) => this.change({ chemistry: v || null }), b.trusted ? undefined : t(lang, 'level_unreliable'))}
           ${b.voltage !== null ? html`<div class="row"><span class="label">${t(lang, 'voltage')}</span><span class="value">${formatVoltage(lang, b.voltage)}</span></div>` : nothing}
         </div>

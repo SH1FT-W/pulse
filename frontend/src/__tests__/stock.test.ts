@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stockTile } from '../logic';
+import { stockDevices, stockTile } from '../logic';
 import type { StockRow } from '../types';
 
 const row = (
@@ -38,5 +38,30 @@ describe('stockTile', () => {
     expect(
       stockTile([row('AAA', true, 0, 1), row('CR2032', true, 0, 3), row('AA', true, 5, 0)]).buy
     ).toBe('3× CR2032, 1× AAA');
+  });
+});
+
+describe('stockDevices', () => {
+  const devices = [
+    { id: 'b', name: 'Window', area: 'Kitchen' },
+    { id: 'a', name: 'Door', area: null },
+    { id: 'c', name: 'Other', area: null },
+  ];
+  it('names the devices of a type with area and count, sorted by name', () => {
+    const used = {
+      ...row('CR2450', false, null, null),
+      devices: [
+        { id: 'b', count: 2 },
+        { id: 'a', count: 1 },
+        { id: 'gone', count: 1 },
+      ],
+    };
+    expect(stockDevices(used, devices)).toEqual([
+      { id: 'a', name: 'Door', area: null, count: 1 },
+      { id: 'b', name: 'Window', area: 'Kitchen', count: 2 },
+    ]);
+  });
+  it('is empty with an older server', () => {
+    expect(stockDevices(row('AA', false, null, null), devices)).toEqual([]);
   });
 });
