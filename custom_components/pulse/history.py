@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from bisect import bisect_right
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from datetime import timedelta
+from itertools import chain
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any, NamedTuple
 
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant, State
@@ -15,13 +16,38 @@ from homeassistant.util import dt as dt_util
 from .battery import LEVEL_LOW
 from .const import ENTITY_ID_ECHO, REGISTRY_ECHO
 from .forecast import Forecast, predict
-from .rhythm import RESTART_AFTER, near_start, restart_echoes
+from .rhythm import RESTART_AFTER, RESTART_BEFORE, near_start
+
+if TYPE_CHECKING:
+    from sqlalchemy.orm import Session
 
 _LOGGER = logging.getLogger(__name__)
 
 NOT_REAL = {STATE_UNAVAILABLE, STATE_UNKNOWN, ""}
-# This many entities per query
-CHUNK = 3  # keep small: chatty sensors have tens of thousands of rows per day
+# Rows per query, the most that is ever in memory at once: a presence radar writes millions of rows in the
+# days Pulse reads (#28), so neither entities nor time bound a query, only rows do
+PAGE_ROWS = 5000
+# The first KEEP_ALL reports of an entity are kept as they are, of those after it one per HISTORY_THIN: only a very
+# chatty entity gets there, and its device is thinned to one report per THIN_SECONDS afterwards anyway. Thinning a
+# device with few reports would shift its learned rhythm
+KEEP_ALL = 10_000
+HISTORY_THIN = 30.0
+
+
+class Row(NamedTuple):
+    """One recorder row, only what Pulse needs (a State object costs about 1 kB)."""
+
+    state: str
+    updated: float
+    changed: float
+
+
+def _rows(states: Iterable[Any]) -> Iterator[Row]:
+    for state in states:
+        if isinstance(state, Row):
+            yield state
+        elif isinstance(state, State):
+            yield Row(state.state, state.last_updated.timestamp(), state.last_changed.timestamp())
 
 
 def registry_rewrite(written: float, changes: Sequence[float]) -> bool:
@@ -49,112 +75,117 @@ def real_reports(
     would use up the echo and the real start row would count). One from the start on is: an integration loading
     after Pulse updates its entries right before its start row, which then is both, and the next real report must
     not become the echo.
+
+    Reads `states` (oldest first) once and keeps only the result, thinned for very chatty entities (KEEP_ALL).
     """
-    stamps: list[float] = []  # all real rows
-    rewrites: list[float] = []  # rows HA rewrote after a registry change (with a real predecessor)
-    rows: list[tuple[float, float, bool]] = []  # (updated, changed, different value) with a real predecessor
+    reports: list[float] = []
+    actions: list[float] = []
     previous: str | None = None
     pending = sorted(moves)
     move = 0
-    for state in states:
-        if not isinstance(state, State):
-            continue  # minimal_response returns dicts for follow-up rows; not expected here
-        updated = state.last_updated.timestamp()
+    # Restart echoes as in `rhythm.restart_echoes`: per start the first row from shortly before it on, if there is
+    # an earlier one and it comes soon enough
+    begun = sorted(starts)
+    start = 0
+    earlier = False
+    echo: float | None = None
+    for state, updated, changed in _rows(states):
         readded = False
         while move < len(pending) and pending[move] <= updated:
             readded = readded or updated - pending[move] <= ENTITY_ID_ECHO
             move += 1
-        if state.state in NOT_REAL:
+        if state in NOT_REAL:
             previous = None
             continue
-        if previous is not None and (readded or registry_rewrite(updated, changes)):
-            rewrites.append(updated)
-            previous = state.state
-            continue
-        stamps.append(updated)
-        if previous is not None:
-            rows.append((updated, state.last_changed.timestamp(), state.state != previous))
-        previous = state.state
-    echoes: set[float] = set()
-    if starts:
-        candidates = stamps + [ts for ts in rewrites if any(start <= ts <= start + RESTART_AFTER for start in starts)]
-        echoes = restart_echoes(sorted(candidates), starts)
-    reports = [updated for updated, _, _ in rows if updated not in echoes]
-    actions = [changed for updated, changed, other in rows if other and updated not in echoes]
+        rewrite = previous is not None and (readded or registry_rewrite(updated, changes))
+        if not rewrite or any(ts <= updated <= ts + RESTART_AFTER for ts in begun):
+            while start < len(begun) and begun[start] - RESTART_BEFORE <= updated:
+                if earlier and updated <= begun[start] + RESTART_AFTER:
+                    echo = updated
+                start += 1
+            earlier = True
+        if not rewrite and previous is not None and updated != echo:
+            if len(reports) < KEEP_ALL or updated - reports[-1] >= HISTORY_THIN:
+                reports.append(updated)
+            if state != previous and (len(actions) < KEEP_ALL or changed - actions[-1] >= HISTORY_THIN):
+                actions.append(changed)
+        previous = state
     return reports, actions
 
 
-def outage_spans(
+def outages(
     states: Iterable[Any], offline: str | None = None, starts: Sequence[float] = (), shortest: float = 0.0
-) -> list[tuple[float, float]]:
-    """[start, end] of the times the entity was "unavailable" (or `offline`, e.g. a connectivity sensor's "off")
-    and came back by itself, at least `shortest` long. An outage still running at the end is no finished one;
-    one beginning at an HA start (`starts`) is the integration loading. The row HA rewrites on start keeps an
-    outage that was already running, so it is counted once with its real start."""
+) -> tuple[list[tuple[float, float]], float | None]:
+    """(Finished outages, start of the one still running), reading `states` once.
+
+    Finished: [start, end] of the times the entity was "unavailable" (or `offline`, e.g. a connectivity sensor's
+    "off") and came back by itself, at least `shortest` long. One beginning at an HA start (`starts`) is the
+    integration loading. The row HA rewrites on start keeps an outage that was already running, so it is counted
+    once with its real start, and a running one has its real start too."""
     spans: list[tuple[float, float]] = []
     since: float | None = None
-    for state in states:
-        if not isinstance(state, State):
-            continue
-        gone = state.state == STATE_UNAVAILABLE or (offline is not None and state.state == offline)
-        if gone:
+    for state, updated, _ in _rows(states):
+        if state == STATE_UNAVAILABLE or (offline is not None and state == offline):
             if since is None:
-                since = state.last_updated.timestamp()
+                since = updated
         elif since is not None:
             # Any other state ends it, also "unknown": an entity whose normal state is unknown (a siren, a
             # button) is there; only "unavailable" means gone
-            end = state.last_updated.timestamp()
-            if end - since >= shortest and not near_start(since, starts):
-                spans.append((since, end))
+            if updated - since >= shortest and not near_start(since, starts):
+                spans.append((since, updated))
             since = None
-    return spans
+    return spans, since
 
 
-def running_outage(states: Iterable[Any], offline: str | None = None) -> float | None:
-    """Start of an outage that is still running at the end (None if the entity is there). The row HA rewrites
-    on start keeps an outage that began before the restart, so this is its real start."""
-    since: float | None = None
-    for state in states:
-        if not isinstance(state, State):
-            continue
-        if state.state == STATE_UNAVAILABLE or (offline is not None and state.state == offline):
-            if since is None:
-                since = state.last_updated.timestamp()
-        else:
-            since = None  # any other state, also "unknown", means the entity is there
-    return since
+def _entity_rows(session: Session, entity_id: str, start: float) -> Iterator[Row]:
+    """The recorder rows of an entity after `start`, oldest first, read in pages of PAGE_ROWS.
+
+    Its own query because `history.get_significant_states` has no row limit and builds a State object per row.
+    Each page goes on after the last row of the one before (time and row ID: several rows may share a time)."""
+    from homeassistant.components.recorder.db_schema import States, StatesMeta
+    from sqlalchemy import or_, select
+
+    metadata_id = session.execute(
+        select(StatesMeta.metadata_id).where(StatesMeta.entity_id == entity_id)
+    ).scalar_one_or_none()
+    if metadata_id is None:
+        return
+    columns = select(States.state_id, States.state, States.last_updated_ts, States.last_changed_ts)
+    query = columns.where(States.metadata_id == metadata_id, States.last_updated_ts > start)
+    while True:
+        page = session.execute(query.order_by(States.last_updated_ts, States.state_id).limit(PAGE_ROWS)).all()
+        for _, state, updated, changed in page:
+            # `last_changed_ts` is only stored when it differs
+            yield Row(state or "", updated, changed or updated)
+        if len(page) < PAGE_ROWS:
+            return
+        last_id, _, last, _ = page[-1]
+        query = columns.where(
+            States.metadata_id == metadata_id,
+            States.last_updated_ts >= last,
+            or_(States.last_updated_ts > last, States.state_id > last_id),
+        )
 
 
 async def _async_read[T](
-    hass: HomeAssistant, entity_ids: list[str], days: int, boil: Callable[[str, list[Any]], T]
+    hass: HomeAssistant, entity_ids: list[str], days: int, boil: Callable[[str, Iterable[Row]], T]
 ) -> dict[str, T]:
-    """Per entity `boil(entity_id, states)` over the last `days` days. Empty if no recorder is running."""
+    """Per entity with history `boil(entity_id, rows)` over the last `days` days. Empty if no recorder is running."""
     if not entity_ids or "recorder" not in hass.config.components:
         return {}
-    from homeassistant.components.recorder import get_instance, history
+    from homeassistant.components.recorder import get_instance
+    from homeassistant.helpers.recorder import session_scope
 
-    start = dt_util.utcnow() - timedelta(days=days)
+    start = (dt_util.utcnow() - timedelta(days=days)).timestamp()
 
     def _load() -> dict[str, T]:
-        # Read in small chunks and boil them down to timestamps right away: chatty sensors
-        # have tens of thousands of rows, and all state objects at once cost a lot of memory
         result: dict[str, T] = {}
-        for i in range(0, len(entity_ids), CHUNK):
-            rows = history.get_significant_states(
-                hass,
-                start,
-                None,
-                entity_ids[i : i + CHUNK],
-                None,
-                include_start_time_state=False,
-                significant_changes_only=False,
-                minimal_response=False,
-                no_attributes=True,
-            )
-            # Boil down and release right away: never more than one chunk of state objects in memory
-            for entity_id in list(rows):
-                result[entity_id] = boil(entity_id, rows.pop(entity_id))
-            del rows
+        for entity_id in entity_ids:
+            # A session per entity: no read transaction stays open over the whole history
+            with session_scope(hass=hass, read_only=True) as session:
+                rows = _entity_rows(session, entity_id, start)
+                if (first := next(rows, None)) is not None:
+                    result[entity_id] = boil(entity_id, chain((first,), rows))
         return result
 
     try:
@@ -180,7 +211,7 @@ async def async_load_history(
         hass,
         entity_ids,
         days,
-        lambda e, states: real_reports(states, starts, sorted(changes.get(e, ())), moves.get(e, ())),
+        lambda e, rows: real_reports(rows, starts, sorted(changes.get(e, ())), moves.get(e, ())),
     )
 
 
@@ -199,10 +230,7 @@ async def async_load_outages(
         hass,
         entity_ids,
         days,
-        lambda e, states: (
-            outage_spans(states, offline.get(e), starts, shortest),
-            running_outage(states, offline.get(e)),
-        ),
+        lambda e, rows: outages(rows, offline.get(e), starts, shortest),
     )
 
 

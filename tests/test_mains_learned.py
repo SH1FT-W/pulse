@@ -11,7 +11,7 @@ from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from common import add_device, tick
-from custom_components.pulse.history import outage_spans, running_outage
+from custom_components.pulse.history import outages
 from custom_components.pulse.rhythm import (
     Facts,
     Rhythm,
@@ -127,13 +127,13 @@ def test_outage_spans_only_finished_ones():
         _state("unavailable", T0 + 5 * HOUR),
     ]
     # "unknown" means the entity is there (a siren's normal state): it ends the outage
-    assert outage_spans(rows) == [(T0 + HOUR, T0 + 2 * HOUR)]
+    assert outages(rows)[0] == [(T0 + HOUR, T0 + 2 * HOUR)]
     siren = [_state("unknown", T0), _state("unavailable", T0 + HOUR), _state("unknown", T0 + 9 * HOUR)]
-    assert outage_spans(siren) == [(T0 + HOUR, T0 + 9 * HOUR)]
-    assert running_outage(siren) is None
+    assert outages(siren)[0] == [(T0 + HOUR, T0 + 9 * HOUR)]
+    assert outages(siren)[1] is None
     sensor = [_state("on", T0), _state("off", T0 + HOUR), _state("on", T0 + 4 * HOUR)]
-    assert outage_spans(sensor, "off") == [(T0 + HOUR, T0 + 4 * HOUR)]
-    assert outage_spans(sensor) == []
+    assert outages(sensor, "off")[0] == [(T0 + HOUR, T0 + 4 * HOUR)]
+    assert outages(sensor)[0] == []
     # Restart during an outage: HA rewrites "unavailable" at the start, the outage counts once from its real start
     restart = T0 + 2 * HOUR
     through = [
@@ -142,20 +142,20 @@ def test_outage_spans_only_finished_ones():
         _state("unavailable", restart),
         _state("on", T0 + 4 * HOUR),
     ]
-    assert outage_spans(through, starts=[restart]) == [(T0 + HOUR, T0 + 4 * HOUR)]
+    assert outages(through, starts=[restart])[0] == [(T0 + HOUR, T0 + 4 * HOUR)]
     # Integration slow after a restart (25 min): no outage of the device; blips are dropped too
     slow = [_state("on", T0), _state("unavailable", restart + 10), _state("on", restart + 25 * MINUTE)]
-    assert outage_spans(slow, starts=[restart]) == []
+    assert outages(slow, starts=[restart])[0] == []
     blip = [_state("on", T0), _state("unavailable", T0 + HOUR), _state("on", T0 + HOUR + 30)]
-    assert outage_spans(blip, shortest=20 * MINUTE) == []
+    assert outages(blip, shortest=20 * MINUTE)[0] == []
 
 
 def test_running_outage_keeps_its_real_start():
     restart = T0 + 2 * HOUR
     rows = [_state("on", T0), _state("unavailable", T0 + HOUR), _state("unavailable", restart)]
-    assert running_outage(rows) == T0 + HOUR
-    assert running_outage([*rows, _state("off", T0 + 3 * HOUR)]) is None
-    assert running_outage([_state("on", T0), _state("off", T0 + HOUR)], "off") == T0 + HOUR
+    assert outages(rows)[1] == T0 + HOUR
+    assert outages([*rows, _state("off", T0 + 3 * HOUR)])[1] is None
+    assert outages([_state("on", T0), _state("off", T0 + HOUR)], "off")[1] == T0 + HOUR
 
 
 # ── Discovery ────────────────────────────────────────────────────────────

@@ -4,6 +4,9 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+### Fixed
+- Home Assistant ran out of memory on every start when a watched device writes very many states, e.g. a presence radar with several per second. Pulse now reads the history in small pages and needs the same little memory however much there is. (#28)
+
 ## 26.12.7 – 2026-12-11
 
 ### Changed

@@ -741,14 +741,16 @@ async def test_rename_while_ha_starts(hass: HomeAssistant, recorder_mock, freeze
 
 async def test_rename_while_history_is_read(hass: HomeAssistant, recorder_mock, freezer):
     """Fund 5: eine Umbenennung, während Pulse die Historie liest (Executor), zählt auch beim Nachlesen nicht."""
-    from homeassistant.components.recorder import get_instance, history
+    from homeassistant.components.recorder import get_instance
+
+    from custom_components.pulse import history
 
     setup = await cellar(hass, freezer)
     plain = setup["plain"]
     freezer.tick(timedelta(minutes=10))
     real = await report(hass, setup, plain, "21.5")
     freezer.tick(timedelta(days=2))
-    original = history.get_significant_states
+    original = history._entity_rows
     renamed: list[bool] = []
 
     async def rename() -> None:
@@ -766,7 +768,7 @@ async def test_rename_while_history_is_read(hass: HomeAssistant, recorder_mock, 
 
     from unittest.mock import patch
 
-    with patch.object(history, "get_significant_states", reading):
+    with patch.object(history, "_entity_rows", reading):
         await ha_restart(hass, setup)
     assert renamed
     assert events(hass, setup)[-1] == real
