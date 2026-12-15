@@ -639,6 +639,8 @@ var Ke = {
 	chem_lithium: "Lithium",
 	chem_builtin: "Fest eingebauter Akku",
 	stat_builtin: "Eingebaut",
+	chem_none: "Keine Batterie (USB oder Netzteil)",
+	no_battery_note: "Ohne Batterie: läuft über USB oder Netzteil. Pulse achtet weiter darauf, ob es sich meldet, und erwartet keinen Batteriestand.",
 	chem_unknown: "Unbekannt",
 	type_unknown: "Nicht festgelegt",
 	replaced_history: "Batteriewechsel",
@@ -1053,6 +1055,8 @@ var Ke = {
 	stock_add: "Hinzufügen",
 	stock_fewer: "Weniger",
 	stock_more: "Mehr",
+	news_nobattery_title: "Geräte ohne Batterie",
+	news_nobattery_text: "Eine Sirene oder ein Sensor am USB-Netzteil statt mit Batterien: stell die Art der Batterie auf „Keine Batterie (USB oder Netzteil)“. Pulse überwacht das Gerät weiter und erwartet keinen Batteriestand mehr.",
 	news_recharge_title: "Akkus zählen nicht zum Vorrat",
 	news_recharge_text: "Akkus werden geladen, nicht gekauft. Darum zählen sie nicht mehr zu Batterievorrat und Einkaufsliste. Nutzt du in IKEA PARASOLL, BADRING oder VALLHORN Einwegbatterien, stell die Art auf Alkaline. Neu: die Art „Fest eingebauter Akku“, und ein Tipp auf die Anzahl zeigt, in welchen Geräten ein Batterietyp steckt.",
 	news_stock_title: "Batterievorrat",
@@ -1129,6 +1133,8 @@ var Ke = {
 	chem_lithium: "Lithium",
 	chem_builtin: "Built-in rechargeable",
 	stat_builtin: "Built in",
+	chem_none: "No battery (USB or mains)",
+	no_battery_note: "No battery in it: it runs on USB or a wall adapter. Pulse keeps watching whether it reports and expects no battery level.",
 	chem_unknown: "Unknown",
 	type_unknown: "Not set",
 	replaced_history: "Battery changes",
@@ -1542,6 +1548,8 @@ var Ke = {
 	stock_add: "Add",
 	stock_fewer: "Fewer",
 	stock_more: "More",
+	news_nobattery_title: "Devices without a battery",
+	news_nobattery_text: "A siren or sensor that runs on USB instead of batteries: set its kind of battery to \"No battery (USB or mains)\". Pulse keeps watching it and no longer expects a battery level.",
 	news_recharge_title: "Rechargeables stay out of the stock",
 	news_recharge_text: "Rechargeable batteries are charged, not bought, so they no longer count in the battery stock and the shopping list. If you use disposable batteries in IKEA PARASOLL, BADRING or VALLHORN, set their kind to Alkaline. New: the kind \"Built-in rechargeable\", and a tap on the device count shows where a battery type is used.",
 	news_stock_title: "Battery stock",
@@ -1620,6 +1628,8 @@ var Ke = {
 		chem_lithium: "Lithium",
 		chem_builtin: "Accu intégré",
 		stat_builtin: "Intégré",
+		chem_none: "Pas de pile (USB ou secteur)",
+		no_battery_note: "Sans pile : alimenté par USB ou par un adaptateur secteur. Pulse continue de vérifier qu’il se manifeste et n’attend aucun niveau de pile.",
 		chem_unknown: "Inconnue",
 		type_unknown: "Non défini",
 		replaced_history: "Changements de pile",
@@ -2033,6 +2043,8 @@ var Ke = {
 		stock_add: "Ajouter",
 		stock_fewer: "Moins",
 		stock_more: "Plus",
+		news_nobattery_title: "Appareils sans pile",
+		news_nobattery_text: "Une sirène ou un capteur alimenté par USB plutôt que par piles : réglez le type de pile sur « Pas de pile (USB ou secteur) ». Pulse continue de le surveiller et n’attend plus de niveau de pile.",
 		news_recharge_title: "Les accus ne comptent plus dans le stock",
 		news_recharge_text: "Les accus se rechargent, ils ne s’achètent pas : ils ne comptent plus dans le stock de piles ni dans la liste d’achats. Si tu utilises des piles jetables dans IKEA PARASOLL, BADRING ou VALLHORN, choisis la sorte Alcaline. Nouveau : la sorte « Accu intégré », et toucher le nombre d’appareils montre où un type de pile est utilisé.",
 		news_stock_title: "Stock de piles",
@@ -2110,6 +2122,8 @@ var Ke = {
 		chem_lithium: "Litio",
 		chem_builtin: "Batería recargable integrada",
 		stat_builtin: "Integrada",
+		chem_none: "Sin pila (USB o corriente)",
+		no_battery_note: "Sin pila: funciona por USB o con un adaptador de corriente. Pulse sigue comprobando si da señales y no espera ningún nivel de pila.",
 		chem_unknown: "Desconocida",
 		type_unknown: "Sin definir",
 		replaced_history: "Cambios de pila",
@@ -2523,6 +2537,8 @@ var Ke = {
 		stock_add: "Añadir",
 		stock_fewer: "Menos",
 		stock_more: "Más",
+		news_nobattery_title: "Dispositivos sin pila",
+		news_nobattery_text: "Una sirena o un sensor que funciona por USB en lugar de pilas: pon el tipo de pila en «Sin pila (USB o corriente)». Pulse lo sigue vigilando y ya no espera un nivel de pila.",
 		news_recharge_title: "Las recargables no cuentan en las existencias",
 		news_recharge_text: "Las pilas recargables se cargan, no se compran: ya no cuentan en las existencias ni en la lista de la compra. Si usas pilas desechables en IKEA PARASOLL, BADRING o VALLHORN, pon la clase en Alcalina. Nuevo: la clase «Batería recargable integrada», y al tocar el número de dispositivos ves dónde se usa cada tipo.",
 		news_stock_title: "Reserva de pilas",
@@ -2600,6 +2616,8 @@ var Ke = {
 		chem_lithium: "Lithium",
 		chem_builtin: "Ingebouwde accu",
 		stat_builtin: "Ingebouwd",
+		chem_none: "Geen batterij (USB of netstroom)",
+		no_battery_note: "Zonder batterij: werkt via USB of een adapter. Pulse blijft letten op zijn meldingen en verwacht geen batterijniveau.",
 		chem_unknown: "Onbekend",
 		type_unknown: "Niet ingesteld",
 		replaced_history: "Batterijwissels",
@@ -3013,6 +3031,8 @@ var Ke = {
 		stock_add: "Toevoegen",
 		stock_fewer: "Minder",
 		stock_more: "Meer",
+		news_nobattery_title: "Apparaten zonder batterij",
+		news_nobattery_text: "Een sirene of sensor die op USB werkt in plaats van op batterijen: zet de soort batterij op „Geen batterij (USB of netstroom)”. Pulse blijft het apparaat bewaken en verwacht geen batterijniveau meer.",
 		news_recharge_title: "Oplaadbare batterijen tellen niet mee",
 		news_recharge_text: "Oplaadbare batterijen laad je op en koop je niet steeds opnieuw. Ze tellen niet meer mee in de batterijvoorraad en de boodschappenlijst. Gebruik je wegwerpbatterijen in IKEA PARASOLL, BADRING of VALLHORN, zet de soort dan op Alkaline. Nieuw: de soort \"Ingebouwde accu\", en een tik op het aantal toont in welke apparaten een type zit.",
 		news_stock_title: "Batterijvoorraad",
@@ -3090,6 +3110,8 @@ var Ke = {
 		chem_lithium: "Litio",
 		chem_builtin: "Batteria ricaricabile integrata",
 		stat_builtin: "Integrata",
+		chem_none: "Nessuna batteria (USB o rete)",
+		no_battery_note: "Senza batteria: funziona tramite USB o alimentatore. Pulse continua a controllare che si faccia sentire e non si aspetta alcun livello della batteria.",
 		chem_unknown: "Sconosciuto",
 		type_unknown: "Non impostato",
 		replaced_history: "Cambi batteria",
@@ -3503,6 +3525,8 @@ var Ke = {
 		stock_add: "Aggiungi",
 		stock_fewer: "Meno",
 		stock_more: "Più",
+		news_nobattery_title: "Dispositivi senza batteria",
+		news_nobattery_text: "Una sirena o un sensore alimentato via USB invece che a batterie: imposta il tipo di batteria su «Nessuna batteria (USB o rete)». Pulse continua a sorvegliarlo e non si aspetta più un livello della batteria.",
 		news_recharge_title: "Le ricaricabili restano fuori dalla scorta",
 		news_recharge_text: "Le batterie ricaricabili si caricano, non si ricomprano: non contano più nella scorta e nella lista della spesa. Se usi batterie usa e getta in IKEA PARASOLL, BADRING o VALLHORN, imposta il genere su Alcalina. Novità: il genere \"Batteria ricaricabile integrata\", e toccando il numero di dispositivi vedi dove si usa un tipo.",
 		news_stock_title: "Scorta di batterie",
@@ -3580,6 +3604,8 @@ var Ke = {
 		chem_lithium: "Litowa",
 		chem_builtin: "Wbudowany akumulator",
 		stat_builtin: "Wbudowany",
+		chem_none: "Bez baterii (USB lub zasilacz)",
+		no_battery_note: "Bez baterii: zasilane przez USB lub zasilacz. Pulse nadal sprawdza, czy się zgłasza, i nie oczekuje poziomu baterii.",
 		chem_unknown: "Nieznany",
 		type_unknown: "Nie ustawiono",
 		replaced_history: "Wymiany baterii",
@@ -3993,6 +4019,8 @@ var Ke = {
 		stock_add: "Dodaj",
 		stock_fewer: "Mniej",
 		stock_more: "Więcej",
+		news_nobattery_title: "Urządzenia bez baterii",
+		news_nobattery_text: "Syrena lub czujnik zasilany przez USB zamiast baterii: ustaw rodzaj baterii na „Bez baterii (USB lub zasilacz)”. Pulse nadal go pilnuje i nie oczekuje już poziomu baterii.",
 		news_recharge_title: "Akumulatory nie wchodzą do zapasu",
 		news_recharge_text: "Akumulatory się ładuje, a nie kupuje, więc nie liczą się już do zapasu baterii ani do listy zakupów. Jeśli w IKEA PARASOLL, BADRING lub VALLHORN używasz zwykłych baterii, ustaw rodzaj na Alkaliczna. Nowość: rodzaj „Wbudowany akumulator”, a dotknięcie liczby urządzeń pokazuje, gdzie używany jest dany typ.",
 		news_stock_title: "Zapas baterii",
@@ -4070,6 +4098,8 @@ var Ke = {
 		chem_lithium: "Lítio",
 		chem_builtin: "Bateria recarregável integrada",
 		stat_builtin: "Integrada",
+		chem_none: "Sem bateria (USB ou tomada)",
+		no_battery_note: "Sem bateria: funciona por USB ou com um adaptador de tomada. O Pulse continua a verificar se dá sinais e não espera nível de bateria.",
 		chem_unknown: "Desconhecida",
 		type_unknown: "Não definido",
 		replaced_history: "Trocas de bateria",
@@ -4483,6 +4513,8 @@ var Ke = {
 		stock_add: "Adicionar",
 		stock_fewer: "Menos",
 		stock_more: "Mais",
+		news_nobattery_title: "Dispositivos sem bateria",
+		news_nobattery_text: "Uma sirene ou um sensor que funciona por USB em vez de pilhas: define o tipo de bateria como «Sem bateria (USB ou tomada)». O Pulse continua a vigiá-lo e já não espera um nível de bateria.",
 		news_recharge_title: "As recarregáveis ficam fora do stock",
 		news_recharge_text: "As pilhas recarregáveis carregam-se, não se compram: já não contam no stock nem na lista de compras. Se usas pilhas descartáveis no IKEA PARASOLL, BADRING ou VALLHORN, define a química como Alcalina. Novo: a química \"Bateria recarregável integrada\", e um toque no número de dispositivos mostra onde cada tipo é usado.",
 		news_stock_title: "Estoque de baterias",
@@ -5969,6 +6001,11 @@ var q = o`
 	}
 ], sr = [
 	{
+		icon: "mdi:power-plug-outline",
+		title: "news_nobattery_title",
+		text: "news_nobattery_text"
+	},
+	{
 		icon: "mdi:battery-charging-outline",
 		title: "news_recharge_title",
 		text: "news_recharge_text"
@@ -6821,7 +6858,8 @@ var br = {
 	nimh: "chem_nimh",
 	alkaline: "chem_alkaline",
 	lithium: "chem_lithium",
-	builtin: "chem_builtin"
+	builtin: "chem_builtin",
+	none: "chem_none"
 }, X = "\0keep";
 j("pulse-batch-sheet", class extends k {
 	static {
@@ -7978,7 +8016,8 @@ var Pr = Array.from({ length: 12 }, (e, t) => ({
 	nimh: "chem_nimh",
 	alkaline: "chem_alkaline",
 	lithium: "chem_lithium",
-	builtin: "chem_builtin"
+	builtin: "chem_builtin",
+	none: "chem_none"
 };
 j("pulse-device-sheet", class extends k {
 	static {
@@ -8155,7 +8194,7 @@ j("pulse-device-sheet", class extends k {
               ${ee ? C`<p>${ee}</p>` : E}
             </section>` : E}
 
-      ${v ? C`<p class="fc muted"><ha-icon icon=${e.manual ? "mdi:plus-circle-outline" : "mdi:power-plug-outline"}></ha-icon><span>${N(t, e.manual ? "manual_note" : "mains_note")}</span></p>${y === null ? E : C`<p class="fc"><ha-icon icon="mdi:battery-outline"></ha-icon><span>${N(t, "battery")}: ${y}</span></p>`}` : C`<section class="stats">
+      ${v ? C`<p class="fc muted"><ha-icon icon=${e.manual ? "mdi:plus-circle-outline" : "mdi:power-plug-outline"}></ha-icon><span>${N(t, e.manual ? "manual_note" : "mains_note")}</span></p>${y === null ? E : C`<p class="fc"><ha-icon icon="mdi:battery-outline"></ha-icon><span>${N(t, "battery")}: ${y}</span></p>`}` : n.chemistry === "none" ? C`<p class="fc muted"><ha-icon icon="mdi:power-plug-outline"></ha-icon><span>${N(t, "no_battery_note")}</span></p>` : C`<section class="stats">
         <div>
           <span>${N(t, "battery")}</span>
           <b class=${n.trusted ? "" : "faint"}>${i}</b>
@@ -8230,7 +8269,7 @@ j("pulse-device-sheet", class extends k {
 		return C`<section class="section">
         <h4 class="section-title">${N(r, "battery")}</h4>
         <div class="list">
-          ${i.chemistry === "builtin" ? E : C`${this.picker(N(r, "battery_type"), i.type ?? "", t, (e) => this.change({ battery_type: e || null }))}
+          ${i.chemistry === "builtin" || i.chemistry === "none" ? E : C`${this.picker(N(r, "battery_type"), i.type ?? "", t, (e) => this.change({ battery_type: e || null }))}
                 ${this.picker(N(r, "battery_count"), String(i.count ?? 1), Pr, (e) => this.change({ battery_count: Number(e) }))}`}
           ${this.picker(N(r, "chemistry"), i.chemistry ?? "", n, (e) => this.change({ chemistry: e || null }), i.trusted ? void 0 : N(r, "level_unreliable"))}
           ${i.voltage === null ? E : C`<div class="row"><span class="label">${N(r, "voltage")}</span><span class="value">${xt(r, i.voltage)}</span></div>`}
@@ -10659,7 +10698,7 @@ function oi() {
 	let e = ai();
 	if (!e) return null;
 	try {
-		return fr(e, "26.12.9", sr.length > 0);
+		return fr(e, "26.12.10b1", sr.length > 0);
 	} catch {
 		return null;
 	}
@@ -10969,7 +11008,7 @@ var ci = class extends k {
 		this.welcome = null;
 		let e = ai();
 		try {
-			e && pr(e, "26.12.9");
+			e && pr(e, "26.12.10b1");
 		} catch {}
 	}
 	zigbeeOffer(e) {
@@ -11164,7 +11203,7 @@ var ci = class extends k {
         @partner-dismiss=${(e) => this.onPartnerDismiss(e.detail.id, e.detail.partner)}
       >
         ${this.renderHead()} ${this.renderContent()}
-        <p class="version muted">${N(t, "version", { version: "26.12.9" })}</p>
+        <p class="version muted">${N(t, "version", { version: "26.12.10b1" })}</p>
         ${e ? C`<pulse-device-sheet
                   .open=${n !== null}
                   .device=${n}
@@ -11189,7 +11228,7 @@ var ci = class extends k {
                 <pulse-welcome
                   .mode=${this.welcome}
                   .language=${t}
-                  .version=${"26.12.9"}
+                  .version=${"26.12.10b1"}
                   .zigbee=${this.zigbeeOffer(e)}
                   @closed=${() => this.welcomeDone()}
                   @enable-z2m=${() => {
