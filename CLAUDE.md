@@ -104,6 +104,8 @@ sobald Claude dort arbeitet).
   Release-Nummer; das stabile Release danach heißt `YY.M.N`. Alte `-beta.K`-Tags bleiben. (`b` ist PEP 440, HA und
   HACS sortieren es richtig; `frontend/package.json` ist privat und wird nur als Text gelesen.)
 - CHANGELOG: neue Einträge oben unter `## Unreleased`, beim Release wird daraus die Versionsüberschrift.
+- Rhythmus (Daniel 15.12.2026, #30: neun stabile Releases bis 13.12. waren Nutzern zu viel): stabil nur freitags,
+  unter der Woche Betas. Sofort stabil nur Dringendes (Sicherheit, Fehler, der Pulse am Arbeiten hindert).
 - Nach dem Release die Workflows bis grün beobachten. Neue Funktionen und Fixes gehen wie in allen Repos erst als
   Beta raus (Daniel 20.11.2026: Regel „erst Prod, dann Release“ abgeschafft).
 - **Trockenlauf:** Code, der gespeicherte Daten beim Start löscht, kürzt oder umdeutet (Store-Bereinigung, Migration,
