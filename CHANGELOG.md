@@ -2,6 +2,11 @@
 
 After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the release in that month), e.g. `26.10.4`. They count as newer than every 1.x version, so updates through HACS work as before.
 
+## 26.12.10b2 – 2026-12-15
+
+### Added
+- Recorded battery changes can be corrected and deleted. In the device detail under Battery changes, tap an entry to give it another date (up to a year back) or to delete it after a confirmation. All other entries of the device stay as they are. Deleting the change recorded last also gives its batteries back to the battery stock. The list shows all recorded changes on request, not only the last three. (#31)
+
 ## 26.12.10b1 – 2026-12-15
 
 ### Added
