@@ -42,6 +42,9 @@ sobald Claude dort arbeitet).
 - Bewusst aus (#16, #20) ist Status `learning` mit Grund `powered_off`/`season_off`: kein Problem, nicht gezählt,
   im Panel eigener Abschnitt „Bewusst aus“. Aus-Zeiten am Schalter sind Pausen für Takt und Stille (wie HA-Pausen).
   Saison: beim ersten Sehen des Labels weg = gleich Saisonpause; sonst fragt die Mitteilung; jede echte Meldung beendet sie.
+- Batterieart `none` (#27, „Keine Batterie“): Gerät mit Batteriefach am USB-Netzteil. Bleibt ein Batteriegerät der
+  Erkennung (Takt wie immer), nur alles zur Batterie ist aus (`Device.no_battery`): Stand, Warnsensor, „fehlt“,
+  Vorhersage, Wechselerkennung, Vorrat. Der Typ bleibt gespeichert. Entitäten deaktivieren (#12) geht weiter.
 - „Später“ (snooze) bleibt ein Problem, zählt aber nicht (`problems()`, Hub-Sensor, Panel-Abschnitt „Verschoben“, #18).
 - Netzgeräte: Abrufe lassen sich nicht allgemein erkennen (kleine Integrationen nicht trennbar, ZHA meldet
   `local_polling`), manche Integrationen schreiben bei jedem Abruf alle Entitäten neu. Darum zählt nur `unavailable`

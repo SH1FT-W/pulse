@@ -73,6 +73,9 @@ export const FR: Record<keyof typeof EN, string> = {
   chem_lithium: 'Lithium',
   chem_builtin: 'Accu intégré',
   stat_builtin: 'Intégré',
+  chem_none: 'Pas de pile (USB ou secteur)',
+  no_battery_note:
+    'Sans pile : alimenté par USB ou par un adaptateur secteur. Pulse continue de vérifier qu’il se manifeste et n’attend aucun niveau de pile.',
   chem_unknown: 'Inconnue',
   type_unknown: 'Non défini',
   replaced_history: 'Changements de pile',
@@ -547,6 +550,9 @@ export const FR: Record<keyof typeof EN, string> = {
   stock_add: 'Ajouter',
   stock_fewer: 'Moins',
   stock_more: 'Plus',
+  news_nobattery_title: 'Appareils sans pile',
+  news_nobattery_text:
+    'Une sirène ou un capteur alimenté par USB plutôt que par piles : réglez le type de pile sur « Pas de pile (USB ou secteur) ». Pulse continue de le surveiller et n’attend plus de niveau de pile.',
   news_recharge_title: 'Les accus ne comptent plus dans le stock',
   news_recharge_text:
     'Les accus se rechargent, ils ne s’achètent pas : ils ne comptent plus dans le stock de piles ni dans la liste d’achats. Si tu utilises des piles jetables dans IKEA PARASOLL, BADRING ou VALLHORN, choisis la sorte Alcaline. Nouveau : la sorte « Accu intégré », et toucher le nombre d’appareils montre où un type de pile est utilisé.',

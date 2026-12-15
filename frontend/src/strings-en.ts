@@ -69,6 +69,9 @@ export const EN = {
   chem_lithium: 'Lithium',
   chem_builtin: 'Built-in rechargeable',
   stat_builtin: 'Built in',
+  chem_none: 'No battery (USB or mains)',
+  no_battery_note:
+    'No battery in it: it runs on USB or a wall adapter. Pulse keeps watching whether it reports and expects no battery level.',
   chem_unknown: 'Unknown',
   type_unknown: 'Not set',
   replaced_history: 'Battery changes',
@@ -537,6 +540,9 @@ export const EN = {
   stock_add: 'Add',
   stock_fewer: 'Fewer',
   stock_more: 'More',
+  news_nobattery_title: 'Devices without a battery',
+  news_nobattery_text:
+    'A siren or sensor that runs on USB instead of batteries: set its kind of battery to "No battery (USB or mains)". Pulse keeps watching it and no longer expects a battery level.',
   news_recharge_title: 'Rechargeables stay out of the stock',
   news_recharge_text:
     'Rechargeable batteries are charged, not bought, so they no longer count in the battery stock and the shopping list. If you use disposable batteries in IKEA PARASOLL, BADRING or VALLHORN, set their kind to Alkaline. New: the kind "Built-in rechargeable", and a tap on the device count shows where a battery type is used.',

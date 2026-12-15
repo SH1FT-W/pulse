@@ -72,6 +72,9 @@ export const PL: Record<keyof typeof EN, string> = {
   chem_lithium: 'Litowa',
   chem_builtin: 'Wbudowany akumulator',
   stat_builtin: 'Wbudowany',
+  chem_none: 'Bez baterii (USB lub zasilacz)',
+  no_battery_note:
+    'Bez baterii: zasilane przez USB lub zasilacz. Pulse nadal sprawdza, czy się zgłasza, i nie oczekuje poziomu baterii.',
   chem_unknown: 'Nieznany',
   type_unknown: 'Nie ustawiono',
   replaced_history: 'Wymiany baterii',
@@ -540,6 +543,9 @@ export const PL: Record<keyof typeof EN, string> = {
   stock_add: 'Dodaj',
   stock_fewer: 'Mniej',
   stock_more: 'Więcej',
+  news_nobattery_title: 'Urządzenia bez baterii',
+  news_nobattery_text:
+    'Syrena lub czujnik zasilany przez USB zamiast baterii: ustaw rodzaj baterii na „Bez baterii (USB lub zasilacz)”. Pulse nadal go pilnuje i nie oczekuje już poziomu baterii.',
   news_recharge_title: 'Akumulatory nie wchodzą do zapasu',
   news_recharge_text:
     'Akumulatory się ładuje, a nie kupuje, więc nie liczą się już do zapasu baterii ani do listy zakupów. Jeśli w IKEA PARASOLL, BADRING lub VALLHORN używasz zwykłych baterii, ustaw rodzaj na Alkaliczna. Nowość: rodzaj „Wbudowany akumulator”, a dotknięcie liczby urządzeń pokazuje, gdzie używany jest dany typ.',

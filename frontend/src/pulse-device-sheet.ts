@@ -65,6 +65,7 @@ const CHEM_KEYS: Record<string, StringKey> = {
   alkaline: 'chem_alkaline',
   lithium: 'chem_lithium',
   builtin: 'chem_builtin',
+  none: 'chem_none',
 };
 
 /**
@@ -394,7 +395,10 @@ export class PulseDeviceSheet extends LitElement {
                 ? html`<p class="fc"><ha-icon icon="mdi:battery-outline"></ha-icon><span>${t(lang, 'battery')}: ${manualText}</span></p>`
                 : nothing
             }`
-          : html`<section class="stats">
+          : b.chemistry === 'none'
+            ? // No battery in it (#27): nothing to show of one, the device is watched as ever
+              html`<p class="fc muted"><ha-icon icon="mdi:power-plug-outline"></ha-icon><span>${t(lang, 'no_battery_note')}</span></p>`
+            : html`<section class="stats">
         <div>
           <span>${t(lang, 'battery')}</span>
           <b class=${b.trusted ? '' : 'faint'}>${level}</b>
@@ -510,8 +514,8 @@ export class PulseDeviceSheet extends LitElement {
         <h4 class="section-title">${t(lang, 'battery')}</h4>
         <div class="list">
           ${
-            b.chemistry === 'builtin'
-              ? nothing // part of the device (#29): no type to buy, nothing to count
+            b.chemistry === 'builtin' || b.chemistry === 'none'
+              ? nothing // part of the device (#29) or none in it (#27): no type to buy, nothing to count
               : html`${this.picker(t(lang, 'battery_type'), b.type ?? '', typeOptions, (v) => this.change({ battery_type: v || null }))}
                 ${this.picker(t(lang, 'battery_count'), String(b.count ?? 1), COUNT_OPTIONS, (v) => this.change({ battery_count: Number(v) }))}`
           }

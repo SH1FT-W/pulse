@@ -73,6 +73,9 @@ export const IT: Record<keyof typeof EN, string> = {
   chem_lithium: 'Litio',
   chem_builtin: 'Batteria ricaricabile integrata',
   stat_builtin: 'Integrata',
+  chem_none: 'Nessuna batteria (USB o rete)',
+  no_battery_note:
+    'Senza batteria: funziona tramite USB o alimentatore. Pulse continua a controllare che si faccia sentire e non si aspetta alcun livello della batteria.',
   chem_unknown: 'Sconosciuto',
   type_unknown: 'Non impostato',
   replaced_history: 'Cambi batteria',
@@ -544,6 +547,9 @@ export const IT: Record<keyof typeof EN, string> = {
   stock_add: 'Aggiungi',
   stock_fewer: 'Meno',
   stock_more: 'Più',
+  news_nobattery_title: 'Dispositivi senza batteria',
+  news_nobattery_text:
+    'Una sirena o un sensore alimentato via USB invece che a batterie: imposta il tipo di batteria su «Nessuna batteria (USB o rete)». Pulse continua a sorvegliarlo e non si aspetta più un livello della batteria.',
   news_recharge_title: 'Le ricaricabili restano fuori dalla scorta',
   news_recharge_text:
     'Le batterie ricaricabili si caricano, non si ricomprano: non contano più nella scorta e nella lista della spesa. Se usi batterie usa e getta in IKEA PARASOLL, BADRING o VALLHORN, imposta il genere su Alcalina. Novità: il genere "Batteria ricaricabile integrata", e toccando il numero di dispositivi vedi dove si usa un tipo.',

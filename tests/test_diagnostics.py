@@ -8,8 +8,9 @@ import time
 from homeassistant.core import HomeAssistant
 import yaml
 
+from common import add_device
 from custom_components.pulse.const import SNOOZE_MAX_HOURS
-from custom_components.pulse.diagnostics import async_get_config_entry_diagnostics
+from custom_components.pulse.diagnostics import _device, async_get_config_entry_diagnostics
 
 SERVICES_YAML = Path(__file__).parents[1] / "custom_components" / "pulse" / "services.yaml"
 
@@ -79,3 +80,43 @@ def test_snooze_limit_matches_services_yaml():
     """Die Grenze im Dienst-Schema und die im Dienste-Formular sind dieselbe (ein Jahr)."""
     services = yaml.safe_load(SERVICES_YAML.read_text(encoding="utf-8"))
     assert services["snooze"]["fields"]["hours"]["selector"]["number"]["max"] == SNOOZE_MAX_HOURS
+
+
+async def test_diagnostics_show_what_vouches_for_a_device(hass: HomeAssistant, setup):
+    """#26: a Tado valve with a "battery low" sensor and a connection sensor looked like one watched entity."""
+    monitor = setup["monitor"]
+    valve = add_device(
+        hass,
+        "valve",
+        "Heizkörperventil Büro",
+        [("binary_sensor", "battery", "battery"), ("binary_sensor", "connection_state", "connectivity")],
+        manufacturer="Tado",
+        model="VA02",
+        platform="tado",
+    )
+    hass.states.async_set(valve.entities["battery"], "off")
+    hass.states.async_set(valve.entities["connection_state"], "on", {"device_class": "connectivity"})
+    monitor._rediscover()
+    await hass.async_block_till_done()
+    device = monitor.devices[valve.device_id]
+    assert device.spec.entities == [valve.entities["battery"]]
+
+    def shown() -> dict:
+        return _device(monitor, device)["reachability"]
+
+    state = hass.states.get(valve.entities["connection_state"])
+    assert shown() == {
+        "source": "binary_sensor/connectivity",
+        "state": "on",
+        "last_changed": state.last_changed.isoformat(),
+        "reachable": True,
+    }
+    hass.states.async_set(valve.entities["connection_state"], "unavailable", {"device_class": "connectivity"})
+    await hass.async_block_till_done()
+    assert (shown()["state"], shown()["reachable"]) == ("unavailable", False)
+    assert valve.entities["connection_state"] not in str(await async_get_config_entry_diagnostics(hass, setup["entry"]))
+    # A device without such a sensor, and a Matter device (reachable while its entities are available)
+    door = monitor.devices[setup["devices"]["door"].device_id]
+    assert _device(monitor, door)["reachability"] is None
+    device.spec.reachable_via = "matter"
+    assert shown() == {"source": "matter", "state": None, "last_changed": None, "reachable": True}

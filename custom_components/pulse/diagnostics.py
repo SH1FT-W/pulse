@@ -46,6 +46,22 @@ def _battery_entity(hass: HomeAssistant, entity_id: str | None) -> dict[str, Any
     }
 
 
+def _reachability(monitor: PulseMonitor, device: Device) -> dict[str, Any] | None:
+    """What tells Pulse the device is reachable (#26): the integration's connectivity sensor or a router's tracker
+    is no sign of life and so not among `entities`; without this the download looked as if Pulse ignored it."""
+    via = device.spec.reachable_via
+    if via is None:
+        return None
+    state = monitor.hass.states.get(via) if via != "matter" else None
+    return {
+        "source": via if state is None else _entity_kind(state),
+        "state": state.state if state is not None else None,
+        "last_changed": state.last_changed.isoformat() if state is not None else None,
+        # what Pulse makes of it right now (reason `ok_reachable`)
+        "reachable": monitor.reachable(device) is not None,
+    }
+
+
 def _device(monitor: PulseMonitor, device: Device) -> dict[str, Any]:
     spec, record, rhythm = device.spec, device.record, device.rhythm
     recent_from = dt_util.utcnow().timestamp() - RECENT_SPAN
@@ -84,6 +100,7 @@ def _device(monitor: PulseMonitor, device: Device) -> dict[str, Any]:
         "sign_counts": dict(device.sign_counts),
         "entity_kinds": _kinds(monitor.hass, spec.entities),
         "battery_state": _battery_entity(monitor.hass, spec.battery),
+        "reachability": _reachability(monitor, device),
         "actions": len(record["actions"]),
         # Partner und verworfene Vorschläge sind Geräte-IDs, der von Hand gewählte Batteriesensor eine Entity-ID
         # (#9, mit dem Gerätenamen darin): nur ob/wie viele

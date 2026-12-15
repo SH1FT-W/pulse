@@ -70,6 +70,9 @@ export const DE: Record<keyof typeof EN, string> = {
   chem_lithium: 'Lithium',
   chem_builtin: 'Fest eingebauter Akku',
   stat_builtin: 'Eingebaut',
+  chem_none: 'Keine Batterie (USB oder Netzteil)',
+  no_battery_note:
+    'Ohne Batterie: läuft über USB oder Netzteil. Pulse achtet weiter darauf, ob es sich meldet, und erwartet keinen Batteriestand.',
   chem_unknown: 'Unbekannt',
   type_unknown: 'Nicht festgelegt',
   replaced_history: 'Batteriewechsel',
@@ -539,6 +542,9 @@ export const DE: Record<keyof typeof EN, string> = {
   stock_add: 'Hinzufügen',
   stock_fewer: 'Weniger',
   stock_more: 'Mehr',
+  news_nobattery_title: 'Geräte ohne Batterie',
+  news_nobattery_text:
+    'Eine Sirene oder ein Sensor am USB-Netzteil statt mit Batterien: stell die Art der Batterie auf „Keine Batterie (USB oder Netzteil)“. Pulse überwacht das Gerät weiter und erwartet keinen Batteriestand mehr.',
   news_recharge_title: 'Akkus zählen nicht zum Vorrat',
   news_recharge_text:
     'Akkus werden geladen, nicht gekauft. Darum zählen sie nicht mehr zu Batterievorrat und Einkaufsliste. Nutzt du in IKEA PARASOLL, BADRING oder VALLHORN Einwegbatterien, stell die Art auf Alkaline. Neu: die Art „Fest eingebauter Akku“, und ein Tipp auf die Anzahl zeigt, in welchen Geräten ein Batterietyp steckt.',

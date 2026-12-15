@@ -23,9 +23,10 @@ const WELCOME: Feature[] = [
 
 /**
  * After an update: what is new in this version, in the user's words. Replace on every release
- * (1 to 4 entries). As of 26.12.9.
+ * (1 to 4 entries). As of 26.12.10.
  */
 export const WHATS_NEW: Feature[] = [
+  { icon: 'mdi:power-plug-outline', title: 'news_nobattery_title', text: 'news_nobattery_text' },
   {
     icon: 'mdi:battery-charging-outline',
     title: 'news_recharge_title',

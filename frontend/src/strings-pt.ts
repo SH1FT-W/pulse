@@ -72,6 +72,9 @@ export const PT: Record<keyof typeof EN, string> = {
   chem_lithium: 'Lítio',
   chem_builtin: 'Bateria recarregável integrada',
   stat_builtin: 'Integrada',
+  chem_none: 'Sem bateria (USB ou tomada)',
+  no_battery_note:
+    'Sem bateria: funciona por USB ou com um adaptador de tomada. O Pulse continua a verificar se dá sinais e não espera nível de bateria.',
   chem_unknown: 'Desconhecida',
   type_unknown: 'Não definido',
   replaced_history: 'Trocas de bateria',
@@ -545,6 +548,9 @@ export const PT: Record<keyof typeof EN, string> = {
   stock_add: 'Adicionar',
   stock_fewer: 'Menos',
   stock_more: 'Mais',
+  news_nobattery_title: 'Dispositivos sem bateria',
+  news_nobattery_text:
+    'Uma sirene ou um sensor que funciona por USB em vez de pilhas: define o tipo de bateria como «Sem bateria (USB ou tomada)». O Pulse continua a vigiá-lo e já não espera um nível de bateria.',
   news_recharge_title: 'As recarregáveis ficam fora do stock',
   news_recharge_text:
     'As pilhas recarregáveis carregam-se, não se compram: já não contam no stock nem na lista de compras. Se usas pilhas descartáveis no IKEA PARASOLL, BADRING ou VALLHORN, define a química como Alcalina. Novo: a química "Bateria recarregável integrada", e um toque no número de dispositivos mostra onde cada tipo é usado.',

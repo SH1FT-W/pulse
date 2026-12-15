@@ -2,7 +2,11 @@
 
 After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the release in that month), e.g. `26.10.4`. They count as newer than every 1.x version, so updates through HACS work as before.
 
-## Unreleased
+## 26.12.10b1 – 2026-12-15
+
+### Added
+- "No battery (USB or mains)" as a kind of battery, for a siren or sensor that could run on batteries but is powered by USB or a wall adapter. Pulse keeps watching the device and no longer expects a battery level from it: no "Battery level missing", no low battery, no forecast, no battery change, and it stays out of the battery stock and the shopping list. Set it under Battery > Kind in the device detail, or for several devices at once. Take the kind back and everything is as before. (#27)
+- The diagnostics download shows per device what tells Pulse it is reachable (the integration's connectivity sensor, a router's tracker or Matter) with its current state. Such a sensor is no sign of life and was left out so far, so a Tado valve looked as if Pulse read only its battery sensor. (#26)
 
 ## 26.12.9 – 2026-12-13
 

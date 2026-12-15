@@ -251,10 +251,15 @@ class Device:
         return events[-1] if events else None
 
     @property
+    def no_battery(self) -> bool:
+        """Set to "no battery" by the owner (#27): its battery entities say nothing, the device is watched as ever."""
+        return self.record.get("chemistry") == batt.NONE
+
+    @property
     def battery_info(self) -> batt.BatteryInfo | None:
         kind = self.record.get("battery_type")
-        if not kind or self.record.get("chemistry") == batt.BUILTIN:
-            return None  # built in: it has no type to buy or change (a type set earlier is kept)
+        if not kind or self.record.get("chemistry") in (batt.BUILTIN, batt.NONE):
+            return None  # built in or none in it: no type to buy or change (a type set earlier is kept)
         return batt.BatteryInfo(kind, int(self.record.get("battery_count") or 1), self.record.get("chemistry"))
 
     @property
@@ -696,8 +701,8 @@ class PulseMonitor:
             async_dispatcher_send(self.hass, SIGNAL_REMOVED_DEVICES, sorted(removed))
 
     def battery_level(self, device: Device) -> float | None:
-        """Current battery value (percent, for warning sensors 5 = low)."""
-        return self._battery_level(device.spec)
+        """Current battery value (percent, for warning sensors 5 = low); none for a device without a battery."""
+        return None if device.no_battery else self._battery_level(device.spec)
 
     @staticmethod
     def _battery_flag(spec: DeviceSpec) -> bool:
@@ -714,7 +719,7 @@ class PulseMonitor:
 
     def battery_percent(self, device: Device) -> float | None:
         """Real percentage (warning sensors: None)."""
-        return self._battery_percent(device.spec)
+        return None if device.no_battery else self._battery_percent(device.spec)
 
     def battery_flag(self, device: Device) -> bool:
         return self._battery_flag(device.spec)
@@ -726,14 +731,14 @@ class PulseMonitor:
         """The device itself reports "battery low" (warning sensor on)."""
         spec = device.spec
         flag = spec.battery_low or (spec.battery if self._battery_flag(spec) else None)
-        return bool(flag and self.hass.states.is_state(flag, STATE_ON))
+        return bool(flag and not device.no_battery and self.hass.states.is_state(flag, STATE_ON))
 
     def _track_battery_missing(self, device: Device, now: float) -> None:
         """Since when the battery entity has had no value (stored, also across restarts)."""
         record = device.record
-        if not device.spec.battery:
-            # No battery entity any more (disabled or removed, #12): nothing can be missing. An entity that is
-            # only not loaded yet (below) keeps its stamp.
+        if not device.spec.battery or device.no_battery:
+            # No battery entity any more (disabled or removed, #12) or no battery in the device (#27): nothing
+            # can be missing. An entity that is only not loaded yet (below) keeps its stamp.
             if record.get("battery_missing_since") is not None:
                 record["battery_missing_since"] = None
                 self.store.async_delay_save()
@@ -1074,8 +1079,8 @@ class PulseMonitor:
     def _battery_kind(self, device: Device, entity_id: str) -> str | None:
         """Which battery quantity this entity reports (warning sensors without a percentage: none)."""
         spec = device.spec
-        if spec.mains:
-            return None  # a plug's supply voltage is no battery
+        if spec.mains or device.no_battery:
+            return None  # a plug's supply voltage is no battery, nor is what a device without one reports
         if entity_id == spec.battery and not self._battery_flag(spec):
             return replacement.LEVEL
         if entity_id == spec.voltage:
@@ -1266,7 +1271,7 @@ class PulseMonitor:
             since = own_last_action or (now - 2 * DAY)
             actions = partner.record["actions"]
             partner_actions = len(actions) - bisect_right(actions, since)
-        level = self._battery_level(device.spec)
+        level = self.battery_level(device)
         silence_from = self.silence_from(device)
         replaced = record["replaced"]
         # Times HA was not running, and times its power switch was off (#16): neither is silence
@@ -1321,6 +1326,10 @@ class PulseMonitor:
         if minutes not in IMPORTANT_UNREACHABLE_CHOICES:
             minutes = DEFAULT_SETTINGS["important_unreachable_minutes"]
         return float(minutes) * 60
+
+    def reachable(self, device: Device) -> str | None:
+        """For the diagnostics: the integration that currently vouches for the device, if any."""
+        return self._reachable(device)
 
     def _reachable(self, device: Device) -> str | None:
         """Name of the integration if it currently lists the device as reachable itself (Matter sub, cloud flag)."""
@@ -1436,6 +1445,9 @@ class PulseMonitor:
             self._track_problem(device, now, False)
             return
         self._track_battery_missing(device, now)
+        if device.no_battery and device.forecast is not None:
+            # set to "no battery" (#27): the forecast from its made-up level goes at once, not with the daily run
+            device.forecast, device.forecast_reason = None, None
         verdict = self._cloud_verdict(device, evaluate(self.facts(device, now)))
         previous = device.status
         was_cloud = device.reason.get("key") == "cloud_outage"
@@ -1521,7 +1533,7 @@ class PulseMonitor:
         jobs: list[tuple[str, str, float, bool]] = []
         for device in self.monitored():
             spec = device.spec
-            if not spec.battery or self._battery_flag(spec):
+            if not spec.battery or self._battery_flag(spec) or device.no_battery:
                 device.forecast, device.forecast_reason = None, None
                 continue
             replaced = device.record["replaced"]

@@ -72,6 +72,9 @@ export const NL: Record<keyof typeof EN, string> = {
   chem_lithium: 'Lithium',
   chem_builtin: 'Ingebouwde accu',
   stat_builtin: 'Ingebouwd',
+  chem_none: 'Geen batterij (USB of netstroom)',
+  no_battery_note:
+    'Zonder batterij: werkt via USB of een adapter. Pulse blijft letten op zijn meldingen en verwacht geen batterijniveau.',
   chem_unknown: 'Onbekend',
   type_unknown: 'Niet ingesteld',
   replaced_history: 'Batterijwissels',
@@ -542,6 +545,9 @@ export const NL: Record<keyof typeof EN, string> = {
   stock_add: 'Toevoegen',
   stock_fewer: 'Minder',
   stock_more: 'Meer',
+  news_nobattery_title: 'Apparaten zonder batterij',
+  news_nobattery_text:
+    'Een sirene of sensor die op USB werkt in plaats van op batterijen: zet de soort batterij op „Geen batterij (USB of netstroom)”. Pulse blijft het apparaat bewaken en verwacht geen batterijniveau meer.',
   news_recharge_title: 'Oplaadbare batterijen tellen niet mee',
   news_recharge_text:
     'Oplaadbare batterijen laad je op en koop je niet steeds opnieuw. Ze tellen niet meer mee in de batterijvoorraad en de boodschappenlijst. Gebruik je wegwerpbatterijen in IKEA PARASOLL, BADRING of VALLHORN, zet de soort dan op Alkaline. Nieuw: de soort "Ingebouwde accu", en een tik op het aantal toont in welke apparaten een type zit.',

@@ -72,6 +72,9 @@ export const ES: Record<keyof typeof EN, string> = {
   chem_lithium: 'Litio',
   chem_builtin: 'Batería recargable integrada',
   stat_builtin: 'Integrada',
+  chem_none: 'Sin pila (USB o corriente)',
+  no_battery_note:
+    'Sin pila: funciona por USB o con un adaptador de corriente. Pulse sigue comprobando si da señales y no espera ningún nivel de pila.',
   chem_unknown: 'Desconocida',
   type_unknown: 'Sin definir',
   replaced_history: 'Cambios de pila',
@@ -544,6 +547,9 @@ export const ES: Record<keyof typeof EN, string> = {
   stock_add: 'Añadir',
   stock_fewer: 'Menos',
   stock_more: 'Más',
+  news_nobattery_title: 'Dispositivos sin pila',
+  news_nobattery_text:
+    'Una sirena o un sensor que funciona por USB en lugar de pilas: pon el tipo de pila en «Sin pila (USB o corriente)». Pulse lo sigue vigilando y ya no espera un nivel de pila.',
   news_recharge_title: 'Las recargables no cuentan en las existencias',
   news_recharge_text:
     'Las pilas recargables se cargan, no se compran: ya no cuentan en las existencias ni en la lista de la compra. Si usas pilas desechables en IKEA PARASOLL, BADRING o VALLHORN, pon la clase en Alcalina. Nuevo: la clase «Batería recargable integrada», y al tocar el número de dispositivos ves dónde se usa cada tipo.',

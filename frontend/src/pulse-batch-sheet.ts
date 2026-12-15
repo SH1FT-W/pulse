@@ -22,6 +22,7 @@ const CHEM_KEYS: Record<string, StringKey> = {
   alkaline: 'chem_alkaline',
   lithium: 'chem_lithium',
   builtin: 'chem_builtin',
+  none: 'chem_none',
 };
 
 /** "Leave as is" in the battery pickers: nothing is sent for that setting. */

@@ -9,7 +9,10 @@ ALKALINE = "alkaline"
 LITHIUM = "lithium"
 # A rechargeable battery that is part of the device (#29): charged in the device, never bought or changed
 BUILTIN = "builtin"
-CHEMISTRIES = (NIMH, ALKALINE, LITHIUM, BUILTIN)
+# No battery in it (#27): a device that could run on batteries but is powered by USB or a wall adapter. Its battery
+# entities stay, without a value or with a made-up one; Pulse watches the device and expects nothing from them.
+NONE = "none"
+CHEMISTRIES = (NIMH, ALKALINE, LITHIUM, BUILTIN, NONE)
 
 BATTERY_TYPES = (
     "AAA",
