@@ -545,6 +545,19 @@ export const NL: Record<keyof typeof EN, string> = {
   stock_add: 'Toevoegen',
   stock_fewer: 'Minder',
   stock_more: 'Meer',
+  change_title: 'Batterijwissel',
+  change_delete: 'Deze invoer verwijderen',
+  change_delete_confirm:
+    'De batterijwissel van {day} bij {name} verwijderen? Alle andere invoer blijft zoals die is.',
+  change_delete_go: 'Verwijderen',
+  change_removed: 'Invoer verwijderd',
+  change_moved: 'Datum gecorrigeerd',
+  change_gone: 'Deze invoer bestaat niet meer',
+  changes_all: 'Alle {count} tonen',
+  changes_hint: 'Tik op een invoer om de datum te corrigeren of hem te verwijderen.',
+  news_changes_title: 'Batterijwissels corrigeren of verwijderen',
+  news_changes_text:
+    'Een wissel op de verkeerde dag of alleen als test genoteerd? Tik in het apparaatdetail onder Batterijwissels op een invoer om de datum te corrigeren of hem te verwijderen. Alle andere invoer blijft zoals die is.',
   news_nobattery_title: 'Apparaten zonder batterij',
   news_nobattery_text:
     'Een sirene of sensor die op USB werkt in plaats van op batterijen: zet de soort batterij op „Geen batterij (USB of netstroom)”. Pulse blijft het apparaat bewaken en verwacht geen batterijniveau meer.',

@@ -543,6 +543,19 @@ export const PL: Record<keyof typeof EN, string> = {
   stock_add: 'Dodaj',
   stock_fewer: 'Mniej',
   stock_more: 'Więcej',
+  change_title: 'Wymiana baterii',
+  change_delete: 'Usuń ten wpis',
+  change_delete_confirm:
+    'Usunąć wymianę baterii z dnia {day} dla {name}? Wszystkie pozostałe wpisy zostają bez zmian.',
+  change_delete_go: 'Usuń',
+  change_removed: 'Wpis usunięty',
+  change_moved: 'Data poprawiona',
+  change_gone: 'Ten wpis już nie istnieje',
+  changes_all: 'Pokaż wszystkie ({count})',
+  changes_hint: 'Dotknij wpisu, aby poprawić jego datę lub go usunąć.',
+  news_changes_title: 'Poprawianie i usuwanie wymian baterii',
+  news_changes_text:
+    'Wymiana zapisana pod złym dniem albo tylko na próbę? W szczegółach urządzenia, w sekcji Wymiany baterii, dotknij wpisu, aby poprawić jego datę lub go usunąć. Wszystkie pozostałe wpisy zostają bez zmian.',
   news_nobattery_title: 'Urządzenia bez baterii',
   news_nobattery_text:
     'Syrena lub czujnik zasilany przez USB zamiast baterii: ustaw rodzaj baterii na „Bez baterii (USB lub zasilacz)”. Pulse nadal go pilnuje i nie oczekuje już poziomu baterii.',

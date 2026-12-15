@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   attention,
   batchDevices,
+  changeMovable,
   changeTime,
   dateInputValue,
   hero,
@@ -98,6 +99,24 @@ describe('several devices at once (#13)', () => {
     expect(typeof at).toBe('number');
     expect(new Date((at ?? 0) * 1000).getDate()).toBe(3);
     expect(new Date((at ?? 0) * 1000).getHours()).toBe(12);
+  });
+});
+
+describe('correcting the date of a recorded change (#31)', () => {
+  it('takes another valid day within the last year, and today', () => {
+    const today = '2026-12-15';
+    const earliest = '2025-12-15';
+    expect(changeMovable('2026-12-03', '2026-12-10', today, earliest)).toBe(true);
+    expect(changeMovable(today, '2026-12-10', today, earliest)).toBe(true);
+    expect(changeMovable(earliest, '2026-12-10', today, earliest)).toBe(true);
+  });
+  it('refuses the same day, the future, too far back and nonsense', () => {
+    const today = '2026-12-15';
+    const earliest = '2025-12-15';
+    expect(changeMovable('2026-12-10', '2026-12-10', today, earliest)).toBe(false);
+    expect(changeMovable('2026-12-16', '2026-12-10', today, earliest)).toBe(false);
+    expect(changeMovable('2025-12-14', '2026-12-10', today, earliest)).toBe(false);
+    expect(changeMovable('', '2026-12-10', today, earliest)).toBe(false);
   });
 });
 

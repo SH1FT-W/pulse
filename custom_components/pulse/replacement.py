@@ -262,6 +262,24 @@ def report(
     return verdict
 
 
+def forget_absorbed(record: dict[str, Any], change: float, pending: bool = False) -> None:
+    """A recorded change was deleted or its date corrected by hand (#31): a step taken for that change is
+    settled with it. Unlike "Undo", where it counts after all (`tick`), it must not come back as a new change.
+    `pending` (deleted): a step for the same swap that is still held goes too (level and voltage step apart)."""
+    for kind in KINDS:
+        item = _state(record)[kind]
+        for key in ("absorbed", "candidate") if pending else ("absorbed",):
+            step = item[key]
+            if not step:
+                continue
+            at = step.get("dated", step.get("at"))
+            prev = step.get("prev")
+            if not isinstance(at, int | float) or (
+                abs(at - change) <= ABSORB_SECONDS or (isinstance(prev, int | float) and prev < change <= at)
+            ):
+                item[key] = None
+
+
 def tick(record: dict[str, Any], kind: str, now: float, changes: list[float], settled: bool = True) -> Verdict | None:
     """Time passed without a report: a held candidate may be confirmed, a stale one dropped."""
     item = _state(record)[kind]

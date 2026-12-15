@@ -548,6 +548,19 @@ export const PT: Record<keyof typeof EN, string> = {
   stock_add: 'Adicionar',
   stock_fewer: 'Menos',
   stock_more: 'Mais',
+  change_title: 'Troca de bateria',
+  change_delete: 'Eliminar esta entrada',
+  change_delete_confirm:
+    'Eliminar a troca de pilha de {day} de {name}? Todas as outras entradas ficam como estão.',
+  change_delete_go: 'Eliminar',
+  change_removed: 'Entrada eliminada',
+  change_moved: 'Data corrigida',
+  change_gone: 'Esta entrada já não existe',
+  changes_all: 'Mostrar todas ({count})',
+  changes_hint: 'Toque numa entrada para corrigir a data ou eliminá-la.',
+  news_changes_title: 'Corrigir ou eliminar trocas de bateria',
+  news_changes_text:
+    'Registou uma troca no dia errado ou só para testar? No detalhe do dispositivo, em Trocas de pilha, toque numa entrada para corrigir a data ou eliminá-la. Todas as outras entradas ficam como estão.',
   news_nobattery_title: 'Dispositivos sem bateria',
   news_nobattery_text:
     'Uma sirene ou um sensor que funciona por USB em vez de pilhas: define o tipo de bateria como «Sem bateria (USB ou tomada)». O Pulse continua a vigiá-lo e já não espera um nível de bateria.',

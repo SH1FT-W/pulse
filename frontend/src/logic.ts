@@ -1544,6 +1544,19 @@ export function changeTime(value: string, today: string): number | undefined | n
   return Number.isFinite(at) ? at : null;
 }
 
+/**
+ * A corrected date for a recorded change (#31) is worth saving: a valid day, another one than recorded,
+ * not in the future and not before the earliest day the server takes.
+ */
+export function changeMovable(
+  value: string,
+  recorded: string,
+  today: string,
+  earliest: string
+): boolean {
+  return value !== recorded && value >= earliest && changeTime(value, today) !== null;
+}
+
 /** Switches that could power a device (#16), filtered by every word of the search. */
 export function matchSwitches(list: PowerSwitchChoice[], query: string): PowerSwitchChoice[] {
   const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);

@@ -542,6 +542,19 @@ export const DE: Record<keyof typeof EN, string> = {
   stock_add: 'Hinzufügen',
   stock_fewer: 'Weniger',
   stock_more: 'Mehr',
+  change_title: 'Batteriewechsel',
+  change_delete: 'Diesen Eintrag löschen',
+  change_delete_confirm:
+    'Den Batteriewechsel vom {day} bei {name} löschen? Alle anderen Einträge bleiben, wie sie sind.',
+  change_delete_go: 'Löschen',
+  change_removed: 'Eintrag gelöscht',
+  change_moved: 'Datum korrigiert',
+  change_gone: 'Diesen Eintrag gibt es nicht mehr',
+  changes_all: 'Alle {count} zeigen',
+  changes_hint: 'Tipp einen Eintrag an, um sein Datum zu korrigieren oder ihn zu löschen.',
+  news_changes_title: 'Batteriewechsel korrigieren oder löschen',
+  news_changes_text:
+    'Einen Wechsel am falschen Tag oder nur zum Testen eingetragen? Tipp im Gerätedetail unter Batteriewechsel einen Eintrag an, um sein Datum zu korrigieren oder ihn zu löschen. Alle anderen Einträge bleiben, wie sie sind.',
   news_nobattery_title: 'Geräte ohne Batterie',
   news_nobattery_text:
     'Eine Sirene oder ein Sensor am USB-Netzteil statt mit Batterien: stell die Art der Batterie auf „Keine Batterie (USB oder Netzteil)“. Pulse überwacht das Gerät weiter und erwartet keinen Batteriestand mehr.',

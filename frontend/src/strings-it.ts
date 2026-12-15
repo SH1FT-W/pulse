@@ -547,6 +547,19 @@ export const IT: Record<keyof typeof EN, string> = {
   stock_add: 'Aggiungi',
   stock_fewer: 'Meno',
   stock_more: 'Più',
+  change_title: 'Cambio batteria',
+  change_delete: 'Elimina questa voce',
+  change_delete_confirm:
+    'Eliminare il cambio batteria del {day} di {name}? Tutte le altre voci restano come sono.',
+  change_delete_go: 'Elimina',
+  change_removed: 'Voce eliminata',
+  change_moved: 'Data corretta',
+  change_gone: 'Questa voce non esiste più',
+  changes_all: 'Mostra tutte e {count}',
+  changes_hint: 'Tocca una voce per correggerne la data o eliminarla.',
+  news_changes_title: 'Correggere o eliminare i cambi batteria',
+  news_changes_text:
+    'Hai registrato un cambio nel giorno sbagliato o solo per prova? Nel dettaglio del dispositivo, sotto Cambi batteria, tocca una voce per correggerne la data o eliminarla. Tutte le altre voci restano come sono.',
   news_nobattery_title: 'Dispositivi senza batteria',
   news_nobattery_text:
     'Una sirena o un sensore alimentato via USB invece che a batterie: imposta il tipo di batteria su «Nessuna batteria (USB o rete)». Pulse continua a sorvegliarlo e non si aspetta più un livello della batteria.',

@@ -540,6 +540,19 @@ export const EN = {
   stock_add: 'Add',
   stock_fewer: 'Fewer',
   stock_more: 'More',
+  change_title: 'Battery change',
+  change_delete: 'Delete this entry',
+  change_delete_confirm:
+    'Delete the battery change of {day} for {name}? All other entries stay as they are.',
+  change_delete_go: 'Delete',
+  change_removed: 'Entry deleted',
+  change_moved: 'Date corrected',
+  change_gone: 'This entry no longer exists',
+  changes_all: 'Show all {count}',
+  changes_hint: 'Tap an entry to correct its date or to delete it.',
+  news_changes_title: 'Correct or delete battery changes',
+  news_changes_text:
+    'Recorded a change on the wrong day or just for testing? In the device detail under Battery changes, tap an entry to correct its date or to delete it. All other entries stay as they are.',
   news_nobattery_title: 'Devices without a battery',
   news_nobattery_text:
     'A siren or sensor that runs on USB instead of batteries: set its kind of battery to "No battery (USB or mains)". Pulse keeps watching it and no longer expects a battery level.',

@@ -83,6 +83,7 @@ Through the Companion app (`notify.mobile_app_*`). New phones are added automati
 - **Critical alerts** break through Do Not Disturb when an important device fails.
 - **Buttons in the notification:** Battery replaced, Remind tomorrow, Remind in a week.
 - **Battery stock.** Tap **Battery stock** in the overview and count your spare batteries per type, with a reserve if you like. Pulse takes them off with every battery change (and puts them back on Undo), the shopping list only shows what is missing, and you get one message when a type runs short. Tap the device count of a type to see where it is used. Rechargeable batteries (NiMH or built in, set in the device settings) are charged instead of bought and stay out of stock and shopping list.
+- **Battery changes.** The device detail lists the recorded battery changes of a device. Tap an entry to correct its date or to delete it, for example a change recorded on the wrong day or only for testing. All other entries stay as they are.
 - **One message for an outage.** Three or more devices silent in the same minute is a hub or bridge, not the batteries. The same for a cloud outage.
 
 Under **Notifications > Texts** you can rewrite title and text of each kind, with a live preview and placeholders `{name}`, `{area}`, `{reason}`, `{model}`, `{manufacturer}`, `{integration}`.

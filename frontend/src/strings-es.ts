@@ -547,6 +547,19 @@ export const ES: Record<keyof typeof EN, string> = {
   stock_add: 'Añadir',
   stock_fewer: 'Menos',
   stock_more: 'Más',
+  change_title: 'Cambio de pila',
+  change_delete: 'Eliminar esta entrada',
+  change_delete_confirm:
+    '¿Eliminar el cambio de pila del {day} de {name}? Las demás entradas se quedan como están.',
+  change_delete_go: 'Eliminar',
+  change_removed: 'Entrada eliminada',
+  change_moved: 'Fecha corregida',
+  change_gone: 'Esta entrada ya no existe',
+  changes_all: 'Mostrar las {count}',
+  changes_hint: 'Toca una entrada para corregir su fecha o eliminarla.',
+  news_changes_title: 'Corregir o eliminar cambios de pila',
+  news_changes_text:
+    '¿Registraste un cambio en el día equivocado o solo para probar? En el detalle del dispositivo, en Cambios de pila, toca una entrada para corregir su fecha o eliminarla. Las demás entradas se quedan como están.',
   news_nobattery_title: 'Dispositivos sin pila',
   news_nobattery_text:
     'Una sirena o un sensor que funciona por USB en lugar de pilas: pon el tipo de pila en «Sin pila (USB o corriente)». Pulse lo sigue vigilando y ya no espera un nivel de pila.',

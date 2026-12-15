@@ -18,7 +18,8 @@ Wischen, Seite dahinter gesperrt). Dunkel setzt das Panel `[dark]` → erhöhte 
 Eine Akzentfarbe: das Panel überschreibt `--primary-color` und HAs Schalter-Farben mit Pulse-Violett. Touch-Ziele
 ≥ 44 px über `--pu-hit`, Hover nur unter `@media (hover: hover)`. Zigbee-Lebenszeichen nur nach Rückfrage
 (Blatt im Panel), „Batterie gewechselt“ mit Rückgängig (`pulse/replaced_undo`, schließt das Blatt, sonst läge es
-über HAs Hinweis). Kopf ohne Hauptaktion; ⋮ in der App-Leiste. Willkommen/„Neu in Pulse“ in `pulse-welcome.ts` + `welcome.ts` (localStorage
+über HAs Hinweis). Einzelner Wechsel-Eintrag antippbar → `pulse-change-sheet` (Datum korrigieren, Löschen mit
+Rückfrage, #31; das Gerätedetail weicht und kommt danach wieder). Kopf ohne Hauptaktion; ⋮ in der App-Leiste. Willkommen/„Neu in Pulse“ in `pulse-welcome.ts` + `welcome.ts` (localStorage
 `pulse.seenVersion`; bei jedem Release WHATS_NEW ersetzen). Anzeige-Logik in `logic.ts` (getestet). Texte nur in `strings-<sprache>.ts` (en, de, fr, es, nl, it, pl, pt – neue Schlüssel immer in allen acht; Server-Sätze: `texts.py` de/en + `texts_i18n.py` fr/es/nl/it/pl/pt, `translations/*.json`). Farben aus
 HA-Theme-Variablen (`styles.ts`, Akzent `--pulse-accent`). `www/pulse-panel.js` ist Build-Ausgabe.
 Schlagzeile stellt Probleme vorn („3 Geräte / brauchen dich.“ rot/orange, „7 von 10 im Takt.“ darunter,

@@ -26,6 +26,7 @@ const WELCOME: Feature[] = [
  * (1 to 4 entries). As of 26.12.10.
  */
 export const WHATS_NEW: Feature[] = [
+  { icon: 'mdi:calendar-edit-outline', title: 'news_changes_title', text: 'news_changes_text' },
   { icon: 'mdi:power-plug-outline', title: 'news_nobattery_title', text: 'news_nobattery_text' },
   {
     icon: 'mdi:battery-charging-outline',

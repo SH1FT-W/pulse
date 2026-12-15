@@ -69,6 +69,8 @@ def async_register(hass: HomeAssistant) -> None:
         ws_device_update,
         ws_replaced,
         ws_replaced_undo,
+        ws_replaced_remove,
+        ws_replaced_move,
         ws_replaced_many,
         ws_devices_battery,
         ws_season,
@@ -322,6 +324,38 @@ def ws_devices_battery(hass: HomeAssistant, connection: websocket_api.ActiveConn
     changes = {k: v for k, v in msg.items() if k in ("battery_type", "battery_count", "chemistry")}
     done = monitor.update_battery_many(msg["device_ids"], changes)
     connection.send_result(msg["id"], {"count": len(done)})
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): "pulse/replaced_remove", vol.Required("device_id"): str, vol.Required("at"): WHEN}
+)
+@websocket_api.require_admin
+@callback
+def ws_replaced_remove(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Delete one recorded battery change of a device (#31)."""
+    if (monitor := _need_device(hass, connection, msg)) is None:
+        return
+    connection.send_result(msg["id"], {"removed": monitor.remove_replaced(msg["device_id"], msg["at"])})
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "pulse/replaced_move",
+        vol.Required("device_id"): str,
+        vol.Required("from"): WHEN,
+        vol.Optional("at"): WHEN,
+    }
+)
+@websocket_api.require_admin
+@callback
+def ws_replaced_move(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Correct the date of one recorded battery change (#31); without `at` it is now."""
+    if (monitor := _need_device(hass, connection, msg)) is None:
+        return
+    valid, at = _when(connection, msg)
+    if not valid:
+        return
+    connection.send_result(msg["id"], {"moved": monitor.move_replaced(msg["device_id"], msg["from"], at)})
 
 
 @websocket_api.websocket_command({vol.Required("type"): "pulse/replaced_undo", vol.Required("device_id"): str})

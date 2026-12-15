@@ -2023,6 +2023,81 @@ class PulseMonitor:
         self.async_update()
         return True
 
+    def _change_index(self, device_id: str, at: float) -> tuple[Device, int] | None:
+        """The device and the position of its recorded change at `at` (as the panel got it), if there is one."""
+        device = self.devices.get(device_id)
+        if device is None:
+            return None
+        replaced: list[float] = device.record["replaced"]
+        sources: list[str] = device.record.setdefault("replaced_source", [])
+        while len(sources) < len(replaced):
+            sources.insert(0, "manual")  # records from before the source was kept
+        # Exactly that entry (the panel sends the time it got); only without one the nearest within half a second
+        if at in replaced:
+            return device, replaced.index(at)
+        near = [i for i, ts in enumerate(replaced) if abs(ts - at) < 0.5]
+        return (device, min(near, key=lambda i: abs(replaced[i] - at))) if near else None
+
+    def _changes_edited(self, device: Device, newest: bool) -> None:
+        """After a recorded change was deleted or moved (#31): judge again, save, tell the panels."""
+        if newest:
+            # The forecast counts from the last change: that start is another one now, new from the next daily run
+            device.forecast, device.forecast_reason = None, "too_short"
+        self._evaluate(device, time.time(), announce=False)
+        self.store.async_delay_save()
+        self.async_update()
+
+    def remove_replaced(self, device_id: str, at: float) -> bool:
+        """Delete one recorded battery change (#31: a test entry, a wrong one); all others stay as they are."""
+        found = self._change_index(device_id, at)
+        if found is None:
+            return False
+        device, idx = found
+        record = device.record
+        newest = idx == len(record["replaced"]) - 1
+        ts = record["replaced"].pop(idx)
+        record["replaced_source"].pop(idx)
+        undo = record.get("undo_replaced")
+        if isinstance(undo, list) and undo and undo[0] == ts:
+            record.pop("undo_replaced")
+        taken = record.get("stock_taken")
+        if isinstance(taken, list) and taken and taken[0] == ts:
+            self._return_to_stock(device, ts)  # only its own batteries: another change's note stays for "Undo"
+        replacement.forget_absorbed(record, ts, pending=True)
+        if newest:
+            # As with "Undo": what was reported before the change still counts, no second message for it
+            record["notified"] = record.get("notified_before_replace")
+        self._changes_edited(device, newest)
+        return True
+
+    def move_replaced(self, device_id: str, at: float, to: float | None = None) -> bool:
+        """Correct the date of one recorded battery change (#31); `to` None = now. Its source stays."""
+        found = self._change_index(device_id, at)
+        if found is None:
+            return False
+        device, idx = found
+        record = device.record
+        replaced: list[float] = record["replaced"]
+        sources: list[str] = record["replaced_source"]
+        now = time.time()
+        to = now if to is None else min(to, now)
+        newest = idx == len(replaced) - 1
+        ts = replaced.pop(idx)
+        source = sources.pop(idx)
+        while to in replaced:
+            to -= 1.0  # two changes on the same day (the panel sends noon): each keeps a time of its own
+        replacement.forget_absorbed(record, ts)
+        idx = bisect_right(replaced, to)
+        replaced.insert(idx, to)
+        sources.insert(idx, source)
+        # What points at this change by its time follows it ("Undo", the batteries taken from the stock)
+        for key in ("undo_replaced", "stock_taken"):
+            entry = record.get(key)
+            if isinstance(entry, list) and entry and entry[0] == ts:
+                entry[0] = to
+        self._changes_edited(device, newest or idx == len(replaced) - 1)
+        return True
+
     def snooze(self, device_id: str, hours: float) -> None:
         device = self.devices.get(device_id)
         if device is None:

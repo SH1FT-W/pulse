@@ -42,6 +42,7 @@ import { detectMode, markSeen, type StorageLike, type WelcomeMode } from './welc
 import './pulse-add-sheet';
 import type { BatchMode } from './pulse-batch-sheet';
 import './pulse-batch-sheet';
+import './pulse-change-sheet';
 import './pulse-switch-sheet';
 import type { StockChange } from './pulse-stock-sheet';
 import './pulse-stock-sheet';
@@ -124,6 +125,7 @@ export class PulsePanel extends LitElement {
     stockOpen: { state: true },
     candidates: { state: true },
     batch: { state: true },
+    change: { state: true },
     powerFor: { state: true },
     powerChoices: { state: true },
   };
@@ -152,6 +154,8 @@ export class PulsePanel extends LitElement {
   declare candidates: ManualCandidate[] | null;
   /** Several devices at once (#13): open with its mode and the devices chosen beforehand */
   declare batch: { open: boolean; mode: BatchMode; ids: string[] };
+  /** One recorded battery change being corrected or deleted (#31) */
+  declare change: { open: boolean; id: string; at: number };
   /** Choosing the switch that powers a device (#16): which device, and the switches (null = loading) */
   declare powerFor: string | null;
   declare powerChoices: PowerSwitchChoice[] | null;
@@ -183,6 +187,7 @@ export class PulsePanel extends LitElement {
     this.stockOpen = false;
     this.candidates = null;
     this.batch = { open: false, mode: 'replaced', ids: [] };
+    this.change = { open: false, id: '', at: 0 };
     this.powerFor = null;
     this.powerChoices = null;
   }
@@ -381,6 +386,34 @@ export class PulsePanel extends LitElement {
     // The device detail closes: the batch sheet opens in its place
     this.openId = null;
     this.batch = { open: true, mode, ids };
+  }
+
+  private onChangeOpen(id: string, at: number): void {
+    if (this.readonly) return;
+    // The device detail closes: the sheet opens in its place and gives way to the detail again
+    this.openId = null;
+    this.change = { open: true, id, at };
+  }
+
+  private onChangeClosed(): void {
+    if (!this.change.open) return;
+    this.change = { ...this.change, open: false };
+    this.openId = this.change.id;
+  }
+
+  /** Correct the date of a recorded change (`at` undefined = today) or delete it (#31). */
+  private async onChangeEdit(remove: boolean, at?: number): Promise<void> {
+    const lang = this.language;
+    const { id, at: from } = this.change;
+    this.onChangeClosed();
+    const result = await this.call(
+      remove
+        ? { type: 'pulse/replaced_remove', device_id: id, at: from }
+        : { type: 'pulse/replaced_move', device_id: id, from, ...(at === undefined ? {} : { at }) }
+    );
+    if (result === undefined) return;
+    const done = Reflect.get(Object(result), remove ? 'removed' : 'moved') === true;
+    showToast(this, t(lang, done ? (remove ? 'change_removed' : 'change_moved') : 'change_gone'));
   }
 
   private async onReplacedMany(ids: string[], at: number | undefined): Promise<void> {
@@ -777,6 +810,8 @@ export class PulsePanel extends LitElement {
         @replaced=${(e: CustomEvent<{ id: string }>) => void this.onReplaced(e.detail.id)}
         @batch-open=${(e: CustomEvent<{ mode: string; ids: string[] }>) =>
           this.onBatchOpen(e.detail.mode, e.detail.ids)}
+        @change-open=${(e: CustomEvent<{ id: string; at: number }>) =>
+          this.onChangeOpen(e.detail.id, e.detail.at)}
         @stock-open=${() => {
           if (!this.readonly) this.stockOpen = true;
         }}
@@ -901,6 +936,18 @@ export class PulsePanel extends LitElement {
                     this.batch = { ...this.batch, open: false };
                   }}
                 ></pulse-batch-sheet>
+                <pulse-change-sheet
+                  .open=${this.change.open}
+                  .name=${snap.devices.find((d) => d.id === this.change.id)?.name ?? ''}
+                  .at=${this.change.at}
+                  .language=${lang}
+                  .timeZone=${this.timeZone}
+                  .now=${this.now}
+                  @change-move=${(e: CustomEvent<{ at: number | undefined }>) =>
+                    void this.onChangeEdit(false, e.detail.at)}
+                  @change-remove=${() => void this.onChangeEdit(true)}
+                  @closed=${() => this.onChangeClosed()}
+                ></pulse-change-sheet>
                 <pulse-switch-sheet
                   .open=${this.powerFor !== null}
                   .language=${lang}

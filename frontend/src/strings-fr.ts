@@ -550,6 +550,19 @@ export const FR: Record<keyof typeof EN, string> = {
   stock_add: 'Ajouter',
   stock_fewer: 'Moins',
   stock_more: 'Plus',
+  change_title: 'Changement de pile',
+  change_delete: 'Supprimer cette entrée',
+  change_delete_confirm:
+    'Supprimer le changement de pile du {day} pour {name} ? Toutes les autres entrées restent telles quelles.',
+  change_delete_go: 'Supprimer',
+  change_removed: 'Entrée supprimée',
+  change_moved: 'Date corrigée',
+  change_gone: 'Cette entrée n’existe plus',
+  changes_all: 'Tout afficher ({count})',
+  changes_hint: 'Touchez une entrée pour corriger sa date ou la supprimer.',
+  news_changes_title: 'Corriger ou supprimer des changements de pile',
+  news_changes_text:
+    'Un changement enregistré au mauvais jour ou seulement pour tester ? Dans le détail de l’appareil, sous Changements de pile, touchez une entrée pour corriger sa date ou la supprimer. Toutes les autres entrées restent telles quelles.',
   news_nobattery_title: 'Appareils sans pile',
   news_nobattery_text:
     'Une sirène ou un capteur alimenté par USB plutôt que par piles : réglez le type de pile sur « Pas de pile (USB ou secteur) ». Pulse continue de le surveiller et n’attend plus de niveau de pile.',

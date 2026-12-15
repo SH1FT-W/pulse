@@ -55,6 +55,10 @@ sobald Claude dort arbeitet).
   Gefüttert wird mit jeder echten Meldung (Änderung, `state_reported`, auch der Wert nach `unavailable`), nie mit
   Neustart-/Registry-Echos; der Minutentakt bestätigt einen gehaltenen Sprung. Gespeichert wird der Zeitpunkt des
   Sprungs, nicht der Bestätigung. > 3 Wechsel in 10 Min. sind ein Neustart-Artefakt (keine Mitteilung).
+- Wechsel-Eintrag löschen/umdatieren (#31) ist kein „Rückgängig“: ein für diesen Wechsel geschluckter oder noch
+  gehaltener Sprung der anderen Größe geht mit (`replacement.forget_absorbed`), sonst trägt der Minutentakt den
+  gelöschten Wechsel wieder ein. Vorrat nur zurück, wenn `stock_taken` genau diesen Eintrag meint; beim neuesten
+  gilt wie bei „Rückgängig“ wieder, was vorher gemeldet war (keine zweite Mitteilung).
 - `async_delay_save` plant nur, wenn nichts ansteht: HA verschiebt sonst bei jedem Aufruf, es wurde nie gespeichert.
 - Aufräumen nicht mehr überwachter Geräte erst nach `CLEANUP_GRACE` (Z2M/ESPHome legen Entitäten kurz neu an),
   deaktivierte Geräte nie (HA brächte die Entitäten deaktiviert zurück). MQTT löscht ein Gerät nicht, solange

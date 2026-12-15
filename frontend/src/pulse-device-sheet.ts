@@ -94,6 +94,7 @@ export class PulseDeviceSheet extends LitElement {
     readonly: { type: Boolean },
     settingsOpen: { state: true },
     beatError: { state: true },
+    allChanges: { state: true },
   };
 
   declare device: Device | null;
@@ -122,6 +123,8 @@ export class PulseDeviceSheet extends LitElement {
   declare settingsOpen: boolean;
   /** Heartbeat could not be loaded → notice + "Neu laden" (reload) */
   declare beatError: boolean;
+  /** Battery changes: all of them listed, not only the last three */
+  declare allChanges: boolean;
 
   constructor() {
     super();
@@ -144,14 +147,21 @@ export class PulseDeviceSheet extends LitElement {
     this.readonly = false;
     this.settingsOpen = false;
     this.beatError = false;
+    this.allChanges = false;
   }
 
   private readonly gapsOf = memoize(gapFractions);
+  private changesFor = '';
 
   /** What changes the calendar: device, last report, day. Refetch only then. */
   private beatKey = '';
 
   protected willUpdate(changed: PropertyValues<this>): void {
+    if (changed.has('device') && this.device && this.device.id !== this.changesFor) {
+      // Another device: its battery changes start with the last three again
+      this.changesFor = this.device.id;
+      this.allChanges = false;
+    }
     if (!changed.has('device') && !changed.has('open') && !changed.has('stripStart')) return;
     const d = this.device;
     if (!this.open || !d) {
@@ -531,14 +541,27 @@ export class PulseDeviceSheet extends LitElement {
             b.replaced.length
               ? [...b.replaced]
                   .reverse()
-                  .slice(0, 3)
-                  .map(
-                    (ts) =>
-                      html`<div class="row"><span class="label">${formatDate(lang, ts, this.timeZone)}</span><span class="value">${ago(lang, ts, this.now, this.timeZone)}</span></div>`
+                  .slice(0, this.allChanges ? undefined : 3)
+                  .map((ts) =>
+                    this.readonly
+                      ? html`<div class="row"><span class="label">${formatDate(lang, ts, this.timeZone)}</span><span class="value">${ago(lang, ts, this.now, this.timeZone)}</span></div>`
+                      : html`<button class="row" type="button" @click=${() => this.fire('change-open', { id: d.id, at: ts })}>
+                          <span class="label">${formatDate(lang, ts, this.timeZone)}</span><span class="value">${ago(lang, ts, this.now, this.timeZone)}</span><ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>
+                        </button>`
                   )
               : html`<div class="row"><span class="label muted">${t(lang, 'never_replaced')}</span></div>`
           }
+          ${
+            b.replaced.length > 3 && !this.allChanges
+              ? html`<button class="row action" type="button" @click=${() => {
+                  this.allChanges = true;
+                }}>
+                  <span class="label">${t(lang, 'changes_all', { count: b.replaced.length })}</span>
+                </button>`
+              : nothing
+          }
         </div>
+        ${b.replaced.length && !this.readonly ? html`<p class="section-foot">${t(lang, 'changes_hint')}</p>` : nothing}
       </section>`;
   }
 
