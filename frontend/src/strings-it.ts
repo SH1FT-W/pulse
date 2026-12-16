@@ -99,6 +99,7 @@ export const IT: Record<keyof typeof EN, string> = {
   every_hours: 'ogni {n} h',
   every_days: 'ogni {n} giorni',
   unknown: '—',
+  reachable: 'Raggiungibile',
   today: 'oggi',
   // Notifications
   recipients_none: 'Nessun telefono con l’app Home Assistant e nessun servizio notify trovato.',

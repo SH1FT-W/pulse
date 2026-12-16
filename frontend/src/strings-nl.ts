@@ -98,6 +98,7 @@ export const NL: Record<keyof typeof EN, string> = {
   every_hours: 'elke {n} u',
   every_days: 'elke {n} dagen',
   unknown: '—',
+  reachable: 'Bereikbaar',
   today: 'vandaag',
   // Notifications
   recipients_none: 'Geen telefoon met de Home Assistant-app en geen notify-dienst gevonden.',

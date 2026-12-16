@@ -95,6 +95,7 @@ export const EN = {
   every_hours: 'every {n} h',
   every_days: 'every {n} days',
   unknown: '—',
+  reachable: 'Reachable',
   today: 'today',
   // Notifications
   recipients_none: 'No phone with the Home Assistant app and no notify service found.',

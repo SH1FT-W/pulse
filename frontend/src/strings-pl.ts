@@ -98,6 +98,7 @@ export const PL: Record<keyof typeof EN, string> = {
   every_hours: 'co {n} godz.',
   every_days: 'co {n} dni',
   unknown: '—',
+  reachable: 'Osiągalne',
   today: 'dziś',
   // Notifications
   recipients_none: 'Nie znaleziono telefonu z aplikacją Home Assistant ani usługi notify.',

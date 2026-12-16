@@ -603,6 +603,19 @@ export function goneSince(device: Device): number | null {
   return typeof device.unavailable_since === 'number' ? device.unavailable_since : null;
 }
 
+/**
+ * Ranges of the bar drawn as "reachable, nothing to report" (#32): only while the device is fine. On a
+ * problem device color belongs to the problem alone.
+ */
+export function reachedRanges(device: Device): [number, number][] {
+  return rhythmTone(device) === 'ok' ? (device.reached ?? []) : [];
+}
+
+/** Bar `i` of a bar chart condensed by `factor`: are all of its windows within one of the ranges? */
+export function inRanges(ranges: [number, number][], i: number, factor: number): boolean {
+  return ranges.some(([from, to]) => i * factor >= from && (i + 1) * factor <= to);
+}
+
 /** Time on the right of a row: start of the outage or silence, otherwise "vor 3 Min." (last report). */
 export function rowTime(
   language: string,
@@ -619,6 +632,9 @@ export function rowTime(
   if (gone !== null) return formatWhen(language, gone, now, timeZone, timeFormat);
   if (isSilent(device) && device.last_activity !== null)
     return formatWhen(language, device.last_activity, now, timeZone, timeFormat);
+  // Never reported, but its integration vouches for it: a dash would look like a dead device (#32)
+  if (device.last_activity === null && device.reason_key === 'ok_reachable')
+    return t(language, 'reachable');
   return ago(language, device.last_activity, now, timeZone);
 }
 

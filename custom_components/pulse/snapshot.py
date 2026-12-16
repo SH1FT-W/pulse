@@ -126,6 +126,8 @@ def serialize(
         "seasonal": device.spec.seasonal,
         "season_off": record.get("season_off") if device.spec.seasonal else None,
         "strip": monitor.strip_of(device, starts, now),
+        # Windows of the bar in which its integration vouched for it, as ranges [from, to) (#32)
+        "reached": monitor.reached_of(device, starts, now),
         "zigbee": bool(device.spec.ieee),
         "exact": bool(device.spec.ieee and z2m and z2m.last_seen_enabled),
     }

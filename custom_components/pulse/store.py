@@ -56,6 +56,8 @@ def default_record() -> dict[str, Any]:
         "problem_since": None,  # since when the current problem is reported (`monitor._track_problem`)
         "problem_of": None,  # "<status>|<reason_key>" of that problem
         "outages": [],  # mains devices: [start, end] of past "unavailable" spans that ended by themselves
+        # [start, end] of the times its integration vouched for the device (#32); None = not yet read from history
+        "reached": None,
     }
 
 

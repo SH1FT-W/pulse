@@ -22,6 +22,7 @@ import {
   partnerLine,
   partnerOptions,
   partnerSuggestions,
+  reachedRanges,
   rhythmPill,
   rhythmTone,
   SNOOZE_CHOICES,
@@ -290,7 +291,7 @@ export class PulseDeviceSheet extends LitElement {
     const gaps = this.gapsOf(noData, this.dayStarts);
     const days = Math.max(1, this.dayStarts.length - 1);
     const rhythm = (x: Device) =>
-      html`<pulse-rhythm .buckets=${x.strip} tone=${rhythmTone(x)} ?learning=${x.status === 'learning' && !x.ignored} .gaps=${gaps} .days=${days} .silentFrom=${silentIndex(x, this.dayStarts)}></pulse-rhythm>`;
+      html`<pulse-rhythm .buckets=${x.strip} tone=${rhythmTone(x)} ?learning=${x.status === 'learning' && !x.ignored} .reached=${reachedRanges(x)} .gaps=${gaps} .days=${days} .silentFrom=${silentIndex(x, this.dayStarts)}></pulse-rhythm>`;
     const pairLine = partner ? partnerLine(lang, d, partner) : '';
     const meta = [d.area, d.model].filter(Boolean).join(' · ');
     // "Akku-Prozent sagt zu wenig" (percentage says too little) is already under the value (Akku · ungenau); not twice
@@ -382,7 +383,7 @@ export class PulseDeviceSheet extends LitElement {
                   <span class="muted">${t(lang, 'heartbeat_failed')}</span>
                   <button class="pbtn" type="button" @click=${() => this.reloadBeat(d.id)}>${t(lang, 'reload')}</button>
                 </div>`
-              : html`<div class="cal-wait"><pulse-rhythm .buckets=${d.strip} tone=${rhythmTone(d)} ?learning=${d.status === 'learning' && !d.ignored} .gaps=${gaps} .days=${days} .silentFrom=${silentIndex(d, this.dayStarts)} .flag=${rhythmPill(lang, d, this.now)}></pulse-rhythm>
+              : html`<div class="cal-wait"><pulse-rhythm .buckets=${d.strip} tone=${rhythmTone(d)} ?learning=${d.status === 'learning' && !d.ignored} .reached=${reachedRanges(d)} .gaps=${gaps} .days=${days} .silentFrom=${silentIndex(d, this.dayStarts)} .flag=${rhythmPill(lang, d, this.now)}></pulse-rhythm>
                 <div class="axis muted" aria-hidden="true" style=${`grid-template-columns: ${axisColumns(this.dayStarts)}`}>${dayLabels(lang, this.dayStarts, zone).map((l) => html`<span>${l}</span>`)}</div></div>`
         }
       </section>

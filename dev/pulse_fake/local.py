@@ -13,6 +13,9 @@ from homeassistant.helpers.event import async_call_later
 DOMAIN = "pulse_fake"
 
 LOCK_INFO = DeviceInfo(identifiers={(DOMAIN, "lock")}, name="Türschloss", manufacturer="Nuki", model="Smart Lock Pro")
+VALVE_INFO = DeviceInfo(
+    identifiers={("pulse_fake", "valve")}, name="Heizkörper Büro", manufacturer="Tado", model="VA02"
+)
 PRESENCE_INFO = DeviceInfo(
     identifiers={(DOMAIN, "presence")},
     name="Präsenzmelder Büro",

@@ -8,7 +8,7 @@ the limits forever). If the current silence gets clearly longer, the status rise
 from __future__ import annotations
 
 from bisect import bisect_left
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 import itertools
 from typing import Any
@@ -288,6 +288,63 @@ def downtime_gaps(uptime: Sequence[Sequence[float]]) -> list[tuple[float, float]
 def overlap(gaps: Sequence[tuple[float, float]], start: float, end: float) -> float:
     """How much of the time [start, end] lay in gaps without data."""
     return sum(max(0.0, min(end, b) - max(start, a)) for a, b in gaps)
+
+
+def merge_reached(spans: Iterable[Sequence[float]], keep_from: float) -> list[list[float]]:
+    """Times a device was reachable, [start, end] sorted and joined; a break shorter than OUTAGE_MIN (HA or the
+    integration restarting) is none. Without the ones that ended before `keep_from`."""
+    merged: list[list[float]] = []
+    for start, end in sorted((float(a), float(b)) for a, b in spans):
+        if end < keep_from:
+            continue
+        if merged and start - merged[-1][1] < OUTAGE_MIN:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return merged[-OUTAGES_KEPT:]
+
+
+def reached_windows(
+    reached: Sequence[Sequence[float]],
+    no_data: Sequence[Sequence[float]],
+    day_starts: Sequence[float],
+    per_day: int,
+    now: float,
+) -> list[list[int]]:
+    """Windows of the rhythm bar (`strip`) in which the device was reachable, as ranges [from, to).
+
+    A window only counts if the device was reachable in it and never unknown or gone for OUTAGE_MIN or longer;
+    times without data (HA not running) say nothing. Windows in the future do not count."""
+    ranges: list[list[int]] = []
+    if not reached:
+        return ranges
+    index = 0
+    for day, day_end in itertools.pairwise(day_starts):
+        size = (day_end - day) / per_day
+        for i in range(per_day):
+            start = day + i * size
+            end = min(start + size, now)
+            if end > start and _reached_in(reached, no_data, start, end):
+                if ranges and ranges[-1][1] == index:
+                    ranges[-1][1] = index + 1
+                else:
+                    ranges.append([index, index + 1])
+            index += 1
+    return ranges
+
+
+def _reached_in(
+    reached: Sequence[Sequence[float]], no_data: Sequence[Sequence[float]], start: float, end: float
+) -> bool:
+    inside = [(max(a, start), min(b, end)) for a, b in reached if b > start and a < end]
+    if not inside:
+        return False
+    at = start
+    for a, b in [*inside, (end, end)]:
+        if a - at - overlap([(x, y) for x, y in no_data], at, a) >= OUTAGE_MIN:
+            return False
+        at = max(at, b)
+    return True
 
 
 def device_outages(

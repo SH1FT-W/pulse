@@ -2,6 +2,11 @@
 
 After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the release in that month), e.g. `26.10.4`. They count as newer than every 1.x version, so updates through HACS work as before.
 
+## Unreleased
+
+### Added
+- Devices that are reachable but have nothing to report no longer look dead, e.g. Tado valves. The bar shows the times the integration vouched for the device as flat marks in pale violet; tall bars are still only real reports, and times the device was unavailable for 20 minutes or longer stay gray. A device that never reported says "Reachable" instead of a dash. The past days are read once from the history of Home Assistant. (#32)
+
 ## 26.12.10b2 – 2026-12-15
 
 ### Added

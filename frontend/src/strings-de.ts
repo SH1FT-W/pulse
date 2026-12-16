@@ -96,6 +96,7 @@ export const DE: Record<keyof typeof EN, string> = {
   every_hours: 'alle {n} Std.',
   every_days: 'alle {n} Tage',
   unknown: '—',
+  reachable: 'Erreichbar',
   today: 'heute',
   recipients_none: 'Kein Handy mit der Home-Assistant-App und kein notify-Dienst gefunden.',
   when: 'Wann benachrichtigen',

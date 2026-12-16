@@ -6,10 +6,12 @@ import {
   changeTime,
   dateInputValue,
   hero,
+  inRanges,
   matchingModels,
   matchSwitches,
   modelKey,
   monitorGroups,
+  reachedRanges,
   rowTime,
   statusWord,
 } from '../logic';
@@ -188,5 +190,32 @@ describe('off on purpose (#16, #20)', () => {
       'switch.plug_1',
     ]);
     expect(matchSwitches(list, 'light.').map((c) => c.entity_id)).toEqual(['light.ceiling']);
+  });
+});
+
+describe('reachable, but nothing to report (#32)', () => {
+  const reached: [number, number][] = [
+    [0, 7],
+    [10, 12],
+  ];
+
+  it('says "Reachable" instead of a dash', () => {
+    const quiet = dev('valve', { reason_key: 'ok_reachable' });
+    expect(rowTime('en', quiet, 1000)).toBe('Reachable');
+    expect(rowTime('en', dev('new'), 1000)).toBe('—');
+    expect(rowTime('en', { ...quiet, last_activity: 990 }, 1000)).toBe('just now');
+  });
+
+  it('marks nothing on a problem or ignored device', () => {
+    expect(reachedRanges(dev('a', { reached }))).toEqual(reached);
+    expect(reachedRanges(dev('a', { reached, status: 'failed' }))).toEqual([]);
+    expect(reachedRanges(dev('a', { reached, ignored: true }))).toEqual([]);
+    expect(reachedRanges(dev('a'))).toEqual([]);
+  });
+
+  it('a condensed bar counts only if all its windows do', () => {
+    expect([2, 3, 4, 5].map((i) => inRanges(reached, i, 2))).toEqual([true, false, false, true]);
+    expect(inRanges(reached, 6, 1)).toBe(true);
+    expect(inRanges(reached, 7, 1)).toBe(false);
   });
 });

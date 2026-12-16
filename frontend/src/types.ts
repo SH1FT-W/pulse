@@ -118,6 +118,8 @@ export interface Device {
   season_off?: number | null;
   /** Genau 12 Fenster je Kalendertag (Fensterlänge = Tageslänge / 12); Tag i = strip[12i : 12i + 12] */
   strip: (number | null)[];
+  /** Windows of `strip` in which its integration vouched for the device, as ranges [from, to) (#32) */
+  reached?: [number, number][];
   zigbee: boolean;
   exact: boolean;
   /** Beginn der Stille nach der Ausreißer-Regel (letzte regelmäßige Meldung, 1.1) */

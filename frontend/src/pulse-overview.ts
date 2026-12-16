@@ -19,6 +19,7 @@ import {
   monitorGroups,
   monitorTitle,
   ROOMS_FROM,
+  reachedRanges,
   rhythmPill,
   rhythmTone,
   rowTime,
@@ -144,6 +145,7 @@ export class PulseOverview extends LitElement {
         .buckets=${d.strip}
         tone=${rhythmTone(d)}
         ?learning=${d.status === 'learning' && !d.ignored}
+        .reached=${reachedRanges(d)}
         .gaps=${this.gaps}
         .days=${Math.max(1, this.dayStarts.length - 1)}
         .silentFrom=${silentIndex(d, this.dayStarts)}

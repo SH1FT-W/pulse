@@ -1,6 +1,6 @@
 import { css, html, LitElement, nothing, type PropertyValues, svg } from 'lit';
 import { defineOnce } from './ha';
-import { resample, stripHeights, subtractSpans, type Tone } from './logic';
+import { inRanges, resample, stripHeights, subtractSpans, type Tone } from './logic';
 import { tokens } from './styles';
 
 /** Unter dieser Breite zeigt die Leiste halb so viele Balken (Handy). */
@@ -40,6 +40,7 @@ export class PulseRhythm extends LitElement {
     learning: { type: Boolean, reflect: true },
     silentFrom: { type: Number, attribute: false },
     flag: { type: String },
+    reached: { attribute: false, hasChanged: (a: unknown, b: unknown) => !sameBuckets(a, b) },
     gaps: { attribute: false, hasChanged: (a: unknown, b: unknown) => !sameBuckets(a, b) },
     days: { type: Number },
     narrow: { state: true },
@@ -55,6 +56,8 @@ export class PulseRhythm extends LitElement {
   declare silentFrom: number;
   /** Pille: „Seit 4 Tagen still“ über der Stille, sonst („Wartet“, „Lernt noch“) am Ende */
   declare flag: string;
+  /** Windows in which the device was reachable, see reachedRanges(): flat marks in pale violet (#32) */
+  declare reached: [number, number][];
   /** Zeiten ohne Daten als Anteile der Leiste (0–1), siehe gapFractions() */
   declare gaps: [number, number][];
   /** Anzahl Tage (für die Tagesgrenzen) */
@@ -74,6 +77,7 @@ export class PulseRhythm extends LitElement {
     this.learning = false;
     this.silentFrom = -1;
     this.flag = '';
+    this.reached = [];
     this.gaps = [];
     this.days = 7;
     this.narrow = false;
@@ -141,7 +145,7 @@ export class PulseRhythm extends LitElement {
       const x = (i * step + (step - bw) / 2).toFixed(1);
       if (h === 0) {
         base.push(
-          svg`<rect class="zero" x=${x} y=${(H / 2 - 1.5).toFixed(1)} width=${bw.toFixed(1)} height="3" rx="1.5"></rect>`
+          svg`<rect class=${inRanges(this.reached, i, factor) ? 'zero reach' : 'zero'} x=${x} y=${(H / 2 - 1.5).toFixed(1)} width=${bw.toFixed(1)} height="3" rx="1.5"></rect>`
         );
         return;
       }
@@ -246,6 +250,9 @@ export class PulseRhythm extends LitElement {
       }
       rect.zero {
         fill: var(--pu-track);
+      }
+      rect.reach {
+        fill: color-mix(in srgb, var(--bar) 50%, transparent);
       }
       rect.dash {
         fill: none;

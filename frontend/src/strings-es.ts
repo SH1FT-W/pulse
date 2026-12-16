@@ -98,6 +98,7 @@ export const ES: Record<keyof typeof EN, string> = {
   every_hours: 'cada {n} h',
   every_days: 'cada {n} días',
   unknown: '—',
+  reachable: 'Accesible',
   today: 'hoy',
   // Notifications
   recipients_none:

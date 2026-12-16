@@ -81,7 +81,7 @@ from .const import (
 )
 from .discovery import DeviceSpec, candidates as discovery_candidates, discover
 from .forecast import Forecast
-from .history import async_load_history, async_load_outages, load_forecasts, registry_rewrite
+from .history import async_load_history, async_load_outages, async_load_reached, load_forecasts, registry_rewrite
 from .notifier import Notifier
 from .partners import PartnerInput, Suggestion, suggest
 from .rhythm import (
@@ -97,10 +97,12 @@ from .rhythm import (
     heartbeat_days,
     merge_event,
     merge_outages,
+    merge_reached,
     near_start,
     no_data,
     outages_worsening,
     overlap,
+    reached_windows,
     silence_start,
     strip,
     usual_outage,
@@ -186,6 +188,11 @@ ENTITY_CHANGES = frozenset(
         "labels",
     }
 )
+
+
+def _online_state(entity_id: str) -> str:
+    """The state in which a connectivity sensor or a router's tracker says "reachable"."""
+    return STATE_HOME if entity_id.startswith("device_tracker.") else STATE_ON
 
 
 @dataclass
@@ -813,6 +820,7 @@ class PulseMonitor:
             ):
                 device.record["first_seen"] = device.record["events"][0]
         await self._async_learn_outages(only)
+        await self._async_learn_reached(only)
         if self._stopped:
             return
         if only is not None:
@@ -880,6 +888,63 @@ class PulseMonitor:
                 self._gone_before[device_id] = running
                 if gone_now and owner.unavailable_since is not None and running < owner.unavailable_since:
                     owner.unavailable_since = running
+
+    async def _async_learn_reached(self, only: set[str] | None = None) -> None:
+        """Once per device: when its integration vouched for it, from the recorder (#32). Afterwards `_track_reached`
+        goes on and the store keeps it: a sensor that is "on" for weeks leaves no rows to read again."""
+        wanted: dict[str, list[str]] = {}
+        online: dict[str, str] = {}
+        for device in self.devices.values():
+            via = device.spec.reachable_via
+            if via is None or device.record.get("reached") is not None:
+                continue
+            if only is not None and device.device_id not in only:
+                continue
+            wanted[device.device_id] = list(device.spec.entities) if via == "matter" else [via]
+            if via != "matter":
+                online[via] = _online_state(via)
+        if not wanted:
+            return
+        ids = sorted({e for entity_ids in wanted.values() for e in entity_ids})
+        result = await async_load_reached(self.hass, ids, HISTORY_DAYS, online)
+        now = time.time()
+        for device_id, entity_ids in wanted.items():
+            owner = self.devices.get(device_id)
+            if owner is None:
+                continue
+            spans: list[tuple[float, float]] = []
+            for entity_id in entity_ids:
+                finished, running = result.get(entity_id, ([], None))
+                spans += finished
+                if running is not None:
+                    spans.append((running, now))
+                # Unchanged for longer than the recorder keeps: no row, but the state itself says since when
+                state = self.hass.states.get(entity_id)
+                there = state is not None and (
+                    state.state == online[entity_id] if entity_id in online else state.state not in NOT_REAL
+                )
+                if state is not None and there:
+                    spans.append((state.last_changed.timestamp(), now))
+            floor = _restored_floor(owner.record, now - KEEP_DAYS * DAY)
+            owner.record["reached"] = merge_reached([(max(a, floor), b) for a, b in spans if b > floor], floor)
+        self.store.async_delay_save()
+
+    def _track_reached(self, device: Device, now: float) -> None:
+        """Remember that the integration vouches for the device right now (saved along with the next save)."""
+        spans = device.record.get("reached")
+        if spans is None or self._reachable(device) is None:
+            return
+        if spans and now - spans[-1][1] < OUTAGE_MIN:
+            spans[-1][1] = max(spans[-1][1], now)
+        else:
+            device.record["reached"] = merge_reached([*spans, (now, now)], now - KEEP_DAYS * DAY)
+
+    def reached_of(self, device: Device, starts: list[float], now: float) -> list[list[int]]:
+        """For the rhythm bar: windows in which the device was reachable, whether it reported or not (#32)."""
+        spans = device.record.get("reached")
+        if not spans or device.spec.reachable_via is None:
+            return []
+        return reached_windows(spans, self.no_data(starts[0], now), starts, STRIP_PER_DAY, now)
 
     def _gone_now(self, device: Device) -> bool:
         """Unreachable at the moment: marked so, or all its entities unavailable / the integration says offline."""
@@ -1340,8 +1405,7 @@ class PulseMonitor:
             states = [self.hass.states.get(e) for e in device.spec.entities]
             reachable = any(s is not None and s.state not in NOT_REAL for s in states)
         else:
-            online = STATE_HOME if via.startswith("device_tracker.") else STATE_ON
-            reachable = self.hass.states.is_state(via, online)
+            reachable = self.hass.states.is_state(via, _online_state(via))
         return self.integration_name(device.spec.integration) if reachable else None
 
     @staticmethod
@@ -1429,6 +1493,7 @@ class PulseMonitor:
     # ── Evaluate ─────────────────────────────────────────────────────────
 
     def _evaluate(self, device: Device, now: float, announce: bool = True) -> None:
+        self._track_reached(device, now)
         if device.ignored:
             device.status, device.reason = STATUS_LEARNING, {"key": "learning", "params": {}}
             ir.async_delete_issue(self.hass, DOMAIN, f"failed_{device.device_id}")

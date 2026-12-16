@@ -137,6 +137,22 @@ def outages(
     return spans, since
 
 
+def reached(states: Iterable[Any], online: str | None = None) -> tuple[list[tuple[float, float]], float | None]:
+    """(Finished times the entity was there, start of the one still running), reading `states` once.
+
+    There: in the state `online` (a connectivity sensor's "on"), without one any real value."""
+    spans: list[tuple[float, float]] = []
+    since: float | None = None
+    for state, updated, _ in _rows(states):
+        if state == online if online is not None else state not in NOT_REAL:
+            if since is None:
+                since = updated
+        elif since is not None:
+            spans.append((since, updated))
+            since = None
+    return spans, since
+
+
 def _entity_rows(session: Session, entity_id: str, start: float) -> Iterator[Row]:
     """The recorder rows of an entity after `start`, oldest first, read in pages of PAGE_ROWS.
 
@@ -232,6 +248,14 @@ async def async_load_outages(
         days,
         lambda e, rows: outages(rows, offline.get(e), starts, shortest),
     )
+
+
+async def async_load_reached(
+    hass: HomeAssistant, entity_ids: list[str], days: int, online: Mapping[str, str]
+) -> dict[str, tuple[list[tuple[float, float]], float | None]]:
+    """Per entity (finished times it was there, start of the one still running) of the last `days` days (`online`:
+    entity → its "reachable" state)."""
+    return await _async_read(hass, entity_ids, days, lambda e, rows: reached(rows, online.get(e)))
 
 
 def load_forecasts(
