@@ -554,6 +554,9 @@ export const PL: Record<keyof typeof EN, string> = {
   change_gone: 'Ten wpis już nie istnieje',
   changes_all: 'Pokaż wszystkie ({count})',
   changes_hint: 'Dotknij wpisu, aby poprawić jego datę lub go usunąć.',
+  news_reachable_title: 'Osiągalne urządzenia nie wyglądają już na martwe',
+  news_reachable_text:
+    'Urządzenie, które rzadko coś zgłasza, na przykład zawór Tado, wyglądało na stronie urządzeń na martwe. Pasek pokazuje teraz bladym fioletem, kiedy było osiągalne. Wysokie kreski to nadal tylko prawdziwe zgłoszenia.',
   news_changes_title: 'Poprawianie i usuwanie wymian baterii',
   news_changes_text:
     'Wymiana zapisana pod złym dniem albo tylko na próbę? W szczegółach urządzenia, w sekcji Wymiany baterii, dotknij wpisu, aby poprawić jego datę lub go usunąć. Wszystkie pozostałe wpisy zostają bez zmian.',

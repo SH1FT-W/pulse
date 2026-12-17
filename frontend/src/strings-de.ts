@@ -553,6 +553,9 @@ export const DE: Record<keyof typeof EN, string> = {
   change_gone: 'Diesen Eintrag gibt es nicht mehr',
   changes_all: 'Alle {count} zeigen',
   changes_hint: 'Tipp einen Eintrag an, um sein Datum zu korrigieren oder ihn zu löschen.',
+  news_reachable_title: 'Erreichbar heißt nicht still',
+  news_reachable_text:
+    'Ein Gerät, das nur selten etwas meldet, sah auf der Geräteseite wie tot aus, zum Beispiel ein Tado-Ventil. Die Leiste zeigt jetzt in blassem Violett, wann es erreichbar war. Hohe Striche sind weiterhin nur echte Meldungen.',
   news_changes_title: 'Batteriewechsel korrigieren oder löschen',
   news_changes_text:
     'Einen Wechsel am falschen Tag oder nur zum Testen eingetragen? Tipp im Gerätedetail unter Batteriewechsel einen Eintrag an, um sein Datum zu korrigieren oder ihn zu löschen. Alle anderen Einträge bleiben, wie sie sind.',

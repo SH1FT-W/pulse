@@ -556,6 +556,9 @@ export const NL: Record<keyof typeof EN, string> = {
   change_gone: 'Deze invoer bestaat niet meer',
   changes_all: 'Alle {count} tonen',
   changes_hint: 'Tik op een invoer om de datum te corrigeren of hem te verwijderen.',
+  news_reachable_title: 'Bereikbare apparaten lijken niet meer dood',
+  news_reachable_text:
+    'Een apparaat dat zelden iets meldt, zoals een Tado-kraan, leek dood op de apparatenpagina. De balk toont nu in lichtpaars wanneer het bereikbaar was. Hoge strepen zijn nog steeds alleen echte meldingen.',
   news_changes_title: 'Batterijwissels corrigeren of verwijderen',
   news_changes_text:
     'Een wissel op de verkeerde dag of alleen als test genoteerd? Tik in het apparaatdetail onder Batterijwissels op een invoer om de datum te corrigeren of hem te verwijderen. Alle andere invoer blijft zoals die is.',

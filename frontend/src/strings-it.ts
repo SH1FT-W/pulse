@@ -558,6 +558,9 @@ export const IT: Record<keyof typeof EN, string> = {
   change_gone: 'Questa voce non esiste più',
   changes_all: 'Mostra tutte e {count}',
   changes_hint: 'Tocca una voce per correggerne la data o eliminarla.',
+  news_reachable_title: 'Raggiungibile non vuol dire muto',
+  news_reachable_text:
+    'Un dispositivo che comunica di rado, come una valvola Tado, sembrava morto nella pagina dei dispositivi. La barra ora mostra in viola chiaro quando era raggiungibile. Le barre alte restano solo le segnalazioni reali.',
   news_changes_title: 'Correggere o eliminare i cambi batteria',
   news_changes_text:
     'Hai registrato un cambio nel giorno sbagliato o solo per prova? Nel dettaglio del dispositivo, sotto Cambi batteria, tocca una voce per correggerne la data o eliminarla. Tutte le altre voci restano come sono.',

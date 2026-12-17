@@ -551,6 +551,9 @@ export const EN = {
   change_gone: 'This entry no longer exists',
   changes_all: 'Show all {count}',
   changes_hint: 'Tap an entry to correct its date or to delete it.',
+  news_reachable_title: 'Reachable devices no longer look dead',
+  news_reachable_text:
+    'A device that rarely reports, such as a Tado valve, looked dead on the Devices page. The bar now shows in pale violet when it was reachable. Tall bars are still only real reports.',
   news_changes_title: 'Correct or delete battery changes',
   news_changes_text:
     'Recorded a change on the wrong day or just for testing? In the device detail under Battery changes, tap an entry to correct its date or to delete it. All other entries stay as they are.',

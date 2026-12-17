@@ -559,6 +559,9 @@ export const PT: Record<keyof typeof EN, string> = {
   change_gone: 'Esta entrada já não existe',
   changes_all: 'Mostrar todas ({count})',
   changes_hint: 'Toque numa entrada para corrigir a data ou eliminá-la.',
+  news_reachable_title: 'Dispositivos acessíveis já não parecem mortos',
+  news_reachable_text:
+    'Um dispositivo que raramente comunica, como uma válvula Tado, parecia morto na página de dispositivos. A barra mostra agora em violeta claro quando esteve acessível. As barras altas continuam a ser apenas comunicações reais.',
   news_changes_title: 'Corrigir ou eliminar trocas de bateria',
   news_changes_text:
     'Registou uma troca no dia errado ou só para testar? No detalhe do dispositivo, em Trocas de pilha, toque numa entrada para corrigir a data ou eliminá-la. Todas as outras entradas ficam como estão.',

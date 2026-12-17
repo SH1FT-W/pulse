@@ -558,6 +558,9 @@ export const ES: Record<keyof typeof EN, string> = {
   change_gone: 'Esta entrada ya no existe',
   changes_all: 'Mostrar las {count}',
   changes_hint: 'Toca una entrada para corregir su fecha o eliminarla.',
+  news_reachable_title: 'Los dispositivos accesibles ya no parecen muertos',
+  news_reachable_text:
+    'Un dispositivo que rara vez informa, como una válvula Tado, parecía muerto en la página de dispositivos. La barra muestra ahora en violeta pálido cuándo estaba accesible. Las barras altas siguen siendo solo informes reales.',
   news_changes_title: 'Corregir o eliminar cambios de pila',
   news_changes_text:
     '¿Registraste un cambio en el día equivocado o solo para probar? En el detalle del dispositivo, en Cambios de pila, toca una entrada para corregir su fecha o eliminarla. Las demás entradas se quedan como están.',

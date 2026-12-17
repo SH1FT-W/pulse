@@ -1065,6 +1065,8 @@ var Ke = {
 	change_gone: "Diesen Eintrag gibt es nicht mehr",
 	changes_all: "Alle {count} zeigen",
 	changes_hint: "Tipp einen Eintrag an, um sein Datum zu korrigieren oder ihn zu löschen.",
+	news_reachable_title: "Erreichbar heißt nicht still",
+	news_reachable_text: "Ein Gerät, das nur selten etwas meldet, sah auf der Geräteseite wie tot aus, zum Beispiel ein Tado-Ventil. Die Leiste zeigt jetzt in blassem Violett, wann es erreichbar war. Hohe Striche sind weiterhin nur echte Meldungen.",
 	news_changes_title: "Batteriewechsel korrigieren oder löschen",
 	news_changes_text: "Einen Wechsel am falschen Tag oder nur zum Testen eingetragen? Tipp im Gerätedetail unter Batteriewechsel einen Eintrag an, um sein Datum zu korrigieren oder ihn zu löschen. Alle anderen Einträge bleiben, wie sie sind.",
 	news_nobattery_title: "Geräte ohne Batterie",
@@ -1570,6 +1572,8 @@ var Ke = {
 	change_gone: "This entry no longer exists",
 	changes_all: "Show all {count}",
 	changes_hint: "Tap an entry to correct its date or to delete it.",
+	news_reachable_title: "Reachable devices no longer look dead",
+	news_reachable_text: "A device that rarely reports, such as a Tado valve, looked dead on the Devices page. The bar now shows in pale violet when it was reachable. Tall bars are still only real reports.",
 	news_changes_title: "Correct or delete battery changes",
 	news_changes_text: "Recorded a change on the wrong day or just for testing? In the device detail under Battery changes, tap an entry to correct its date or to delete it. All other entries stay as they are.",
 	news_nobattery_title: "Devices without a battery",
@@ -2077,6 +2081,8 @@ var Ke = {
 		change_gone: "Cette entrée n’existe plus",
 		changes_all: "Tout afficher ({count})",
 		changes_hint: "Touchez une entrée pour corriger sa date ou la supprimer.",
+		news_reachable_title: "Joignable ne veut pas dire muet",
+		news_reachable_text: "Un appareil qui envoie rarement des données, comme une vanne Tado, semblait mort sur la page des appareils. La barre indique maintenant en violet pâle quand il était joignable. Les grands traits restent réservés aux vrais messages.",
 		news_changes_title: "Corriger ou supprimer des changements de pile",
 		news_changes_text: "Un changement enregistré au mauvais jour ou seulement pour tester ? Dans le détail de l’appareil, sous Changements de pile, touchez une entrée pour corriger sa date ou la supprimer. Toutes les autres entrées restent telles quelles.",
 		news_nobattery_title: "Appareils sans pile",
@@ -2583,6 +2589,8 @@ var Ke = {
 		change_gone: "Esta entrada ya no existe",
 		changes_all: "Mostrar las {count}",
 		changes_hint: "Toca una entrada para corregir su fecha o eliminarla.",
+		news_reachable_title: "Los dispositivos accesibles ya no parecen muertos",
+		news_reachable_text: "Un dispositivo que rara vez informa, como una válvula Tado, parecía muerto en la página de dispositivos. La barra muestra ahora en violeta pálido cuándo estaba accesible. Las barras altas siguen siendo solo informes reales.",
 		news_changes_title: "Corregir o eliminar cambios de pila",
 		news_changes_text: "¿Registraste un cambio en el día equivocado o solo para probar? En el detalle del dispositivo, en Cambios de pila, toca una entrada para corregir su fecha o eliminarla. Las demás entradas se quedan como están.",
 		news_nobattery_title: "Dispositivos sin pila",
@@ -3089,6 +3097,8 @@ var Ke = {
 		change_gone: "Deze invoer bestaat niet meer",
 		changes_all: "Alle {count} tonen",
 		changes_hint: "Tik op een invoer om de datum te corrigeren of hem te verwijderen.",
+		news_reachable_title: "Bereikbare apparaten lijken niet meer dood",
+		news_reachable_text: "Een apparaat dat zelden iets meldt, zoals een Tado-kraan, leek dood op de apparatenpagina. De balk toont nu in lichtpaars wanneer het bereikbaar was. Hoge strepen zijn nog steeds alleen echte meldingen.",
 		news_changes_title: "Batterijwissels corrigeren of verwijderen",
 		news_changes_text: "Een wissel op de verkeerde dag of alleen als test genoteerd? Tik in het apparaatdetail onder Batterijwissels op een invoer om de datum te corrigeren of hem te verwijderen. Alle andere invoer blijft zoals die is.",
 		news_nobattery_title: "Apparaten zonder batterij",
@@ -3595,6 +3605,8 @@ var Ke = {
 		change_gone: "Questa voce non esiste più",
 		changes_all: "Mostra tutte e {count}",
 		changes_hint: "Tocca una voce per correggerne la data o eliminarla.",
+		news_reachable_title: "Raggiungibile non vuol dire muto",
+		news_reachable_text: "Un dispositivo che comunica di rado, come una valvola Tado, sembrava morto nella pagina dei dispositivi. La barra ora mostra in viola chiaro quando era raggiungibile. Le barre alte restano solo le segnalazioni reali.",
 		news_changes_title: "Correggere o eliminare i cambi batteria",
 		news_changes_text: "Hai registrato un cambio nel giorno sbagliato o solo per prova? Nel dettaglio del dispositivo, sotto Cambi batteria, tocca una voce per correggerne la data o eliminarla. Tutte le altre voci restano come sono.",
 		news_nobattery_title: "Dispositivi senza batteria",
@@ -4101,6 +4113,8 @@ var Ke = {
 		change_gone: "Ten wpis już nie istnieje",
 		changes_all: "Pokaż wszystkie ({count})",
 		changes_hint: "Dotknij wpisu, aby poprawić jego datę lub go usunąć.",
+		news_reachable_title: "Osiągalne urządzenia nie wyglądają już na martwe",
+		news_reachable_text: "Urządzenie, które rzadko coś zgłasza, na przykład zawór Tado, wyglądało na stronie urządzeń na martwe. Pasek pokazuje teraz bladym fioletem, kiedy było osiągalne. Wysokie kreski to nadal tylko prawdziwe zgłoszenia.",
 		news_changes_title: "Poprawianie i usuwanie wymian baterii",
 		news_changes_text: "Wymiana zapisana pod złym dniem albo tylko na próbę? W szczegółach urządzenia, w sekcji Wymiany baterii, dotknij wpisu, aby poprawić jego datę lub go usunąć. Wszystkie pozostałe wpisy zostają bez zmian.",
 		news_nobattery_title: "Urządzenia bez baterii",
@@ -4607,6 +4621,8 @@ var Ke = {
 		change_gone: "Esta entrada já não existe",
 		changes_all: "Mostrar todas ({count})",
 		changes_hint: "Toque numa entrada para corrigir a data ou eliminá-la.",
+		news_reachable_title: "Dispositivos acessíveis já não parecem mortos",
+		news_reachable_text: "Um dispositivo que raramente comunica, como uma válvula Tado, parecia morto na página de dispositivos. A barra mostra agora em violeta claro quando esteve acessível. As barras altas continuam a ser apenas comunicações reais.",
 		news_changes_title: "Corrigir ou eliminar trocas de bateria",
 		news_changes_text: "Registou uma troca no dia errado ou só para testar? No detalhe do dispositivo, em Trocas de pilha, toque numa entrada para corrigir a data ou eliminá-la. Todas as outras entradas ficam como estão.",
 		news_nobattery_title: "Dispositivos sem bateria",
@@ -6106,6 +6122,11 @@ var K = o`
 	}
 ], dr = [
 	{
+		icon: "mdi:access-point-check",
+		title: "news_reachable_title",
+		text: "news_reachable_text"
+	},
+	{
 		icon: "mdi:calendar-edit-outline",
 		title: "news_changes_title",
 		text: "news_changes_text"
@@ -6149,11 +6170,6 @@ var K = o`
 		icon: "mdi:bell-sleep-outline",
 		title: "news_later_title",
 		text: "news_later_text"
-	},
-	{
-		icon: "mdi:notebook-outline",
-		title: "news_notes_title",
-		text: "news_notes_text"
 	}
 ], fr = "https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md";
 j("pulse-welcome", class extends k {
@@ -10951,7 +10967,7 @@ function ui() {
 	let e = li();
 	if (!e) return null;
 	try {
-		return gr(e, "26.12.10b2", dr.length > 0);
+		return gr(e, "26.12.10", dr.length > 0);
 	} catch {
 		return null;
 	}
@@ -11296,7 +11312,7 @@ var fi = class extends k {
 		this.welcome = null;
 		let e = li();
 		try {
-			e && _r(e, "26.12.10b2");
+			e && _r(e, "26.12.10");
 		} catch {}
 	}
 	zigbeeOffer(e) {
@@ -11492,7 +11508,7 @@ var fi = class extends k {
         @partner-dismiss=${(e) => this.onPartnerDismiss(e.detail.id, e.detail.partner)}
       >
         ${this.renderHead()} ${this.renderContent()}
-        <p class="version muted">${N(t, "version", { version: "26.12.10b2" })}</p>
+        <p class="version muted">${N(t, "version", { version: "26.12.10" })}</p>
         ${e ? C`<pulse-device-sheet
                   .open=${n !== null}
                   .device=${n}
@@ -11517,7 +11533,7 @@ var fi = class extends k {
                 <pulse-welcome
                   .mode=${this.welcome}
                   .language=${t}
-                  .version=${"26.12.10b2"}
+                  .version=${"26.12.10"}
                   .zigbee=${this.zigbeeOffer(e)}
                   @closed=${() => this.welcomeDone()}
                   @enable-z2m=${() => {

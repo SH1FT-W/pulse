@@ -4,17 +4,11 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+## 26.12.10 – 2026-12-17
+
 ### Added
 - Devices that are reachable but have nothing to report no longer look dead, e.g. Tado valves. The bar shows the times the integration vouched for the device as flat marks in pale violet; tall bars are still only real reports, and times the device was unavailable for 20 minutes or longer stay gray. A device that never reported says "Reachable" instead of a dash. The past days are read once from the history of Home Assistant. (#32)
-
-## 26.12.10b2 – 2026-12-15
-
-### Added
 - Recorded battery changes can be corrected and deleted. In the device detail under Battery changes, tap an entry to give it another date (up to a year back) or to delete it after a confirmation. All other entries of the device stay as they are. Deleting the change recorded last also gives its batteries back to the battery stock. The list shows all recorded changes on request, not only the last three. (#31)
-
-## 26.12.10b1 – 2026-12-15
-
-### Added
 - "No battery (USB or mains)" as a kind of battery, for a siren or sensor that could run on batteries but is powered by USB or a wall adapter. Pulse keeps watching the device and no longer expects a battery level from it: no "Battery level missing", no low battery, no forecast, no battery change, and it stays out of the battery stock and the shopping list. Set it under Battery > Kind in the device detail, or for several devices at once. Take the kind back and everything is as before. (#27)
 - The diagnostics download shows per device what tells Pulse it is reachable (the integration's connectivity sensor, a router's tracker or Matter) with its current state. Such a sensor is no sign of life and was left out so far, so a Tado valve looked as if Pulse read only its battery sensor. (#26)
 

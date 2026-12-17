@@ -561,6 +561,9 @@ export const FR: Record<keyof typeof EN, string> = {
   change_gone: 'Cette entrée n’existe plus',
   changes_all: 'Tout afficher ({count})',
   changes_hint: 'Touchez une entrée pour corriger sa date ou la supprimer.',
+  news_reachable_title: 'Joignable ne veut pas dire muet',
+  news_reachable_text:
+    'Un appareil qui envoie rarement des données, comme une vanne Tado, semblait mort sur la page des appareils. La barre indique maintenant en violet pâle quand il était joignable. Les grands traits restent réservés aux vrais messages.',
   news_changes_title: 'Corriger ou supprimer des changements de pile',
   news_changes_text:
     'Un changement enregistré au mauvais jour ou seulement pour tester ? Dans le détail de l’appareil, sous Changements de pile, touchez une entrée pour corriger sa date ou la supprimer. Toutes les autres entrées restent telles quelles.',
