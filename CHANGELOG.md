@@ -4,6 +4,11 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+## 26.12.11 – 2026-12-18
+
+### Changed
+- "Unavailable often" ends once the device has been reachable for a while, instead of staying for a week after one bad night. How long is a setting under Notifications, Special cases: after 6, 12, 24 (default) or 72 hours stable, or after 7 days as before.
+
 ## 26.12.10 – 2026-12-17
 
 ### Added

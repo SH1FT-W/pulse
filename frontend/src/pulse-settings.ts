@@ -23,6 +23,8 @@ import './pulse-picker';
 
 /** Choices for "important device unreachable" (minutes, as in `const.IMPORTANT_UNREACHABLE_CHOICES`) */
 const UNREACHABLE_MINUTES = [2, 5, 10, 20] as const;
+// "Oft nicht erreichbar" ends after this many hours without an outage; 0 = after the 7-day window
+const OFTEN_CALM_HOURS = [6, 12, 24, 72, 0] as const;
 
 type LevelKey = keyof Settings['levels'];
 
@@ -474,6 +476,15 @@ export class PulseSettings extends LitElement {
               label: t(lang, 'after_minutes', { n }),
             })),
             (v) => this.save({ important_unreachable_minutes: Number(v) })
+          )}
+          ${this.pickerRow(
+            'often_calm',
+            String(s.often_calm_hours ?? 24),
+            OFTEN_CALM_HOURS.map((n) => ({
+              value: String(n),
+              label: n ? t(lang, 'often_calm_after', { n }) : t(lang, 'often_calm_week'),
+            })),
+            (v) => this.save({ often_calm_hours: Number(v) })
           )}
           ${this.switchRow(
             'arrive',

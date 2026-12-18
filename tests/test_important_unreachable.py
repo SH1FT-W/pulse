@@ -124,3 +124,24 @@ async def test_problem_not_seen_beginning_keeps_its_start(hass: HomeAssistant, s
     device.baseline = False
     monitor._evaluate(device, dt_util.utcnow().timestamp())
     assert device.record["problem_since"] == device.unavailable_since
+
+
+async def test_often_calm_hours_setting(hass: HomeAssistant, setup, hass_ws_client):
+    """18.12.2026: how long a device must be reachable before "oft nicht erreichbar" ends is a setting (default 24 h,
+    0 = the 7-day window as before), only the offered choices."""
+    monitor = setup["monitor"]
+    assert monitor.often_calm() == 24 * 3600
+    client = await hass_ws_client(hass)
+
+    async def send(hours: int) -> dict:
+        await client.send_json_auto_id({"type": "pulse/settings", "settings": {"often_calm_hours": hours}})
+        response = await client.receive_json()
+        while response.get("type") == "event":
+            response = await client.receive_json()
+        return response
+
+    assert not (await send(5))["success"], "only the offered choices"
+    assert (await send(0))["result"]["settings"]["often_calm_hours"] == 0
+    assert monitor.often_calm() == 0
+    await send(6)
+    assert monitor.often_calm() == 6 * 3600

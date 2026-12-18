@@ -241,6 +241,8 @@ DEFAULT_SETTINGS: Final[dict[str, Any]] = {
     "recovered": True,
     # Important device unreachable: "Prüfen" (check) after this many minutes (IMPORTANT_UNREACHABLE_CHOICES)
     "important_unreachable_minutes": 10,
+    # "Oft nicht erreichbar" ends once the device has been reachable this many hours (OFTEN_CALM_CHOICES, 0 = 7 days)
+    "often_calm_hours": 24,
     "z2m_base": Z2M_BASE,
     "mains_beta": True,  # beta (on since 26.10.9): also watch mains-powered devices (see MAINS_DOMAINS)
     # Device IDs added by hand in the panel: always watched (`discovery._manual`), also with `mains_beta` off
@@ -265,6 +267,8 @@ DEFAULT_SETTINGS: Final[dict[str, Any]] = {
 }
 
 IMPORTANT_UNREACHABLE_CHOICES: Final = (2, 5, 10, 20)
+# "Oft nicht erreichbar" (unavailable often) ends after this many hours without an outage; 0 = after the 7-day window
+OFTEN_CALM_CHOICES: Final = (0, 6, 12, 24, 72)
 
 # Reasons reported by the "Batterie" (battery) level instead of "Prüfen" (check)
 BATTERY_REASONS: Final = frozenset({"battery_low", "battery_low_flag"})

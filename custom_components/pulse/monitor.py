@@ -61,6 +61,7 @@ from .const import (
     KEEP_DAYS,
     LABEL_IGNORE,
     MAX_EVENTS,
+    OFTEN_CALM_CHOICES,
     OUTAGE_MIN,
     POWER_SWITCH_DOMAINS,
     SEVERITY,
@@ -1380,10 +1381,19 @@ class PulseMonitor:
             usual_outage=usual_outage(record.get("outages", ()), now, gaps, KEEP_DAYS, self._starts())
             if device.spec.mains
             else None,
-            worsening=outages_worsening(record.get("outages", ()), now, gaps, self._starts(), record.get("first_seen"))
+            worsening=outages_worsening(
+                record.get("outages", ()), now, gaps, self._starts(), record.get("first_seen"), self.often_calm()
+            )
             if device.spec.mains
             else None,
         )
+
+    def often_calm(self) -> float:
+        """Seconds without an outage until "oft nicht erreichbar" ends, from the settings (0 = 7-day window)."""
+        hours = self.store.settings.get("often_calm_hours")
+        if hours not in OFTEN_CALM_CHOICES:
+            hours = DEFAULT_SETTINGS["often_calm_hours"]
+        return float(hours) * 3600
 
     def critical_unreachable(self) -> float:
         """Seconds an important device may be unreachable before "prüfen" (check), from the settings."""

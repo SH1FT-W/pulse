@@ -394,3 +394,17 @@ async def test_plug_dropping_out_more_and_more_is_reported(hass: HomeAssistant, 
     await tick(hass, freezer, timedelta(hours=2))
     assert (device.status, device.reason["key"]) == ("failed", "unavailable")
     assert any("Trockner" in p.data.get("title", "") + p.data.get("message", "") for p in pushes[before:])
+
+
+def test_outages_often_ends_when_calm():
+    """Owner 18.12.2026: one bad night (16./17.12., ten short outages), reachable again since; "oft nicht erreichbar"
+    stood for a week. With the setting "often_calm_hours" it ends once the device has been reachable that long."""
+    now = T0 + 30 * DAY
+    night = now - 27 * HOUR
+    outages = [[night + i * HOUR, night + i * HOUR + 25 * 60] for i in range(10)]
+    seen = now - 20 * DAY
+    assert outages_worsening(outages, now, observed_since=seen) == (outages[0][0], 10)  # 0 = the 7-day window
+    # The last outage ended 17.6 h ago: still "oft" with 24 h, over with 12 h
+    assert outages_worsening(outages, now, observed_since=seen, calm=24 * HOUR) == (outages[0][0], 10)
+    assert outages_worsening(outages, now, observed_since=seen, calm=12 * HOUR) is None
+    assert outages_worsening(outages, now + 7 * HOUR, observed_since=seen, calm=24 * HOUR) is None

@@ -144,6 +144,7 @@ export interface Settings {
   recovered: boolean;
   /** Important device unreachable: "Prüfen" (check) after this many minutes (2, 5, 10 or 20) */
   important_unreachable_minutes?: number;
+  often_calm_hours?: number;
   z2m_base: string;
   /** Beta: also watch mains-powered devices */
   mains_beta?: boolean;

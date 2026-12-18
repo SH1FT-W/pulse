@@ -877,6 +877,9 @@ var Ke = {
 	important_devices: "Wichtige Geräte",
 	important_unreachable: "Wichtiges Gerät nicht erreichbar",
 	after_minutes: "nach {n} Min.",
+	often_calm: "Oft nicht erreichbar endet",
+	often_calm_after: "nach {n} Std. stabil",
+	often_calm_week: "nach 7 Tagen",
 	filter_important: "Wichtig",
 	filter_battery: "Batterie",
 	ignore_action: "Nicht mehr überwachen",
@@ -1065,6 +1068,8 @@ var Ke = {
 	change_gone: "Diesen Eintrag gibt es nicht mehr",
 	changes_all: "Alle {count} zeigen",
 	changes_hint: "Tipp einen Eintrag an, um sein Datum zu korrigieren oder ihn zu löschen.",
+	news_often_title: "Eine schlechte Nacht ist kein Dauerzustand",
+	news_often_text: "War ein Gerät eine Nacht lang immer wieder weg, stand „Oft nicht erreichbar“ eine Woche lang da. Jetzt endet es, sobald das Gerät wieder stabil läuft, standardmäßig nach 24 Stunden. Einstellbar unter Mitteilungen, Besonderes.",
 	news_reachable_title: "Erreichbar heißt nicht still",
 	news_reachable_text: "Ein Gerät, das nur selten etwas meldet, sah auf der Geräteseite wie tot aus, zum Beispiel ein Tado-Ventil. Die Leiste zeigt jetzt in blassem Violett, wann es erreichbar war. Hohe Striche sind weiterhin nur echte Meldungen.",
 	news_changes_title: "Batteriewechsel korrigieren oder löschen",
@@ -1384,6 +1389,9 @@ var Ke = {
 	important_devices: "Important devices",
 	important_unreachable: "Important device unreachable",
 	after_minutes: "after {n} min",
+	often_calm: "Unavailable often ends",
+	often_calm_after: "after {n} h stable",
+	often_calm_week: "after 7 days",
 	filter_important: "Important",
 	filter_battery: "Battery",
 	ignore_action: "Stop monitoring",
@@ -1572,6 +1580,8 @@ var Ke = {
 	change_gone: "This entry no longer exists",
 	changes_all: "Show all {count}",
 	changes_hint: "Tap an entry to correct its date or to delete it.",
+	news_often_title: "One bad night is not forever",
+	news_often_text: "A device that kept dropping out for one night showed \"Unavailable often\" for a week. Now it ends once the device runs stable again, after 24 hours by default. You can change it under Notifications, Special cases.",
 	news_reachable_title: "Reachable devices no longer look dead",
 	news_reachable_text: "A device that rarely reports, such as a Tado valve, looked dead on the Devices page. The bar now shows in pale violet when it was reachable. Tall bars are still only real reports.",
 	news_changes_title: "Correct or delete battery changes",
@@ -1893,6 +1903,9 @@ var Ke = {
 		important_devices: "Appareils importants",
 		important_unreachable: "Appareil important injoignable",
 		after_minutes: "après {n} min",
+		often_calm: "Souvent injoignable prend fin",
+		often_calm_after: "après {n} h stable",
+		often_calm_week: "après 7 jours",
 		filter_important: "Importants",
 		filter_battery: "Pile",
 		ignore_action: "Ne plus surveiller",
@@ -2081,6 +2094,8 @@ var Ke = {
 		change_gone: "Cette entrée n’existe plus",
 		changes_all: "Tout afficher ({count})",
 		changes_hint: "Touchez une entrée pour corriger sa date ou la supprimer.",
+		news_often_title: "Une mauvaise nuit ne dure pas",
+		news_often_text: "Un appareil décroché plusieurs fois en une nuit affichait « Souvent injoignable » pendant une semaine. Désormais, cela prend fin dès qu'il fonctionne de nouveau de façon stable, par défaut après 24 heures. Tu peux le régler sous Notifications, Cas particuliers.",
 		news_reachable_title: "Joignable ne veut pas dire muet",
 		news_reachable_text: "Un appareil qui envoie rarement des données, comme une vanne Tado, semblait mort sur la page des appareils. La barre indique maintenant en violet pâle quand il était joignable. Les grands traits restent réservés aux vrais messages.",
 		news_changes_title: "Corriger ou supprimer des changements de pile",
@@ -2401,6 +2416,9 @@ var Ke = {
 		important_devices: "Dispositivos importantes",
 		important_unreachable: "Dispositivo importante no disponible",
 		after_minutes: "tras {n} min",
+		often_calm: "No disponible a menudo termina",
+		often_calm_after: "tras {n} h estable",
+		often_calm_week: "tras 7 días",
 		filter_important: "Importantes",
 		filter_battery: "Pila",
 		ignore_action: "Dejar de supervisar",
@@ -2589,6 +2607,8 @@ var Ke = {
 		change_gone: "Esta entrada ya no existe",
 		changes_all: "Mostrar las {count}",
 		changes_hint: "Toca una entrada para corregir su fecha o eliminarla.",
+		news_often_title: "Una mala noche no es para siempre",
+		news_often_text: "Un dispositivo que se desconectó varias veces en una noche mostraba \"No disponible a menudo\" durante una semana. Ahora termina cuando vuelve a funcionar estable, por defecto tras 24 horas. Se ajusta en Notificaciones, Casos especiales.",
 		news_reachable_title: "Los dispositivos accesibles ya no parecen muertos",
 		news_reachable_text: "Un dispositivo que rara vez informa, como una válvula Tado, parecía muerto en la página de dispositivos. La barra muestra ahora en violeta pálido cuándo estaba accesible. Las barras altas siguen siendo solo informes reales.",
 		news_changes_title: "Corregir o eliminar cambios de pila",
@@ -2909,6 +2929,9 @@ var Ke = {
 		important_devices: "Belangrijke apparaten",
 		important_unreachable: "Belangrijk apparaat onbereikbaar",
 		after_minutes: "na {n} min",
+		often_calm: "Vaak onbereikbaar stopt",
+		often_calm_after: "na {n} u stabiel",
+		often_calm_week: "na 7 dagen",
 		filter_important: "Belangrijk",
 		filter_battery: "Batterij",
 		ignore_action: "Niet meer bewaken",
@@ -3097,6 +3120,8 @@ var Ke = {
 		change_gone: "Deze invoer bestaat niet meer",
 		changes_all: "Alle {count} tonen",
 		changes_hint: "Tik op een invoer om de datum te corrigeren of hem te verwijderen.",
+		news_often_title: "Eén slechte nacht is niet voor altijd",
+		news_often_text: "Een apparaat dat één nacht steeds wegviel, toonde een week lang \"Vaak onbereikbaar\". Nu stopt dat zodra het weer stabiel draait, standaard na 24 uur. In te stellen onder Meldingen, Bijzondere gevallen.",
 		news_reachable_title: "Bereikbare apparaten lijken niet meer dood",
 		news_reachable_text: "Een apparaat dat zelden iets meldt, zoals een Tado-kraan, leek dood op de apparatenpagina. De balk toont nu in lichtpaars wanneer het bereikbaar was. Hoge strepen zijn nog steeds alleen echte meldingen.",
 		news_changes_title: "Batterijwissels corrigeren of verwijderen",
@@ -3417,6 +3442,9 @@ var Ke = {
 		important_devices: "Dispositivi importanti",
 		important_unreachable: "Dispositivo importante irraggiungibile",
 		after_minutes: "dopo {n} min",
+		often_calm: "Spesso irraggiungibile termina",
+		often_calm_after: "dopo {n} h stabile",
+		often_calm_week: "dopo 7 giorni",
 		filter_important: "Importanti",
 		filter_battery: "Batteria",
 		ignore_action: "Smetti di sorvegliare",
@@ -3605,6 +3633,8 @@ var Ke = {
 		change_gone: "Questa voce non esiste più",
 		changes_all: "Mostra tutte e {count}",
 		changes_hint: "Tocca una voce per correggerne la data o eliminarla.",
+		news_often_title: "Una brutta notte non è per sempre",
+		news_often_text: "Un dispositivo caduto più volte in una notte mostrava \"Spesso irraggiungibile\" per una settimana. Ora termina appena torna stabile, di default dopo 24 ore. Si imposta in Notifiche, Casi particolari.",
 		news_reachable_title: "Raggiungibile non vuol dire muto",
 		news_reachable_text: "Un dispositivo che comunica di rado, come una valvola Tado, sembrava morto nella pagina dei dispositivi. La barra ora mostra in viola chiaro quando era raggiungibile. Le barre alte restano solo le segnalazioni reali.",
 		news_changes_title: "Correggere o eliminare i cambi batteria",
@@ -3925,6 +3955,9 @@ var Ke = {
 		important_devices: "Ważne urządzenia",
 		important_unreachable: "Ważne urządzenie nieosiągalne",
 		after_minutes: "po {n} min",
+		often_calm: "Często nieosiągalne kończy się",
+		often_calm_after: "po {n} h stabilnie",
+		often_calm_week: "po 7 dniach",
 		filter_important: "Ważne",
 		filter_battery: "Bateria",
 		ignore_action: "Przestań monitorować",
@@ -4113,6 +4146,8 @@ var Ke = {
 		change_gone: "Ten wpis już nie istnieje",
 		changes_all: "Pokaż wszystkie ({count})",
 		changes_hint: "Dotknij wpisu, aby poprawić jego datę lub go usunąć.",
+		news_often_title: "Jedna zła noc to nie stan stały",
+		news_often_text: "Urządzenie, które jednej nocy wciąż się rozłączało, przez tydzień pokazywało \"Często nieosiągalne\". Teraz znika to, gdy znów działa stabilnie, domyślnie po 24 godzinach. Ustawisz to w Powiadomieniach, w sekcji Przypadki szczególne.",
 		news_reachable_title: "Osiągalne urządzenia nie wyglądają już na martwe",
 		news_reachable_text: "Urządzenie, które rzadko coś zgłasza, na przykład zawór Tado, wyglądało na stronie urządzeń na martwe. Pasek pokazuje teraz bladym fioletem, kiedy było osiągalne. Wysokie kreski to nadal tylko prawdziwe zgłoszenia.",
 		news_changes_title: "Poprawianie i usuwanie wymian baterii",
@@ -4433,6 +4468,9 @@ var Ke = {
 		important_devices: "Dispositivos importantes",
 		important_unreachable: "Dispositivo importante inacessível",
 		after_minutes: "depois de {n} min",
+		often_calm: "Muitas vezes inacessível termina",
+		often_calm_after: "após {n} h estável",
+		often_calm_week: "após 7 dias",
 		filter_important: "Importantes",
 		filter_battery: "Bateria",
 		ignore_action: "Parar de monitorar",
@@ -4621,6 +4659,8 @@ var Ke = {
 		change_gone: "Esta entrada já não existe",
 		changes_all: "Mostrar todas ({count})",
 		changes_hint: "Toque numa entrada para corrigir a data ou eliminá-la.",
+		news_often_title: "Uma noite má não é para sempre",
+		news_often_text: "Um dispositivo que caiu várias vezes numa noite mostrava \"Muitas vezes inacessível\" durante uma semana. Agora termina assim que volta a funcionar estável, por padrão após 24 horas. Ajuste em Notificações, Casos especiais.",
 		news_reachable_title: "Dispositivos acessíveis já não parecem mortos",
 		news_reachable_text: "Um dispositivo que raramente comunica, como uma válvula Tado, parecia morto na página de dispositivos. A barra mostra agora em violeta claro quando esteve acessível. As barras altas continuam a ser apenas comunicações reais.",
 		news_changes_title: "Corrigir ou eliminar trocas de bateria",
@@ -6121,6 +6161,11 @@ var K = o`
 		text: "welcome_notify_text"
 	}
 ], dr = [
+	{
+		icon: "mdi:timer-sand-complete",
+		title: "news_often_title",
+		text: "news_often_text"
+	},
 	{
 		icon: "mdi:access-point-check",
 		title: "news_reachable_title",
@@ -10400,6 +10445,12 @@ var si = [
 	5,
 	10,
 	20
+], ci = [
+	6,
+	12,
+	24,
+	72,
+	0
 ];
 j("pulse-settings", class extends k {
 	static {
@@ -10719,6 +10770,10 @@ j("pulse-settings", class extends k {
 			value: String(t),
 			label: N(e, "after_minutes", { n: t })
 		})), (e) => this.save({ important_unreachable_minutes: Number(e) }))}
+          ${this.pickerRow("often_calm", String(n.often_calm_hours ?? 24), ci.map((t) => ({
+			value: String(t),
+			label: t ? N(e, "often_calm_after", { n: t }) : N(e, "often_calm_week")
+		})), (e) => this.save({ often_calm_hours: Number(e) }))}
           ${this.switchRow("arrive", n.arrive_home.enabled, (e) => this.save({ arrive_home: {
 			enabled: e,
 			persons: o.length || !e ? o : t.persons.slice(0, 1)
@@ -10951,28 +11006,28 @@ j("pulse-settings", class extends k {
 	}
 });
 // src/pulse-panel.ts
-function ci(e) {
+function li(e) {
 	if (typeof e != "object" || !e) return !1;
 	let t = Reflect.get(e, "entity_id"), n = Reflect.get(e, "name");
 	return typeof t == "string" && typeof n == "string";
 }
-function li() {
+function ui() {
 	try {
 		return window.localStorage;
 	} catch {
 		return null;
 	}
 }
-function ui() {
-	let e = li();
+function di() {
+	let e = ui();
 	if (!e) return null;
 	try {
-		return gr(e, "26.12.10", dr.length > 0);
+		return gr(e, "26.12.11", dr.length > 0);
 	} catch {
 		return null;
 	}
 }
-function di(e) {
+function fi(e) {
 	return [
 		e.language,
 		e.themes?.darkMode,
@@ -10983,7 +11038,7 @@ function di(e) {
 		e.user?.is_admin
 	].join("|");
 }
-var fi = class extends k {
+var pi = class extends k {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -11017,7 +11072,7 @@ var fi = class extends k {
 		}, this.deepLink = "", this.subscribedLanguage = "", this.fetchHeartbeat = async (e) => this.hass ? await this.hass.callWS({
 			type: "pulse/heartbeat",
 			device_ids: e
-		}) : null, this.dueIds = P((e) => (e.summary.due_batteries ?? []).map((e) => e.id)), this.narrow = !1, this.snapshot = null, this.now = Date.now() / 1e3, this.openId = null, this.welcome = ui(), this.error = null, this.groupBy = "area", this.filter = null, this.confirmZigbee = !1, this.confirmHealth = !1, this.addOpen = !1, this.stockOpen = !1, this.candidates = null, this.batch = {
+		}) : null, this.dueIds = P((e) => (e.summary.due_batteries ?? []).map((e) => e.id)), this.narrow = !1, this.snapshot = null, this.now = Date.now() / 1e3, this.openId = null, this.welcome = di(), this.error = null, this.groupBy = "area", this.filter = null, this.confirmZigbee = !1, this.confirmHealth = !1, this.addOpen = !1, this.stockOpen = !1, this.candidates = null, this.batch = {
 			open: !1,
 			mode: "replaced",
 			ids: []
@@ -11067,7 +11122,7 @@ var fi = class extends k {
 		let t = e.get("hass");
 		if (!t || !this.hass) return !0;
 		let n = this.namesCache.value;
-		return di(t) !== di(this.hass) || this.names() !== n;
+		return fi(t) !== fi(this.hass) || this.names() !== n;
 	}
 	updated() {
 		this.toggleAttribute("dark", this.hass?.themes?.darkMode === !0);
@@ -11227,7 +11282,7 @@ var fi = class extends k {
 		if (this.readonly) return;
 		this.openId = null, this.powerChoices = null, this.powerFor = e;
 		let t = await this.call({ type: "pulse/power_switch_choices" }), n = Reflect.get(Object(t), "choices");
-		this.powerChoices = Array.isArray(n) ? n.filter(ci) : [];
+		this.powerChoices = Array.isArray(n) ? n.filter(li) : [];
 	}
 	async onPowerPick(e) {
 		let t = this.powerFor;
@@ -11310,9 +11365,9 @@ var fi = class extends k {
 	}
 	welcomeDone() {
 		this.welcome = null;
-		let e = li();
+		let e = ui();
 		try {
-			e && _r(e, "26.12.10");
+			e && _r(e, "26.12.11");
 		} catch {}
 	}
 	zigbeeOffer(e) {
@@ -11508,7 +11563,7 @@ var fi = class extends k {
         @partner-dismiss=${(e) => this.onPartnerDismiss(e.detail.id, e.detail.partner)}
       >
         ${this.renderHead()} ${this.renderContent()}
-        <p class="version muted">${N(t, "version", { version: "26.12.10" })}</p>
+        <p class="version muted">${N(t, "version", { version: "26.12.11" })}</p>
         ${e ? C`<pulse-device-sheet
                   .open=${n !== null}
                   .device=${n}
@@ -11533,7 +11588,7 @@ var fi = class extends k {
                 <pulse-welcome
                   .mode=${this.welcome}
                   .language=${t}
-                  .version=${"26.12.10"}
+                  .version=${"26.12.11"}
                   .zigbee=${this.zigbeeOffer(e)}
                   @closed=${() => this.welcomeDone()}
                   @enable-z2m=${() => {
@@ -11783,5 +11838,5 @@ var fi = class extends k {
 		];
 	}
 };
-j("pulse-panel", fi);
-export { fi as PulsePanel };
+j("pulse-panel", pi);
+export { pi as PulsePanel };

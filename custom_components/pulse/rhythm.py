@@ -421,13 +421,15 @@ def outages_worsening(
     gaps: Sequence[tuple[float, float]] = (),
     starts: Sequence[float] = (),
     observed_since: float | None = None,
+    calm: float = 0.0,
 ) -> tuple[float, int] | None:
     """Outages much more frequent this week than the week before: (start of the first recent one, count), else None.
 
     A device that was reliable and now keeps dropping out is getting worse (weak radio, a router gone), it is not
     switched off by habit. Counted like `usual_outage`; needs at least a day of the week before to compare with
     (a device watched only since recently has nothing to compare). "Much more": at least WORSE_MIN outages and
-    twice the rate of the week before.
+    twice the rate of the week before. With `calm` (seconds, from the settings) it ends once the last outage is that
+    long over: the device is reachable again and stays so, the owner need not hear of it for a week.
     """
     if observed_since is None:
         return None
@@ -443,6 +445,8 @@ def outages_worsening(
     recent = [span for span in counted if span[1] >= split]
     before = [span for span in counted if begin <= span[1] < split]
     if len(recent) < WORSE_MIN or len(recent) / WORSE_WINDOW < 2 * len(before) / covered:
+        return None
+    if calm > 0 and now - recent[-1][1] >= calm:
         return None
     return recent[0][0], len(recent)
 
