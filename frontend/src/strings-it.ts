@@ -331,6 +331,9 @@ export const IT: Record<keyof typeof EN, string> = {
   important_devices: 'Dispositivi importanti',
   important_unreachable: 'Dispositivo importante irraggiungibile',
   after_minutes: 'dopo {n} min',
+  often_calm: 'Spesso irraggiungibile termina',
+  often_calm_after: 'dopo {n} h stabile',
+  often_calm_week: 'dopo 7 giorni',
   filter_important: 'Importanti',
   filter_battery: 'Batteria',
   ignore_action: 'Smetti di sorvegliare',
@@ -558,6 +561,9 @@ export const IT: Record<keyof typeof EN, string> = {
   change_gone: 'Questa voce non esiste più',
   changes_all: 'Mostra tutte e {count}',
   changes_hint: 'Tocca una voce per correggerne la data o eliminarla.',
+  news_often_title: 'Una brutta notte non è per sempre',
+  news_often_text:
+    'Un dispositivo caduto più volte in una notte mostrava "Spesso irraggiungibile" per una settimana. Ora termina appena torna stabile, di default dopo 24 ore. Si imposta in Notifiche, Casi particolari.',
   news_reachable_title: 'Raggiungibile non vuol dire muto',
   news_reachable_text:
     'Un dispositivo che comunica di rado, come una valvola Tado, sembrava morto nella pagina dei dispositivi. La barra ora mostra in viola chiaro quando era raggiungibile. Le barre alte restano solo le segnalazioni reali.',

@@ -324,6 +324,9 @@ export const DE: Record<keyof typeof EN, string> = {
   important_devices: 'Wichtige Geräte',
   important_unreachable: 'Wichtiges Gerät nicht erreichbar',
   after_minutes: 'nach {n} Min.',
+  often_calm: 'Oft nicht erreichbar endet',
+  often_calm_after: 'nach {n} Std. stabil',
+  often_calm_week: 'nach 7 Tagen',
   filter_important: 'Wichtig',
   filter_battery: 'Batterie',
   ignore_action: 'Nicht mehr überwachen',
@@ -553,6 +556,9 @@ export const DE: Record<keyof typeof EN, string> = {
   change_gone: 'Diesen Eintrag gibt es nicht mehr',
   changes_all: 'Alle {count} zeigen',
   changes_hint: 'Tipp einen Eintrag an, um sein Datum zu korrigieren oder ihn zu löschen.',
+  news_often_title: 'Eine schlechte Nacht ist kein Dauerzustand',
+  news_often_text:
+    'War ein Gerät eine Nacht lang immer wieder weg, stand „Oft nicht erreichbar“ eine Woche lang da. Jetzt endet es, sobald das Gerät wieder stabil läuft, standardmäßig nach 24 Stunden. Einstellbar unter Mitteilungen, Besonderes.',
   news_reachable_title: 'Erreichbar heißt nicht still',
   news_reachable_text:
     'Ein Gerät, das nur selten etwas meldet, sah auf der Geräteseite wie tot aus, zum Beispiel ein Tado-Ventil. Die Leiste zeigt jetzt in blassem Violett, wann es erreichbar war. Hohe Striche sind weiterhin nur echte Meldungen.',

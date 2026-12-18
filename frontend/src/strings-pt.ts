@@ -330,6 +330,9 @@ export const PT: Record<keyof typeof EN, string> = {
   important_devices: 'Dispositivos importantes',
   important_unreachable: 'Dispositivo importante inacessível',
   after_minutes: 'depois de {n} min',
+  often_calm: 'Muitas vezes inacessível termina',
+  often_calm_after: 'após {n} h estável',
+  often_calm_week: 'após 7 dias',
   filter_important: 'Importantes',
   filter_battery: 'Bateria',
   ignore_action: 'Parar de monitorar',
@@ -559,6 +562,9 @@ export const PT: Record<keyof typeof EN, string> = {
   change_gone: 'Esta entrada já não existe',
   changes_all: 'Mostrar todas ({count})',
   changes_hint: 'Toque numa entrada para corrigir a data ou eliminá-la.',
+  news_often_title: 'Uma noite má não é para sempre',
+  news_often_text:
+    'Um dispositivo que caiu várias vezes numa noite mostrava "Muitas vezes inacessível" durante uma semana. Agora termina assim que volta a funcionar estável, por padrão após 24 horas. Ajuste em Notificações, Casos especiais.',
   news_reachable_title: 'Dispositivos acessíveis já não parecem mortos',
   news_reachable_text:
     'Um dispositivo que raramente comunica, como uma válvula Tado, parecia morto na página de dispositivos. A barra mostra agora em violeta claro quando esteve acessível. As barras altas continuam a ser apenas comunicações reais.',

@@ -332,6 +332,9 @@ export const FR: Record<keyof typeof EN, string> = {
   important_devices: 'Appareils importants',
   important_unreachable: 'Appareil important injoignable',
   after_minutes: 'après {n} min',
+  often_calm: 'Souvent injoignable prend fin',
+  often_calm_after: 'après {n} h stable',
+  often_calm_week: 'après 7 jours',
   filter_important: 'Importants',
   filter_battery: 'Pile',
   ignore_action: 'Ne plus surveiller',
@@ -561,6 +564,9 @@ export const FR: Record<keyof typeof EN, string> = {
   change_gone: 'Cette entrée n’existe plus',
   changes_all: 'Tout afficher ({count})',
   changes_hint: 'Touchez une entrée pour corriger sa date ou la supprimer.',
+  news_often_title: 'Une mauvaise nuit ne dure pas',
+  news_often_text:
+    "Un appareil décroché plusieurs fois en une nuit affichait « Souvent injoignable » pendant une semaine. Désormais, cela prend fin dès qu'il fonctionne de nouveau de façon stable, par défaut après 24 heures. Tu peux le régler sous Notifications, Cas particuliers.",
   news_reachable_title: 'Joignable ne veut pas dire muet',
   news_reachable_text:
     'Un appareil qui envoie rarement des données, comme une vanne Tado, semblait mort sur la page des appareils. La barre indique maintenant en violet pâle quand il était joignable. Les grands traits restent réservés aux vrais messages.',

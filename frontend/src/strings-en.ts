@@ -324,6 +324,9 @@ export const EN = {
   important_devices: 'Important devices',
   important_unreachable: 'Important device unreachable',
   after_minutes: 'after {n} min',
+  often_calm: 'Unavailable often ends',
+  often_calm_after: 'after {n} h stable',
+  often_calm_week: 'after 7 days',
   filter_important: 'Important',
   filter_battery: 'Battery',
   ignore_action: 'Stop monitoring',
@@ -551,6 +554,9 @@ export const EN = {
   change_gone: 'This entry no longer exists',
   changes_all: 'Show all {count}',
   changes_hint: 'Tap an entry to correct its date or to delete it.',
+  news_often_title: 'One bad night is not forever',
+  news_often_text:
+    'A device that kept dropping out for one night showed "Unavailable often" for a week. Now it ends once the device runs stable again, after 24 hours by default. You can change it under Notifications, Special cases.',
   news_reachable_title: 'Reachable devices no longer look dead',
   news_reachable_text:
     'A device that rarely reports, such as a Tado valve, looked dead on the Devices page. The bar now shows in pale violet when it was reachable. Tall bars are still only real reports.',

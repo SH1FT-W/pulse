@@ -329,6 +329,9 @@ export const ES: Record<keyof typeof EN, string> = {
   important_devices: 'Dispositivos importantes',
   important_unreachable: 'Dispositivo importante no disponible',
   after_minutes: 'tras {n} min',
+  often_calm: 'No disponible a menudo termina',
+  often_calm_after: 'tras {n} h estable',
+  often_calm_week: 'tras 7 días',
   filter_important: 'Importantes',
   filter_battery: 'Pila',
   ignore_action: 'Dejar de supervisar',
@@ -558,6 +561,9 @@ export const ES: Record<keyof typeof EN, string> = {
   change_gone: 'Esta entrada ya no existe',
   changes_all: 'Mostrar las {count}',
   changes_hint: 'Toca una entrada para corregir su fecha o eliminarla.',
+  news_often_title: 'Una mala noche no es para siempre',
+  news_often_text:
+    'Un dispositivo que se desconectó varias veces en una noche mostraba "No disponible a menudo" durante una semana. Ahora termina cuando vuelve a funcionar estable, por defecto tras 24 horas. Se ajusta en Notificaciones, Casos especiales.',
   news_reachable_title: 'Los dispositivos accesibles ya no parecen muertos',
   news_reachable_text:
     'Un dispositivo que rara vez informa, como una válvula Tado, parecía muerto en la página de dispositivos. La barra muestra ahora en violeta pálido cuándo estaba accesible. Las barras altas siguen siendo solo informes reales.',

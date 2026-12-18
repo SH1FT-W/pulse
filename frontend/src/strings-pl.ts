@@ -328,6 +328,9 @@ export const PL: Record<keyof typeof EN, string> = {
   important_devices: 'Ważne urządzenia',
   important_unreachable: 'Ważne urządzenie nieosiągalne',
   after_minutes: 'po {n} min',
+  often_calm: 'Często nieosiągalne kończy się',
+  often_calm_after: 'po {n} h stabilnie',
+  often_calm_week: 'po 7 dniach',
   filter_important: 'Ważne',
   filter_battery: 'Bateria',
   ignore_action: 'Przestań monitorować',
@@ -554,6 +557,9 @@ export const PL: Record<keyof typeof EN, string> = {
   change_gone: 'Ten wpis już nie istnieje',
   changes_all: 'Pokaż wszystkie ({count})',
   changes_hint: 'Dotknij wpisu, aby poprawić jego datę lub go usunąć.',
+  news_often_title: 'Jedna zła noc to nie stan stały',
+  news_often_text:
+    'Urządzenie, które jednej nocy wciąż się rozłączało, przez tydzień pokazywało "Często nieosiągalne". Teraz znika to, gdy znów działa stabilnie, domyślnie po 24 godzinach. Ustawisz to w Powiadomieniach, w sekcji Przypadki szczególne.',
   news_reachable_title: 'Osiągalne urządzenia nie wyglądają już na martwe',
   news_reachable_text:
     'Urządzenie, które rzadko coś zgłasza, na przykład zawór Tado, wyglądało na stronie urządzeń na martwe. Pasek pokazuje teraz bladym fioletem, kiedy było osiągalne. Wysokie kreski to nadal tylko prawdziwe zgłoszenia.',

@@ -328,6 +328,9 @@ export const NL: Record<keyof typeof EN, string> = {
   important_devices: 'Belangrijke apparaten',
   important_unreachable: 'Belangrijk apparaat onbereikbaar',
   after_minutes: 'na {n} min',
+  often_calm: 'Vaak onbereikbaar stopt',
+  often_calm_after: 'na {n} u stabiel',
+  often_calm_week: 'na 7 dagen',
   filter_important: 'Belangrijk',
   filter_battery: 'Batterij',
   ignore_action: 'Niet meer bewaken',
@@ -556,6 +559,9 @@ export const NL: Record<keyof typeof EN, string> = {
   change_gone: 'Deze invoer bestaat niet meer',
   changes_all: 'Alle {count} tonen',
   changes_hint: 'Tik op een invoer om de datum te corrigeren of hem te verwijderen.',
+  news_often_title: 'Eén slechte nacht is niet voor altijd',
+  news_often_text:
+    'Een apparaat dat één nacht steeds wegviel, toonde een week lang "Vaak onbereikbaar". Nu stopt dat zodra het weer stabiel draait, standaard na 24 uur. In te stellen onder Meldingen, Bijzondere gevallen.',
   news_reachable_title: 'Bereikbare apparaten lijken niet meer dood',
   news_reachable_text:
     'Een apparaat dat zelden iets meldt, zoals een Tado-kraan, leek dood op de apparatenpagina. De balk toont nu in lichtpaars wanneer het bereikbaar was. Hoge strepen zijn nog steeds alleen echte meldingen.',
