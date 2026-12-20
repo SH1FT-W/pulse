@@ -4,6 +4,8 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+## 26.12.14 – 2026-12-20
+
 ### Fixed
 - **Battery Notes import and the Ring/Eufy preset.** A battery type taken over from Battery Notes stayed hidden on a Ring or Eufy device preset as "built-in rechargeable" and still counted as taken over. The import now sets such a preset kind back to unknown so the type shows. A kind you chose yourself ("built-in rechargeable" or "no battery") stays, and the import neither takes a type over for it nor counts one. On devices that 26.12.13 already preset, the kind counts as yours, so nothing stored is reinterpreted. "Rechargeable" and "Irreplaceable" from Battery Notes become the kind "built-in rechargeable" instead of a battery type to buy, and its placeholder "MANUAL" is not taken over.
 - A panel test failed in time zones west of UTC; it now uses a fixed time zone. The panel itself was right.
