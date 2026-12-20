@@ -159,6 +159,7 @@ GONE_KEEP_SETTINGS = (
     "battery_entity",
     "cloud",
     "builtin_preset",
+    "chemistry_preset",
 )
 # Cached snapshots: one per language of the open panels
 SNAPSHOT_LANGUAGES = 8
@@ -193,6 +194,44 @@ ENTITY_CHANGES = frozenset(
         "labels",
     }
 )
+
+
+def _import_notes_type(record: dict[str, Any], notes: dict[str, Any], overwrite: bool) -> bool:
+    """Battery type and count from Battery Notes into a device record; True when that changed what Pulse shows.
+
+    A kind of "built in" or "no battery" hides the type: one the owner chose stays, and no type is taken over then.
+    One only the Ring/Eufy preset set goes back to unknown for a real type. Battery Notes' own words for a pack
+    charged in the device ("Rechargeable", "Irreplaceable") become that kind, never a type to buy; "Manual" is its
+    placeholder for an unknown type.
+    """
+    kind = str(notes["type"])
+    word = kind.casefold()
+    preset = record.get("chemistry") == batt.BUILTIN and bool(record.get("chemistry_preset"))
+    if word == "manual":
+        return False
+    if "rechargeable" in word or word == "irreplaceable":
+        if record.get("chemistry") is None and (overwrite or not record.get("battery_type")):
+            record["chemistry"] = batt.BUILTIN
+            return True
+        if preset:
+            record["chemistry_preset"] = False  # Battery Notes says the same: no longer only the preset
+        return False
+    if record.get("chemistry") in (batt.BUILTIN, batt.NONE) and not preset:
+        return False
+    if not overwrite and record.get("battery_type"):
+        return False
+    changed = (
+        preset
+        or record.get("battery_type") != kind
+        or record.get("battery_count") != notes.get("count", record.get("battery_count"))
+    )
+    if preset:
+        record["chemistry"] = None
+        record["chemistry_preset"] = False
+    record["battery_type"] = kind
+    if "count" in notes:
+        record["battery_count"] = notes["count"]
+    return changed
 
 
 def _online_state(entity_id: str) -> str:
@@ -593,6 +632,7 @@ class PulseMonitor:
                 record["builtin_preset"] = True
                 if not record.get("battery_type") and not record.get("chemistry"):
                     record["chemistry"] = batt.BUILTIN
+                    record["chemistry_preset"] = True
             if record.pop("rebuild_events", False) and spec.cloud:
                 # Before 1.1 every cloud poll counted as a report: history refills them right away with value changes
                 record["events"] = []
@@ -2046,14 +2086,8 @@ class PulseMonitor:
             if device.spec.mains or (notes := self.battery_notes(device)) is None:
                 continue
             record = device.record
-            if "type" in notes and (overwrite or not record.get("battery_type")):
-                if record.get("battery_type") != notes["type"] or (
-                    "count" in notes and record.get("battery_count") != notes["count"]
-                ):
-                    types += 1
-                record["battery_type"] = notes["type"]
-                if "count" in notes:
-                    record["battery_count"] = notes["count"]
+            if "type" in notes and _import_notes_type(record, notes, overwrite):
+                types += 1
             at = notes.get("replaced")
             replaced = record["replaced"]
             if (
@@ -2100,6 +2134,8 @@ class PulseMonitor:
         for device_id in done:
             device = self.devices[device_id]
             device.record.update(wanted)
+            if "chemistry" in wanted:
+                device.record["chemistry_preset"] = False  # the owner's kind now
             self._evaluate(device, now)
         self.store.async_delay_save()
         self.async_update()
@@ -2290,6 +2326,8 @@ class PulseMonitor:
         for key in ("critical", "battery_type", "battery_count", "chemistry", "partner"):
             if key in changes:
                 device.record[key] = changes[key]
+        if "chemistry" in changes:
+            device.record["chemistry_preset"] = False  # the owner's kind now
         if "battery_entity" in changes and self.battery_entity_allowed(device_id, changes["battery_entity"]):
             # Battery sensor of a device added by hand (#9): only shown, so nothing else to reset
             device.record["battery_entity"] = changes["battery_entity"]

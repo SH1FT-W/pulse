@@ -359,6 +359,8 @@ describe('Richtung Puls', () => {
   const NOW = Date.UTC(2026, 9, 3, 9, 41) / 1000; // Samstag
   const H = 3600;
   const D = 86400;
+  // Day words ("gestern", weekdays) depend on the zone: a fixed one keeps the test independent of TZ
+  const ZONE = 'Europe/Berlin';
   const door = device('Türkontakt', {
     status: 'failed',
     reason: 'Seit 4 Tagen still. Meldet sich sonst alle 3 Stunden.',
@@ -382,10 +384,10 @@ describe('Richtung Puls', () => {
     expect(span('de', D + H)).toBe('25 Stunden');
     expect(span('de', 6.7 * D)).toBe('7 Tagen'); // wie der Server (round)
     expect(span('de', 4.2 * D)).toBe('4 Tagen');
-    expect(sinceDay('de', NOW - D, NOW)).toBe('gestern');
-    expect(sinceDay('de', NOW - 4 * D, NOW)).toBe('Dienstag');
-    expect(sinceDay('de', NOW - 10 * D, NOW)).toBeNull();
-    expect(sinceDay('de', NOW - 60, NOW)).toBeNull();
+    expect(sinceDay('de', NOW - D, NOW, ZONE)).toBe('gestern');
+    expect(sinceDay('de', NOW - 4 * D, NOW, ZONE)).toBe('Dienstag');
+    expect(sinceDay('de', NOW - 10 * D, NOW, ZONE)).toBeNull();
+    expect(sinceDay('de', NOW - 60, NOW, ZONE)).toBeNull();
   });
 
   it('still vs. nur schwache Batterie', () => {
@@ -425,7 +427,7 @@ describe('Richtung Puls', () => {
   });
 
   it('Sätze unter der Schlagzeile', () => {
-    const said = heroSentences('de', [cellar, door, lock], NOW);
+    const said = heroSentences('de', [cellar, door, lock], NOW, ZONE);
     expect(said.mentions).toHaveLength(2);
     const [first, second] = said.mentions;
     expect(first?.name).toBe('Türkontakt');
@@ -448,7 +450,7 @@ describe('Richtung Puls', () => {
     expect(many.more).toBe(2);
     expect(many.text).toBe('Und 2 weitere.');
     expect(heroSentences('de', [lock], NOW).text).toBe('Alle melden sich wie gewohnt.');
-    const recent = heroSentences('de', [{ ...door, last_activity: NOW - 5 * H }], NOW - 0);
+    const recent = heroSentences('de', [{ ...door, last_activity: NOW - 5 * H }], NOW, ZONE);
     expect(recent.mentions[0]?.after).toContain('Stunden');
     const odd = heroSentences(
       'de',

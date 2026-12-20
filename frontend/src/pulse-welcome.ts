@@ -23,7 +23,7 @@ const WELCOME: Feature[] = [
 
 /**
  * After an update: what is new in this version, in the user's words. Replace on every release
- * (1 to 4 entries). As of 26.12.12.
+ * (1 to 4 entries). As of 26.12.13; 26.12.14 only fixes, so it keeps these.
  */
 export const WHATS_NEW: Feature[] = [
   { icon: 'mdi:filter-variant', title: 'news_listtools_title', text: 'news_listtools_text' },

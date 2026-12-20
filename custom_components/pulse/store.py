@@ -60,6 +60,8 @@ def default_record() -> dict[str, Any]:
         "reached": None,
         "cloud": None,  # polling cloud device: None = as its integration says, else set by the owner
         "builtin_preset": False,  # Ring/Eufy: "built-in rechargeable" was preset once (or left as the owner set it)
+        # The kind is still the one that preset set (not chosen by the owner); a Battery Notes import may replace it
+        "chemistry_preset": False,
     }
 
 

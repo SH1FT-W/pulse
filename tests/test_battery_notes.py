@@ -12,14 +12,23 @@ from homeassistant.helpers import entity_registry as er
 from common import add_device, source_entry
 
 
-def _with_notes(hass: HomeAssistant, slug: str, name: str, battery_type: str = "AAA", quantity: int = 2):
+def _with_notes(
+    hass: HomeAssistant,
+    slug: str,
+    name: str,
+    battery_type: str = "AAA",
+    quantity: int = 2,
+    platform: str = "zha",
+    manufacturer: str = "IKEA",
+):
     door = add_device(
         hass,
         slug,
         name,
         [("binary_sensor", "contact", "door"), ("sensor", "battery", "battery")],
+        manufacturer=manufacturer,
         model="Door sensor",  # not in Pulse's own battery library
-        platform="zha",
+        platform=platform,
     )
     reg = er.async_get(hass)
     entry = source_entry(hass)
@@ -110,3 +119,65 @@ async def test_change_in_battery_notes_is_followed(hass: HomeAssistant, setup):
     hass.bus.async_fire("battery_notes_battery_replaced", {"device_id": "unknown"})
     await hass.async_block_till_done()
     assert len(monitor.devices[hall.device_id].record["replaced"]) == 1
+
+
+async def test_import_shows_the_type_over_the_ring_preset(hass: HomeAssistant, setup):
+    """A Ring device preset as "built-in rechargeable": a battery type from Battery Notes would stay hidden behind
+    that kind and still count as taken over. The kind came from the preset, so the import sets it back."""
+    monitor = setup["monitor"]
+    ring, _ = _with_notes(hass, "ring_cam", "Kamera", "CR123A", 2, platform="ring", manufacturer="Ring")
+    monitor.async_rediscover()
+    await hass.async_block_till_done()
+    record = monitor.devices[ring.device_id].record
+    assert record["chemistry"] == "builtin" and record["chemistry_preset"]
+    assert monitor.import_battery_notes() == {"types": 1, "changes": 0}
+    assert (record["battery_type"], record["battery_count"], record["chemistry"]) == ("CR123A", 2, None)
+    assert not record["chemistry_preset"]
+    assert monitor.devices[ring.device_id].battery_info is not None
+
+
+async def test_import_leaves_a_kind_the_owner_chose(hass: HomeAssistant, setup):
+    """Built in or no battery, chosen by the owner: the type is not taken over, and not counted."""
+    monitor = setup["monitor"]
+    ring, _ = _with_notes(hass, "ring_door", "Klingel", "CR123A", 1, platform="ring", manufacturer="Ring")
+    hall, _ = _with_notes(hass, "hall", "Flurtür", "CR2032", 1)
+    monitor.async_rediscover()
+    await hass.async_block_till_done()
+    monitor.update_device(ring.device_id, {"chemistry": "builtin"})
+    monitor.update_device(hall.device_id, {"chemistry": "none"})
+    assert not monitor.devices[ring.device_id].record["chemistry_preset"]
+    for overwrite in (False, True):
+        assert monitor.import_battery_notes(overwrite) == {"types": 0, "changes": 0}
+    assert monitor.devices[ring.device_id].record["battery_type"] is None
+    assert monitor.devices[ring.device_id].record["chemistry"] == "builtin"
+    assert monitor.devices[hall.device_id].record["battery_type"] is None
+    assert monitor.devices[hall.device_id].record["chemistry"] == "none"
+
+
+async def test_kind_set_for_several_devices_is_the_owners(hass: HomeAssistant, setup):
+    monitor = setup["monitor"]
+    ring, _ = _with_notes(hass, "ring_side", "Seite", "AA", 2, platform="ring", manufacturer="Ring")
+    monitor.async_rediscover()
+    await hass.async_block_till_done()
+    assert monitor.devices[ring.device_id].record["chemistry_preset"]
+    monitor.update_battery_many([ring.device_id], {"chemistry": "builtin"})
+    assert monitor.import_battery_notes() == {"types": 0, "changes": 0}
+
+
+async def test_rechargeable_in_battery_notes_is_a_kind_not_a_type(hass: HomeAssistant, setup):
+    """Battery Notes calls a Ring doorbell's pack "Rechargeable" and uses "MANUAL" as a placeholder: neither is a
+    battery to buy. "Rechargeable" becomes the kind "built in" where none is set, the preset stays."""
+    monitor = setup["monitor"]
+    ring, _ = _with_notes(hass, "ring_bell", "Klingel", "Rechargeable", 1, platform="ring", manufacturer="Ring")
+    hall, _ = _with_notes(hass, "hall", "Flurtür", "USB-C Rechargeable", 1)
+    cellar, _ = _with_notes(hass, "cellar", "Keller", "MANUAL", 1)
+    monitor.async_rediscover()
+    await hass.async_block_till_done()
+    assert monitor.import_battery_notes() == {"types": 1, "changes": 0}
+    ring_record = monitor.devices[ring.device_id].record
+    assert (ring_record["battery_type"], ring_record["chemistry"]) == (None, "builtin")
+    assert not ring_record["chemistry_preset"]  # Battery Notes says so too: a later real type does not replace it
+    hall_record = monitor.devices[hall.device_id].record
+    assert (hall_record["battery_type"], hall_record["chemistry"]) == (None, "builtin")
+    assert monitor.devices[cellar.device_id].record["battery_type"] is None
+    assert monitor.import_battery_notes(overwrite=True) == {"types": 0, "changes": 0}
