@@ -4,6 +4,8 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+## 26.12.13 – 2026-12-20
+
 ### Added
 - **Filter and sort the device list.** Next to "Group by" there is now "Sort" (name, status, battery level, last report) and "Filter" (status, important, battery, mains-powered, ignored), the same filters the overview tiles set.
 - **Mark or ignore several devices at once.** The menu "Several" (formerly "Batteries") in the device list has a third entry: choose devices and set important yes or no, watched or ignored. Devices locked by a Pulse label in Home Assistant are left out.
@@ -16,7 +18,7 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 - **Battery attributes on the status sensor** for dashboards: `battery_type` (e.g. "2× AAA"), `battery_kind`, `battery_replaced` and `battery_until` (the day the forecast expects the battery to run low). They are not recorded in the history.
 
 ### Changed
-- Battery devices of Ring and Eufy (doorbells, cameras) start out as "built-in rechargeable", once and only while neither a battery type nor a kind is set. A kind you choose later stays.
+- Battery devices of Ring and Eufy (doorbells, cameras, intercoms, also when Ring Plus brings most of their entities) start out as "built-in rechargeable", once and only while neither a battery type nor a kind is set. A kind you choose later stays.
 
 ## 26.12.12 – 2026-12-20
 

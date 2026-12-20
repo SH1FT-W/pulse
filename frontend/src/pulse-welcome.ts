@@ -26,13 +26,9 @@ const WELCOME: Feature[] = [
  * (1 to 4 entries). As of 26.12.12.
  */
 export const WHATS_NEW: Feature[] = [
-  { icon: 'mdi:check-network-outline', title: 'news_builtin_title', text: 'news_builtin_text' },
-  {
-    icon: 'mdi:battery-heart-variant',
-    title: 'news_batterylabel_title',
-    text: 'news_batterylabel_text',
-  },
-  { icon: 'mdi:water-alert-outline', title: 'news_zhaevents_title', text: 'news_zhaevents_text' },
+  { icon: 'mdi:filter-variant', title: 'news_listtools_title', text: 'news_listtools_text' },
+  { icon: 'mdi:calendar-clock-outline', title: 'news_holiday_title', text: 'news_holiday_text' },
+  { icon: 'mdi:help-circle-outline', title: 'news_why_title', text: 'news_why_text' },
 ];
 
 const CHANGELOG_URL = 'https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md';
