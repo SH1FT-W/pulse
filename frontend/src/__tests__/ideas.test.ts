@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   filterChoices,
+  flagChanges,
   flagDevices,
   integrationLabel,
   MASS_OUTAGE_SPREAD,
@@ -10,6 +11,7 @@ import {
   sortDevices,
   weekdayChoices,
   whyLines,
+  zonedMidnight,
 } from '../logic';
 import type { Device } from '../types';
 
@@ -186,6 +188,18 @@ describe('pause until a date', () => {
   it('pauses until the start of the day picked', () => {
     expect(pauseHours('2026-12-22', now)).toBe(33);
   });
+  it('counts the day in the time zone of Home Assistant, not of the browser', () => {
+    // 2026-12-20 15:00 UTC is 16:00 in Berlin and 10:00 in New York
+    const utc = Date.UTC(2026, 11, 20, 15) / 1000;
+    expect(pauseHours('2026-12-22', utc, 'Europe/Berlin')).toBe(32);
+    expect(pauseHours('2026-12-22', utc, 'America/New_York')).toBe(38);
+    expect(pauseLatest(Date.UTC(2026, 11, 20, 23, 30) / 1000, 'Europe/Berlin')).toBe('2027-01-20');
+  });
+  it('finds midnight across a change of daylight saving time', () => {
+    expect(zonedMidnight(2026, 3, 29, 'Europe/Berlin')).toBe(Date.UTC(2026, 2, 28, 23) / 1000);
+    expect(zonedMidnight(2026, 3, 30, 'Europe/Berlin')).toBe(Date.UTC(2026, 2, 29, 22) / 1000);
+    expect(zonedMidnight(2026, 11, 1, 'America/New_York')).toBe(Date.UTC(2026, 10, 1, 4) / 1000);
+  });
   it('refuses today, the past, more than 30 days and nonsense', () => {
     expect(pauseHours('2026-12-20', now)).toBeNull();
     expect(pauseHours('2026-12-01', now)).toBeNull();
@@ -213,5 +227,26 @@ describe('why this status, German', () => {
     expect(lines.at(-1)).toBe(
       'Es meldet sich meist alle 4 Min. Stille zählt, sobald sie deutlich länger dauert.'
     );
+  });
+});
+
+describe('several devices: important like the detail switch', () => {
+  it('goes back to automatic when the choice equals what Pulse decides itself', () => {
+    expect(flagChanges(dev('leak', { critical_auto: true }), { critical: true })).toEqual({
+      critical: null,
+    });
+    expect(flagChanges(dev('temp', { critical_auto: false }), { critical: false })).toEqual({
+      critical: null,
+    });
+    expect(flagChanges(dev('temp', { critical_auto: false }), { critical: true })).toEqual({
+      critical: true,
+    });
+    expect(
+      flagChanges(dev('leak', { critical_auto: true }), { critical: false, ignored: true })
+    ).toEqual({
+      critical: false,
+      ignored: true,
+    });
+    expect(flagChanges(dev('x'), { ignored: false })).toEqual({ ignored: false });
   });
 });

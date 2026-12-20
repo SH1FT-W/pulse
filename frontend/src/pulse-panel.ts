@@ -16,6 +16,7 @@ import {
   canEdit,
   dateInputValue,
   dayStartsOf,
+  flagChanges,
   formatWhen,
   memoize,
   monitored,
@@ -457,10 +458,17 @@ export class PulsePanel extends LitElement {
   private async onFlagsMany(ids: string[], changes: Record<string, boolean>): Promise<void> {
     this.batch = { ...this.batch, open: false };
     if (!this.hass) return;
+    const devices = this.loaded()?.devices ?? [];
     let count = 0;
     for (const id of ids) {
-      if ((await this.call({ type: 'pulse/device', device_id: id, ...changes })) === undefined)
-        break;
+      const device = devices.find((d) => d.id === id);
+      if (!device) continue;
+      const sent = await this.call({
+        type: 'pulse/device',
+        device_id: id,
+        ...flagChanges(device, changes),
+      });
+      if (sent === undefined) break;
       count++;
     }
     if (count) showToast(this, t(this.language, 'batch_done_flags', { count }));
@@ -468,7 +476,8 @@ export class PulsePanel extends LitElement {
 
   /** Pause until the start of the picked day. */
   private async onPauseDate(): Promise<void> {
-    const hours = this.pauseDate === null ? null : pauseHours(this.pauseDate, Date.now() / 1000);
+    const hours =
+      this.pauseDate === null ? null : pauseHours(this.pauseDate, Date.now() / 1000, this.timeZone);
     if (hours === null) return;
     this.pauseDate = null;
     await this.call({ type: 'pulse/pause', hours }, t(this.language, 'pause_done'));
@@ -991,7 +1000,7 @@ export class PulsePanel extends LitElement {
                     slot="footer"
                     class="pbtn primary"
                     type="button"
-                    ?disabled=${this.pauseDate === null || pauseHours(this.pauseDate, this.now) === null}
+                    ?disabled=${this.pauseDate === null || pauseHours(this.pauseDate, this.now, this.timeZone) === null}
                     @click=${() => void this.onPauseDate()}
                   >${t(lang, 'pause_date_go')}</button>
                 </pulse-sheet>

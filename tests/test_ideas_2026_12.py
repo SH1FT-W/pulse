@@ -228,3 +228,85 @@ async def test_why_names_what_vouches_for_the_device(hass: HomeAssistant, setup)
     thermo = monitor.devices[setup["devices"]["thermo"].device_id]
     why = monitor.serialize(thermo, time.time())["why"]
     assert why == {"entities": len(thermo.spec.entities), "via": None, "reachable": None}
+
+
+async def test_ring_intercom_with_more_ring_plus_entities_is_preset(hass: HomeAssistant, setup):
+    """Daniel's Ring Intercom: Ring Plus brings more entities than Ring, so the main integration is ring_plus."""
+    monitor = setup["monitor"]
+    intercom = add_device(
+        hass,
+        "intercom",
+        "Eingangstür",
+        [
+            ("sensor", "battery", "battery"),
+            ("binary_sensor", "ding", "occupancy"),
+            ("sensor", "signal", "signal_strength"),
+        ],
+        manufacturer="Ring",
+        model="Intercom",
+        platform="ring_plus",
+    )
+    from custom_components.pulse.const import BUILTIN_BATTERY_INTEGRATIONS
+
+    er.async_get(hass).async_get_or_create(
+        "event", "ring", "intercom_ding_ring", device_id=intercom.device_id, config_entry=None
+    )
+    hass.states.async_set(intercom.entities["battery"], "80")
+    monitor._rediscover()
+    device = monitor.devices[intercom.device_id]
+    assert device.spec.integration == "ring_plus"
+    assert "ring_plus" in BUILTIN_BATTERY_INTEGRATIONS
+    assert device.record["chemistry"] == batt.BUILTIN
+
+
+async def test_device_with_only_one_ring_entity_counts(hass: HomeAssistant, setup):
+    monitor = setup["monitor"]
+    door = add_device(
+        hass,
+        "chime_sensor",
+        "Klingeltaster",
+        [("sensor", "battery", "battery"), ("sensor", "temp", "temperature"), ("sensor", "hum", "humidity")],
+        manufacturer="Ring",
+        model="Doorbell",
+    )
+    er.async_get(hass).async_get_or_create("sensor", "ring", "chime_sensor_wifi", device_id=door.device_id)
+    hass.states.async_set(door.entities["battery"], "70")
+    monitor._rediscover()
+    assert monitor.devices[door.device_id].spec.integration != "ring"
+    assert monitor.devices[door.device_id].record["chemistry"] == batt.BUILTIN
+
+
+async def test_preset_flag_survives_pairing_again(hass: HomeAssistant, setup):
+    """A Ring device deleted and paired again keeps the owner's "unknown" kind: the preset does not come back."""
+    from custom_components.pulse.monitor import GONE_KEEP_SETTINGS
+
+    monitor = setup["monitor"]
+    ring = _ring(hass, "ring_back")
+    hass.states.async_set(ring.entities["battery"], "80")
+    monitor._rediscover()
+    monitor.update_device(ring.device_id, {"chemistry": None})
+    assert "builtin_preset" in GONE_KEEP_SETTINGS
+    device = dr.async_get(hass).async_get(ring.device_id)
+    identifiers = device.identifiers
+    rows = [
+        (e.domain, e.platform, e.unique_id, e.original_device_class)
+        for e in er.async_entries_for_device(er.async_get(hass), ring.device_id)
+        if e.platform != DOMAIN
+    ]
+    dr.async_get(hass).async_remove_device(ring.device_id)
+    await tick(hass, setup["freezer"], timedelta(seconds=10))
+    assert monitor.store.devices[ring.device_id].get("gone_since") is not None
+    from common import source_entry
+
+    entry = source_entry(hass)
+    again = dr.async_get(hass).async_get_or_create(
+        config_entry_id=entry.entry_id, identifiers=identifiers, name="Klingel"
+    )
+    assert again.id == ring.device_id
+    for domain, platform, uid, device_class in rows:
+        er.async_get(hass).async_get_or_create(
+            domain, platform, uid, device_id=again.id, config_entry=entry, original_device_class=device_class
+        )
+    await tick(hass, setup["freezer"], timedelta(seconds=10))
+    record = monitor.devices[ring.device_id].record
+    assert record["builtin_preset"] and record["chemistry"] is None

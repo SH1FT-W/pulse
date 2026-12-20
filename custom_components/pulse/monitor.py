@@ -158,6 +158,7 @@ GONE_KEEP_SETTINGS = (
     "partner_dismissed",
     "battery_entity",
     "cloud",
+    "builtin_preset",
 )
 # Cached snapshots: one per language of the open panels
 SNAPSHOT_LANGUAGES = 8
@@ -582,7 +583,7 @@ class PulseMonitor:
                 record["battery_count"] = info.count
                 record["chemistry"] = record.get("chemistry") or info.chemistry
             if (
-                spec.integration in BUILTIN_BATTERY_INTEGRATIONS
+                self._builtin_battery_source(spec)
                 and spec.battery
                 and not spec.mains
                 and not record.get("builtin_preset")
@@ -1444,6 +1445,17 @@ class PulseMonitor:
         else:
             reachable = self.hass.states.is_state(via, _online_state(via))
         return self.integration_name(device.spec.integration) if reachable else None
+
+    def _builtin_battery_source(self, spec: DeviceSpec) -> bool:
+        """Ring/Eufy device: one of its entities comes from such an integration. Not only the main integration: a
+        Ring intercom may have more entities from Ring Plus (`ring_plus`) than from Ring."""
+        if spec.integration in BUILTIN_BATTERY_INTEGRATIONS:
+            return True
+        registry = er.async_get(self.hass)
+        return any(
+            entry.platform in BUILTIN_BATTERY_INTEGRATIONS
+            for entry in er.async_entries_for_device(registry, spec.device_id, include_disabled_entities=True)
+        )
 
     @staticmethod
     def _radio_rises(device: Device) -> int:

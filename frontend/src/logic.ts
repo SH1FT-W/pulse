@@ -1785,22 +1785,49 @@ export function whyLines(language: string, d: Device): string[] {
   return lines;
 }
 
+/** Start of a calendar day (local midnight) in the time zone, in seconds; DST-safe (two passes). */
+export function zonedMidnight(year: number, month: number, day: number, timeZone?: string): number {
+  const wall = Date.UTC(year, month - 1, day) / 1000;
+  let guess = wall;
+  for (let i = 0; i < 2; i++) {
+    const p = zoned(guess, timeZone);
+    const shown = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) / 1000;
+    guess += wall - shown;
+  }
+  return guess;
+}
+
 /**
- * Pause until a picked day (Pulse watches again at its start, local time): hours from now, or null when the
- * day is not between tomorrow and 30 days ahead (the server takes at most 30 days).
+ * Pause until a picked day (Pulse watches again at its start in Home Assistant's time zone): hours from now,
+ * or null when the day is not between tomorrow and 30 days ahead (the server takes at most 30 days).
  */
-export function pauseHours(value: string, now: number): number | null {
+export function pauseHours(value: string, now: number, timeZone?: string): number | null {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) return null;
-  const end = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])).getTime() / 1000;
+  const end = zonedMidnight(Number(match[1]), Number(match[2]), Number(match[3]), timeZone);
   const hours = (end - now) / 3600;
   if (!Number.isFinite(hours) || hours < 0.25 || hours > 24 * 30) return null;
   return hours;
 }
 
-/** Last day a pause may run to (30 days ahead), for the date field. */
+/** Last day a pause may run to (its start at most 30 days ahead), for the date field. */
 export function pauseLatest(now: number, timeZone?: string): string {
-  return dateInputValue(now + 30 * 86400 - 3600, timeZone);
+  // The start of the day containing "now + 30 days" lies within 30 days
+  return dateInputValue(now + 30 * 86400, timeZone);
+}
+
+/**
+ * "Several devices": what to send for one device. Important like the switch in its detail (`criticalChange`):
+ * the same as automatic goes back to automatic (null) instead of a fixed setting.
+ */
+export function flagChanges(
+  device: Device,
+  flags: { critical?: boolean; ignored?: boolean }
+): { critical?: boolean | null; ignored?: boolean } {
+  const changes: { critical?: boolean | null; ignored?: boolean } = {};
+  if (flags.critical !== undefined) changes.critical = criticalChange(device, flags.critical);
+  if (flags.ignored !== undefined) changes.ignored = flags.ignored;
+  return changes;
 }
 
 /** Weekday choices Monday (0) to Sunday (6), named in the language (as the server counts them). */

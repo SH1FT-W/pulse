@@ -276,9 +276,10 @@ DEFAULT_SETTINGS: Final[dict[str, Any]] = {
 }
 
 IMPORTANT_UNREACHABLE_CHOICES: Final = (2, 5, 10, 20)
-# Integrations whose battery devices (doorbells, cameras) have a rechargeable pack: preset as "built-in rechargeable"
+# Integrations whose battery devices (doorbells, cameras, intercoms) have a rechargeable pack; any entity of the
+# device from one of them counts: preset as "built-in rechargeable"
 # while the owner has set neither a battery type nor a kind (they are charged, not bought)
-BUILTIN_BATTERY_INTEGRATIONS: Final = frozenset({"ring", "eufy", "eufy_security"})
+BUILTIN_BATTERY_INTEGRATIONS: Final = frozenset({"ring", "ring_plus", "eufy", "eufy_security"})
 # A pause without an end: a reminder at the summary time every this many days
 PAUSE_REMIND_DAYS: Final = 7
 # A pause with an end that lasted at least this long: one notification when Pulse watches again
