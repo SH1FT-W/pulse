@@ -12,6 +12,7 @@ import {
   targetIcon,
   templateExample,
   timeOptions,
+  weekdayChoices,
 } from './logic';
 import type { Choice } from './pulse-picker';
 import { KIND_KEYS, TEMPLATE_KINDS } from './pulse-template-sheet';
@@ -283,6 +284,45 @@ export class PulseSettings extends LitElement {
     </section>`;
   }
 
+  /** HA areas whose devices are all seasonal (a holiday home, a garden shed). */
+  private renderAreas() {
+    const lang = this.language;
+    const areas = this.snapshot.areas ?? [];
+    const seasonal = new Set(this.snapshot.settings.seasonal_areas ?? []);
+    const options: Choice[] = [
+      { value: 'normal', label: t(lang, 'label_normal') },
+      { value: 'seasonal', label: t(lang, 'label_seasonal') },
+    ];
+    const pick = (id: string, meaning: string) => {
+      const next = new Set(seasonal);
+      if (meaning === 'seasonal') next.add(id);
+      else next.delete(id);
+      this.save({ seasonal_areas: [...next] });
+    };
+    return html`<section class="section">
+      <h3 class="section-title">${t(lang, 'seasonal_areas_title')}</h3>
+      ${
+        areas.length
+          ? html`<div class="list">
+              ${areas.map(
+                (a) => html`<div class="row">
+                  <span class="label">${a.name}</span>
+                  <pulse-picker
+                    .language=${lang}
+                    .label=${a.name}
+                    .value=${seasonal.has(a.id) ? 'seasonal' : 'normal'}
+                    .options=${options}
+                    @change=${(e: CustomEvent<{ value: string }>) => pick(a.id, e.detail.value)}
+                  ></pulse-picker>
+                </div>`
+              )}
+            </div>`
+          : nothing
+      }
+      <p class="section-foot">${t(lang, areas.length ? 'seasonal_areas_hint' : 'seasonal_areas_none')}</p>
+    </section>`;
+  }
+
   /** HA labels with a meaning for Pulse (#20): ignore, or seasonal (quiet while off for the season). */
   private renderLabels() {
     const lang = this.language;
@@ -359,6 +399,8 @@ export class PulseSettings extends LitElement {
       ${this.renderManual()}
 
       ${this.renderLabels()}
+
+      ${this.renderAreas()}
 
       ${this.renderBatteryNotes()}
 
@@ -480,6 +522,14 @@ export class PulseSettings extends LitElement {
         <h3 class="section-title">${t(lang, 'times')}</h3>
         <div class="list">
           ${this.pickerRow('summary_time', s.summary_time, this.times(s.summary_time), (v) => this.save({ summary_time: v }))}
+          ${this.switchRow('weekly_summary', s.weekly_summary ?? false, (on) => this.save({ weekly_summary: on }), 'weekly_summary_hint')}
+          ${
+            s.weekly_summary
+              ? this.pickerRow('weekly_day', String(s.weekly_day ?? 6), weekdayChoices(lang), (v) =>
+                  this.save({ weekly_day: Number(v) })
+                )
+              : nothing
+          }
           ${this.switchRow('quiet', s.quiet.enabled, (on) => this.save({ quiet: { enabled: on } }))}
           ${
             s.quiet.enabled

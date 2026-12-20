@@ -467,7 +467,7 @@ export const PL: Record<keyof typeof EN, string> = {
   batch_go_battery: 'Zastosuj ({count})',
   batch_done_replaced: 'Zapisano wymianę baterii, urządzenia: {count}',
   batch_done_battery: 'Zastosowano ustawienia baterii, urządzenia: {count}',
-  batch_menu: 'Baterie',
+  batch_menu: 'Kilka',
   batch_menu_replaced: 'Zapisz serię wymian…',
   batch_menu_battery: 'Ustaw baterie dla kilku…',
   replaced_earlier: 'Wymienione innego dnia…',
@@ -592,4 +592,66 @@ export const PL: Record<keyof typeof EN, string> = {
   stock_add_type: 'Dodaj typ',
   stock_pick: 'Wybierz',
   stock_other_type: 'Inny …',
+  sort_by: 'Sortuj: {what}',
+  sort_name: 'Nazwa',
+  sort_status: 'Stan',
+  sort_battery: 'Poziom baterii',
+  sort_last: 'Ostatnie zgłoszenie',
+  filter_menu: 'Filtr',
+  filter_all: 'Wszystkie urządzenia',
+  batch_menu_flags: 'Oznacz lub ignoruj kilka',
+  batch_title_flags: 'Kilka urządzeń',
+  batch_important: 'Ważne',
+  batch_watch: 'Pod obserwacją',
+  batch_flags_hint:
+    'Urządzeń z etykietą Pulse w Home Assistant tu nie ma: o nich decyduje etykieta.',
+  batch_go_flags: 'Zmień urządzenia: {count}',
+  batch_done_flags: 'Zmienione urządzenia: {count}',
+  mass_outage_title: 'Urządzenia {integration} ucichły jednocześnie: {count}',
+  mass_outage_text:
+    'Prawdopodobnie nie chodzi o same urządzenia, tylko o to, co je łączy: mostek, koordynator lub hub. Sprawdź to najpierw.',
+  why_title: 'Dlaczego ten stan?',
+  why_listens:
+    'Pulse słucha wartości tego urządzenia (liczba: {count}). Każde prawdziwe zgłoszenie liczy się jako znak życia.',
+  why_listens_one:
+    'Pulse słucha jednej wartości tego urządzenia. Każde prawdziwe zgłoszenie liczy się jako znak życia.',
+  why_exact:
+    'Zigbee2MQTT oznacza czasem każdą wiadomość, więc liczą się też zgłoszenia bez nowej wartości.',
+  why_via_yes: '{via} mówi, czy jest osiągalne. W tej chwili jest.',
+  why_via_no: '{via} mówi, czy jest osiągalne. W tej chwili nie jest.',
+  why_cloud:
+    'Urządzenie w chmurze: chmura je odpytuje, więc liczą się tylko prawdziwe zmiany wartości, nie odpytania.',
+  why_silence_reachable:
+    'Cisza się nie liczy, dopóki jest osiągalne: może po prostu nie ma nic do zgłoszenia.',
+  why_silence_mains: 'Urządzenie sieciowe: tylko „niedostępne” liczy się jako brak, cisza nie.',
+  why_silence_rhythm: 'Zwykle zgłasza się {every}. Cisza liczy się, gdy trwa wyraźnie dłużej.',
+  why_learning:
+    'Pulse wciąż uczy się, jak często się zgłasza. Do tego czasu liczy się tylko długa cisza.',
+  why_seasonal: 'Sezonowe: gdy ucichnie, Pulse pyta, czy ma przerwę sezonową.',
+  cloud_switch: 'Urządzenie w chmurze',
+  cloud_switch_hint:
+    'Za znak życia uznawane są tylko zmiany wartości, nie odpytania chmury. Dla znanych integracji chmurowych Pulse ustawia to sam.',
+  pause_date_menu: 'Wstrzymaj do daty …',
+  pause_date_title: 'Wstrzymaj do daty',
+  pause_date_label: 'Wznów obserwację',
+  pause_date_hint:
+    'Brak powiadomień do początku tego dnia, najwyżej 30 dni. Wtedy przyjdzie to, co wstrzymano. Po przerwie trwającej dzień lub dłużej dostaniesz informację, że Pulse znowu czuwa.',
+  pause_date_go: 'Wstrzymaj',
+  seasonal_areas_title: 'Obszary sezonowe',
+  seasonal_areas_hint:
+    'Każde urządzenie w obszarze sezonowym jest sezonowe, jak z etykietą sezonową: gdy ucichnie, Pulse pyta, czy ma przerwę sezonową.',
+  seasonal_areas_none: 'W Home Assistant nie ma jeszcze obszarów.',
+  weekly_summary: 'Podsumowanie tygodnia',
+  weekly_summary_hint:
+    'Raz w tygodniu o porze codziennego podsumowania: ile urządzeń jest w rytmie, które Cię potrzebują, wymiany baterii i co wkrótce do wymiany. Nie w czasie wstrzymania Pulse.',
+  weekly_day: 'Dzień',
+  news_listtools_title: 'Filtrowanie, sortowanie, zmiana wielu',
+  news_listtools_text:
+    'Lista urządzeń filtruje według stanu, ważności lub baterii i sortuje według nazwy, stanu, poziomu baterii lub ostatniego zgłoszenia. Oznacz kilka urządzeń naraz jako ważne lub je zignoruj.',
+  news_holiday_title: 'Domek letniskowy i przerwa zimowa',
+  news_holiday_text:
+    'Wstrzymanie do daty, z informacją, gdy Pulse znowu czuwa, i cotygodniowym przypomnieniem przy wstrzymaniu bez końca. Całe obszary mogą być sezonowe, a podsumowanie tygodnia może przychodzić jako powiadomienie.',
+  news_why_title: 'Dlaczego ten stan?',
+  news_why_text:
+    'Szczegóły urządzenia wyjaśniają, czego słucha Pulse i kto ręczy za urządzenie. Urządzenia w chmurze można ustawić ręcznie, akumulatory Ring i Eufy liczą się jako wbudowane, a przegląd zwraca uwagę, gdy wiele urządzeń jednego mostka ucichnie naraz.',
 };

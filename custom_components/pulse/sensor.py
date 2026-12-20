@@ -12,6 +12,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
+from . import battery as batt
 from .const import SIGNAL_NEW_DEVICES, SIGNAL_REMOVED_DEVICES, STATUSES
 from .entity import PulseDeviceEntity, PulseHubEntity
 
@@ -73,10 +74,34 @@ def _rough(seconds: float) -> int:
     return int(round(value / step) * step)
 
 
+def _battery_attributes(device: Any) -> dict[str, Any]:
+    replaced = device.record.get("replaced") or ()
+    forecast = device.forecast
+    return {
+        "battery_type": batt.battery_label(device.battery_info),
+        "battery_kind": device.record.get("chemistry"),
+        "battery_replaced": dt_util.utc_from_timestamp(replaced[-1]).isoformat() if replaced else None,
+        "battery_until": dt_util.as_local(dt_util.utc_from_timestamp(forecast.until)).date().isoformat()
+        if forecast is not None
+        else None,
+    }
+
+
 class StatusSensor(PulseDeviceEntity, SensorEntity):
     # Stabile Werte für Automationen (kein laufend wechselnder Satz); nicht in den Verlauf
     _unrecorded_attributes = frozenset(
-        {"reason_key", "silent_since", "unavailable_since", "problem_since", "typical_interval", "snoozed_until"}
+        {
+            "reason_key",
+            "silent_since",
+            "unavailable_since",
+            "problem_since",
+            "typical_interval",
+            "snoozed_until",
+            "battery_type",
+            "battery_kind",
+            "battery_replaced",
+            "battery_until",
+        }
     )
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = STATUSES
@@ -112,6 +137,9 @@ class StatusSensor(PulseDeviceEntity, SensorEntity):
             "typical_interval": _rough(device.rhythm.typical) if device.rhythm.typical else None,
             "critical": device.critical,
             "snoozed_until": dt_util.utc_from_timestamp(snooze).isoformat() if snooze else None,
+            # For dashboards: what goes in, when it was changed last, and until when it lasts by the forecast
+            # (a local day, recalculated once a day; the forecast itself is a range, this is its middle)
+            **_battery_attributes(device),
         }
 
 

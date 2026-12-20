@@ -13,8 +13,10 @@ import {
   groups,
   hero,
   heroSentences,
+  integrationLabel,
   lastReplaced,
   type MonitorKey,
+  massOutage,
   memoize,
   monitorGroups,
   monitorTitle,
@@ -335,6 +337,7 @@ export class PulseOverview extends LitElement {
     const snap = this.snapshot;
     const head = hero(lang, snap.devices);
     const clouds = cloudLines(lang, snap.summary.cloud_outages);
+    const outage = massOutage(snap.devices);
     const line2Class = { accent: 'grad', warn: 't-warn', crit: 't-crit', plain: '' }[head.tone];
     const said = heroSentences(lang, snap.devices, this.now, this.timeZone);
     const sections = monitorGroups(snap.devices);
@@ -358,6 +361,11 @@ export class PulseOverview extends LitElement {
             )}${said.text}
           </p>
           ${clouds.map((c) => html`<p class="cloud"><ha-icon icon="mdi:cloud-off-outline"></ha-icon><span>${c}</span></p>`)}
+          ${
+            outage
+              ? html`<p class="cloud" role="status"><ha-icon icon="mdi:lan-disconnect"></ha-icon><span><b>${t(lang, 'mass_outage_title', { count: outage.count, integration: integrationLabel(outage.integration) })}</b> ${t(lang, 'mass_outage_text')}</span></p>`
+              : nothing
+          }
         </div>
         ${
           this.readonly

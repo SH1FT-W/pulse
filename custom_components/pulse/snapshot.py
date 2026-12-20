@@ -121,6 +121,9 @@ def serialize(
         "samples": device.rhythm.samples,
         "unavailable_since": device.unavailable_since,
         "cloud": device.cloud,
+        "cloud_auto": device.spec.cloud,
+        # "Why?" in the device detail: what Pulse listens to and who vouches for the device being reachable
+        "why": _why(monitor, device),
         "radio_only": device.reason.get("key") == "radio_only",
         "battery": _battery(monitor, device, now),
         "partner": partner.device_id if partner else None,
@@ -138,6 +141,21 @@ def serialize(
         "reached": monitor.reached_of(device, starts, now),
         "zigbee": bool(device.spec.ieee),
         "exact": bool(device.spec.ieee and z2m and z2m.last_seen_enabled),
+    }
+
+
+def _why(monitor: PulseMonitor, device: Device) -> dict[str, Any]:
+    via = device.spec.reachable_via
+    if via is None:
+        via_name = None
+    elif via in AVAILABILITY_INTEGRATIONS:
+        via_name = monitor.integration_name(device.spec.integration)
+    else:
+        via_name = _entity_name(monitor, via)
+    return {
+        "entities": len(device.spec.entities),
+        "via": via_name,
+        "reachable": None if via is None else monitor.reachable(device) is not None,
     }
 
 

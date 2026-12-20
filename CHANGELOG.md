@@ -4,6 +4,20 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+### Added
+- **Filter and sort the device list.** Next to "Group by" there is now "Sort" (name, status, battery level, last report) and "Filter" (status, important, battery, mains-powered, ignored), the same filters the overview tiles set.
+- **Mark or ignore several devices at once.** The menu "Several" (formerly "Batteries") in the device list has a third entry: choose devices and set important yes or no, watched or ignored. Devices locked by a Pulse label in Home Assistant are left out.
+- **Pause until a date.** The ⋮ menu offers "Pause until a date …" (up to 30 days). After a pause of a day or more, a notification says that Pulse is watching again; a pause without an end reminds you once a week at the summary time.
+- **Seasonal areas.** Under Settings, a whole area (a holiday home, a garden shed) can be seasonal: its devices are treated like devices with a seasonal label.
+- **Weekly overview** as a notification, off by default (Notifications > Times): how many devices are in rhythm, which need you, the battery changes of the week and what is due soon. Not while Pulse is paused.
+- **"Why this status?"** in the device detail: what Pulse listens to, which integration or sensor says the device is reachable (and whether it is right now), and whether silence counts for this device.
+- **Cloud device switch** in the device settings, for a cloud integration Pulse does not know. Only real changes of a value count then, not the polls.
+- **Hint in the overview when many devices go quiet together:** three or more devices of one integration within half an hour probably mean a bridge, coordinator or hub, not the devices.
+- **Battery attributes on the status sensor** for dashboards: `battery_type` (e.g. "2× AAA"), `battery_kind`, `battery_replaced` and `battery_until` (the day the forecast expects the battery to run low). They are not recorded in the history.
+
+### Changed
+- Battery devices of Ring and Eufy (doorbells, cameras) start out as "built-in rechargeable", once and only while neither a battery type nor a kind is set. A kind you choose later stays.
+
 ## 26.12.12 – 2026-12-20
 
 ### Added

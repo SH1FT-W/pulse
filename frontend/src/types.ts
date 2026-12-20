@@ -128,10 +128,22 @@ export interface Device {
   strays?: number;
   /** Cloud-Gerät (Takt = Abfragetakt der Cloud) */
   cloud?: boolean;
+  /** What its integration says (the owner can set `cloud` by hand); older servers: missing */
+  cloud_auto?: boolean;
+  /** "Why?" in the device detail: how many values Pulse listens to, who vouches for it being reachable */
+  why?: DeviceWhy;
   /** Funkt (Z2M-Health-Zähler steigt), schickt aber keine Werte */
   radio_only?: boolean;
   /** Höchstens 3, nur ohne gesetzten Partner */
   partner_suggestions?: PartnerSuggestion[];
+}
+
+export interface DeviceWhy {
+  entities: number;
+  /** Name of the integration or sensor that says whether it is reachable; null: none */
+  via: string | null;
+  /** Reachable right now according to `via`; null without one */
+  reachable: boolean | null;
 }
 
 export interface Settings {
@@ -155,6 +167,11 @@ export interface Settings {
   /** HA labels chosen to mean "ignore" or "seasonal" (#20) */
   ignore_labels?: string[];
   seasonal_labels?: string[];
+  /** HA area IDs whose devices are all seasonal */
+  seasonal_areas?: string[];
+  /** Weekly overview as a notification (off by default), on `weekly_day` (0 = Monday) */
+  weekly_summary?: boolean;
+  weekly_day?: number;
   /** Record a battery change made in Battery Notes in Pulse too (#15) */
   battery_notes_follow?: boolean;
 }
@@ -243,6 +260,8 @@ export interface Snapshot {
   chemistries: string[];
   /** HA labels (#20); missing on older servers */
   labels?: HaLabel[];
+  /** HA areas, for "seasonal" per area; missing on older servers */
+  areas?: HaLabel[];
   /** Pulse's own notification sentences as templates, in the language of the notifications */
   template_defaults?: Record<TemplateKey, string>;
   template_vars?: string[];

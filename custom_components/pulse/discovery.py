@@ -178,6 +178,7 @@ def discover(
     batteries: Mapping[str, str | None] | None = None,
     ignore_labels: Collection[str] = (),
     seasonal_labels: Collection[str] = (),
+    seasonal_areas: Collection[str] = (),
 ) -> dict[str, DeviceSpec]:
     """Battery devices; with `mains` (beta) also mains-powered devices (lamps, plugs, covers … see MAINS_DOMAINS).
 
@@ -186,10 +187,11 @@ def discover(
     `batteries`: the battery sensor chosen by hand for such a device (device ID → entity ID, #9); it only ever
     applies to devices added by hand, the automatic way never reads it.
     `ignore_labels`/`seasonal_labels`: HA labels the owner chose to mean "ignore" or "seasonal" (#20), next to the
-    fixed `pulse_ignore`.
+    fixed `pulse_ignore`. `seasonal_areas`: HA area IDs whose devices are all seasonal, as with such a label.
     """
     ignoring = {LABEL_IGNORE, *ignore_labels}
     seasonal = set(seasonal_labels)
+    seasonal_rooms = set(seasonal_areas)
     chosen = batteries or {}
     devices = dr.async_get(hass)
     entities = er.async_get(hass)
@@ -240,7 +242,7 @@ def discover(
             connections=set(device.connections),
             ieee=ieee_of(device),
             label="ignore" if labels & ignoring else "important" if LABEL_IMPORTANT in labels else None,
-            seasonal=bool(labels & seasonal),
+            seasonal=bool(labels & seasonal) or device.area_id in seasonal_rooms,
         )
         media = device.via_device_id in media_devices or bool(_entry_ids(device) & media_entries)
         spec = None if media else _automatic(base, device, own, mains)

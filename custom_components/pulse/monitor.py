@@ -51,6 +51,7 @@ from . import battery as batt, replacement, stock
 from .const import (
     AVAILABILITY_INTEGRATIONS,
     BATTERY_NOTES,
+    BUILTIN_BATTERY_INTEGRATIONS,
     DEFAULT_SETTINGS,
     DOMAIN,
     EVENT_BATTERY_NOTES_REPLACED,
@@ -156,6 +157,7 @@ GONE_KEEP_SETTINGS = (
     "partner",
     "partner_dismissed",
     "battery_entity",
+    "cloud",
 )
 # Cached snapshots: one per language of the open panels
 SNAPSHOT_LANGUAGES = 8
@@ -277,7 +279,9 @@ class Device:
 
     @property
     def cloud(self) -> bool:
-        return self.spec.cloud
+        """Polling cloud device: from its integration, unless the owner set it in the device detail."""
+        chosen = self.record.get("cloud")
+        return self.spec.cloud if chosen is None else bool(chosen)
 
 
 def _entity_kind(state: State) -> str:
@@ -354,6 +358,7 @@ class PulseMonitor:
         self._z2m_tried = self.started_at  # last attempt to subscribe to Zigbee2MQTT
         self._vanished_since: dict[str, float] = {}  # device_id → monotonic time first seen registered but not found
         self._uptime_saved = self.started_at  # uptime stamp last handed over for saving
+        self._pause_over: tuple[float, float] | None = None  # a pause that just ran out: (since, until)
         self._rediscover_debouncer = Debouncer(
             hass, _LOGGER, cooldown=5, immediate=False, function=self._async_rediscover
         )
@@ -549,6 +554,7 @@ class PulseMonitor:
             batteries=self._chosen_batteries(),
             ignore_labels=self.store.settings.get("ignore_labels") or (),
             seasonal_labels=self.store.settings.get("seasonal_labels") or (),
+            seasonal_areas=self.store.settings.get("seasonal_areas") or (),
         )
         now = time.time()
         new: list[str] = []
@@ -575,6 +581,17 @@ class PulseMonitor:
                 record["battery_type"] = info.type
                 record["battery_count"] = info.count
                 record["chemistry"] = record.get("chemistry") or info.chemistry
+            if (
+                spec.integration in BUILTIN_BATTERY_INTEGRATIONS
+                and spec.battery
+                and not spec.mains
+                and not record.get("builtin_preset")
+            ):
+                # Ring/Eufy doorbells and cameras: a rechargeable pack, preset once while the owner has set
+                # nothing; the flag keeps a kind chosen later (also "unknown") from being preset again
+                record["builtin_preset"] = True
+                if not record.get("battery_type") and not record.get("chemistry"):
+                    record["chemistry"] = batt.BUILTIN
             if record.pop("rebuild_events", False) and spec.cloud:
                 # Before 1.1 every cloud poll counted as a report: history refills them right away with value changes
                 record["events"] = []
@@ -1244,7 +1261,10 @@ class PulseMonitor:
                 self._uptime_saved = now
                 self.store.async_delay_save()
         if self.store.pause_until is not None and now >= self.store.pause_until:
+            since, until = self.store.pause_since, self.store.pause_until
             self.resume()
+            if since is not None:
+                self._pause_over = (since, until)
         # Notifier first (expired "Später" (later), quiet time over), then evaluate; so a tick reports nothing twice
         self.notifier.async_tick(now)
         self._cloud_pass(now)
@@ -1256,6 +1276,10 @@ class PulseMonitor:
         finally:
             self.notifier.async_end_tick()
         self._announce_cloud_outages()
+        if self._pause_over is not None:
+            # After evaluating, so the notification can count who needs you now
+            self.notifier.on_pause_over(*self._pause_over)
+            self._pause_over = None
         self.notifier.async_tick_summary()
         if self._vanished_since and time.monotonic() - min(self._vanished_since.values()) >= CLEANUP_GRACE:
             self._rediscover()  # devices no longer found for long enough: clean up their Pulse entities
@@ -2258,6 +2282,10 @@ class PulseMonitor:
             # Battery sensor of a device added by hand (#9): only shown, so nothing else to reset
             device.record["battery_entity"] = changes["battery_entity"]
             self._rediscover()
+        if "cloud" in changes and changes["cloud"] != device.record.get("cloud"):
+            # Cloud or not (None = from the integration): which reports count changes, so learn the rhythm again
+            device.record["cloud"] = changes["cloud"]
+            self.rhythms.forget(device_id)
         if "ignored" in changes:
             self.set_ignored(device_id, bool(changes["ignored"]))
             return

@@ -11,9 +11,10 @@ import {
   trackInput,
   type Unsubscribe,
 } from './ha';
-import type { DeviceFilter, GroupBy } from './logic';
+import type { DeviceFilter, GroupBy, SortBy } from './logic';
 import {
   canEdit,
+  dateInputValue,
   dayStartsOf,
   formatWhen,
   memoize,
@@ -22,6 +23,8 @@ import {
   PAUSE_CHOICES,
   parseCandidates,
   parseSpans,
+  pauseHours,
+  pauseLatest,
   RETRY_FIRST,
   snoozeChoice,
   targetFallbackName,
@@ -118,7 +121,9 @@ export class PulsePanel extends LitElement {
     welcome: { state: true },
     error: { state: true },
     groupBy: { state: true },
+    sortBy: { state: true },
     filter: { state: true },
+    pauseDate: { state: true },
     confirmZigbee: { state: true },
     confirmHealth: { state: true },
     addOpen: { state: true },
@@ -140,6 +145,9 @@ export class PulsePanel extends LitElement {
   declare welcome: WelcomeMode | null;
   declare error: string | null;
   declare groupBy: GroupBy;
+  declare sortBy: SortBy;
+  /** "Pause until a date": the day picked while the sheet is open; null = closed */
+  declare pauseDate: string | null;
   /** Aus der Übersicht gewählter Filter der Geräteliste (vorübergehend, ändert die Gruppierung nicht) */
   declare filter: DeviceFilter | null;
   /** Rückfrage vor dem Schreiben in Zigbee2MQTT */
@@ -180,6 +188,8 @@ export class PulsePanel extends LitElement {
     this.welcome = startMode();
     this.error = null;
     this.groupBy = 'area';
+    this.sortBy = 'name';
+    this.pauseDate = null;
     this.filter = null;
     this.confirmZigbee = false;
     this.confirmHealth = false;
@@ -382,7 +392,7 @@ export class PulsePanel extends LitElement {
   }
 
   private onBatchOpen(mode: string, ids: string[]): void {
-    if (this.readonly || (mode !== 'replaced' && mode !== 'battery')) return;
+    if (this.readonly || (mode !== 'replaced' && mode !== 'battery' && mode !== 'flags')) return;
     // The device detail closes: the batch sheet opens in its place
     this.openId = null;
     this.batch = { open: true, mode, ids };
@@ -441,6 +451,27 @@ export class PulsePanel extends LitElement {
     if (result === undefined) return;
     const count = Number(Reflect.get(Object(result), 'count')) || 0;
     showToast(this, t(lang, 'batch_done_replaced', { count }));
+  }
+
+  /** Mark several devices important or not, watched or ignored: one `pulse/device` per device. */
+  private async onFlagsMany(ids: string[], changes: Record<string, boolean>): Promise<void> {
+    this.batch = { ...this.batch, open: false };
+    if (!this.hass) return;
+    let count = 0;
+    for (const id of ids) {
+      if ((await this.call({ type: 'pulse/device', device_id: id, ...changes })) === undefined)
+        break;
+      count++;
+    }
+    if (count) showToast(this, t(this.language, 'batch_done_flags', { count }));
+  }
+
+  /** Pause until the start of the picked day. */
+  private async onPauseDate(): Promise<void> {
+    const hours = this.pauseDate === null ? null : pauseHours(this.pauseDate, Date.now() / 1000);
+    if (hours === null) return;
+    this.pauseDate = null;
+    await this.call({ type: 'pulse/pause', hours }, t(this.language, 'pause_done'));
   }
 
   private async onBatteryMany(ids: string[], changes: Record<string, unknown>): Promise<void> {
@@ -574,7 +605,9 @@ export class PulsePanel extends LitElement {
     else if (this.readonly) return;
     else if (value === 'resume')
       void this.call({ type: 'pulse/pause', resume: true }, t(this.language, 'pause_resumed'));
-    else if (value?.startsWith('pause:')) {
+    else if (value === 'pause:date') {
+      this.pauseDate = dateInputValue(this.now + 7 * 86400, this.timeZone);
+    } else if (value?.startsWith('pause:')) {
       const raw = value.slice('pause:'.length);
       void this.call(
         { type: 'pulse/pause', hours: raw === 'open' ? null : Number(raw) },
@@ -712,6 +745,7 @@ export class PulsePanel extends LitElement {
         .noData=${this.spans(snap.no_data)}
         .readonly=${this.readonly}
         .groupBy=${this.groupBy}
+        .sortBy=${this.sortBy}
         .filter=${this.filter}
         .dueIds=${this.dueIds(snap)}
         @group-change=${(e: CustomEvent<{ group: GroupBy }>) => {
@@ -719,6 +753,12 @@ export class PulsePanel extends LitElement {
         }}
         @filter-clear=${() => {
           this.filter = null;
+        }}
+        @sort-change=${(e: CustomEvent<{ sort: SortBy }>) => {
+          this.sortBy = e.detail.sort;
+        }}
+        @filter-change=${(e: CustomEvent<{ filter: DeviceFilter }>) => {
+          this.filter = e.detail.filter;
         }}
       ></pulse-devices>`;
     }
@@ -799,6 +839,11 @@ export class PulsePanel extends LitElement {
                     (c) =>
                       html`<ha-dropdown-item value=${`pause:${c.hours ?? 'open'}`}><ha-icon slot="icon" icon="mdi:pause-circle-outline"></ha-icon>${t(lang, c.label)}</ha-dropdown-item>`
                   )
+          }
+          ${
+            this.readonly || !snap || snap.pause
+              ? nothing
+              : html`<ha-dropdown-item value="pause:date"><ha-icon slot="icon" icon="mdi:calendar-clock-outline"></ha-icon>${t(lang, 'pause_date_menu')}</ha-dropdown-item>`
           }
           ${this.readonly ? nothing : html`<ha-dropdown-item value="integration"><ha-icon slot="icon" icon="mdi:cog-outline"></ha-icon>${t(lang, 'open_integration')}</ha-dropdown-item>`}
         </ha-dropdown>
@@ -917,6 +962,39 @@ export class PulsePanel extends LitElement {
                     ${t(lang, 'zigbee_confirm_go')}
                   </button>
                 </pulse-sheet>
+                <pulse-sheet
+                  .open=${this.pauseDate !== null}
+                  .heading=${t(lang, 'pause_date_title')}
+                  .language=${lang}
+                  @closed=${() => {
+                    this.pauseDate = null;
+                  }}
+                >
+                  <label class="date-row">
+                    <span>${t(lang, 'pause_date_label')}</span>
+                    <input
+                      class="date"
+                      type="date"
+                      .value=${this.pauseDate ?? ''}
+                      min=${dateInputValue(this.now + 86400, this.timeZone)}
+                      max=${pauseLatest(this.now, this.timeZone)}
+                      @input=${(e: Event) => {
+                        if (e.target instanceof HTMLInputElement) this.pauseDate = e.target.value;
+                      }}
+                    />
+                  </label>
+                  <p class="confirm-text">${t(lang, 'pause_date_hint')}</p>
+                  <button slot="footer" class="pbtn" type="button" @click=${() => {
+                    this.pauseDate = null;
+                  }}>${t(lang, 'cancel')}</button>
+                  <button
+                    slot="footer"
+                    class="pbtn primary"
+                    type="button"
+                    ?disabled=${this.pauseDate === null || pauseHours(this.pauseDate, this.now) === null}
+                    @click=${() => void this.onPauseDate()}
+                  >${t(lang, 'pause_date_go')}</button>
+                </pulse-sheet>
                 <pulse-batch-sheet
                   .open=${this.batch.open}
                   .mode=${this.batch.mode}
@@ -929,6 +1007,9 @@ export class PulsePanel extends LitElement {
                   .chemistries=${snap.chemistries}
                   @replaced-many=${(e: CustomEvent<{ ids: string[]; at: number | undefined }>) =>
                     void this.onReplacedMany(e.detail.ids, e.detail.at)}
+                  @flags-many=${(
+                    e: CustomEvent<{ ids: string[]; changes: Record<string, boolean> }>
+                  ) => void this.onFlagsMany(e.detail.ids, e.detail.changes)}
                   @battery-many=${(
                     e: CustomEvent<{ ids: string[]; changes: Record<string, unknown> }>
                   ) => void this.onBatteryMany(e.detail.ids, e.detail.changes)}
@@ -1035,6 +1116,27 @@ export class PulsePanel extends LitElement {
         --pulse-accent-fill-default: #6f5cff;
         --pulse-warn-text: color-mix(in srgb, var(--pu-warn) 70%, var(--primary-text-color));
         --pulse-grad-text: linear-gradient(90deg, var(--pu-accent), var(--pu-accent-hi));
+      }
+      .date-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--pu-sp-12);
+        margin: 0 0 var(--pu-sp-12);
+      }
+      .date {
+        min-height: max(36px, var(--pu-hit));
+        padding: 0 8px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--pu-fill);
+        color: var(--primary-text-color);
+        font: inherit;
+        color-scheme: light dark;
+      }
+      .date:focus-visible {
+        outline: 2px solid var(--pu-accent);
+        outline-offset: 2px;
       }
       .confirm-text {
         margin: 0 0 var(--pu-sp-12);

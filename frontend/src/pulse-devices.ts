@@ -7,6 +7,7 @@ import {
   criticalChange,
   type DeviceFilter,
   dayLabels,
+  filterChoices,
   type GroupBy,
   gapFractions,
   groupDevices,
@@ -17,9 +18,12 @@ import {
   rhythmTone,
   rowTime,
   SNOOZE_CHOICES,
+  SORT_CHOICES,
+  type SortBy,
   search,
   silentIndex,
   snoozeChoice,
+  sortDevices,
   statusKey,
   statusWord,
   type TimeFormat,
@@ -28,6 +32,13 @@ import { type StringKey, t } from './strings';
 import { monitor, puls, shared, tokens } from './styles';
 import type { Device } from './types';
 import './pulse-rhythm';
+
+const SORT_KEYS: Record<SortBy, StringKey> = {
+  name: 'sort_name',
+  status: 'sort_status',
+  battery: 'sort_battery',
+  last: 'sort_last',
+};
 
 const GROUP_KEYS: Record<GroupBy, StringKey> = {
   area: 'group_area',
@@ -52,6 +63,7 @@ export class PulseDevices extends LitElement {
     bucketHours: { type: Number },
     noData: { attribute: false },
     groupBy: { type: String },
+    sortBy: { type: String },
     filter: { attribute: false },
     dueIds: { attribute: false },
     readonly: { type: Boolean },
@@ -74,6 +86,8 @@ export class PulseDevices extends LitElement {
   /** Zeiten ohne Daten: [von, bis] in Sekunden */
   declare noData: [number, number][];
   declare groupBy: GroupBy;
+  /** Order inside the groups */
+  declare sortBy: SortBy;
   /** Vorübergehender Filter aus der Übersicht (Chip mit ✕), unabhängig von der Gruppierung */
   declare filter: DeviceFilter | null;
   /** Geräte mit bald fälliger Batterie (für den Filter „Batterie“) */
@@ -96,6 +110,7 @@ export class PulseDevices extends LitElement {
     this.bucketHours = 2;
     this.noData = [];
     this.groupBy = 'area';
+    this.sortBy = 'name';
     this.filter = null;
     this.dueIds = [];
     this.readonly = false;
@@ -119,6 +134,22 @@ export class PulseDevices extends LitElement {
     this.groupBy = by;
     this.collapsed = new Set();
     this.fire('group-change', { group: by });
+  }
+
+  private setSort(by: string): void {
+    const found = SORT_CHOICES.find((c) => c === by);
+    if (!found) return;
+    this.sortBy = found;
+    this.fire('sort-change', { sort: found });
+  }
+
+  private setFilter(value: string): void {
+    if (value === 'all') {
+      this.fire('filter-clear', {});
+      return;
+    }
+    const found = filterChoices(this.devices).find((c) => c === value);
+    if (found) this.fire('filter-change', { filter: found });
   }
 
   private onMenu(device: Device, event: Event): void {
@@ -225,10 +256,14 @@ export class PulseDevices extends LitElement {
     const byArea = this.groupBy === 'area';
     const watched = found.filter((d) => !d.ignored);
     const ignored = found.filter((d) => d.ignored);
-    const groups = groupDevices(watched, this.groupBy, lang, t(lang, 'no_area'));
+    const groups = groupDevices(watched, this.groupBy, lang, t(lang, 'no_area')).map((g) => ({
+      ...g,
+      devices: sortDevices(g.devices, this.sortBy),
+    }));
     this.gaps = this.gapsOf(this.noData, this.dayStarts);
     const days = dayLabels(lang, this.dayStarts, this.timeZone);
-    if (ignored.length) groups.push({ area: t(lang, 'ignored'), devices: ignored });
+    if (ignored.length)
+      groups.push({ area: t(lang, 'ignored'), devices: sortDevices(ignored, this.sortBy) });
     const filterLabel = this.filter
       ? t(lang, 'filter_label', { what: this.filterName(this.filter) })
       : '';
@@ -279,12 +314,38 @@ export class PulseDevices extends LitElement {
             </ha-dropdown-item>`
           )}
         </ha-dropdown>
+        <ha-dropdown placement="bottom-end" @wa-select=${(e: Event) => this.setSort(dropdownValue(e) ?? '')}>
+          <button slot="trigger" class="chip" type="button">
+            ${t(lang, 'sort_by', { what: t(lang, SORT_KEYS[this.sortBy]) })}
+            <ha-icon icon="mdi:menu-down"></ha-icon>
+          </button>
+          ${SORT_CHOICES.map(
+            (by) => html`<ha-dropdown-item value=${by}>
+              <ha-icon slot="icon" class=${by === this.sortBy ? 'check' : 'check hidden'} icon="mdi:check"></ha-icon>
+              ${t(lang, SORT_KEYS[by])}
+            </ha-dropdown-item>`
+          )}
+        </ha-dropdown>
+        ${
+          this.filter
+            ? nothing
+            : html`<ha-dropdown placement="bottom-end" @wa-select=${(e: Event) => this.setFilter(dropdownValue(e) ?? '')}>
+                <button slot="trigger" class="chip" type="button">
+                  ${t(lang, 'filter_menu')}
+                  <ha-icon icon="mdi:menu-down"></ha-icon>
+                </button>
+                <ha-dropdown-item value="all">${t(lang, 'filter_all')}</ha-dropdown-item>
+                ${filterChoices(this.devices).map(
+                  (f) => html`<ha-dropdown-item value=${f}>${this.filterName(f)}</ha-dropdown-item>`
+                )}
+              </ha-dropdown>`
+        }
         ${
           this.readonly
             ? nothing
             : html`<ha-dropdown placement="bottom-end" @wa-select=${(e: Event) => {
                 const mode = dropdownValue(e);
-                if (mode === 'replaced' || mode === 'battery')
+                if (mode === 'replaced' || mode === 'battery' || mode === 'flags')
                   this.fire('batch-open', { mode, ids: [] });
               }}>
                 <button slot="trigger" class="chip" type="button">
@@ -293,6 +354,7 @@ export class PulseDevices extends LitElement {
                 </button>
                 <ha-dropdown-item value="replaced"><ha-icon slot="icon" icon="mdi:battery-sync-outline"></ha-icon>${t(lang, 'batch_menu_replaced')}</ha-dropdown-item>
                 <ha-dropdown-item value="battery"><ha-icon slot="icon" icon="mdi:battery-plus-outline"></ha-icon>${t(lang, 'batch_menu_battery')}</ha-dropdown-item>
+                <ha-dropdown-item value="flags"><ha-icon slot="icon" icon="mdi:star-check-outline"></ha-icon>${t(lang, 'batch_menu_flags')}</ha-dropdown-item>
               </ha-dropdown>`
         }
         ${

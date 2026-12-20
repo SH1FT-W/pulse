@@ -469,7 +469,7 @@ export const NL: Record<keyof typeof EN, string> = {
   batch_go_battery: 'Toepassen op {count}',
   batch_done_replaced: 'Batterijwissel genoteerd voor {count} apparaten',
   batch_done_battery: 'Batterij toegepast op {count} apparaten',
-  batch_menu: 'Batterijen',
+  batch_menu: 'Meerdere',
   batch_menu_replaced: 'Batterijronde noteren…',
   batch_menu_battery: 'Batterij voor meerdere instellen…',
   replaced_earlier: 'Op een eerdere dag vervangen…',
@@ -594,4 +594,66 @@ export const NL: Record<keyof typeof EN, string> = {
   stock_add_type: 'Type toevoegen',
   stock_pick: 'Kiezen',
   stock_other_type: 'Ander …',
+  sort_by: 'Sorteren: {what}',
+  sort_name: 'Naam',
+  sort_status: 'Status',
+  sort_battery: 'Batterijniveau',
+  sort_last: 'Laatste melding',
+  filter_menu: 'Filter',
+  filter_all: 'Alle apparaten',
+  batch_menu_flags: 'Meerdere markeren of negeren',
+  batch_title_flags: 'Meerdere apparaten',
+  batch_important: 'Belangrijk',
+  batch_watch: 'In de gaten',
+  batch_flags_hint:
+    'Apparaten met een Pulse-label in Home Assistant staan hier niet: voor hen beslist het label.',
+  batch_go_flags: '{count} apparaten wijzigen',
+  batch_done_flags: '{count} apparaten gewijzigd',
+  mass_outage_title: '{count} apparaten van {integration} tegelijk stil',
+  mass_outage_text:
+    'Waarschijnlijk ligt het niet aan de apparaten, maar aan wat ze verbindt: een bridge, coördinator of hub. Controleer dat eerst.',
+  why_title: 'Waarom deze status?',
+  why_listens:
+    'Pulse luistert naar {count} waarden van dit apparaat. Elke echte melding telt als teken van leven.',
+  why_listens_one:
+    'Pulse luistert naar één waarde van dit apparaat. Elke echte melding telt als teken van leven.',
+  why_exact:
+    'Zigbee2MQTT zet een tijdstempel op elk bericht, dus ook meldingen zonder nieuwe waarde tellen.',
+  why_via_yes: '{via} zegt of het bereikbaar is. Op dit moment wel.',
+  why_via_no: '{via} zegt of het bereikbaar is. Op dit moment niet.',
+  why_cloud:
+    'Cloudapparaat: de cloud vraagt het op, dus alleen echte waardewijzigingen tellen, niet de opvragingen.',
+  why_silence_reachable:
+    'Stilte telt niet zolang het bereikbaar is: misschien heeft het gewoon niets te melden.',
+  why_silence_mains: 'Apparaat op netstroom: alleen ‘niet beschikbaar’ telt als weg, stilte niet.',
+  why_silence_rhythm:
+    'Het meldt zich meestal {every}. Stilte telt zodra die duidelijk langer duurt.',
+  why_learning: 'Pulse leert nog hoe vaak het zich meldt. Tot dan telt alleen lange stilte.',
+  why_seasonal: 'Seizoensapparaat: wordt het stil, dan vraagt Pulse of het in seizoenspauze is.',
+  cloud_switch: 'Cloudapparaat',
+  cloud_switch_hint:
+    'Alleen waardewijzigingen tellen als teken van leven, niet de opvragingen van de cloud. Bij bekende cloudintegraties stelt Pulse dit zelf in.',
+  pause_date_menu: 'Pauzeren tot een datum …',
+  pause_date_title: 'Pauzeren tot een datum',
+  pause_date_label: 'Weer opletten op',
+  pause_date_hint:
+    'Geen meldingen tot die dag begint, hooguit 30 dagen. Wat is tegengehouden komt dan. Na een pauze van een dag of langer krijg je een bericht dat Pulse weer oplet.',
+  pause_date_go: 'Pauzeren',
+  seasonal_areas_title: 'Seizoensruimtes',
+  seasonal_areas_hint:
+    'Elk apparaat in een seizoensruimte telt als seizoensapparaat, net als met een seizoenslabel: wordt het stil, dan vraagt Pulse of het in seizoenspauze is.',
+  seasonal_areas_none: 'Er zijn nog geen ruimtes in Home Assistant.',
+  weekly_summary: 'Weekoverzicht',
+  weekly_summary_hint:
+    'Eén keer per week op het tijdstip van de dagelijkse samenvatting: hoeveel apparaten in hun ritme zijn, welke je nodig hebben, batterijwissels en wat binnenkort aan de beurt is. Niet zolang Pulse gepauzeerd is.',
+  weekly_day: 'Dag',
+  news_listtools_title: 'Filteren, sorteren, meerdere wijzigen',
+  news_listtools_text:
+    'De apparatenlijst filtert op status, belang of batterij en sorteert op naam, status, batterijniveau of laatste melding. Markeer meerdere apparaten tegelijk als belangrijk of negeer ze.',
+  news_holiday_title: 'Vakantiehuis en winterpauze',
+  news_holiday_text:
+    'Pauzeren tot een datum, met een bericht als Pulse weer oplet en een wekelijkse herinnering bij een pauze zonder einde. Hele ruimtes kunnen seizoensruimtes zijn, en een weekoverzicht kan als melding komen.',
+  news_why_title: 'Waarom deze status?',
+  news_why_text:
+    'Het apparaatdetail legt uit waar Pulse naar luistert en wie voor het apparaat instaat. Cloudapparaten zijn met de hand in te stellen, accu’s van Ring en Eufy tellen als ingebouwd, en het overzicht wijst erop als veel apparaten van één bridge tegelijk stil worden.',
 };

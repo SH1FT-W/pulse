@@ -466,7 +466,7 @@ export const DE: Record<keyof typeof EN, string> = {
   batch_go_battery: 'Für {count} übernehmen',
   batch_done_replaced: 'Batteriewechsel für {count} Geräte eingetragen',
   batch_done_battery: 'Batterie für {count} Geräte übernommen',
-  batch_menu: 'Batterien',
+  batch_menu: 'Mehrere',
   batch_menu_replaced: 'Batterierunde eintragen…',
   batch_menu_battery: 'Batterie für mehrere festlegen…',
   replaced_earlier: 'An einem früheren Tag gewechselt…',
@@ -591,4 +591,65 @@ export const DE: Record<keyof typeof EN, string> = {
   stock_add_type: 'Typ hinzufügen',
   stock_pick: 'Wählen',
   stock_other_type: 'Anderer …',
+  sort_by: 'Sortieren: {what}',
+  sort_name: 'Name',
+  sort_status: 'Zustand',
+  sort_battery: 'Batteriestand',
+  sort_last: 'Zuletzt gemeldet',
+  filter_menu: 'Filter',
+  filter_all: 'Alle Geräte',
+  batch_menu_flags: 'Mehrere markieren oder ignorieren',
+  batch_title_flags: 'Mehrere Geräte',
+  batch_important: 'Wichtig',
+  batch_watch: 'Im Blick',
+  batch_flags_hint:
+    'Geräte mit einem Pulse-Label in Home Assistant fehlen hier: Für sie entscheidet das Label.',
+  batch_go_flags: '{count} Geräte ändern',
+  batch_done_flags: '{count} Geräte geändert',
+  mass_outage_title: '{count} Geräte von {integration} gleichzeitig still',
+  mass_outage_text:
+    'Vermutlich liegt es nicht an den Geräten, sondern an dem, was sie verbindet: Bridge, Koordinator oder Hub. Prüf das zuerst.',
+  why_title: 'Warum dieser Zustand?',
+  why_listens:
+    'Pulse hört auf {count} Werte dieses Geräts. Jede echte Meldung zählt als Lebenszeichen.',
+  why_listens_one:
+    'Pulse hört auf einen Wert dieses Geräts. Jede echte Meldung zählt als Lebenszeichen.',
+  why_exact: 'Zigbee2MQTT stempelt jede Nachricht, darum zählen auch Meldungen ohne neuen Wert.',
+  why_via_yes: '{via} sagt, ob es erreichbar ist. Gerade ist es das.',
+  why_via_no: '{via} sagt, ob es erreichbar ist. Gerade ist es das nicht.',
+  why_cloud:
+    'Cloud-Gerät: Die Cloud fragt es ab, darum zählen nur echte Wertänderungen, nicht die Abrufe.',
+  why_silence_reachable:
+    'Stille zählt nicht, solange es erreichbar ist: Es hat vielleicht einfach nichts zu melden.',
+  why_silence_mains: 'Netzgerät: Nur „nicht verfügbar“ zählt als weg, Stille nicht.',
+  why_silence_rhythm:
+    'Es meldet sich meist {every}. Stille zählt, sobald sie deutlich länger dauert.',
+  why_learning: 'Pulse lernt noch, wie oft es sich meldet. Bis dahin zählt nur lange Stille.',
+  why_seasonal: 'Saisongerät: Wird es still, fragt Pulse, ob es in der Saisonpause ist.',
+  cloud_switch: 'Cloud-Gerät',
+  cloud_switch_hint:
+    'Nur Wertänderungen zählen als Lebenszeichen, nicht die Abrufe der Cloud. Bei bekannten Cloud-Integrationen setzt Pulse das selbst.',
+  pause_date_menu: 'Pausieren bis zu einem Datum …',
+  pause_date_title: 'Pausieren bis zu einem Datum',
+  pause_date_label: 'Wieder aufpassen am',
+  pause_date_hint:
+    'Keine Mitteilungen, bis dieser Tag beginnt, höchstens 30 Tage. Zurückgehaltenes kommt dann. Nach einer Pause ab einem Tag bekommst du einen Hinweis, dass Pulse wieder aufpasst.',
+  pause_date_go: 'Pausieren',
+  seasonal_areas_title: 'Saisonbereiche',
+  seasonal_areas_hint:
+    'Jedes Gerät in einem Saisonbereich gilt als Saisongerät, wie mit einem Saison-Label: Wird es still, fragt Pulse, ob es in der Saisonpause ist.',
+  seasonal_areas_none: 'In Home Assistant gibt es noch keine Bereiche.',
+  weekly_summary: 'Wochenüberblick',
+  weekly_summary_hint:
+    'Einmal pro Woche zur Uhrzeit der Tageszusammenfassung: wie viele Geräte im Takt sind, welche dich brauchen, Batteriewechsel und was bald fällig ist. Nicht, solange Pulse pausiert.',
+  weekly_day: 'Tag',
+  news_listtools_title: 'Filtern, sortieren, mehrere ändern',
+  news_listtools_text:
+    'Die Geräteliste filtert nach Zustand, Wichtigkeit oder Batterie und sortiert nach Name, Zustand, Batteriestand oder letzter Meldung. Mehrere Geräte auf einmal als wichtig markieren oder ignorieren.',
+  news_holiday_title: 'Ferienhaus und Winterpause',
+  news_holiday_text:
+    'Pausieren bis zu einem Datum, mit Hinweis, wenn Pulse wieder aufpasst, und wöchentlicher Erinnerung bei einer Pause ohne Ende. Ganze Bereiche können Saisonbereiche sein, und ein Wochenüberblick kann als Mitteilung kommen.',
+  news_why_title: 'Warum dieser Zustand?',
+  news_why_text:
+    'Das Gerätedetail erklärt, worauf Pulse hört und wer für das Gerät bürgt. Cloud-Geräte lassen sich von Hand festlegen, Ring- und Eufy-Akkus gelten als eingebaut, und die Übersicht weist darauf hin, wenn viele Geräte einer Bridge gleichzeitig still werden.',
 };

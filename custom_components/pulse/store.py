@@ -58,6 +58,8 @@ def default_record() -> dict[str, Any]:
         "outages": [],  # mains devices: [start, end] of past "unavailable" spans that ended by themselves
         # [start, end] of the times its integration vouched for the device (#32); None = not yet read from history
         "reached": None,
+        "cloud": None,  # polling cloud device: None = as its integration says, else set by the owner
+        "builtin_preset": False,  # Ring/Eufy: "built-in rechargeable" was preset once (or left as the owner set it)
     }
 
 

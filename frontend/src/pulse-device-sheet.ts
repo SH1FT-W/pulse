@@ -31,6 +31,7 @@ import {
   snoozeChoice,
   type TimeFormat,
   tone,
+  whyLines,
 } from './logic';
 import type { Choice } from './pulse-picker';
 import { type StringKey, t } from './strings';
@@ -447,6 +448,16 @@ export class PulseDeviceSheet extends LitElement {
         )}
       </div>
 
+      <details class="more why">
+        <summary>
+          <span>${t(lang, 'why_title')}</span>
+          <ha-icon icon="mdi:chevron-down"></ha-icon>
+        </summary>
+        <ol class="why-list">
+          ${whyLines(lang, d).map((line) => html`<li>${line}</li>`)}
+        </ol>
+      </details>
+
       <details class="more" ?open=${this.settingsOpen} @toggle=${this.onSettingsToggle}>
         <summary>
           <span>${t(lang, 'device_settings')}</span>
@@ -613,6 +624,17 @@ export class PulseDeviceSheet extends LitElement {
             d.label === 'ignore' ? t(lang, 'label_set', { label: 'pulse_ignore' }) : undefined
           )}
           ${
+            d.manual
+              ? nothing
+              : this.switchRow(
+                  t(lang, 'cloud_switch'),
+                  t(lang, 'cloud_switch_hint'),
+                  d.cloud === true,
+                  // Back to what the integration says when that is what is picked
+                  (on) => this.change({ cloud: on === (d.cloud_auto ?? false) ? null : on })
+                )
+          }
+          ${
             d.seasonal
               ? this.switchRow(
                   t(lang, 'season_off'),
@@ -663,6 +685,14 @@ export class PulseDeviceSheet extends LitElement {
     shared,
     puls,
     css`
+      .why-list {
+        margin: 0;
+        padding: 4px 16px 4px 32px;
+        display: grid;
+        gap: 8px;
+        line-height: 1.45;
+        color: var(--pu-muted);
+      }
       .body {
         display: grid;
         gap: 24px;

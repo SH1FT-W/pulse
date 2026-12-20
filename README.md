@@ -28,7 +28,7 @@ Pulse only listens. It never asks a device anything, so it costs no battery and 
 | **Check** | Silent for 4 × (at least 2 h), unreachable for 20 min, or battery at 10 % or less | Silent for 3 × (at least 1 h), unreachable for 10 min (2 to 20 min, you choose) |
 | **Failed** | Silent for 8 × (at least 6 h), or unreachable for 2 h | Silent for 5 × (at least 3 h), or unreachable for 1 h |
 
-Every status comes with a reason in plain words: *Silent for 5 days. Usually reports every 30 minutes.* Pulse needs about seven reports to know a rhythm; until then a device is *Learning*. Failed devices also show up under **Settings > Repairs** and disappear on their own when they report again.
+Every status comes with a reason in plain words: *Silent for 5 days. Usually reports every 30 minutes.* Pulse needs about seven reports to know a rhythm; until then a device is *Learning*. **Why this status?** in the device detail shows how Pulse got there: what it listens to, which integration or sensor says the device is reachable, and whether silence counts for it. Failed devices also show up under **Settings > Repairs** and disappear on their own when they report again.
 
 <p align="center">
 <picture>
@@ -49,7 +49,7 @@ Pulse needs Home Assistant 2026.9 or newer and nothing else. The Companion app (
 1. **Install it.** Search for **Pulse** under **Settings > Marketplace** (called HACS before Home Assistant 2026.11), download it and restart Home Assistant.
 2. **Add the integration.** **Settings > Devices & services > Add integration > Pulse**. One click, Pulse finds your devices itself.
 3. **Open Pulse in the sidebar.** The welcome sheet offers one switch for Zigbee signs of life (see [Zigbee2MQTT](#zigbee2mqtt)). Admins can change everything, other users see the panel read only.
-4. **Mark what matters.** A star makes a device important (tighter limits, see above). Ignore what you never want to hear about.
+4. **Mark what matters.** A star makes a device important (tighter limits, see above). Ignore what you never want to hear about. The **Devices** tab filters and sorts the list (status, battery level, last report) and marks several devices as important or ignored at once.
 5. **Send a test notification** under **Notifications** and check the recipients.
 
 Which devices Pulse watches:
@@ -74,7 +74,9 @@ Pulse speaks English, German, French, Spanish, Dutch, Italian, Polish and Portug
 
 Through the Companion app (`notify.mobile_app_*`). New phones are added automatically as long as you don't change the recipient list.
 
-**Pause for maintenance.** Rebuilding the Zigbee network, moving the router or on holiday with the power off? Pause Pulse in the ⋮ menu (1 hour, 4 hours or until you resume) or with `pulse.pause`. While paused nothing is sent, critical alerts neither, and the time does not count as silence. Messages held back go out afterwards, unless the device is fine again. A device that has not reported since the pause waits for its next report, like after a restart.
+**Pause for maintenance.** Rebuilding the Zigbee network, moving the router or on holiday with the power off? Pause Pulse in the ⋮ menu (1 hour, 4 hours, until a date up to 30 days ahead, or until you resume) or with `pulse.pause`. While paused nothing is sent, critical alerts neither, and the time does not count as silence. Messages held back go out afterwards, unless the device is fine again. A device that has not reported since the pause waits for its next report, like after a restart. After a pause of a day or more you get a note that Pulse is watching again, and a pause without an end reminds you once a week.
+
+**Holiday home or garden shed?** Under **Settings > Seasonal areas** a whole area can be seasonal: when its devices go quiet, Pulse asks whether they are off for the season instead of reporting them as failed, like with a seasonal label.
 
 **Telegram, Discord, mail or a group?** Every notify service and notify entity in Home Assistant shows up under **Notifications > Recipients**. Switch it on there; Pulse never turns these on by itself. They get title and text, the buttons and links stay on the phone. A notify group (Settings > Helpers > Group > Notify group) sends to several at once.
 
@@ -84,7 +86,8 @@ Through the Companion app (`notify.mobile_app_*`). New phones are added automati
 - **Buttons in the notification:** Battery replaced, Remind tomorrow, Remind in a week.
 - **Battery stock.** Tap **Battery stock** in the overview and count your spare batteries per type, with a reserve if you like. Pulse takes them off with every battery change (and puts them back on Undo), the shopping list only shows what is missing, and you get one message when a type runs short. Tap the device count of a type to see where it is used. Rechargeable batteries (NiMH or built in, set in the device settings) are charged instead of bought and stay out of stock and shopping list.
 - **Battery changes.** The device detail lists the recorded battery changes of a device. Tap an entry to correct its date or to delete it, for example a change recorded on the wrong day or only for testing. All other entries stay as they are.
-- **One message for an outage.** Three or more devices silent in the same minute is a hub or bridge, not the batteries. The same for a cloud outage.
+- **One message for an outage.** Three or more devices silent in the same minute is a hub or bridge, not the batteries. The same for a cloud outage. The overview says so too when three or more devices of one integration went quiet within half an hour.
+- **Weekly overview** (off by default, **Notifications > Times**): once a week at the summary time, how many devices are in rhythm, which need you, the battery changes of the week and what is due soon.
 
 Under **Notifications > Texts** you can rewrite title and text of each kind, with a live preview and placeholders `{name}`, `{area}`, `{reason}`, `{model}`, `{manufacturer}`, `{integration}`.
 
@@ -121,7 +124,7 @@ Attached as diagnostic entities to the monitored device itself:
 | Entity | Shows |
 |:--|:--|
 | `binary_sensor.<device>_pulse_problem` | On for Check or Failed. Attributes `status`, `reason_key` |
-| `sensor.<device>_pulse_status` | `ok`, `learning`, `watch`, `check`, `failed`. Attributes `reason_key`, `silent_since` (start of a silence or outage, otherwise empty), `problem_since`, `typical_interval` (s, two significant digits), `critical`, `snoozed_until` |
+| `sensor.<device>_pulse_status` | `ok`, `learning`, `watch`, `check`, `failed`. Attributes `reason_key`, `silent_since` (start of a silence or outage, otherwise empty), `problem_since`, `typical_interval` (s, two significant digits), `critical`, `snoozed_until`, `battery_type` (e.g. "2× AAA"), `battery_kind`, `battery_replaced` (last change), `battery_until` (day the battery is expected to run low, from the forecast) |
 | `sensor.<device>_pulse_last_report` | Time of the last report. Disabled by default (one recorder row per report) |
 | `sensor.pulse_problems` | Number of problems, attribute `devices` with `device_id`, `name`, `status`, `reason_key`, `reason` |
 | `sensor.pulse_monitored_devices` | Number of monitored devices |
@@ -172,7 +175,7 @@ actions:
 - **Battery Notes** can stay installed. Pulse takes over its battery types and counts once (**Settings > Battery Notes**) and can follow the changes you record there, but not the other way round. Pulse warns by itself, so switch off the low battery warnings in Battery Notes if you don't want them twice.
 - **Bluetooth devices** (SwitchBot, Shelly BLU, Xiaomi) are heard through Home Assistant's Bluetooth or a Bluetooth proxy. When one goes silent, check the distance to the nearest proxy as well as the battery.
 - Forecasts need a battery level that falls in fine steps over at least two weeks. Coarse levels, NiMH rechargeables and "battery low" only devices get none, and the panel says why.
-- Cloud integrations come from a fixed list (Netatmo, Ring, Nest, tado and others). One that is not on it is treated like a local one.
+- Cloud integrations come from a fixed list (Netatmo, Ring, Nest, tado and others). For one that is not on it, switch on **Cloud device** in the device settings. Battery devices of Ring and Eufy start out as "built-in rechargeable".
 
 <details>
 <summary>Troubleshooting</summary>

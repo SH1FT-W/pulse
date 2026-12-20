@@ -471,7 +471,7 @@ export const IT: Record<keyof typeof EN, string> = {
   batch_go_battery: 'Applica a {count}',
   batch_done_replaced: 'Cambio batteria registrato per {count} dispositivi',
   batch_done_battery: 'Impostazioni batteria applicate a {count} dispositivi',
-  batch_menu: 'Batterie',
+  batch_menu: 'Più dispositivi',
   batch_menu_replaced: 'Registra un giro di batterie…',
   batch_menu_battery: 'Imposta la batteria per più…',
   replaced_earlier: 'Cambiata in un giorno precedente…',
@@ -596,4 +596,68 @@ export const IT: Record<keyof typeof EN, string> = {
   stock_add_type: 'Aggiungi un tipo',
   stock_pick: 'Scegli',
   stock_other_type: 'Altro …',
+  sort_by: 'Ordina: {what}',
+  sort_name: 'Nome',
+  sort_status: 'Stato',
+  sort_battery: 'Livello batteria',
+  sort_last: 'Ultimo segnale',
+  filter_menu: 'Filtra',
+  filter_all: 'Tutti i dispositivi',
+  batch_menu_flags: 'Segna o ignora più dispositivi',
+  batch_title_flags: 'Più dispositivi',
+  batch_important: 'Importante',
+  batch_watch: 'Sotto controllo',
+  batch_flags_hint:
+    'I dispositivi con un’etichetta Pulse in Home Assistant non compaiono qui: per loro decide l’etichetta.',
+  batch_go_flags: 'Modifica {count} dispositivi',
+  batch_done_flags: '{count} dispositivi modificati',
+  mass_outage_title: '{count} dispositivi di {integration} silenziosi nello stesso momento',
+  mass_outage_text:
+    'Probabilmente non sono i dispositivi, ma ciò che li collega: bridge, coordinatore o hub. Controlla prima quello.',
+  why_title: 'Perché questo stato?',
+  why_listens:
+    'Pulse ascolta {count} valori di questo dispositivo. Ogni segnale reale conta come segno di vita.',
+  why_listens_one:
+    'Pulse ascolta un valore di questo dispositivo. Ogni segnale reale conta come segno di vita.',
+  why_exact:
+    'Zigbee2MQTT mette un orario su ogni messaggio, quindi contano anche i segnali senza un valore nuovo.',
+  why_via_yes: '{via} indica se è raggiungibile. In questo momento lo è.',
+  why_via_no: '{via} indica se è raggiungibile. In questo momento non lo è.',
+  why_cloud:
+    'Dispositivo cloud: il cloud lo interroga, quindi contano solo i veri cambi di valore, non le interrogazioni.',
+  why_silence_reachable:
+    'Il silenzio non conta finché è raggiungibile: forse non ha semplicemente nulla da segnalare.',
+  why_silence_mains:
+    'Dispositivo a rete elettrica: conta come assente solo «non disponibile», non il silenzio.',
+  why_silence_rhythm:
+    'Di solito si fa sentire {every}. Il silenzio conta appena dura chiaramente di più.',
+  why_learning:
+    'Pulse sta ancora imparando ogni quanto si fa sentire. Fino ad allora conta solo un lungo silenzio.',
+  why_seasonal: 'Stagionale: se diventa silenzioso, Pulse chiede se è in pausa stagionale.',
+  cloud_switch: 'Dispositivo cloud',
+  cloud_switch_hint:
+    'Contano come segni di vita solo i cambi di valore, non le interrogazioni del cloud. Per le integrazioni cloud note Pulse lo imposta da solo.',
+  pause_date_menu: 'Metti in pausa fino a una data …',
+  pause_date_title: 'Pausa fino a una data',
+  pause_date_label: 'Sorveglia di nuovo il',
+  pause_date_hint:
+    'Nessuna notifica finché non inizia quel giorno, al massimo 30 giorni. Allora arriva ciò che è stato trattenuto. Dopo una pausa di un giorno o più ricevi un avviso che Pulse sorveglia di nuovo.',
+  pause_date_go: 'Metti in pausa',
+  seasonal_areas_title: 'Aree stagionali',
+  seasonal_areas_hint:
+    'Ogni dispositivo in un’area stagionale è stagionale, come con un’etichetta stagionale: se diventa silenzioso, Pulse chiede se è in pausa stagionale.',
+  seasonal_areas_none: 'In Home Assistant non ci sono ancora aree.',
+  weekly_summary: 'Riepilogo settimanale',
+  weekly_summary_hint:
+    'Una volta a settimana all’ora del riepilogo giornaliero: quanti dispositivi sono nel loro ritmo, quali hanno bisogno di te, i cambi batteria e cosa scade presto. Non mentre Pulse è in pausa.',
+  weekly_day: 'Giorno',
+  news_listtools_title: 'Filtrare, ordinare, cambiarne tanti',
+  news_listtools_text:
+    'L’elenco dei dispositivi filtra per stato, importanza o batteria e ordina per nome, stato, livello batteria o ultimo segnale. Segna più dispositivi come importanti o ignorali in un colpo solo.',
+  news_holiday_title: 'Casa vacanze e pausa invernale',
+  news_holiday_text:
+    'Pausa fino a una data, con un avviso quando Pulse sorveglia di nuovo e un promemoria settimanale per una pausa senza fine. Intere aree possono essere stagionali, e un riepilogo settimanale può arrivare come notifica.',
+  news_why_title: 'Perché questo stato?',
+  news_why_text:
+    'Il dettaglio del dispositivo spiega cosa ascolta Pulse e chi garantisce per il dispositivo. I dispositivi cloud si impostano a mano, le batterie Ring ed Eufy contano come integrate e la panoramica segnala quando molti dispositivi dello stesso bridge diventano silenziosi insieme.',
 };

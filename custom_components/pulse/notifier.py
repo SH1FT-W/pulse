@@ -21,6 +21,8 @@ from .const import (
     NOTIFY_DAILY,
     NOTIFY_NOW,
     NOTIFY_OFF,
+    PAUSE_OVER_NOTICE_HOURS,
+    PAUSE_REMIND_DAYS,
     SEVERITY,
     SILENT_REASONS,
     SNOOZE_WEEK_HOURS,
@@ -391,6 +393,9 @@ class Notifier:
             store.async_delay_save()
             if minutes - summary_at <= SUMMARY_WINDOW:
                 self.send_summary(defer=True)
+                self.send_pause_reminder()
+                if self.settings.get("weekly_summary") and local.weekday() == int(self.settings.get("weekly_day", 6)):
+                    self.send_weekly()
         elif store.summary_pending == today:
             # Zurückgehalten (Ruhezeit/unterwegs) und beim Neustart aus der Warteschlange gefallen → nachholen
             if any(m.get("summary") for m in self.queue) or self.quiet_now() or self.away():
@@ -464,6 +469,68 @@ class Notifier:
         else:
             self._deliver({**msg, "summary": True})
         return True
+
+    def send_weekly(self) -> bool:
+        """Weekly overview (off by default): how many are in rhythm, who needs you, battery changes, what is due.
+
+        Not while paused (a pause means no notifications); held back in quiet hours/away like the daily summary.
+        """
+        if self.monitor.paused() or not self.targets():
+            return False
+        watched = self.monitor.monitored()
+        problems = self.monitor.problems()
+        week_ago = time.time() - 7 * 86400
+        changes = sum(1 for d in watched for at in d.record.get("replaced") or () if at >= week_ago)
+        lines = [text(self.language, "push_weekly_ok", ok=len(watched) - len(problems), total=len(watched))]
+        if problems:
+            names = ", ".join(d.name for d in problems[:4])
+            if len(problems) > 4:
+                names += " " + text(self.language, "push_summary_more", count=len(problems) - 4)
+            lines.append(text(self.language, "push_weekly_problems", names=names))
+        if changes:
+            lines.append(text(self.language, "push_weekly_changes", count=changes))
+        if due := self.battery_due_text():
+            lines.append(text(self.language, "push_summary_battery", list=due))
+        msg = {
+            "title": text(self.language, "push_weekly"),
+            "message": "\n".join(lines),
+            "data": {"group": "pulse", "url": "/pulse", "tag": "pulse-weekly"},
+        }
+        self._route(msg)
+        return True
+
+    def send_pause_reminder(self) -> bool:
+        """A pause without an end is easily forgotten: a reminder every PAUSE_REMIND_DAYS days at the summary time.
+
+        It is about the pause itself, so it goes out although Pulse is paused (and only then)."""
+        store = self.monitor.store
+        if store.pause_since is None or store.pause_until is not None or not self.targets():
+            return False
+        days = int((time.time() - store.pause_since) // 86400)
+        if days < PAUSE_REMIND_DAYS or days % PAUSE_REMIND_DAYS:
+            return False
+        self._deliver(
+            {
+                "title": text(self.language, "push_pause_reminder"),
+                "message": text(self.language, "push_pause_reminder_msg", count=days),
+                "data": {"group": "pulse", "url": "/pulse", "tag": "pulse-pause"},
+            }
+        )
+        return True
+
+    def on_pause_over(self, since: float, until: float) -> None:
+        """A pause with an end ran out: after a long one (a holiday, the winter), say that Pulse watches again."""
+        if until - since < PAUSE_OVER_NOTICE_HOURS * 3600 or not self.targets():
+            return
+        self._route(
+            {
+                "title": text(self.language, "push_pause_over"),
+                "message": text(self.language, "push_pause_over_problems", count=count)
+                if (count := len(self.monitor.problems()))
+                else text(self.language, "push_pause_over_msg"),
+                "data": {"group": "pulse", "url": "/pulse", "tag": "pulse-pause"},
+            }
+        )
 
     # ── Zustellen ────────────────────────────────────────────────────────
 

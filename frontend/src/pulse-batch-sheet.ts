@@ -4,6 +4,7 @@ import {
   batchDevices,
   changeTime,
   dateInputValue,
+  flagDevices,
   formatDate,
   matchingModels,
   search,
@@ -15,7 +16,7 @@ import type { Device } from './types';
 import './pulse-picker';
 import './pulse-sheet';
 
-export type BatchMode = 'replaced' | 'battery';
+export type BatchMode = 'replaced' | 'battery' | 'flags';
 
 const CHEM_KEYS: Record<string, StringKey> = {
   nimh: 'chem_nimh',
@@ -51,6 +52,8 @@ export class PulseBatchSheet extends LitElement {
     count: { state: true },
     chemistry: { state: true },
     confirming: { state: true },
+    important: { state: true },
+    watch: { state: true },
   };
 
   declare open: boolean;
@@ -70,6 +73,9 @@ export class PulseBatchSheet extends LitElement {
   declare count: string;
   declare chemistry: string;
   declare confirming: boolean;
+  /** Mode "flags": important yes/no and watched/ignored, or KEEP */
+  declare important: string;
+  declare watch: string;
 
   constructor() {
     super();
@@ -89,6 +95,8 @@ export class PulseBatchSheet extends LitElement {
     this.count = KEEP;
     this.chemistry = KEEP;
     this.confirming = false;
+    this.important = KEEP;
+    this.watch = KEEP;
   }
 
   protected willUpdate(changed: PropertyValues<this>): void {
@@ -100,6 +108,8 @@ export class PulseBatchSheet extends LitElement {
       this.type = KEEP;
       this.count = KEEP;
       this.chemistry = KEEP;
+      this.important = KEEP;
+      this.watch = KEEP;
       this.confirming = false;
     }
   }
@@ -119,6 +129,18 @@ export class PulseBatchSheet extends LitElement {
     this.selected = new Set([...this.selected, ...ids]);
   }
 
+  /** Mode "flags": what to set on every chosen device (`critical`, `ignored`). */
+  private flags(): Record<string, boolean> {
+    const changes: Record<string, boolean> = {};
+    if (this.important !== KEEP) changes.critical = this.important === 'yes';
+    if (this.watch !== KEEP) changes.ignored = this.watch === 'ignore';
+    return changes;
+  }
+
+  private list(): Device[] {
+    return this.mode === 'flags' ? flagDevices(this.devices) : batchDevices(this.devices);
+  }
+
   private changes(): Record<string, string | number | null> {
     const changes: Record<string, string | number | null> = {};
     if (this.type !== KEEP) changes.battery_type = this.type || null;
@@ -131,11 +153,12 @@ export class PulseBatchSheet extends LitElement {
   private ready(): boolean {
     if (!this.selected.size) return false;
     if (this.mode === 'replaced') return changeTime(this.day, this.today) !== null;
+    if (this.mode === 'flags') return Object.keys(this.flags()).length > 0;
     return Object.keys(this.changes()).length > 0;
   }
 
   private apply(): void {
-    const ids = batchDevices(this.devices)
+    const ids = this.list()
       .filter((d) => this.selected.has(d.id))
       .map((d) => d.id);
     if (!ids.length) return;
@@ -143,6 +166,8 @@ export class PulseBatchSheet extends LitElement {
       const at = changeTime(this.day, this.today);
       if (at === null) return;
       this.dispatchEvent(new CustomEvent('replaced-many', { detail: { ids, at } }));
+    } else if (this.mode === 'flags') {
+      this.dispatchEvent(new CustomEvent('flags-many', { detail: { ids, changes: this.flags() } }));
     } else {
       this.dispatchEvent(
         new CustomEvent('battery-many', { detail: { ids, changes: this.changes() } })
@@ -184,6 +209,36 @@ export class PulseBatchSheet extends LitElement {
         <p class="section-foot">${t(lang, 'batch_day_hint')}</p>
       </section>`;
     const keep: Choice = { value: KEEP, label: t(lang, 'batch_keep') };
+    if (this.mode === 'flags')
+      return html`<section class="section">
+        <div class="list">
+          ${this.picker(
+            t(lang, 'batch_important'),
+            this.important,
+            [
+              keep,
+              { value: 'yes', label: t(lang, 'mark_important') },
+              { value: 'no', label: t(lang, 'unmark_important') },
+            ],
+            (v) => {
+              this.important = v;
+            }
+          )}
+          ${this.picker(
+            t(lang, 'batch_watch'),
+            this.watch,
+            [
+              keep,
+              { value: 'watch', label: t(lang, 'resume') },
+              { value: 'ignore', label: t(lang, 'ignore_action') },
+            ],
+            (v) => {
+              this.watch = v;
+            }
+          )}
+        </div>
+        <p class="section-foot">${t(lang, 'batch_flags_hint')}</p>
+      </section>`;
     const types: Choice[] = [
       keep,
       { value: '', label: t(lang, 'type_unknown') },
@@ -274,6 +329,12 @@ export class PulseBatchSheet extends LitElement {
         at === undefined
           ? t(lang, 'batch_confirm_today')
           : t(lang, 'batch_confirm_day', { day: formatDate(lang, at ?? this.now, this.timeZone) });
+    } else if (this.mode === 'flags') {
+      const f = this.flags();
+      const parts: string[] = [];
+      if ('critical' in f) parts.push(t(lang, f.critical ? 'mark_important' : 'unmark_important'));
+      if ('ignored' in f) parts.push(t(lang, f.ignored ? 'ignore_action' : 'resume'));
+      what = parts.join(' · ');
     } else {
       const c = this.changes();
       const parts: string[] = [];
@@ -295,10 +356,14 @@ export class PulseBatchSheet extends LitElement {
 
   render() {
     const lang = this.language;
-    const list = batchDevices(this.devices);
+    const list = this.list();
     const heading = t(
       lang,
-      this.mode === 'replaced' ? 'batch_title_replaced' : 'batch_title_battery'
+      this.mode === 'replaced'
+        ? 'batch_title_replaced'
+        : this.mode === 'flags'
+          ? 'batch_title_flags'
+          : 'batch_title_battery'
     );
     const count = this.selected.size;
     return html`<pulse-sheet
@@ -316,7 +381,15 @@ export class PulseBatchSheet extends LitElement {
               this.confirming = false;
             }}>${t(lang, 'batch_back')}</button>
               <button slot="footer" class="pbtn primary" type="button" @click=${() => this.apply()}>
-                ${t(lang, this.mode === 'replaced' ? 'batch_go_replaced' : 'batch_go_battery', { count })}
+                ${t(
+                  lang,
+                  this.mode === 'replaced'
+                    ? 'batch_go_replaced'
+                    : this.mode === 'flags'
+                      ? 'batch_go_flags'
+                      : 'batch_go_battery',
+                  { count }
+                )}
               </button>`
           : html`<button slot="footer" class="pbtn primary" type="button" ?disabled=${!this.ready()} @click=${() => {
               this.confirming = true;

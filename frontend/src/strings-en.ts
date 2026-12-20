@@ -464,7 +464,7 @@ export const EN = {
   batch_go_battery: 'Apply to {count}',
   batch_done_replaced: 'Battery change recorded for {count} devices',
   batch_done_battery: 'Battery settings applied to {count} devices',
-  batch_menu: 'Batteries',
+  batch_menu: 'Several',
   batch_menu_replaced: 'Record a battery round…',
   batch_menu_battery: 'Set battery for several…',
   replaced_earlier: 'Changed on an earlier day…',
@@ -589,4 +589,66 @@ export const EN = {
   stock_add_type: 'Add a type',
   stock_pick: 'Choose',
   stock_other_type: 'Other …',
+  sort_by: 'Sort: {what}',
+  sort_name: 'Name',
+  sort_status: 'Status',
+  sort_battery: 'Battery level',
+  sort_last: 'Last report',
+  filter_menu: 'Filter',
+  filter_all: 'All devices',
+  batch_menu_flags: 'Mark or ignore several',
+  batch_title_flags: 'Several devices',
+  batch_important: 'Important',
+  batch_watch: 'Watching',
+  batch_flags_hint:
+    'Devices with a Pulse label in Home Assistant are left out: the label decides for them.',
+  batch_go_flags: 'Change {count} devices',
+  batch_done_flags: '{count} devices changed',
+  mass_outage_title: '{count} devices of {integration} went quiet at the same time',
+  mass_outage_text:
+    'Probably not the devices themselves but what connects them: a bridge, coordinator or hub. Check that first.',
+  why_title: 'Why this status?',
+  why_listens:
+    'Pulse listens to {count} values of this device. Every real report counts as a sign of life.',
+  why_listens_one:
+    'Pulse listens to one value of this device. Every real report counts as a sign of life.',
+  why_exact: 'Zigbee2MQTT stamps every message, so reports without a new value count too.',
+  why_via_yes: '{via} says whether it is reachable. Right now it is.',
+  why_via_no: '{via} says whether it is reachable. Right now it is not.',
+  why_cloud:
+    'Cloud device: the cloud polls it, so only real changes of a value count, not the polls.',
+  why_silence_reachable:
+    'Silence does not count while it is reachable: it may simply have nothing to report.',
+  why_silence_mains: 'Mains device: only "unavailable" counts as gone, silence does not.',
+  why_silence_rhythm:
+    'It usually reports {every}. Silence counts once it is clearly longer than that.',
+  why_learning:
+    'Pulse is still learning how often it reports. Until then only long silence counts.',
+  why_seasonal: 'Seasonal: when it goes quiet, Pulse asks whether it is off for the season.',
+  cloud_switch: 'Cloud device',
+  cloud_switch_hint:
+    'Only changes of a value count as signs of life, not the polls of the cloud. Pulse sets this by itself for known cloud integrations.',
+  pause_date_menu: 'Pause until a date …',
+  pause_date_title: 'Pause until a date',
+  pause_date_label: 'Watch again on',
+  pause_date_hint:
+    'No notifications until that day begins, at most 30 days. Messages held back arrive then. After a pause of a day or more you get a note that Pulse is watching again.',
+  pause_date_go: 'Pause',
+  seasonal_areas_title: 'Seasonal areas',
+  seasonal_areas_hint:
+    'Every device in a seasonal area counts as seasonal, like with a seasonal label: when it goes quiet, Pulse asks whether it is off for the season.',
+  seasonal_areas_none: 'There are no areas in Home Assistant yet.',
+  weekly_summary: 'Weekly overview',
+  weekly_summary_hint:
+    'Once a week at the time of the daily summary: how many devices are in rhythm, which need you, battery changes and what is due soon. Not while Pulse is paused.',
+  weekly_day: 'Day',
+  news_listtools_title: 'Filter, sort, change several',
+  news_listtools_text:
+    'The device list filters by status, importance or battery and sorts by name, status, battery level or last report. Mark several devices as important or ignore them in one go.',
+  news_holiday_title: 'Holiday house and winter break',
+  news_holiday_text:
+    'Pause until a date, with a note when Pulse watches again and a weekly reminder for a pause without an end. Whole areas can be seasonal, and a weekly overview can come as a notification.',
+  news_why_title: 'Why this status?',
+  news_why_text:
+    'The device detail explains what Pulse listens to and who vouches for the device. Cloud devices can be set by hand, Ring and Eufy batteries count as built in, and the overview points out when many devices of one bridge go quiet at once.',
 };

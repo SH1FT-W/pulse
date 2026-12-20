@@ -255,6 +255,11 @@ DEFAULT_SETTINGS: Final[dict[str, Any]] = {
     # (quiet while off for the season, watched again once they report)
     "ignore_labels": [],
     "seasonal_labels": [],
+    # HA area IDs chosen in the panel: every device in them is seasonal, like with a seasonal label
+    "seasonal_areas": [],
+    # A short weekly overview as a notification, on this weekday (0 = Monday) at the summary time; off by default
+    "weekly_summary": False,
+    "weekly_day": 6,
     # A battery change recorded in Battery Notes is recorded in Pulse too (#15)
     "battery_notes_follow": True,
     # Own notification texts, None = Pulse's sentence in the user's language (texts.TEMPLATE_KEYS)
@@ -271,6 +276,13 @@ DEFAULT_SETTINGS: Final[dict[str, Any]] = {
 }
 
 IMPORTANT_UNREACHABLE_CHOICES: Final = (2, 5, 10, 20)
+# Integrations whose battery devices (doorbells, cameras) have a rechargeable pack: preset as "built-in rechargeable"
+# while the owner has set neither a battery type nor a kind (they are charged, not bought)
+BUILTIN_BATTERY_INTEGRATIONS: Final = frozenset({"ring", "eufy", "eufy_security"})
+# A pause without an end: a reminder at the summary time every this many days
+PAUSE_REMIND_DAYS: Final = 7
+# A pause with an end that lasted at least this long: one notification when Pulse watches again
+PAUSE_OVER_NOTICE_HOURS: Final = 24
 # "Oft nicht erreichbar" (unavailable often) ends after this many hours without an outage; 0 = after the 7-day window
 OFTEN_CALM_CHOICES: Final = (0, 6, 12, 24, 72)
 

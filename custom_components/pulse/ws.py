@@ -161,6 +161,11 @@ async def ws_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConn
             ),
             key=lambda x: x["name"].lower(),
         )
+        # HA areas, for "seasonal" per area
+        payload["areas"] = sorted(
+            ({"id": area.id, "name": area.name} for area in ar.async_get(hass).async_list_areas()),
+            key=lambda x: x["name"].lower(),
+        )
         connection.send_message(websocket_api.event_message(msg["id"], payload))
 
     connection.subscriptions[msg["id"]] = async_dispatcher_connect(hass, SIGNAL_UPDATE, send)
@@ -179,6 +184,8 @@ async def ws_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConn
         vol.Optional("chemistry"): vol.Any(None, vol.In(CHEMISTRIES)),
         vol.Optional("partner"): vol.Any(None, str),
         vol.Optional("battery_entity"): vol.Any(None, str),
+        # Polling cloud device or not; None = as its integration says
+        vol.Optional("cloud"): vol.Any(None, bool),
     }
 )
 @websocket_api.require_admin
@@ -408,6 +415,9 @@ SETTINGS_SCHEMA = vol.Schema(
         vol.Optional("mains_beta"): bool,
         vol.Optional("ignore_labels"): vol.All([str], vol.Length(max=100)),
         vol.Optional("seasonal_labels"): vol.All([str], vol.Length(max=100)),
+        vol.Optional("seasonal_areas"): vol.All([str], vol.Length(max=200)),
+        vol.Optional("weekly_summary"): bool,
+        vol.Optional("weekly_day"): vol.All(int, vol.Range(min=0, max=6)),
         vol.Optional("battery_notes_follow"): bool,
         vol.Optional("templates"): {vol.Optional(key): vol.Any(None, TEMPLATE) for key in TEMPLATE_KEYS},
     }
@@ -421,11 +431,13 @@ def ws_settings(hass: HomeAssistant, connection: websocket_api.ActiveConnection,
     if (monitor := _need(hass, connection, msg)) is None:
         return
     base = monitor.store.settings.get("z2m_base")
-    before = {k: monitor.store.settings.get(k) for k in ("mains_beta", "ignore_labels", "seasonal_labels")}
+    rediscover_keys = ("mains_beta", "ignore_labels", "seasonal_labels", "seasonal_areas")
+    before = {k: monitor.store.settings.get(k) for k in rediscover_keys}
     settings = merge_settings(monitor.store.settings, msg["settings"])
     # One meaning per label: seasonal wins over ignore (#20)
     settings["seasonal_labels"] = sorted(set(settings.get("seasonal_labels") or ()))
     settings["ignore_labels"] = sorted(set(settings.get("ignore_labels") or ()) - set(settings["seasonal_labels"]))
+    settings["seasonal_areas"] = sorted(set(settings.get("seasonal_areas") or ()))
     monitor.store.settings = settings
     monitor.store.async_delay_save()
     if any(monitor.store.settings.get(k) != v for k, v in before.items()):

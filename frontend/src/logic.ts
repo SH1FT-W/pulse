@@ -1642,3 +1642,173 @@ export function stockTile(rows: StockRow[]): {
   if (!tracked.length) return { key: 'stock_none', buy: '', spare: 0 };
   return { key: buy ? 'stock_buy' : 'stock_ok', buy, spare };
 }
+
+// ── Ideas from the user test round (Dec 2026) ───────────────────────────────
+
+/** Order inside the groups of the device list. */
+export type SortBy = 'name' | 'status' | 'battery' | 'last';
+export const SORT_CHOICES: readonly SortBy[] = ['name', 'status', 'battery', 'last'];
+
+/**
+ * Sort a list: by name; worst status first; lowest battery first (devices without a level last); or the
+ * longest silent first (never reported first of all). Ties go by name.
+ */
+export function sortDevices(devices: Device[], by: SortBy): Device[] {
+  const byName = (a: Device, b: Device) => a.name.localeCompare(b.name);
+  const list = [...devices];
+  if (by === 'status')
+    return list.sort((a, b) => SEVERITY[b.status] - SEVERITY[a.status] || byName(a, b));
+  if (by === 'battery')
+    return list.sort((a, b) => {
+      const x = a.battery.level ?? Number.POSITIVE_INFINITY;
+      const y = b.battery.level ?? Number.POSITIVE_INFINITY;
+      return x === y ? byName(a, b) : x - y;
+    });
+  if (by === 'last')
+    return list.sort((a, b) => {
+      const x = a.last_activity ?? Number.NEGATIVE_INFINITY;
+      const y = b.last_activity ?? Number.NEGATIVE_INFINITY;
+      return x === y ? byName(a, b) : x - y;
+    });
+  return list.sort(byName);
+}
+
+/** Filters offered in the device list (the overview tiles set the same ones). */
+export function filterChoices(devices: Device[]): DeviceFilter[] {
+  const choices: DeviceFilter[] = [
+    'failed',
+    'check',
+    'watch',
+    'ok',
+    'learning',
+    'important',
+    'battery',
+  ];
+  if (devices.some((d) => d.mains && !d.manual)) choices.push('mains');
+  if (devices.some((d) => d.ignored)) choices.push('ignored');
+  return choices;
+}
+
+/** Devices that can be marked important or ignored together: not locked by an HA label. */
+export function flagDevices(devices: Device[]): Device[] {
+  return devices.filter((d) => d.label === null).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Reasons that mean the device went quiet or away (a common cause is possible). */
+const GONE_REASONS = new Set(['silent', 'silent_new', 'unavailable', 'startup_waiting']);
+/** At least this many devices of one integration, gone within this many seconds of each other. */
+export const MASS_OUTAGE_MIN = 3;
+export const MASS_OUTAGE_SPREAD = 30 * 60;
+
+export interface MassOutage {
+  integration: string;
+  count: number;
+  since: number;
+}
+
+/**
+ * Many devices of the same integration went quiet or unavailable at about the same time: more likely the
+ * bridge, coordinator or hub than every device at once. Cloud devices have their own notice (`cloud_outages`).
+ * Returns the biggest such group, or null.
+ */
+export function massOutage(devices: Device[]): MassOutage | null {
+  const byIntegration = new Map<string, number[]>();
+  for (const d of monitored(devices)) {
+    if (d.cloud || SEVERITY[d.status] < 1 || !GONE_REASONS.has(d.reason_key ?? '')) continue;
+    const since = d.unavailable_since ?? quietSince(d);
+    if (since === null) continue;
+    // Zigbee2MQTT devices belong to the MQTT integration; name the bridge people know
+    const key = d.integration === 'mqtt' && d.zigbee ? 'zigbee2mqtt' : d.integration;
+    const list = byIntegration.get(key) ?? [];
+    list.push(since);
+    byIntegration.set(key, list);
+  }
+  let best: MassOutage | null = null;
+  for (const [integration, times] of byIntegration) {
+    times.sort((a, b) => a - b);
+    // Largest window of MASS_OUTAGE_SPREAD seconds
+    let from = 0;
+    for (let to = 0; to < times.length; to++) {
+      while (times[to] - times[from] > MASS_OUTAGE_SPREAD) from++;
+      const count = to - from + 1;
+      if (count >= MASS_OUTAGE_MIN && (best === null || count > best.count))
+        best = { integration, count, since: times[from] };
+    }
+  }
+  return best;
+}
+
+/** Integration domain as people read it: "zha" → "ZHA", "mqtt" → "Zigbee2MQTT / MQTT", others capitalised. */
+export function integrationLabel(domain: string): string {
+  const known: Record<string, string> = {
+    zha: 'ZHA',
+    mqtt: 'MQTT',
+    zigbee2mqtt: 'Zigbee2MQTT',
+    matter: 'Matter',
+    homekit_controller: 'HomeKit',
+    zwave_js: 'Z-Wave',
+    deconz: 'deCONZ',
+    esphome: 'ESPHome',
+  };
+  return known[domain] ?? domain.charAt(0).toUpperCase() + domain.slice(1).replaceAll('_', ' ');
+}
+
+/**
+ * "Why?" in the device detail: how Pulse arrives at its verdict, step by step. What it listens to, who vouches
+ * for the device being reachable, and whether silence counts for this device.
+ */
+export function whyLines(language: string, d: Device): string[] {
+  const lines: string[] = [];
+  const why = d.why;
+  if (why) {
+    lines.push(
+      t(language, why.entities === 1 ? 'why_listens_one' : 'why_listens', { count: why.entities })
+    );
+    if (d.exact) lines.push(t(language, 'why_exact'));
+    if (why.via !== null)
+      lines.push(
+        t(language, why.reachable ? 'why_via_yes' : 'why_via_no', {
+          via: why.via,
+        })
+      );
+  }
+  if (d.cloud) lines.push(t(language, 'why_cloud'));
+  if (d.reason_key === 'ok_reachable') lines.push(t(language, 'why_silence_reachable'));
+  else if (d.mains && d.reason_key !== 'ok_rhythm') lines.push(t(language, 'why_silence_mains'));
+  else if (d.typical !== null)
+    // "alle 4 Min." already ends with a full stop
+    lines.push(
+      t(language, 'why_silence_rhythm', { every: every(language, d.typical) }).replace('..', '.')
+    );
+  else lines.push(t(language, 'why_learning'));
+  if (d.seasonal) lines.push(t(language, 'why_seasonal'));
+  return lines;
+}
+
+/**
+ * Pause until a picked day (Pulse watches again at its start, local time): hours from now, or null when the
+ * day is not between tomorrow and 30 days ahead (the server takes at most 30 days).
+ */
+export function pauseHours(value: string, now: number): number | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+  const end = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])).getTime() / 1000;
+  const hours = (end - now) / 3600;
+  if (!Number.isFinite(hours) || hours < 0.25 || hours > 24 * 30) return null;
+  return hours;
+}
+
+/** Last day a pause may run to (30 days ahead), for the date field. */
+export function pauseLatest(now: number, timeZone?: string): string {
+  return dateInputValue(now + 30 * 86400 - 3600, timeZone);
+}
+
+/** Weekday choices Monday (0) to Sunday (6), named in the language (as the server counts them). */
+export function weekdayChoices(language: string): { value: string; label: string }[] {
+  const format = new Intl.DateTimeFormat(language, { weekday: 'long', timeZone: 'UTC' });
+  // 2024-01-01 was a Monday
+  return Array.from({ length: 7 }, (_, i) => ({
+    value: String(i),
+    label: format.format(new Date(Date.UTC(2024, 0, 1 + i))),
+  }));
+}
