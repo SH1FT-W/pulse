@@ -29,7 +29,7 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 	let t = "";
 	for (let n of e.cssRules) t += n.cssText;
 	return a(t);
-})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: f, getOwnPropertySymbols: p, getPrototypeOf: m } = Object, h = globalThis, g = h.trustedTypes, ee = g ? g.emptyScript : "", te = h.reactiveElementPolyfillSupport, _ = (e, t) => e, ne = {
+})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: f, getOwnPropertySymbols: p, getPrototypeOf: m } = Object, h = globalThis, g = h.trustedTypes, ee = g ? g.emptyScript : "", te = h.reactiveElementPolyfillSupport, _ = (e, t) => e, v = {
 	toAttribute(e, t) {
 		switch (t) {
 			case Boolean:
@@ -58,23 +58,23 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 		}
 		return n;
 	}
-}, re = (e, t) => !l(e, t), v = {
+}, ne = (e, t) => !l(e, t), y = {
 	attribute: !0,
 	type: String,
-	converter: ne,
+	converter: v,
 	reflect: !1,
 	useDefault: !1,
-	hasChanged: re
+	hasChanged: ne
 };
 Symbol.metadata ??= Symbol("metadata"), h.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-var y = class extends HTMLElement {
+var b = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
 	}
 	static get observedAttributes() {
 		return this.finalize(), this._$Eh && [...this._$Eh.keys()];
 	}
-	static createProperty(e, t = v) {
+	static createProperty(e, t = y) {
 		if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
 			let n = Symbol(), r = this.getPropertyDescriptor(e, n, t);
 			r !== void 0 && u(this.prototype, e, r);
@@ -100,7 +100,7 @@ var y = class extends HTMLElement {
 		};
 	}
 	static getPropertyOptions(e) {
-		return this.elementProperties.get(e) ?? v;
+		return this.elementProperties.get(e) ?? y;
 	}
 	static _$Ei() {
 		if (this.hasOwnProperty(_("elementProperties"))) return;
@@ -171,14 +171,14 @@ var y = class extends HTMLElement {
 	_$ET(e, t) {
 		let n = this.constructor.elementProperties.get(e), r = this.constructor._$Eu(e, n);
 		if (r !== void 0 && !0 === n.reflect) {
-			let i = (n.converter?.toAttribute === void 0 ? ne : n.converter).toAttribute(t, n.type);
+			let i = (n.converter?.toAttribute === void 0 ? v : n.converter).toAttribute(t, n.type);
 			this._$Em = e, i == null ? this.removeAttribute(r) : this.setAttribute(r, i), this._$Em = null;
 		}
 	}
 	_$AK(e, t) {
 		let n = this.constructor, r = n._$Eh.get(e);
 		if (r !== void 0 && this._$Em !== r) {
-			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? ne : e.converter;
+			let e = n.getPropertyOptions(r), i = typeof e.converter == "function" ? { fromAttribute: e.converter } : e.converter?.fromAttribute === void 0 ? v : e.converter;
 			this._$Em = r;
 			let a = i.fromAttribute(t, e.type);
 			this[r] = a ?? this._$Ej?.get(r) ?? a, this._$Em = null;
@@ -187,7 +187,7 @@ var y = class extends HTMLElement {
 	requestUpdate(e, t, n, r = !1, i) {
 		if (e !== void 0) {
 			let a = this.constructor;
-			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? re)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
+			if (!1 === r && (i = this[e]), n ??= a.getPropertyOptions(e), !((n.hasChanged ?? ne)(i, t) || n.useDefault && n.reflect && i === this._$Ej?.get(e) && !this.hasAttribute(a._$Eu(e, n)))) return;
 			this.C(e, t, n);
 		}
 		!1 === this.isUpdatePending && (this._$ES = this._$EP());
@@ -251,88 +251,88 @@ var y = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-y.elementStyles = [], y.shadowRootOptions = { mode: "open" }, y[_("elementProperties")] = /* @__PURE__ */ new Map(), y[_("finalized")] = /* @__PURE__ */ new Map(), te?.({ ReactiveElement: y }), (h.reactiveElementVersions ??= []).push("2.1.2");
+b.elementStyles = [], b.shadowRootOptions = { mode: "open" }, b[_("elementProperties")] = /* @__PURE__ */ new Map(), b[_("finalized")] = /* @__PURE__ */ new Map(), te?.({ ReactiveElement: b }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var ie = globalThis, ae = (e) => e, oe = ie.trustedTypes, se = oe ? oe.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ce = "$lit$", b = `lit$${Math.random().toFixed(9).slice(2)}$`, le = "?" + b, ue = `<${le}>`, x = document, de = () => x.createComment(""), fe = (e) => e === null || typeof e != "object" && typeof e != "function", pe = Array.isArray, me = (e) => pe(e) || typeof e?.[Symbol.iterator] == "function", he = "[ 	\n\f\r]", ge = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, _e = /-->/g, ve = />/g, S = RegExp(`>|${he}(?:([^\\s"'>=/]+)(${he}*=${he}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), ye = /'/g, be = /"/g, xe = /^(?:script|style|textarea|title)$/i, Se = (e) => (t, ...n) => ({
+var re = globalThis, ie = (e) => e, ae = re.trustedTypes, oe = ae ? ae.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, se = "$lit$", x = `lit$${Math.random().toFixed(9).slice(2)}$`, ce = "?" + x, le = `<${ce}>`, S = document, ue = () => S.createComment(""), de = (e) => e === null || typeof e != "object" && typeof e != "function", fe = Array.isArray, pe = (e) => fe(e) || typeof e?.[Symbol.iterator] == "function", me = "[ 	\n\f\r]", he = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ge = /-->/g, _e = />/g, C = RegExp(`>|${me}(?:([^\\s"'>=/]+)(${me}*=${me}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), ve = /'/g, ye = /"/g, be = /^(?:script|style|textarea|title)$/i, xe = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}), C = Se(1), w = Se(2), T = Symbol.for("lit-noChange"), E = Symbol.for("lit-nothing"), Ce = /* @__PURE__ */ new WeakMap(), D = x.createTreeWalker(x, 129);
-function we(e, t) {
-	if (!pe(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-	return se === void 0 ? t : se.createHTML(t);
+}), w = xe(1), T = xe(2), E = Symbol.for("lit-noChange"), D = Symbol.for("lit-nothing"), Se = /* @__PURE__ */ new WeakMap(), O = S.createTreeWalker(S, 129);
+function Ce(e, t) {
+	if (!fe(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+	return oe === void 0 ? t : oe.createHTML(t);
 }
-var Te = (e, t) => {
-	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = ge;
+var we = (e, t) => {
+	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = he;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === ge ? c[1] === "!--" ? o = _e : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = S) : (xe.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = S) : o = ve : o === S ? c[0] === ">" ? (o = i ?? ge, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? S : c[3] === "\"" ? be : ye) : o === be || o === ye ? o = S : o === _e || o === ve ? o = ge : (o = S, i = void 0);
-		let d = o === S && e[t + 1].startsWith("/>") ? " " : "";
-		a += o === ge ? n + ue : l >= 0 ? (r.push(s), n.slice(0, l) + ce + n.slice(l) + b + d) : n + b + (l === -2 ? t : d);
+		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === he ? c[1] === "!--" ? o = ge : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = C) : (be.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = C) : o = _e : o === C ? c[0] === ">" ? (o = i ?? he, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? C : c[3] === "\"" ? ye : ve) : o === ye || o === ve ? o = C : o === ge || o === _e ? o = he : (o = C, i = void 0);
+		let d = o === C && e[t + 1].startsWith("/>") ? " " : "";
+		a += o === he ? n + le : l >= 0 ? (r.push(s), n.slice(0, l) + se + n.slice(l) + x + d) : n + x + (l === -2 ? t : d);
 	}
-	return [we(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, Ee = class e {
+	return [Ce(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, Te = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = Te(t, n);
-		if (this.el = e.createElement(l, r), D.currentNode = this.el.content, n === 2 || n === 3) {
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = we(t, n);
+		if (this.el = e.createElement(l, r), O.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
 		}
-		for (; (i = D.nextNode()) !== null && c.length < s;) {
+		for (; (i = O.nextNode()) !== null && c.length < s;) {
 			if (i.nodeType === 1) {
-				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(ce)) {
-					let t = u[o++], n = i.getAttribute(e).split(b), r = /([.?@])?(.*)/.exec(t);
+				if (i.hasAttributes()) for (let e of i.getAttributeNames()) if (e.endsWith(se)) {
+					let t = u[o++], n = i.getAttribute(e).split(x), r = /([.?@])?(.*)/.exec(t);
 					c.push({
 						type: 1,
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? Ae : r[1] === "?" ? je : r[1] === "@" ? Me : ke
+						ctor: r[1] === "." ? ke : r[1] === "?" ? Ae : r[1] === "@" ? je : Oe
 					}), i.removeAttribute(e);
-				} else e.startsWith(b) && (c.push({
+				} else e.startsWith(x) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (xe.test(i.tagName)) {
-					let e = i.textContent.split(b), t = e.length - 1;
+				if (be.test(i.tagName)) {
+					let e = i.textContent.split(x), t = e.length - 1;
 					if (t > 0) {
-						i.textContent = oe ? oe.emptyScript : "";
-						for (let n = 0; n < t; n++) i.append(e[n], de()), D.nextNode(), c.push({
+						i.textContent = ae ? ae.emptyScript : "";
+						for (let n = 0; n < t; n++) i.append(e[n], ue()), O.nextNode(), c.push({
 							type: 2,
 							index: ++a
 						});
-						i.append(e[t], de());
+						i.append(e[t], ue());
 					}
 				}
 			} else if (i.nodeType === 8) {
-				if (i.data === le) c.push({
+				if (i.data === ce) c.push({
 					type: 2,
 					index: a
 				});
 				else {
 					let e = -1;
-					for (; (e = i.data.indexOf(b, e + 1)) !== -1;) c.push({
+					for (; (e = i.data.indexOf(x, e + 1)) !== -1;) c.push({
 						type: 7,
 						index: a
-					}), e += b.length - 1;
+					}), e += x.length - 1;
 				}
 			}
 			a++;
 		}
 	}
 	static createElement(e, t) {
-		let n = x.createElement("template");
+		let n = S.createElement("template");
 		return n.innerHTML = e, n;
 	}
 };
-function O(e, t, n = e, r) {
-	if (t === T) return t;
-	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = fe(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = O(e, i._$AS(e, t.values), i, r)), t;
+function k(e, t, n = e, r) {
+	if (t === E) return t;
+	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = de(t) ? void 0 : t._$litDirective$;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = k(e, i._$AS(e, t.values), i, r)), t;
 }
-var De = class {
+var Ee = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -343,28 +343,28 @@ var De = class {
 		return this._$AM._$AU;
 	}
 	u(e) {
-		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? x).importNode(t, !0);
-		D.currentNode = r;
-		let i = D.nextNode(), a = 0, o = 0, s = n[0];
+		let { el: { content: t }, parts: n } = this._$AD, r = (e?.creationScope ?? S).importNode(t, !0);
+		O.currentNode = r;
+		let i = O.nextNode(), a = 0, o = 0, s = n[0];
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new Oe(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Ne(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new De(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Me(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
-			a !== s?.index && (i = D.nextNode(), a++);
+			a !== s?.index && (i = O.nextNode(), a++);
 		}
-		return D.currentNode = x, r;
+		return O.currentNode = S, r;
 	}
 	p(e) {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, Oe = class e {
+}, De = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
 	constructor(e, t, n, r) {
-		this.type = 2, this._$AH = E, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
+		this.type = 2, this._$AH = D, this._$AN = void 0, this._$AA = e, this._$AB = t, this._$AM = n, this.options = r, this._$Cv = r?.isConnected ?? !0;
 	}
 	get parentNode() {
 		let e = this._$AA.parentNode, t = this._$AM;
@@ -377,7 +377,7 @@ var De = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = O(this, e, t), fe(e) ? e === E || e == null || e === "" ? (this._$AH !== E && this._$AR(), this._$AH = E) : e !== this._$AH && e !== T && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? me(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = k(this, e, t), de(e) ? e === D || e == null || e === "" ? (this._$AH !== D && this._$AR(), this._$AH = D) : e !== this._$AH && e !== E && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? pe(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -386,36 +386,36 @@ var De = class {
 		this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
 	}
 	_(e) {
-		this._$AH !== E && fe(this._$AH) ? this._$AA.nextSibling.data = e : this.T(x.createTextNode(e)), this._$AH = e;
+		this._$AH !== D && de(this._$AH) ? this._$AA.nextSibling.data = e : this.T(S.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = Ee.createElement(we(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = Te.createElement(Ce(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new De(r, this), n = e.u(this.options);
+			let e = new Ee(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = Ce.get(e.strings);
-		return t === void 0 && Ce.set(e.strings, t = new Ee(e)), t;
+		let t = Se.get(e.strings);
+		return t === void 0 && Se.set(e.strings, t = new Te(e)), t;
 	}
 	k(t) {
-		pe(this._$AH) || (this._$AH = [], this._$AR());
+		fe(this._$AH) || (this._$AH = [], this._$AR());
 		let n = this._$AH, r, i = 0;
-		for (let a of t) i === n.length ? n.push(r = new e(this.O(de()), this.O(de()), this, this.options)) : r = n[i], r._$AI(a), i++;
+		for (let a of t) i === n.length ? n.push(r = new e(this.O(ue()), this.O(ue()), this, this.options)) : r = n[i], r._$AI(a), i++;
 		i < n.length && (this._$AR(r && r._$AB.nextSibling, i), n.length = i);
 	}
 	_$AR(e = this._$AA.nextSibling, t) {
 		for (this._$AP?.(!1, !0, t); e !== this._$AB;) {
-			let t = ae(e).nextSibling;
-			ae(e).remove(), e = t;
+			let t = ie(e).nextSibling;
+			ie(e).remove(), e = t;
 		}
 	}
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, ke = class {
+}, Oe = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -423,47 +423,47 @@ var De = class {
 		return this._$AM._$AU;
 	}
 	constructor(e, t, n, r, i) {
-		this.type = 1, this._$AH = E, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = E;
+		this.type = 1, this._$AH = D, this._$AN = void 0, this.element = e, this.name = t, this._$AM = r, this.options = i, n.length > 2 || n[0] !== "" || n[1] !== "" ? (this._$AH = Array(n.length - 1).fill(/* @__PURE__ */ new String()), this.strings = n) : this._$AH = D;
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = O(this, e, t, 0), a = !fe(e) || e !== this._$AH && e !== T, a && (this._$AH = e);
+		if (i === void 0) e = k(this, e, t, 0), a = !de(e) || e !== this._$AH && e !== E, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = O(this, r[n + o], t, o), s === T && (s = this._$AH[o]), a ||= !fe(s) || s !== this._$AH[o], s === E ? e = E : e !== E && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = k(this, r[n + o], t, o), s === E && (s = this._$AH[o]), a ||= !de(s) || s !== this._$AH[o], s === D ? e = D : e !== D && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
-		e === E ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
+		e === D ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, Ae = class extends ke {
+}, ke = class extends Oe {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
-		this.element[this.name] = e === E ? void 0 : e;
+		this.element[this.name] = e === D ? void 0 : e;
 	}
-}, je = class extends ke {
+}, Ae = class extends Oe {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
-		this.element.toggleAttribute(this.name, !!e && e !== E);
+		this.element.toggleAttribute(this.name, !!e && e !== D);
 	}
-}, Me = class extends ke {
+}, je = class extends Oe {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = O(this, e, t, 0) ?? E) === T) return;
-		let n = this._$AH, r = e === E && n !== E || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== E && (n === E || r);
+		if ((e = k(this, e, t, 0) ?? D) === E) return;
+		let n = this._$AH, r = e === D && n !== D || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== D && (n === D || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, Ne = class {
+}, Me = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -471,33 +471,33 @@ var De = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		O(this, e);
+		k(this, e);
 	}
-}, Pe = {
-	M: ce,
-	P: b,
-	A: le,
+}, Ne = {
+	M: se,
+	P: x,
+	A: ce,
 	C: 1,
-	L: Te,
-	R: De,
-	D: me,
-	V: O,
-	I: Oe,
-	H: ke,
-	N: je,
-	U: Me,
-	B: Ae,
-	F: Ne
+	L: we,
+	R: Ee,
+	D: pe,
+	V: k,
+	I: De,
+	H: Oe,
+	N: Ae,
+	U: je,
+	B: ke,
+	F: Me
 };
-(0, ie.litHtmlPolyfillSupport)?.(Ee, Oe), (ie.litHtmlVersions ??= []).push("3.3.3");
-var Fe = (e, t, n) => {
+(0, re.litHtmlPolyfillSupport)?.(Te, De), (re.litHtmlVersions ??= []).push("3.3.3");
+var Pe = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new Oe(t.insertBefore(de(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new De(t.insertBefore(ue(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, Ie = globalThis, k = class extends y {
+}, Fe = globalThis, A = class extends b {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -507,7 +507,7 @@ var Fe = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Fe(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Pe(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -516,15 +516,15 @@ var Fe = (e, t, n) => {
 		super.disconnectedCallback(), this._$Do?.setConnected(!1);
 	}
 	render() {
-		return T;
+		return E;
 	}
 };
-k._$litElement$ = !0, k.finalized = !0, Ie.litElementHydrateSupport?.({ LitElement: k }), (0, Ie.litElementPolyfillSupport)?.({ LitElement: k }), (Ie.litElementVersions ??= []).push("4.2.2");
+A._$litElement$ = !0, A.finalized = !0, Fe.litElementHydrateSupport?.({ LitElement: A }), (0, Fe.litElementPolyfillSupport)?.({ LitElement: A }), (Fe.litElementVersions ??= []).push("4.2.2");
 // src/ha.ts
-function Le(e, t) {
+function Ie(e, t) {
 	return e?.kioskMode !== !0 && (t || e?.dockedSidebar === "always_hidden");
 }
-function A(e, t, n) {
+function j(e, t, n) {
 	let r = n ? {
 		message: t,
 		action: n,
@@ -536,42 +536,42 @@ function A(e, t, n) {
 		composed: !0
 	}));
 }
-function Re(e, t = !1) {
+function Le(e, t = !1) {
 	t ? history.replaceState(null, "", e) : history.pushState(null, "", e), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: t } }));
 }
-function j(e, t) {
+function M(e, t) {
 	customElements.get(e) || customElements.define(e, t);
 }
-function ze(e) {
+function Re(e) {
 	return e instanceof Error ? e.message : typeof e == "object" && e && "message" in e ? String(e.message) : String(e);
 }
-function Be(e) {
+function ze(e) {
 	let t = e.target;
 	return t instanceof HTMLSelectElement || t instanceof HTMLInputElement ? t.value : "";
 }
-function M(e) {
+function N(e) {
 	let t = Reflect.get(Object(Reflect.get(e, "detail")), "item"), n = Reflect.get(Object(t), "value");
 	return typeof n == "string" ? n : null;
 }
-var Ve = "pointer", He = !1;
-function Ue() {
-	He || (He = !0, window.addEventListener("pointerdown", () => Ve = "pointer", !0), window.addEventListener("keydown", () => Ve = "keyboard", !0));
+var Be = "pointer", Ve = !1;
+function He() {
+	Ve || (Ve = !0, window.addEventListener("pointerdown", () => Be = "pointer", !0), window.addEventListener("keydown", () => Be = "keyboard", !0));
 }
-function We() {
+function Ue() {
 	let e = document.activeElement;
 	for (; e?.shadowRoot?.activeElement;) e = e.shadowRoot.activeElement;
 	return e;
 }
-function Ge() {
-	Ve === "pointer" && window.setTimeout(() => {
-		let e = We();
+function We() {
+	Be === "pointer" && window.setTimeout(() => {
+		let e = Ue();
 		e instanceof HTMLElement && e.blur();
 		let t = document.activeElement;
 		t instanceof HTMLElement && t.tagName !== "BODY" && t.blur();
 	}, 0);
 }
 // src/strings-de.ts
-var Ke = {
+var Ge = {
 	title: "Pulse",
 	subtitle: "Merkt, wenn ein Batteriesensor still wird – hört nur zu und kostet keine Batterie.",
 	tab_overview: "Übersicht",
@@ -676,7 +676,7 @@ var Ke = {
 	summary_time: "Tägliche Zusammenfassung",
 	quiet_from: "Von",
 	quiet_to: "Bis",
-	quiet_hint: "Mitteilungen in der Ruhezeit kommen danach. Kritische kommen immer durch.",
+	quiet_hint: "Mitteilungen in der Ruhezeit kommen danach. Ausfälle wichtiger Geräte kommen immer durch, außer Pulse ist pausiert.",
 	special: "Besonderes",
 	critical: "Kritische Mitteilungen",
 	critical_hint: "Lecksensoren, Rauchmelder, Schlösser – durchbrechen Lautlos und Fokus",
@@ -709,6 +709,9 @@ var Ke = {
 	today_cap: "Heute",
 	yesterday_cap: "Gestern",
 	zigbee_hint: "Zeitstempel an jeder Nachricht – ohne Mehrverbrauch.",
+	builtin_title: "Eingebaute Lebenszeichen",
+	builtin_zha_hint: "ZHA meldet ein Batteriegerät 6 Std. nach seiner letzten Nachricht ab. Bis dahin gilt es als erreichbar. Nichts einzuschalten.",
+	builtin_matter_hint: "Matter meldet selbst, ob ein Gerät erreichbar ist. Nichts einzuschalten.",
 	zigbee_active: "Aktiv",
 	zigbee_requested: "Angefragt",
 	zigbee_confirm_title: "Zigbee-Lebenszeichen einschalten?",
@@ -1083,7 +1086,7 @@ var Ke = {
 	stock_add_type: "Typ hinzufügen",
 	stock_pick: "Wählen",
 	stock_other_type: "Anderer …"
-}, qe = {
+}, Ke = {
 	title: "Pulse",
 	subtitle: "Notices when a battery sensor goes quiet – it only listens and costs no battery.",
 	tab_overview: "Overview",
@@ -1189,7 +1192,7 @@ var Ke = {
 	summary_time: "Daily summary",
 	quiet_from: "From",
 	quiet_to: "Until",
-	quiet_hint: "Notifications in quiet hours are delivered afterwards. Critical ones always come through.",
+	quiet_hint: "Notifications during quiet hours arrive afterwards. Failures of important devices always get through, unless Pulse is paused.",
 	special: "Special cases",
 	critical: "Critical alerts",
 	critical_hint: "Leak sensors, smoke detectors, locks – break through silent mode and focus",
@@ -1221,6 +1224,9 @@ var Ke = {
 	version: "Version {version}",
 	today_cap: "Today",
 	yesterday_cap: "Yesterday",
+	builtin_title: "Built-in signs of life",
+	builtin_zha_hint: "ZHA marks a battery device unavailable 6 hours after its last message. Until then it counts as reachable. Nothing to switch on.",
+	builtin_matter_hint: "Matter reports by itself whether a device is reachable. Nothing to switch on.",
 	zigbee_active: "Active",
 	zigbee_requested: "Requested",
 	zigbee_confirm_title: "Turn on Zigbee signs of life?",
@@ -1595,8 +1601,8 @@ var Ke = {
 	stock_add_type: "Add a type",
 	stock_pick: "Choose",
 	stock_other_type: "Other …"
-}, Je = {
-	de: Ke,
+}, qe = {
+	de: Ge,
 	fr: {
 		title: "Pulse",
 		subtitle: "Remarque quand un capteur sur pile se tait – il ne fait qu’écouter et ne coûte aucune pile.",
@@ -1660,11 +1666,11 @@ var Ke = {
 		voltage: "Tension",
 		battery_type: "Type",
 		battery_count: "Nombre",
-		chemistry: "Sorte",
-		chem_nimh: "Accu (NiMH)",
+		chemistry: "Technologie",
+		chem_nimh: "Pile rechargeable (NiMH)",
 		chem_alkaline: "Alcaline",
 		chem_lithium: "Lithium",
-		chem_builtin: "Accu intégré",
+		chem_builtin: "Accumulateur intégré",
 		stat_builtin: "Intégré",
 		chem_none: "Pas de pile (USB ou secteur)",
 		no_battery_note: "Sans pile : alimenté par USB ou par un adaptateur secteur. Pulse continue de vérifier qu’il se manifeste et n’attend aucun niveau de pile.",
@@ -1703,7 +1709,7 @@ var Ke = {
 		summary_time: "Résumé quotidien",
 		quiet_from: "De",
 		quiet_to: "À",
-		quiet_hint: "Les notifications pendant les heures calmes arrivent ensuite. Les critiques passent toujours.",
+		quiet_hint: "Les notifications pendant les heures calmes arrivent ensuite. Les pannes d’appareils importants passent toujours, sauf si Pulse est en pause.",
 		special: "Cas particuliers",
 		critical: "Alertes critiques",
 		critical_hint: "Détecteurs de fuite, détecteurs de fumée, serrures – passent outre le mode silencieux et la concentration",
@@ -1735,6 +1741,9 @@ var Ke = {
 		version: "Version {version}",
 		today_cap: "Aujourd’hui",
 		yesterday_cap: "Hier",
+		builtin_title: "Signes de vie intégrés",
+		builtin_zha_hint: "ZHA marque un appareil à piles comme indisponible 6 h après son dernier message. Jusque-là, il compte comme joignable. Rien à activer.",
+		builtin_matter_hint: "Matter indique lui-même si un appareil est joignable. Rien à activer.",
 		zigbee_active: "Actif",
 		zigbee_requested: "Demandé",
 		zigbee_confirm_title: "Activer les signes de vie Zigbee ?",
@@ -1742,7 +1751,7 @@ var Ke = {
 		zigbee_confirm_side: "Les appareils Zigbee devenus silencieux apparaissent alors comme indisponibles dans Home Assistant. Les appareils sur pile n’envoient rien de plus. Vous pouvez revenir en arrière à tout moment dans les paramètres de Zigbee2MQTT.",
 		zigbee_confirm_go: "Activer",
 		cancel: "Annuler",
-		level_unreliable: "Accu – le pourcentage dit peu, Pulse suit le rythme",
+		level_unreliable: "Pile rechargeable – le pourcentage dit peu, Pulse suit le rythme",
 		replaced_undone: "Changement supprimé",
 		filter_clear: "Retirer le filtre",
 		filter_label: "Seulement : {what}",
@@ -1817,7 +1826,7 @@ var Ke = {
 		show_list: "Afficher la liste",
 		device_settings: "Paramètres",
 		no_data_legend: "Pas de données – Pulse ne fonctionnait pas",
-		stat_rechargeable: "Accu · approximatif",
+		stat_rechargeable: "Rechargeable · approximatif",
 		set_head: "Pulse fait le point à {time}.",
 		set_quiet: "Calme {start}–{end}.",
 		set_no_quiet: "Sans heures calmes.",
@@ -1848,7 +1857,7 @@ var Ke = {
 		snooze_cancelled: "Rappel annulé",
 		read_only: "Seuls les administrateurs peuvent modifier.",
 		levels_hint: "En panne : silencieux bien plus longtemps que d’habitude ou injoignable. À vérifier : inhabituellement calme ou pile sous 10 %. « À surveiller » reste dans le panneau.",
-		recipients_hint: "Les nouveaux téléphones sont ajoutés automatiquement tant que tu ne changes rien ici. Les autres services comme Telegram, le mail ou les groupes ne reçoivent des messages qu’une fois activés.",
+		recipients_hint: "Les nouveaux téléphones sont ajoutés automatiquement tant que vous ne changez rien ici. Les autres services comme Telegram, le mail ou les groupes ne reçoivent des messages qu’une fois activés.",
 		recovered_hint: "Aussi les changements de pile détectés.",
 		arrive_hint: "Les notifications attendent qu’une des personnes choisies soit à la maison. S’applique à tous les destinataires.",
 		persons_none: "Aucune personne trouvée dans Home Assistant.",
@@ -1885,7 +1894,7 @@ var Ke = {
 		forecast_too_short: "Pas encore observé assez longtemps pour une prévision",
 		forecast_flat: "Le pourcentage bouge à peine – pas encore de prévision",
 		forecast_coarse: "N’indique que des paliers grossiers – pas de prévision",
-		forecast_untrusted: "Le pourcentage d’un accu dit trop peu – pas de prévision",
+		forecast_untrusted: "Le pourcentage d’une pile rechargeable en dit trop peu – pas de prévision",
 		forecast_noisy: "Les valeurs varient trop – pas de prévision",
 		forecast_days: "Plus que quelques jours",
 		forecast_weeks: "Tient encore environ {lo}–{hi} semaines",
@@ -1899,11 +1908,11 @@ var Ke = {
 		cloud_device: "Appareil cloud",
 		important_badge: "Important",
 		mark_important: "Marquer comme important",
-		unmark_important: "Plus important",
+		unmark_important: "Retirer « important »",
 		important_devices: "Appareils importants",
 		important_unreachable: "Appareil important injoignable",
 		after_minutes: "après {n} min",
-		often_calm: "Souvent injoignable prend fin",
+		often_calm: "Fin de « Décroche souvent »",
 		often_calm_after: "après {n} h stable",
 		often_calm_week: "après 7 jours",
 		filter_important: "Importants",
@@ -1972,8 +1981,8 @@ var Ke = {
 		new_layout_text: "Les pièces se distinguent dans les listes, et Réglages a son propre onglet : appareils sur secteur et Zigbee2MQTT y sont désormais, Notifications ne concerne plus que les notifications.",
 		new_texts_title: "Vos propres mots",
 		new_texts_text: "Modifiez le titre et le texte de chaque notification, avec des variables et un aperçu.",
-		new_labels_title: "Des labels plutôt que des clics",
-		new_labels_text: "Le label HA pulse_important ou pulse_ignore sur un appareil suffit. Les notifications indiquent désormais la pièce.",
+		new_labels_title: "Des étiquettes plutôt que des clics",
+		new_labels_text: "L’étiquette HA pulse_important ou pulse_ignore sur un appareil suffit. Les notifications indiquent désormais la pièce.",
 		new_languages_title: "Huit langues",
 		new_languages_text: "Pulse parle désormais aussi italien, polonais et portugais, en plus de l’anglais, l’allemand, le français, l’espagnol et le néerlandais.",
 		manual_title: "Ajoutés à la main",
@@ -2053,7 +2062,7 @@ var Ke = {
 		news_notes_title: "Fonctionne avec Battery Notes",
 		news_notes_text: "Reprenez types, nombres et dernier remplacement depuis Battery Notes ; les remplacements notés là-bas arrivent aussi dans Pulse.",
 		news_card_title: "Une carte pour vos tableaux de bord",
-		news_card_text: "Ajoute Pulse à n’importe quel tableau de bord : en tuile, en vue des appareils à traiter ou en liste d’achat de piles.",
+		news_card_text: "Ajoutez Pulse à n’importe quel tableau de bord : en tuile, en vue des appareils à traiter ou en liste d’achat de piles.",
 		pause_1h: "Pause d’une heure",
 		pause_4h: "Pause de 4 heures",
 		pause_open_menu: "Pause jusqu’à la reprise",
@@ -2064,11 +2073,11 @@ var Ke = {
 		pause_open: "En pause jusqu’à la reprise",
 		pause_text: "Aucune notification, même critique, et ce temps ne compte pas comme silence. Les messages retenus partent ensuite, sauf si l’appareil va de nouveau bien.",
 		news_pause_title: "Pause pour la maintenance",
-		news_pause_text: "Tu reconstruis le réseau Zigbee ou déplaces le routeur ? Mets Pulse en pause dans le menu ⋮ ou avec pulse.pause : aucune notification, et ce temps ne compte pas comme silence.",
+		news_pause_text: "Vous reconstruisez le réseau Zigbee ou déplacez le routeur ? Mettez Pulse en pause dans le menu ⋮ ou avec pulse.pause : aucune notification, et ce temps ne compte pas comme silence.",
 		stock: "Stock de piles",
-		stock_intro: "Indique combien de piles de rechange tu as. Pulse les déduit à chaque changement de pile et te prévient quand il faut en racheter. Les accus ne sont pas comptés.",
+		stock_intro: "Indiquez combien de piles de rechange vous avez. Pulse les déduit à chaque changement de pile et vous prévient quand il faut en racheter. Les piles rechargeables ne sont pas comptées.",
 		stock_none: "Non compté",
-		stock_tap: "Touche pour saisir ton stock",
+		stock_tap: "Touchez pour saisir votre stock",
 		stock_ok: "Stock suffisant",
 		stock_buy: "À racheter",
 		stock_spare: "{count} en stock",
@@ -2095,17 +2104,17 @@ var Ke = {
 		changes_all: "Tout afficher ({count})",
 		changes_hint: "Touchez une entrée pour corriger sa date ou la supprimer.",
 		news_often_title: "Une mauvaise nuit ne dure pas",
-		news_often_text: "Un appareil décroché plusieurs fois en une nuit affichait « Souvent injoignable » pendant une semaine. Désormais, cela prend fin dès qu'il fonctionne de nouveau de façon stable, par défaut après 24 heures. Tu peux le régler sous Notifications, Cas particuliers.",
+		news_often_text: "Un appareil qui avait décroché plusieurs fois en une nuit affichait « Décroche souvent » pendant une semaine. Désormais, cela prend fin dès qu’il fonctionne de nouveau de façon stable, par défaut après 24 heures. Vous pouvez le régler sous Notifications, Cas particuliers.",
 		news_reachable_title: "Joignable ne veut pas dire muet",
 		news_reachable_text: "Un appareil qui envoie rarement des données, comme une vanne Tado, semblait mort sur la page des appareils. La barre indique maintenant en violet pâle quand il était joignable. Les grands traits restent réservés aux vrais messages.",
 		news_changes_title: "Corriger ou supprimer des changements de pile",
 		news_changes_text: "Un changement enregistré au mauvais jour ou seulement pour tester ? Dans le détail de l’appareil, sous Changements de pile, touchez une entrée pour corriger sa date ou la supprimer. Toutes les autres entrées restent telles quelles.",
 		news_nobattery_title: "Appareils sans pile",
 		news_nobattery_text: "Une sirène ou un capteur alimenté par USB plutôt que par piles : réglez le type de pile sur « Pas de pile (USB ou secteur) ». Pulse continue de le surveiller et n’attend plus de niveau de pile.",
-		news_recharge_title: "Les accus ne comptent plus dans le stock",
-		news_recharge_text: "Les accus se rechargent, ils ne s’achètent pas : ils ne comptent plus dans le stock de piles ni dans la liste d’achats. Si tu utilises des piles jetables dans IKEA PARASOLL, BADRING ou VALLHORN, choisis la sorte Alcaline. Nouveau : la sorte « Accu intégré », et toucher le nombre d’appareils montre où un type de pile est utilisé.",
+		news_recharge_title: "Les piles rechargeables ne comptent plus dans le stock",
+		news_recharge_text: "Les piles rechargeables se rechargent, elles ne s’achètent pas : elles ne comptent plus dans le stock de piles ni dans la liste d’achats. Si vous utilisez des piles jetables dans IKEA PARASOLL, BADRING ou VALLHORN, choisissez la technologie Alcaline. Nouveau : la technologie « Accumulateur intégré », et toucher le nombre d’appareils montre où un type de pile est utilisé.",
 		news_stock_title: "Stock de piles",
-		news_stock_text: "Saisis tes piles de rechange sous Aperçu > Stock de piles. Pulse les déduit à chaque changement, la liste de courses ne montre que ce qui manque, et tu es prévenu quand un type vient à manquer.",
+		news_stock_text: "Saisissez vos piles de rechange sous Aperçu > Stock de piles. Pulse les déduit à chaque changement, la liste de courses ne montre que ce qui manque, et tu es prévenu quand un type vient à manquer.",
 		stock_add_type: "Ajouter un type",
 		stock_pick: "Choisir",
 		stock_other_type: "Autre …"
@@ -2216,7 +2225,7 @@ var Ke = {
 		summary_time: "Resumen diario",
 		quiet_from: "Desde",
 		quiet_to: "Hasta",
-		quiet_hint: "Las notificaciones en horas de silencio llegan después. Las críticas siempre llegan.",
+		quiet_hint: "Las notificaciones durante las horas de silencio llegan después. Los fallos de dispositivos importantes siempre llegan, salvo si Pulse está en pausa.",
 		special: "Casos especiales",
 		critical: "Alertas críticas",
 		critical_hint: "Sensores de fugas, detectores de humo, cerraduras – se saltan el modo silencio y la concentración",
@@ -2248,6 +2257,9 @@ var Ke = {
 		version: "Versión {version}",
 		today_cap: "Hoy",
 		yesterday_cap: "Ayer",
+		builtin_title: "Señales de vida integradas",
+		builtin_zha_hint: "ZHA marca un dispositivo con pilas como no disponible 6 h después de su último mensaje. Hasta entonces cuenta como accesible. No hay nada que activar.",
+		builtin_matter_hint: "Matter informa por sí mismo si un dispositivo es accesible. No hay nada que activar.",
 		zigbee_active: "Activo",
 		zigbee_requested: "Solicitado",
 		zigbee_confirm_title: "¿Activar las señales de vida Zigbee?",
@@ -2729,7 +2741,7 @@ var Ke = {
 		summary_time: "Dagelijkse samenvatting",
 		quiet_from: "Van",
 		quiet_to: "Tot",
-		quiet_hint: "Meldingen tijdens de rusttijd komen daarna. Kritieke komen altijd door.",
+		quiet_hint: "Meldingen tijdens de rusttijd komen daarna. Uitval van belangrijke apparaten komt altijd door, behalve als Pulse gepauzeerd is.",
 		special: "Bijzondere gevallen",
 		critical: "Kritieke meldingen",
 		critical_hint: "Lekdetectoren, rookmelders, sloten – doorbreken stille modus en focus",
@@ -2761,6 +2773,9 @@ var Ke = {
 		version: "Versie {version}",
 		today_cap: "Vandaag",
 		yesterday_cap: "Gisteren",
+		builtin_title: "Ingebouwde levenstekens",
+		builtin_zha_hint: "ZHA meldt een batterijapparaat 6 uur na het laatste bericht als niet beschikbaar. Tot dan telt het als bereikbaar. Niets in te schakelen.",
+		builtin_matter_hint: "Matter meldt zelf of een apparaat bereikbaar is. Niets in te schakelen.",
 		zigbee_active: "Actief",
 		zigbee_requested: "Aangevraagd",
 		zigbee_confirm_title: "Zigbee-levenstekens inschakelen?",
@@ -3242,7 +3257,7 @@ var Ke = {
 		summary_time: "Riepilogo giornaliero",
 		quiet_from: "Dalle",
 		quiet_to: "Alle",
-		quiet_hint: "Le notifiche durante le ore di quiete arrivano dopo. Quelle critiche passano sempre.",
+		quiet_hint: "Le notifiche durante le ore di silenzio arrivano dopo. I guasti dei dispositivi importanti arrivano sempre, a meno che Pulse sia in pausa.",
 		special: "Casi particolari",
 		critical: "Avvisi critici",
 		critical_hint: "Sensori di perdite, rilevatori di fumo, serrature – superano la modalità silenziosa e la concentrazione",
@@ -3274,6 +3289,9 @@ var Ke = {
 		version: "Versione {version}",
 		today_cap: "Oggi",
 		yesterday_cap: "Ieri",
+		builtin_title: "Segni di vita integrati",
+		builtin_zha_hint: "ZHA segna un dispositivo a batteria come non disponibile 6 ore dopo l’ultimo messaggio. Fino ad allora conta come raggiungibile. Niente da attivare.",
+		builtin_matter_hint: "Matter segnala da sé se un dispositivo è raggiungibile. Niente da attivare.",
 		zigbee_active: "Attivo",
 		zigbee_requested: "Richiesto",
 		zigbee_confirm_title: "Attivare i segni di vita Zigbee?",
@@ -3755,7 +3773,7 @@ var Ke = {
 		summary_time: "Codzienne podsumowanie",
 		quiet_from: "Od",
 		quiet_to: "Do",
-		quiet_hint: "Powiadomienia z godzin ciszy przyjdą później. Krytyczne docierają zawsze.",
+		quiet_hint: "Powiadomienia z godzin ciszy przyjdą później. Awarie ważnych urządzeń docierają zawsze, chyba że Pulse jest wstrzymany.",
 		special: "Przypadki szczególne",
 		critical: "Alerty krytyczne",
 		critical_hint: "Czujniki zalania, czujki dymu, zamki – przebijają się przez tryb cichy i skupienie",
@@ -3787,6 +3805,9 @@ var Ke = {
 		version: "Wersja {version}",
 		today_cap: "Dziś",
 		yesterday_cap: "Wczoraj",
+		builtin_title: "Wbudowane oznaki życia",
+		builtin_zha_hint: "ZHA oznacza urządzenie na baterie jako niedostępne 6 godz. po jego ostatniej wiadomości. Do tego czasu liczy się jako osiągalne. Nic do włączania.",
+		builtin_matter_hint: "Matter sam zgłasza, czy urządzenie jest osiągalne. Nic do włączania.",
 		zigbee_active: "Aktywne",
 		zigbee_requested: "Zlecone",
 		zigbee_confirm_title: "Włączyć oznaki życia z Zigbee?",
@@ -3826,7 +3847,7 @@ var Ke = {
 		sent_more: "I jeszcze {count}.",
 		sent_all_good: "Każde urządzenie zgłasza się jak zwykle.",
 		sent_learning: "Pulse uczy się, jak często zgłasza się każde urządzenie.",
-		span_minutes: "{n} minut",
+		span_minutes: "{n} min",
 		span_hours: "{n} godzin",
 		span_hour: "godziny",
 		span_days: "{n} dni",
@@ -3942,12 +3963,12 @@ var Ke = {
 		forecast_days: "Zostało tylko kilka dni",
 		forecast_weeks: "Wystarczy jeszcze na ok. {lo}–{hi} tyg.",
 		forecast_months: "Wystarczy jeszcze na ok. {lo}–{hi} mies.",
-		forecast_years: "Wystarczy jeszcze na ok. {lo}–{hi} lat(a)",
+		forecast_years: "Wystarczy jeszcze na ok. {lo}–{hi} lat",
 		due_line: "Do wymiany w ciągu 8 tygodni: {items}",
 		battery_due_many: "Wkrótce do wymiany: {count}",
 		battery_due_one: "1 wkrótce do wymiany",
 		cloud_outage_one: "Chmura {name} nie odpowiada – dotyczy 1 urządzenia",
-		cloud_outage_many: "Chmura {name} nie odpowiada – urządzenia, których to dotyczy: {count}",
+		cloud_outage_many: "Chmura {name} nie odpowiada – dotyczy urządzeń: {count}",
 		cloud_device: "Urządzenie w chmurze",
 		important_badge: "Ważne",
 		mark_important: "Oznacz jako ważne",
@@ -3955,7 +3976,7 @@ var Ke = {
 		important_devices: "Ważne urządzenia",
 		important_unreachable: "Ważne urządzenie nieosiągalne",
 		after_minutes: "po {n} min",
-		often_calm: "Często nieosiągalne kończy się",
+		often_calm: "Koniec „Często traci połączenie”",
 		often_calm_after: "po {n} h stabilnie",
 		often_calm_week: "po 7 dniach",
 		filter_important: "Ważne",
@@ -4004,7 +4025,7 @@ var Ke = {
 		tpl_title_field: "Tytuł",
 		tpl_message_field: "Treść",
 		tpl_vars: "Symbole zastępcze",
-		tpl_vars_hint: "Dotknij, aby wstawić. {area} zostaje puste, gdy pomieszczenie jest już w nazwie; puste wartości znikają razem z „ · ”.",
+		tpl_vars_hint: "Dotknij, aby wstawić. {area} zostaje puste, gdy obszar jest już w nazwie; puste wartości znikają razem z „ · ”.",
 		tpl_preview: "Podgląd",
 		tpl_reset: "Użyj domyślnego",
 		tpl_save: "Zapisz",
@@ -4021,11 +4042,11 @@ var Ke = {
 		new_mains_title: "Urządzenia zasilane z sieci są teraz włączone",
 		new_mains_text: "Pulse obserwuje teraz także lampy, gniazdka i przełączniki na zasilaniu sieciowym, z dowolnej integracji. Urządzenia, które często są wyłączone, Pulse zapamiętuje. Wyłączysz to w Ustawieniach.",
 		new_layout_title: "Bardziej przejrzyście",
-		new_layout_text: "Pomieszczenia wyróżniają się na listach, a Ustawienia mają własną kartę: są tam urządzenia zasilane z sieci i Zigbee2MQTT, a Powiadomienia dotyczą już tylko powiadomień.",
+		new_layout_text: "Obszary wyróżniają się na listach, a Ustawienia mają własną kartę: są tam urządzenia zasilane z sieci i Zigbee2MQTT, a Powiadomienia dotyczą już tylko powiadomień.",
 		new_texts_title: "Twoje własne słowa",
 		new_texts_text: "Zmień tytuł i treść każdego powiadomienia, z symbolami zastępczymi i podglądem.",
 		new_labels_title: "Etykiety zamiast klikania",
-		new_labels_text: "Wystarczy etykieta HA pulse_important lub pulse_ignore na urządzeniu. Powiadomienia podają teraz pomieszczenie.",
+		new_labels_text: "Wystarczy etykieta HA pulse_important lub pulse_ignore na urządzeniu. Powiadomienia podają teraz obszar.",
 		new_languages_title: "Osiem języków",
 		new_languages_text: "Pulse mówi teraz także po włosku, polsku i portugalsku, obok angielskiego, niemieckiego, francuskiego, hiszpańskiego i niderlandzkiego.",
 		manual_title: "Dodane ręcznie",
@@ -4034,7 +4055,7 @@ var Ke = {
 		manual_remove: "Usuń {name}",
 		manual_added: "Pulse obserwuje teraz: {name}.",
 		manual_removed: "Pulse już nie obserwuje: {name}.",
-		manual_search: "Szukaj nazwy, pomieszczenia lub integracji",
+		manual_search: "Szukaj nazwy, obszaru lub integracji",
 		manual_none: "Pulse obserwuje już każde urządzenie, które może.",
 		manual_no_match: "Żadne urządzenie nie pasuje.",
 		manual_loading: "Ładowanie urządzeń …",
@@ -4053,7 +4074,7 @@ var Ke = {
 		batch_keep: "Bez zmian",
 		batch_settings_hint: "Zastosowane zostanie tylko to, co tu zmienisz; reszta zostaje na każdym urządzeniu bez zmian.",
 		batch_devices: "Urządzenia · wybrane: {count}",
-		batch_search: "Szukaj nazwy, modelu lub pomieszczenia",
+		batch_search: "Szukaj nazwy, modelu lub obszaru",
 		batch_all_model: "Wszystkie {model} (+{count})",
 		batch_none: "Jeszcze brak urządzeń na baterie.",
 		batch_next: "Dalej ({count})",
@@ -4147,7 +4168,7 @@ var Ke = {
 		changes_all: "Pokaż wszystkie ({count})",
 		changes_hint: "Dotknij wpisu, aby poprawić jego datę lub go usunąć.",
 		news_often_title: "Jedna zła noc to nie stan stały",
-		news_often_text: "Urządzenie, które jednej nocy wciąż się rozłączało, przez tydzień pokazywało \"Często nieosiągalne\". Teraz znika to, gdy znów działa stabilnie, domyślnie po 24 godzinach. Ustawisz to w Powiadomieniach, w sekcji Przypadki szczególne.",
+		news_often_text: "Urządzenie, które jednej nocy wciąż się rozłączało, przez tydzień pokazywało „Często traci połączenie”. Teraz znika to, gdy znów działa stabilnie, domyślnie po 24 godzinach. Ustawisz to w Powiadomieniach, w sekcji Przypadki szczególne.",
 		news_reachable_title: "Osiągalne urządzenia nie wyglądają już na martwe",
 		news_reachable_text: "Urządzenie, które rzadko coś zgłasza, na przykład zawór Tado, wyglądało na stronie urządzeń na martwe. Pasek pokazuje teraz bladym fioletem, kiedy było osiągalne. Wysokie kreski to nadal tylko prawdziwe zgłoszenia.",
 		news_changes_title: "Poprawianie i usuwanie wymian baterii",
@@ -4268,7 +4289,7 @@ var Ke = {
 		summary_time: "Resumo diário",
 		quiet_from: "De",
 		quiet_to: "Até",
-		quiet_hint: "Notificações durante o horário de silêncio são entregues depois. As críticas sempre chegam.",
+		quiet_hint: "As notificações durante as horas de silêncio chegam depois. Falhas de dispositivos importantes chegam sempre, exceto se o Pulse estiver em pausa.",
 		special: "Casos especiais",
 		critical: "Alertas críticos",
 		critical_hint: "Sensores de vazamento, detectores de fumaça, fechaduras – passam pelo modo silencioso e pelo foco",
@@ -4300,6 +4321,9 @@ var Ke = {
 		version: "Versão {version}",
 		today_cap: "Hoje",
 		yesterday_cap: "Ontem",
+		builtin_title: "Sinais de vida integrados",
+		builtin_zha_hint: "O ZHA marca um dispositivo a bateria como indisponível 6 horas após a última mensagem. Até lá, conta como acessível. Nada para ativar.",
+		builtin_matter_hint: "O Matter informa por si só se um dispositivo está acessível. Nada para ativar.",
 		zigbee_active: "Ativo",
 		zigbee_requested: "Solicitado",
 		zigbee_confirm_title: "Ativar os sinais de vida Zigbee?",
@@ -4676,11 +4700,11 @@ var Ke = {
 		stock_other_type: "Outro …"
 	}
 };
-function N(e, t, n = {}) {
-	return (Je[e.slice(0, 2).toLowerCase()] ?? qe)[t].replace(/\{(\w+)\}/g, (e, t) => t in n ? String(n[t]) : e);
+function P(e, t, n = {}) {
+	return (qe[e.slice(0, 2).toLowerCase()] ?? Ke)[t].replace(/\{(\w+)\}/g, (e, t) => t in n ? String(n[t]) : e);
 }
 // src/logic.ts
-function P(e) {
+function F(e) {
 	let t = null;
 	return (...n) => {
 		if (t !== null && t.args.length === n.length && t.args.every((e, t) => Object.is(e, n[t]))) return t.value;
@@ -4691,23 +4715,23 @@ function P(e) {
 		}, r;
 	};
 }
-var F = {
+var I = {
 	ok: 0,
 	learning: 0,
 	watch: 1,
 	check: 2,
 	failed: 3
 };
-function I(e) {
+function L(e) {
 	return e === "failed" ? "crit" : e === "check" || e === "watch" ? "warn" : e === "learning" ? "muted" : "ok";
 }
-function L(e) {
-	return e.ignored || R(e) ? "muted" : I(e.status);
-}
 function R(e) {
+	return e.ignored || z(e) ? "muted" : L(e.status);
+}
+function z(e) {
 	return !e.ignored && e.reason_key === "cloud_outage";
 }
-function Ye(e) {
+function Je(e) {
 	return {
 		ok: "status_ok",
 		learning: "status_learning",
@@ -4716,27 +4740,27 @@ function Ye(e) {
 		failed: "status_failed"
 	}[e];
 }
-function z(e) {
+function B(e) {
 	return e.filter((e) => !e.ignored);
 }
-function Xe(e) {
-	return z(e).filter((e) => F[e.status] >= 2 && !R(e) && !Qe(e)).sort((e, t) => F[t.status] - F[e.status] || e.name.localeCompare(t.name));
+function Ye(e) {
+	return B(e).filter((e) => I[e.status] >= 2 && !z(e) && !Ze(e)).sort((e, t) => I[t.status] - I[e.status] || e.name.localeCompare(t.name));
 }
-function B(e) {
+function V(e) {
 	return e.reason_key === "powered_off" || e.reason_key === "season_off";
 }
-function Ze(e) {
+function Xe(e) {
 	return e.reason_key === "season_off" ? "status_season_off" : "status_powered_off";
 }
-function Qe(e) {
+function Ze(e) {
 	return e.snooze_until !== null && e.snooze_until !== void 0;
 }
-function $e(e) {
-	return z(e).filter((e) => F[e.status] >= 2 && !R(e) && Qe(e)).sort((e, t) => (e.snooze_until ?? 0) - (t.snooze_until ?? 0) || e.name.localeCompare(t.name));
+function Qe(e) {
+	return B(e).filter((e) => I[e.status] >= 2 && !z(e) && Ze(e)).sort((e, t) => (e.snooze_until ?? 0) - (t.snooze_until ?? 0) || e.name.localeCompare(t.name));
 }
-function et(e, t) {
+function $e(e, t) {
 	let n = /* @__PURE__ */ new Map();
-	for (let r of z(e)) {
+	for (let r of B(e)) {
 		let e = r.area ?? t, i = n.get(e) ?? [];
 		i.push(r), n.set(e, i);
 	}
@@ -4745,27 +4769,27 @@ function et(e, t) {
 		devices: t.sort((e, t) => e.name.localeCompare(t.name))
 	}));
 }
-function tt(e, t, n, r) {
-	if (t === null) return N(e, "unknown");
+function et(e, t, n, r) {
+	if (t === null) return P(e, "unknown");
 	let i = Math.max(0, n - t);
-	if (i < 60) return N(e, "just_now");
+	if (i < 60) return P(e, "just_now");
 	let a = Math.round(i / 60);
-	if (a < 60) return N(e, "minutes_ago", { n: a });
-	let o = Math.round(i / 3600), s = V(n, r) - V(t, r);
-	return o < 24 || s < 1 ? N(e, "hours_ago", { n: o }) : s === 1 ? N(e, "day_ago") : N(e, "days_ago", { n: s });
+	if (a < 60) return P(e, "minutes_ago", { n: a });
+	let o = Math.round(i / 3600), s = U(n, r) - U(t, r);
+	return o < 24 || s < 1 ? P(e, "hours_ago", { n: o }) : s === 1 ? P(e, "day_ago") : P(e, "days_ago", { n: s });
 }
-function nt(e, t) {
-	return t === null ? N(e, "unknown") : t < 3600 ? N(e, "every_minutes", { n: Math.max(1, Math.round(t / 60)) }) : t < 172800 ? N(e, "every_hours", { n: Math.round(t / 3600) }) : N(e, "every_days", { n: Math.round(t / 86400) });
+function tt(e, t) {
+	return t === null ? P(e, "unknown") : t < 3600 ? P(e, "every_minutes", { n: Math.max(1, Math.round(t / 60)) }) : t < 172800 ? P(e, "every_hours", { n: Math.round(t / 3600) }) : P(e, "every_days", { n: Math.round(t / 86400) });
 }
-function rt(e) {
+function nt(e) {
 	let t = e.filter((e) => e !== null && e > 0).sort((e, t) => e - t);
 	if (!t.length) return e.map((e) => e === null ? null : 0);
 	let n = t[Math.min(t.length - 1, Math.floor(t.length * .9))] ?? 1;
 	return e.map((e) => e === null ? null : Math.min(1, e / n));
 }
-var it = /* @__PURE__ */ new Map();
-function at(e) {
-	let t = e ?? "", n = it.get(t);
+var rt = /* @__PURE__ */ new Map();
+function it(e) {
+	let t = e ?? "", n = rt.get(t);
 	if (n) return n;
 	let r = new Intl.DateTimeFormat("en-US", {
 		year: "numeric",
@@ -4774,29 +4798,29 @@ function at(e) {
 		hour: "numeric",
 		minute: "numeric",
 		hourCycle: "h23",
-		...ct(e)
+		...H(e)
 	});
-	return it.set(t, r), r;
+	return rt.set(t, r), r;
 }
-var ot = /* @__PURE__ */ new Map();
-function st(e) {
+var at = /* @__PURE__ */ new Map();
+function ot(e) {
 	if (!e) return;
-	let t = ot.get(e);
+	let t = at.get(e);
 	if (t === void 0) {
 		try {
 			new Intl.DateTimeFormat("en-US", { timeZone: e }), t = !0;
 		} catch {
 			t = !1;
 		}
-		ot.set(e, t);
+		at.set(e, t);
 	}
 	return t ? e : void 0;
 }
-function ct(e) {
-	let t = st(e);
+function H(e) {
+	let t = ot(e);
 	return t ? { timeZone: t } : {};
 }
-function lt(e, t) {
+function st(e, t) {
 	let n = {
 		year: 1970,
 		month: 1,
@@ -4804,37 +4828,37 @@ function lt(e, t) {
 		hour: 0,
 		minute: 0
 	};
-	for (let r of at(t).formatToParts(/* @__PURE__ */ new Date(e * 1e3))) {
+	for (let r of it(t).formatToParts(/* @__PURE__ */ new Date(e * 1e3))) {
 		let e = Number(r.value);
 		r.type === "year" ? n.year = e : r.type === "month" ? n.month = e : r.type === "day" ? n.day = e : r.type === "hour" ? n.hour = e % 24 : r.type === "minute" && (n.minute = e);
 	}
 	return n;
 }
-function V(e, t) {
-	let n = lt(e, t);
+function U(e, t) {
+	let n = st(e, t);
 	return Date.UTC(n.year, n.month - 1, n.day) / 864e5;
 }
-function ut(e, t) {
-	let n = lt(e, t);
+function ct(e, t) {
+	let n = st(e, t);
 	return n.hour + n.minute / 60;
 }
-function dt(e) {
-	return ft(e.day_starts, e.strip_start, e.strip_days);
+function lt(e) {
+	return ut(e.day_starts, e.strip_start, e.strip_days);
 }
-function ft(e, t, n) {
+function ut(e, t, n) {
 	return Array.isArray(e) && e.length === n + 1 && e.every((t, n) => typeof t == "number" && (n === 0 || t > e[n - 1])) ? e.filter((e) => typeof e == "number") : Array.from({ length: n + 1 }, (e, n) => t + n * 86400);
 }
-function pt(e, t, n) {
+function dt(e, t, n) {
 	let r = new Intl.DateTimeFormat(e, {
 		weekday: "short",
-		...ct(n)
+		...H(n)
 	}), i = Math.max(0, t.length - 1);
-	return Array.from({ length: i }, (n, a) => a === i - 1 ? N(e, "today") : r.format(/* @__PURE__ */ new Date(((t[a] ?? 0) + (t[a + 1] ?? 0)) / 2 * 1e3)));
+	return Array.from({ length: i }, (n, a) => a === i - 1 ? P(e, "today") : r.format(/* @__PURE__ */ new Date(((t[a] ?? 0) + (t[a + 1] ?? 0)) / 2 * 1e3)));
 }
-function mt(e) {
+function ft(e) {
 	return `repeat(${Math.max(1, e.length - 1)}, minmax(0, 1fr))`;
 }
-function ht(e, t) {
+function pt(e, t) {
 	let n = t.length - 1, r = t[0];
 	if (n <= 0 || r === void 0 || e < r) return -1;
 	for (let r = 0; r < n; r++) {
@@ -4846,7 +4870,7 @@ function ht(e, t) {
 	}
 	return n * 12;
 }
-function gt(e, t) {
+function mt(e, t) {
 	let n = t.length - 1, r = t[0];
 	if (n <= 0 || r === void 0 || e <= r) return 0;
 	for (let r = 0; r < n; r++) {
@@ -4855,12 +4879,12 @@ function gt(e, t) {
 	}
 	return 1;
 }
-function _t(e, t, n, r) {
+function ht(e, t, n, r) {
 	let i = t - e;
 	if (i <= 0) return [];
 	let a = /* @__PURE__ */ new Map();
 	for (let o = e; o < t; o += 3600) {
-		let t = Math.round(ut(o, r));
+		let t = Math.round(ct(o, r));
 		n.includes(t) && !a.has(t) && a.set(t, (o - e) / i);
 	}
 	return n.flatMap((e) => {
@@ -4868,20 +4892,20 @@ function _t(e, t, n, r) {
 		return t === void 0 ? [] : [t];
 	});
 }
-function vt(e, t, n) {
+function gt(e, t, n) {
 	return new Intl.DateTimeFormat(e, {
 		day: "numeric",
 		month: "long",
 		year: "numeric",
-		...ct(n)
+		...H(n)
 	}).format(/* @__PURE__ */ new Date(t * 1e3));
 }
-function yt(e) {
+function _t(e) {
 	if (e === "12" || e === "am_pm") return "12";
 	if (e === "24") return "24";
 }
-function bt(e, t, n, r, i) {
-	let a = Math.abs(V(n, r) - V(t, r)), o = a === 0 ? {} : a < 6 ? { weekday: "short" } : {
+function vt(e, t, n, r, i) {
+	let a = Math.abs(U(n, r) - U(t, r)), o = a === 0 ? {} : a < 6 ? { weekday: "short" } : {
 		day: "2-digit",
 		month: "2-digit"
 	}, s = i ? { hourCycle: i === "12" ? "h12" : "h23" } : {};
@@ -4890,27 +4914,27 @@ function bt(e, t, n, r, i) {
 		hour: "numeric",
 		minute: "2-digit",
 		...s,
-		...ct(r)
+		...H(r)
 	}).format(/* @__PURE__ */ new Date(t * 1e3));
 }
-function xt(e, t) {
+function yt(e, t) {
 	let n = t.manual_battery, r = t.battery_entity;
-	return !t.manual || !n || !r || !(t.battery_choices ?? []).some((e) => e.entity_id === r && !e.gone) ? null : n.voltage === null ? n.level === null ? N(e, "unknown") : N(e, "unit_percent", { value: Math.round(n.level) }) : St(e, n.voltage);
+	return !t.manual || !n || !r || !(t.battery_choices ?? []).some((e) => e.entity_id === r && !e.gone) ? null : n.voltage === null ? n.level === null ? P(e, "unknown") : P(e, "unit_percent", { value: Math.round(n.level) }) : bt(e, n.voltage);
 }
-function St(e, t) {
-	return Math.abs(t) >= 1e3 ? N(e, "unit_volt", { value: new Intl.NumberFormat(e, {
+function bt(e, t) {
+	return Math.abs(t) >= 1e3 ? P(e, "unit_volt", { value: new Intl.NumberFormat(e, {
 		minimumFractionDigits: 2,
 		maximumFractionDigits: 2
-	}).format(t / 1e3) }) : N(e, "unit_millivolt", { value: Math.round(t) });
+	}).format(t / 1e3) }) : P(e, "unit_millivolt", { value: Math.round(t) });
 }
-function Ct(e) {
+function xt(e) {
 	let t = e.trim();
 	return !t || t.includes("#") || t.includes("+") || t.startsWith("/") || t.endsWith("/") ? null : t;
 }
-function wt(e, t) {
-	return z(e).filter((e) => e.id !== t.id).sort((e, t) => e.name.localeCompare(t.name));
+function St(e, t) {
+	return B(e).filter((e) => e.id !== t.id).sort((e, t) => e.name.localeCompare(t.name));
 }
-function Tt(e, t) {
+function Ct(e, t) {
 	let n = t.trim().toLowerCase();
 	return n ? e.filter((e) => [
 		e.name,
@@ -4919,28 +4943,28 @@ function Tt(e, t) {
 		e.model
 	].some((e) => e?.toLowerCase().includes(n))) : e;
 }
-var Et = [
+var wt = [
 	"failed",
 	"check",
 	"watch",
 	"learning",
 	"ok"
 ];
-function Dt(e, t, n, r) {
+function Tt(e, t, n, r) {
 	return t === "none" ? [{
 		area: "",
 		devices: [...e].sort((e, t) => e.name.localeCompare(t.name))
-	}] : t === "area" ? et(e, r) : Et.map((t) => ({
-		area: N(n, Ye(t)),
-		devices: z(e).filter((e) => e.status === t).sort((e, t) => e.name.localeCompare(t.name))
+	}] : t === "area" ? $e(e, r) : wt.map((t) => ({
+		area: P(n, Je(t)),
+		devices: B(e).filter((e) => e.status === t).sort((e, t) => e.name.localeCompare(t.name))
 	})).filter((e) => e.devices.length > 0);
 }
-function Ot(e) {
+function Et(e) {
 	let t = [];
 	for (let e = 0; e < 1440; e += 30) t.push(`${String(Math.floor(e / 60)).padStart(2, "0")}:${String(e % 60).padStart(2, "0")}`);
 	return e && !t.includes(e) && t.push(e), t.sort();
 }
-function kt(e) {
+function Dt(e) {
 	let t = null;
 	for (let n of e) {
 		let e = n.battery.replaced.at(-1);
@@ -4951,34 +4975,34 @@ function kt(e) {
 	}
 	return t;
 }
-function At(e, t) {
+function Ot(e, t) {
 	return e > 120 || e > 24 && t > .5;
 }
-function jt(e, t = []) {
-	return z(e).filter((e) => t.includes(e.id) || e.battery.flag && e.battery.low || F[e.status] >= 1 && (e.reason_key ?? "").startsWith("battery")).sort((e, t) => e.name.localeCompare(t.name));
+function kt(e, t = []) {
+	return B(e).filter((e) => t.includes(e.id) || e.battery.flag && e.battery.low || I[e.status] >= 1 && (e.reason_key ?? "").startsWith("battery")).sort((e, t) => e.name.localeCompare(t.name));
 }
-function Mt(e, t, n = []) {
-	return t === null ? e : t === "ignored" ? e.filter((e) => e.ignored) : t === "important" ? z(e).filter((e) => e.critical) : t === "battery" ? jt(e, n) : t === "mains" ? z(e).filter((e) => e.mains && !e.manual) : z(e).filter((e) => e.status === t);
+function At(e, t, n = []) {
+	return t === null ? e : t === "ignored" ? e.filter((e) => e.ignored) : t === "important" ? B(e).filter((e) => e.critical) : t === "battery" ? kt(e, n) : t === "mains" ? B(e).filter((e) => e.mains && !e.manual) : B(e).filter((e) => e.status === t);
 }
-function Nt(e) {
-	return z(e).filter((e) => e.critical).length;
+function jt(e) {
+	return B(e).filter((e) => e.critical).length;
 }
-function Pt(e, t, n, r) {
-	let i = V(n, r) - V(t, r);
-	if (i === 0) return N(e, "today_cap");
-	if (i === 1) return N(e, "yesterday_cap");
-	let a = lt(t, r).year === lt(n, r).year;
+function Mt(e, t, n, r) {
+	let i = U(n, r) - U(t, r);
+	if (i === 0) return P(e, "today_cap");
+	if (i === 1) return P(e, "yesterday_cap");
+	let a = st(t, r).year === st(n, r).year;
 	return new Intl.DateTimeFormat(e, {
 		day: "numeric",
 		month: "short",
 		...a ? {} : { year: "numeric" },
-		...ct(r)
+		...H(r)
 	}).format(/* @__PURE__ */ new Date(t * 1e3));
 }
-function Ft(e) {
-	return !e.ignored && F[e.status] >= 2;
+function Nt(e) {
+	return !e.ignored && I[e.status] >= 2;
 }
-var It = [
+var Pt = [
 	{
 		value: "later_24",
 		hours: 24,
@@ -4995,58 +5019,58 @@ var It = [
 		done: "later_done_720"
 	}
 ];
+function Ft(e) {
+	return Pt.find((t) => t.value === e) ?? null;
+}
+var It = /* @__PURE__ */ new Set(["battery_low", "battery_low_flag"]);
 function Lt(e) {
-	return It.find((t) => t.value === e) ?? null;
-}
-var Rt = /* @__PURE__ */ new Set(["battery_low", "battery_low_flag"]);
-function zt(e) {
 	let t = e.battery, n = t.flag && t.low || t.trusted && t.level !== null && t.level <= 20;
-	return Rt.has(e.reason_key ?? "") || n;
+	return It.has(e.reason_key ?? "") || n;
 }
-function Bt(e, t) {
+function Rt(e, t) {
 	return t === e.critical_auto ? null : t;
 }
-function Vt(e, t) {
+function zt(e, t) {
 	return t.length ? {
-		label: N(e, t.length === 1 ? "battery_low_one" : "battery_low_many", { count: t.length }),
+		label: P(e, t.length === 1 ? "battery_low_one" : "battery_low_many", { count: t.length }),
 		value: t.join(", "),
 		tone: "warn"
 	} : {
-		label: N(e, "battery_none_low"),
+		label: P(e, "battery_none_low"),
 		value: "",
 		tone: "ok"
 	};
 }
-function Ht(e) {
+function Bt(e) {
 	return e?.is_admin === !0;
 }
-function Ut(e) {
+function Vt(e) {
 	return e.silence_from === void 0 ? e.last_activity : e.silence_from;
 }
+function Ht(e) {
+	return typeof e.silence_start == "number" ? e.silence_start : Vt(e);
+}
+function Ut(e) {
+	return e.ignored || I[e.status] < 1 || e.reason_key !== "unavailable" && e.reason_key !== "unavailable_usual" ? null : typeof e.unavailable_since == "number" ? e.unavailable_since : null;
+}
 function Wt(e) {
-	return typeof e.silence_start == "number" ? e.silence_start : Ut(e);
+	return R(e) === "ok" ? e.reached ?? [] : [];
 }
-function Gt(e) {
-	return e.ignored || F[e.status] < 1 || e.reason_key !== "unavailable" && e.reason_key !== "unavailable_usual" ? null : typeof e.unavailable_since == "number" ? e.unavailable_since : null;
-}
-function Kt(e) {
-	return L(e) === "ok" ? e.reached ?? [] : [];
-}
-function qt(e, t, n) {
+function Gt(e, t, n) {
 	return e.some(([e, r]) => t * n >= e && (t + 1) * n <= r);
 }
-function Jt(e, t, n, r, i) {
-	if (Ft(t) && Qe(t) && t.snooze_until) return N(e, "snoozed_until", { when: bt(e, t.snooze_until, n, r, i) });
-	let a = Gt(t);
-	return a === null ? U(t) && t.last_activity !== null ? bt(e, t.last_activity, n, r, i) : t.last_activity === null && t.reason_key === "ok_reachable" ? N(e, "reachable") : tt(e, t.last_activity, n, r) : bt(e, a, n, r, i);
+function Kt(e, t, n, r, i) {
+	if (Nt(t) && Ze(t) && t.snooze_until) return P(e, "snoozed_until", { when: vt(e, t.snooze_until, n, r, i) });
+	let a = Ut(t);
+	return a === null ? W(t) && t.last_activity !== null ? vt(e, t.last_activity, n, r, i) : t.last_activity === null && t.reason_key === "ok_reachable" ? P(e, "reachable") : et(e, t.last_activity, n, r) : vt(e, a, n, r, i);
 }
-function Yt(e) {
+function qt(e) {
 	return typeof e.strays == "number" && e.strays > 0 ? e.strays : 0;
 }
-function Xt(e) {
+function Jt(e) {
 	return !e.ignored && e.reason_key === "waiting_first";
 }
-var Zt = /* @__PURE__ */ new Set([
+var Yt = /* @__PURE__ */ new Set([
 	"silent",
 	"silent_new",
 	"unavailable",
@@ -5054,31 +5078,31 @@ var Zt = /* @__PURE__ */ new Set([
 	"unavailable_often",
 	"partner",
 	"radio_only"
-]), Qt = /* @__PURE__ */ new Set(["silent", "silent_new"]);
-function H(e, t) {
+]), Xt = /* @__PURE__ */ new Set(["silent", "silent_new"]);
+function Zt(e, t) {
 	let n = Math.max(0, t);
-	if (Math.round(n / 60) < 60) return N(e, "span_minutes", { n: Math.max(1, Math.round(n / 60)) });
+	if (Math.round(n / 60) < 60) return P(e, "span_minutes", { n: Math.max(1, Math.round(n / 60)) });
 	if (Math.round(n / 3600) < 48) {
 		let t = Math.round(n / 3600);
-		return t <= 1 ? N(e, "span_hour") : N(e, "span_hours", { n: t });
+		return t <= 1 ? P(e, "span_hour") : P(e, "span_hours", { n: t });
 	}
 	let r = Math.round(n / 86400);
-	return r <= 1 ? N(e, "span_day") : N(e, "span_days", { n: r });
+	return r <= 1 ? P(e, "span_day") : P(e, "span_days", { n: r });
 }
-function $t(e, t, n, r) {
-	let i = V(n, r) - V(t, r);
-	return i === 1 ? N(e, "yesterday") : i >= 2 && i <= 6 ? new Intl.DateTimeFormat(e, {
+function Qt(e, t, n, r) {
+	let i = U(n, r) - U(t, r);
+	return i === 1 ? P(e, "yesterday") : i >= 2 && i <= 6 ? new Intl.DateTimeFormat(e, {
 		weekday: "long",
-		...ct(r)
+		...H(r)
 	}).format(/* @__PURE__ */ new Date(t * 1e3)) : null;
 }
-function U(e) {
-	return !e.ignored && F[e.status] >= 1 && Wt(e) !== null && Qt.has(e.reason_key ?? "");
+function W(e) {
+	return !e.ignored && I[e.status] >= 1 && Ht(e) !== null && Xt.has(e.reason_key ?? "");
 }
-function en(e) {
-	return F[e.status] >= 1 && Zt.has(e.reason_key ?? "");
+function $t(e) {
+	return I[e.status] >= 1 && Yt.has(e.reason_key ?? "");
 }
-function tn(e, t, n, r = "") {
+function en(e, t, n, r = "") {
 	return {
 		line1: e,
 		line1Short: e,
@@ -5088,26 +5112,26 @@ function tn(e, t, n, r = "") {
 		sub: r
 	};
 }
-function nn(e, t) {
-	let n = z(t), r = n.filter((e) => e.status !== "learning");
-	if (!n.length) return tn(N(e, "hero_none1"), N(e, "hero_none2"), "accent");
-	if (!r.length) return tn(N(e, "hero_learn1"), N(e, "hero_learn2"), "accent");
-	let i = r.filter((e) => en(e) || R(e)).length, a = r.length - i, o = Xe(r), s = o.some((e) => e.status === "failed") ? "crit" : "warn";
+function tn(e, t) {
+	let n = B(t), r = n.filter((e) => e.status !== "learning");
+	if (!n.length) return en(P(e, "hero_none1"), P(e, "hero_none2"), "accent");
+	if (!r.length) return en(P(e, "hero_learn1"), P(e, "hero_learn2"), "accent");
+	let i = r.filter((e) => $t(e) || z(e)).length, a = r.length - i, o = Ye(r), s = o.some((e) => e.status === "failed") ? "crit" : "warn";
 	if (r.length === 1) {
-		let t = N(e, "hero_one");
-		return o.length ? tn(t, N(e, "hero_need_one"), s) : tn(t, N(e, i ? "hero_beat_off" : "hero_beat_one"), i ? "plain" : "accent");
+		let t = P(e, "hero_one");
+		return o.length ? en(t, P(e, "hero_need_one"), s) : en(t, P(e, i ? "hero_beat_off" : "hero_beat_one"), i ? "plain" : "accent");
 	}
-	let c = N(e, "hero_sub", {
+	let c = P(e, "hero_sub", {
 		ok: a,
 		total: r.length
 	});
 	if (o.length) {
 		let t = o.length === 1;
-		return tn(t ? N(e, "hero_need1_one") : N(e, "hero_need1", { count: o.length }), N(e, t ? "hero_need_one" : "hero_need"), s, c);
+		return en(t ? P(e, "hero_need1_one") : P(e, "hero_need1", { count: o.length }), P(e, t ? "hero_need_one" : "hero_need"), s, c);
 	}
-	let l = N(e, "hero_beat"), u = N(e, "hero_beat_short");
+	let l = P(e, "hero_beat"), u = P(e, "hero_beat_short");
 	if (!i) {
-		let t = N(e, "hero_all", { count: r.length });
+		let t = P(e, "hero_all", { count: r.length });
 		return {
 			line1: t,
 			line1Short: t,
@@ -5118,11 +5142,11 @@ function nn(e, t) {
 		};
 	}
 	return {
-		line1: N(e, "hero_some", {
+		line1: P(e, "hero_some", {
 			ok: a,
 			total: r.length
 		}),
-		line1Short: N(e, "hero_some_short", {
+		line1Short: P(e, "hero_some_short", {
 			ok: a,
 			total: r.length
 		}),
@@ -5132,54 +5156,54 @@ function nn(e, t) {
 		sub: ""
 	};
 }
-var rn = "\0";
-function W(e, t, n, r) {
-	let [i = "", a = ""] = N(e, t, {
+var nn = "\0";
+function G(e, t, n, r) {
+	let [i = "", a = ""] = P(e, t, {
 		...r,
-		name: rn
-	}).split(rn);
+		name: nn
+	}).split(nn);
 	return {
 		before: i,
 		name: n.name,
 		after: a,
-		tone: I(n.status)
+		tone: L(n.status)
 	};
 }
-function an(e, t, n, r) {
-	let i = z(t).filter((e) => F[e.status] >= 1 && !R(e) && !(F[e.status] >= 2 && Qe(e))).sort((e, t) => F[t.status] - F[e.status] || e.name.localeCompare(t.name)), a = Xe(t).length, o = z(t), s = o.some(R), c = o.filter((e) => e.status === "learning" && !B(e)).length, l = c ? on(e, c) : "";
+function rn(e, t, n, r) {
+	let i = B(t).filter((e) => I[e.status] >= 1 && !z(e) && !(I[e.status] >= 2 && Ze(e))).sort((e, t) => I[t.status] - I[e.status] || e.name.localeCompare(t.name)), a = Ye(t).length, o = B(t), s = o.some(z), c = o.filter((e) => e.status === "learning" && !V(e)).length, l = c ? an(e, c) : "";
 	if (!i.length) return {
 		mentions: [],
 		more: 0,
-		text: c > 0 && c === o.length ? N(e, "sent_learning") : [c < o.length && !s ? N(e, "sent_all_good") : "", l].filter(Boolean).join(" ")
+		text: c > 0 && c === o.length ? P(e, "sent_learning") : [c < o.length && !s ? P(e, "sent_all_good") : "", l].filter(Boolean).join(" ")
 	};
 	let u = i.slice(0, 2).map((t) => {
-		let i = t.reason_key ?? "", a = Wt(t);
-		if (Qt.has(i) && a !== null && Yt(t) > 0) {
-			let i = $t(e, a, n, r), o = tt(e, t.last_activity, n, r).replace(/\.$/, "");
-			return i ? W(e, "sent_strays_since", t, {
+		let i = t.reason_key ?? "", a = Ht(t);
+		if (Xt.has(i) && a !== null && qt(t) > 0) {
+			let i = Qt(e, a, n, r), o = et(e, t.last_activity, n, r).replace(/\.$/, "");
+			return i ? G(e, "sent_strays_since", t, {
 				day: i,
 				last: o
-			}) : W(e, "sent_strays_for", t, {
-				span: H(e, n - a),
+			}) : G(e, "sent_strays_for", t, {
+				span: Zt(e, n - a),
 				last: o
 			});
 		}
-		if (Qt.has(i) && a !== null) {
-			let i = $t(e, a, n, r);
-			return i ? W(e, "sent_silent_since", t, { day: i }) : W(e, "sent_silent_for", t, { span: H(e, n - a) });
+		if (Xt.has(i) && a !== null) {
+			let i = Qt(e, a, n, r);
+			return i ? G(e, "sent_silent_since", t, { day: i }) : G(e, "sent_silent_for", t, { span: Zt(e, n - a) });
 		}
-		return i === "waiting_first" ? W(e, "sent_waiting", t, {}) : i === "battery_low" ? W(e, "sent_battery_low", t, {}) : i === "battery_soon" ? W(e, "sent_battery", t, {}) : i === "unavailable" || i === "unavailable_usual" ? W(e, "sent_unavailable", t, {}) : i === "unavailable_often" ? W(e, "sent_unavailable_often", t, {}) : i === "startup_waiting" ? W(e, "sent_startup", t, {}) : i === "pause_waiting" ? W(e, "sent_pause", t, {}) : i === "radio_only" ? W(e, "sent_radio_only", t, {}) : i === "battery_missing" ? W(e, "sent_battery_missing", t, {}) : i === "partner" ? W(e, "sent_partner", t, { partner: t.partner_name ?? "" }) : W(e, "sent_other", t, { reason: t.reason });
+		return i === "waiting_first" ? G(e, "sent_waiting", t, {}) : i === "battery_low" ? G(e, "sent_battery_low", t, {}) : i === "battery_soon" ? G(e, "sent_battery", t, {}) : i === "unavailable" || i === "unavailable_usual" ? G(e, "sent_unavailable", t, {}) : i === "unavailable_often" ? G(e, "sent_unavailable_often", t, {}) : i === "startup_waiting" ? G(e, "sent_startup", t, {}) : i === "pause_waiting" ? G(e, "sent_pause", t, {}) : i === "radio_only" ? G(e, "sent_radio_only", t, {}) : i === "battery_missing" ? G(e, "sent_battery_missing", t, {}) : i === "partner" ? G(e, "sent_partner", t, { partner: t.partner_name ?? "" }) : G(e, "sent_other", t, { reason: t.reason });
 	}), d = Math.max(0, (a || i.length) - u.length);
 	return {
 		mentions: u,
 		more: d,
-		text: [d ? N(e, "sent_more", { count: d }) : "", l].filter(Boolean).join(" ")
+		text: [d ? P(e, "sent_more", { count: d }) : "", l].filter(Boolean).join(" ")
 	};
 }
-function on(e, t) {
-	return t === 1 ? N(e, "learning_one") : N(e, "learning_many", { count: t });
+function an(e, t) {
+	return t === 1 ? P(e, "learning_one") : P(e, "learning_many", { count: t });
 }
-var sn = {
+var on = {
 	need: "group_need",
 	snoozed: "group_snoozed",
 	off: "group_off",
@@ -5187,23 +5211,23 @@ var sn = {
 	rhythm: "group_rhythm",
 	learning: "group_learning"
 };
-function cn(e) {
-	return sn[e];
+function sn(e) {
+	return on[e];
 }
-function ln(e) {
-	let t = z(e), n = (e, t) => e.name.localeCompare(t.name);
+function cn(e) {
+	let t = B(e), n = (e, t) => e.name.localeCompare(t.name);
 	return [
 		{
 			key: "need",
-			devices: Xe(t)
+			devices: Ye(t)
 		},
 		{
 			key: "snoozed",
-			devices: $e(t)
+			devices: Qe(t)
 		},
 		{
 			key: "watch",
-			devices: t.filter((e) => e.status === "watch" || R(e)).sort(n)
+			devices: t.filter((e) => e.status === "watch" || z(e)).sort(n)
 		},
 		{
 			key: "rhythm",
@@ -5211,64 +5235,64 @@ function ln(e) {
 		},
 		{
 			key: "off",
-			devices: t.filter(B).sort(n)
+			devices: t.filter(V).sort(n)
 		},
 		{
 			key: "learning",
-			devices: t.filter((e) => e.status === "learning" && !B(e)).sort(n)
+			devices: t.filter((e) => e.status === "learning" && !V(e)).sort(n)
 		}
 	].filter((e) => e.devices.length > 0);
 }
+function ln(e, t, n) {
+	let r = Ut(t);
+	if (r !== null) return P(e, "flag_gone", { span: Zt(e, n - r) });
+	let i = Ht(t);
+	return !W(t) || i === null ? null : P(e, qt(t) ? "flag_strays" : "flag_silent", { span: Zt(e, n - i) });
+}
 function un(e, t, n) {
-	let r = Gt(t);
-	if (r !== null) return N(e, "flag_gone", { span: H(e, n - r) });
-	let i = Wt(t);
-	return !U(t) || i === null ? null : N(e, Yt(t) ? "flag_strays" : "flag_silent", { span: H(e, n - i) });
+	return t.ignored ? "" : ln(e, t, n) || (Jt(t) ? P(e, "pill_waiting") : V(t) ? P(e, Xe(t)) : t.status === "learning" ? P(e, "pill_learning") : "");
 }
 function dn(e, t, n) {
-	return t.ignored ? "" : un(e, t, n) || (Xt(t) ? N(e, "pill_waiting") : B(t) ? N(e, Ze(t)) : t.status === "learning" ? N(e, "pill_learning") : "");
-}
-function fn(e, t, n) {
 	if (t.ignored) return {
-		text: N(e, "ignored"),
+		text: P(e, "ignored"),
 		tone: "muted"
 	};
-	if (R(t)) return {
-		text: N(e, "status_cloud"),
+	if (z(t)) return {
+		text: P(e, "status_cloud"),
 		tone: "muted"
 	};
-	if (Xt(t)) return {
-		text: N(e, "status_waiting"),
+	if (Jt(t)) return {
+		text: P(e, "status_waiting"),
 		tone: "warn"
 	};
-	if (Ft(t) && Qe(t)) return {
-		text: N(e, Ye(t.status)),
+	if (Nt(t) && Ze(t)) return {
+		text: P(e, Je(t.status)),
 		tone: "muted"
 	};
 	let r = t.battery.level;
 	if (t.status === "watch" && t.reason_key?.startsWith("battery") && r !== null) return {
-		text: N(e, "status_battery", { level: Math.round(r) }),
+		text: P(e, "status_battery", { level: Math.round(r) }),
 		tone: "warn"
 	};
-	if (F[t.status] >= 1) return {
-		text: N(e, Ye(t.status)),
-		tone: I(t.status)
+	if (I[t.status] >= 1) return {
+		text: P(e, Je(t.status)),
+		tone: L(t.status)
 	};
-	if (B(t)) return {
-		text: N(e, Ze(t)),
+	if (V(t)) return {
+		text: P(e, Xe(t)),
 		tone: "muted"
 	};
 	if (t.status === "learning") return {
-		text: N(e, "status_learning"),
+		text: P(e, "status_learning"),
 		tone: "muted"
 	};
 	let i = t.battery.replaced.at(-1);
 	return i !== void 0 && n - i < 172800 ? {
-		text: N(e, "new_battery"),
+		text: P(e, "new_battery"),
 		tone: "ok"
 	} : null;
 }
-function pn(e, t) {
+function fn(e, t) {
 	if (t <= 0 || e.length <= t) return e;
 	let n = Math.ceil(e.length / t), r = [];
 	for (let t = 0; t < e.length; t += n) {
@@ -5277,118 +5301,118 @@ function pn(e, t) {
 	}
 	return r;
 }
-function mn(e) {
+function pn(e) {
 	let [t = "0", n = "0"] = e.split(":");
 	return Number(t) + Number(n) / 60;
 }
-function hn(e, t) {
-	let n = mn(e), r = mn(t);
+function mn(e, t) {
+	let n = pn(e), r = pn(t);
 	return n === r ? [] : n < r ? [[n, r]] : [[0, r], [n, 24]];
 }
-function gn(e, t, n) {
+function hn(e, t, n) {
 	if (t.ignored) return {
-		text: N(e, "dh_ignored"),
+		text: P(e, "dh_ignored"),
 		tone: "muted"
 	};
-	let r = t.reason_key ?? "", i = Wt(t);
-	if (U(t) && i !== null) return {
-		text: F[t.status] >= 2 ? N(e, Yt(t) ? "dh_strays" : "dh_silent", { span: H(e, n - i) }) : N(e, "dh_watch"),
-		tone: I(t.status)
+	let r = t.reason_key ?? "", i = Ht(t);
+	if (W(t) && i !== null) return {
+		text: I[t.status] >= 2 ? P(e, qt(t) ? "dh_strays" : "dh_silent", { span: Zt(e, n - i) }) : P(e, "dh_watch"),
+		tone: L(t.status)
 	};
-	if (R(t)) return {
-		text: N(e, "dh_cloud"),
+	if (z(t)) return {
+		text: P(e, "dh_cloud"),
 		tone: "muted"
 	};
-	if (Xt(t)) return {
-		text: N(e, "dh_waiting"),
+	if (Jt(t)) return {
+		text: P(e, "dh_waiting"),
 		tone: "warn"
 	};
 	if (r === "startup_waiting") return {
-		text: N(e, "dh_startup"),
+		text: P(e, "dh_startup"),
 		tone: "warn"
 	};
 	if (r === "pause_waiting") return {
-		text: N(e, "dh_pause"),
+		text: P(e, "dh_pause"),
 		tone: "warn"
 	};
 	if (r === "radio_only") return {
-		text: N(e, "dh_radio_only"),
-		tone: I(t.status)
+		text: P(e, "dh_radio_only"),
+		tone: L(t.status)
 	};
 	if (r === "battery_missing") return {
-		text: N(e, "dh_battery_missing"),
-		tone: I(t.status)
+		text: P(e, "dh_battery_missing"),
+		tone: L(t.status)
 	};
 	if (r === "unavailable" || r === "unavailable_usual") {
-		let r = Gt(t);
+		let r = Ut(t);
 		return {
-			text: r === null ? N(e, "dh_unavailable") : N(e, "dh_unavailable_for", { span: H(e, n - r) }),
-			tone: I(t.status)
+			text: r === null ? P(e, "dh_unavailable") : P(e, "dh_unavailable_for", { span: Zt(e, n - r) }),
+			tone: L(t.status)
 		};
 	}
 	return r === "unavailable_often" ? {
-		text: N(e, "dh_unavailable_often"),
-		tone: I(t.status)
+		text: P(e, "dh_unavailable_often"),
+		tone: L(t.status)
 	} : r === "partner" ? {
-		text: N(e, "dh_partner"),
-		tone: I(t.status)
+		text: P(e, "dh_partner"),
+		tone: L(t.status)
 	} : r.startsWith("battery") && t.battery.level !== null ? {
-		text: N(e, "dh_battery", { level: Math.round(t.battery.level) }),
-		tone: I(t.status)
-	} : B(t) ? {
-		text: N(e, Ze(t)),
+		text: P(e, "dh_battery", { level: Math.round(t.battery.level) }),
+		tone: L(t.status)
+	} : V(t) ? {
+		text: P(e, Xe(t)),
 		tone: "muted"
 	} : t.status === "learning" ? {
-		text: N(e, "dh_learning"),
+		text: P(e, "dh_learning"),
 		tone: "muted"
 	} : {
-		text: N(e, "dh_ok"),
+		text: P(e, "dh_ok"),
 		tone: "accent"
 	};
 }
-function _n(e, t, n, r, i) {
-	return U(t) && t.typical !== null && t.last_activity !== null ? N(e, "detail_every", {
-		every: nt(e, t.typical).replace(/\.$/, ""),
-		when: bt(e, t.last_activity, n, r, i)
-	}) : t.status === "learning" && !t.ignored && !B(t) ? N(e, "learning_hint") : t.reason;
+function gn(e, t, n, r, i) {
+	return W(t) && t.typical !== null && t.last_activity !== null ? P(e, "detail_every", {
+		every: tt(e, t.typical).replace(/\.$/, ""),
+		when: vt(e, t.last_activity, n, r, i)
+	}) : t.status === "learning" && !t.ignored && !V(t) ? P(e, "learning_hint") : t.reason;
 }
-function vn(e, t, n) {
-	return U(t) && !en(n) ? N(e, "partner_quiet", {
+function _n(e, t, n) {
+	return W(t) && !$t(n) ? P(e, "partner_quiet", {
 		partner: n.name,
 		name: t.name
-	}) : !en(t) && !en(n) ? N(e, "partner_both") : "";
+	}) : !$t(t) && !$t(n) ? P(e, "partner_both") : "";
 }
-function yn(e) {
+function vn(e) {
 	return Array.isArray(e) && e.length === 2 && typeof e[0] == "number" && typeof e[1] == "number";
 }
-function bn(e) {
-	return Array.isArray(e) ? e.filter(yn) : [];
+function yn(e) {
+	return Array.isArray(e) ? e.filter(vn) : [];
 }
-function xn(e, t) {
-	return t.length < 2 ? [] : e.map(([e, n]) => [gt(e, t), gt(n, t)]).filter(([e, t]) => t > e);
+function bn(e, t) {
+	return t.length < 2 ? [] : e.map(([e, n]) => [mt(e, t), mt(n, t)]).filter(([e, t]) => t > e);
 }
-function Sn(e) {
+function xn(e) {
 	return Array.isArray(e) && e.every((e) => e === null || typeof e == "number");
 }
-function Cn(e) {
-	return Array.isArray(e) && e.every(Sn);
+function Sn(e) {
+	return Array.isArray(e) && e.every(xn);
 }
-function wn(e) {
+function Cn(e) {
 	if (typeof e != "object" || !e) return null;
 	let t = Reflect.get(e, "start"), n = Reflect.get(e, "days"), r = Reflect.get(e, "bin_minutes"), i = Reflect.get(e, "devices");
 	if (typeof t != "number" || typeof n != "number" || typeof r != "number" || r <= 0 || typeof i != "object" || !i) return null;
 	let a = {};
-	for (let [e, t] of Object.entries(i)) Cn(t) && (a[e] = t);
+	for (let [e, t] of Object.entries(i)) Sn(t) && (a[e] = t);
 	return {
 		start: t,
 		days: n,
 		binMinutes: r,
-		dayStarts: ft(Reflect.get(e, "day_starts"), t, n),
+		dayStarts: ut(Reflect.get(e, "day_starts"), t, n),
 		devices: a,
-		noData: bn(Reflect.get(e, "no_data"))
+		noData: yn(Reflect.get(e, "no_data"))
 	};
 }
-function Tn(e, t, n) {
+function wn(e, t, n) {
 	let r = n * 60, i = [];
 	return t <= 0 || e.forEach((e, n) => {
 		e && i.push({
@@ -5397,39 +5421,39 @@ function Tn(e, t, n) {
 		});
 	}), i;
 }
-function En(e) {
+function Tn(e) {
 	return e >= 3 ? 22 : e === 2 ? 18 : 12;
 }
-var Dn = 2;
-function On(e, t) {
-	let n = Gt(e);
+var En = 2;
+function Dn(e, t) {
+	let n = Ut(e);
 	if (n !== null && t.length >= 2) {
-		let e = ht(n, t);
+		let e = pt(n, t);
 		return e < 0 ? 0 : e + 1;
 	}
-	let r = Ut(e);
-	if (!U(e) || r === null || t.length < 2) return -1;
+	let r = Vt(e);
+	if (!W(e) || r === null || t.length < 2) return -1;
 	if (typeof e.silence_start == "number") {
-		let n = ht(e.silence_start, t);
+		let n = pt(e.silence_start, t);
 		return n < 0 ? 0 : n + 1;
 	}
-	let i = t.length - 1, a = ((t[i] ?? 0) - (t[0] ?? 0)) / (i * 12), o = ht(r, t);
+	let i = t.length - 1, a = ((t[i] ?? 0) - (t[0] ?? 0)) / (i * 12), o = pt(r, t);
 	if (o < 0) return 0;
 	let s = [];
 	e.strip.forEach((e, t) => {
 		e && t <= o && s.push(t);
 	});
 	let c = Math.max(3, Math.ceil(3 * (e.typical ?? 0) / a));
-	for (let e = s.length - 2; e >= 0 && s.length - 1 - e <= Dn; e--) {
+	for (let e = s.length - 2; e >= 0 && s.length - 1 - e <= En; e--) {
 		let t = s[e], n = s[e + 1];
 		if (t === void 0 || n === void 0) break;
 		if (n - t - 1 >= c) return t + 1;
 	}
 	return o + 1;
 }
-function kn(e, t, n, r) {
-	let i = Ut(e);
-	if (!U(e) || i === null) return -1;
+function On(e, t, n, r) {
+	let i = Vt(e);
+	if (!W(e) || i === null) return -1;
 	let a = r * 60, o = -1;
 	return t.forEach((e, t) => {
 		let r = n[t], i = n[t + 1];
@@ -5438,25 +5462,25 @@ function kn(e, t, n, r) {
 		});
 	}), Math.max(i, o);
 }
-var An = {
+var kn = {
 	now: "set_level_now",
 	daily: "set_level_daily",
 	off: "set_level_off"
 };
-function jn(e, t) {
+function An(e, t) {
 	let n = t.quiet;
-	return [N(e, "day_line_summary", { time: t.summary_time }), n.enabled ? N(e, "day_line_quiet", {
+	return [P(e, "day_line_summary", { time: t.summary_time }), n.enabled ? P(e, "day_line_quiet", {
 		start: n.start,
 		end: n.end
-	}) : N(e, "day_line_no_quiet")].join(" · ");
+	}) : P(e, "day_line_no_quiet")].join(" · ");
 }
-function Mn(e) {
+function jn(e) {
 	let t = Reflect.get(e.arrive_home, "persons");
 	if (Array.isArray(t)) return t.filter((e) => typeof e == "string");
 	let n = Reflect.get(e.arrive_home, "person");
 	return typeof n == "string" ? [n] : [];
 }
-function Nn(e, t) {
+function Mn(e, t) {
 	let n = t.quiet, r = {
 		failed: "set_failed",
 		check: "set_check",
@@ -5468,22 +5492,22 @@ function Nn(e, t) {
 		"battery"
 	]) {
 		let a = t.levels[n];
-		i.set(a, [...i.get(a) ?? [], N(e, r[n])]);
+		i.set(a, [...i.get(a) ?? [], P(e, r[n])]);
 	}
-	let a = new Intl.ListFormat(e, { type: "conjunction" }), o = [...i].map(([t, n]) => N(e, "set_group", {
+	let a = new Intl.ListFormat(e, { type: "conjunction" }), o = [...i].map(([t, n]) => P(e, "set_group", {
 		names: a.format(n),
-		level: N(e, An[t])
+		level: P(e, kn[t])
 	})).join(", "), s = `${o.charAt(0).toUpperCase()}${o.slice(1)}.`;
 	return {
-		line1: N(e, "set_head", { time: t.summary_time }),
-		line2: n.enabled ? N(e, "set_quiet", {
+		line1: P(e, "set_head", { time: t.summary_time }),
+		line2: n.enabled ? P(e, "set_quiet", {
 			start: n.start,
 			end: n.end
-		}) : N(e, "set_no_quiet"),
+		}) : P(e, "set_no_quiet"),
 		sub: s
 	};
 }
-function Pn(e, t, n) {
+function Nn(e, t, n) {
 	let r = t > e ? [[e, t]] : [];
 	for (let [e, t] of n) r = r.flatMap(([n, r]) => {
 		if (t <= n || e >= r) return [[n, r]];
@@ -5492,17 +5516,17 @@ function Pn(e, t, n) {
 	});
 	return r;
 }
-var Fn = {
+var Pn = {
 	too_short: "forecast_too_short",
 	flat: "forecast_flat",
 	coarse: "forecast_coarse",
 	untrusted: "forecast_untrusted",
 	noisy: "forecast_noisy"
 };
-function In(e, t, n) {
-	if (!t) return n && n in Fn ? N(e, Fn[n]) : "";
+function Fn(e, t, n) {
+	if (!t) return n && n in Pn ? P(e, Pn[n]) : "";
 	let r = Math.max(0, Math.min(t.days_min, t.days_max)), i = Math.max(t.days_min, t.days_max);
-	if (i <= 10) return N(e, "forecast_days");
+	if (i <= 10) return P(e, "forecast_days");
 	let a = (e) => {
 		let t = Math.max(1, Math.floor(r / e));
 		return {
@@ -5510,38 +5534,43 @@ function In(e, t, n) {
 			hi: Math.max(t + 1, Math.ceil(i / e))
 		};
 	};
-	return i <= 70 ? N(e, "forecast_weeks", a(7)) : i <= 540 ? N(e, "forecast_months", a(30.44)) : N(e, "forecast_years", a(365.25));
+	return i <= 70 ? P(e, "forecast_weeks", a(7)) : i <= 540 ? P(e, "forecast_months", a(30.44)) : P(e, "forecast_years", a(365.25));
 }
-function Ln(e, t) {
+function In(e, t) {
 	if (!t?.length) return "";
 	let n = /* @__PURE__ */ new Map(), r = [];
 	for (let e of t) e.type ? n.set(e.type, (n.get(e.type) ?? 0) + Math.max(1, e.count ?? 1)) : r.push(e.name);
-	let i = [...n.entries()].sort(([e, t], [n, r]) => r - t || e.localeCompare(n)).map(([t, n]) => N(e, "battery_count_type", {
+	let i = [...n.entries()].sort(([e, t], [n, r]) => r - t || e.localeCompare(n)).map(([t, n]) => P(e, "battery_count_type", {
 		count: n,
 		type: t
 	}));
-	return r.length && i.push(N(e, "due_untyped", { names: r.join(", ") })), N(e, "due_line", { items: i.join(", ") });
+	return r.length && i.push(P(e, "due_untyped", { names: r.join(", ") })), P(e, "due_line", { items: i.join(", ") });
 }
-function Rn(e) {
+function Ln(e) {
 	let t = e.replaceAll("_", " ").trim();
 	return t ? `${t.charAt(0).toUpperCase()}${t.slice(1)}` : e;
 }
-function zn(e, t) {
-	return (t ?? []).filter((e) => e.count > 0).map((t) => N(e, t.count === 1 ? "cloud_outage_one" : "cloud_outage_many", {
+function Rn(e, t) {
+	return (t ?? []).filter((e) => e.count > 0).map((t) => P(e, t.count === 1 ? "cloud_outage_one" : "cloud_outage_many", {
 		name: t.integration,
 		count: t.count
 	}));
 }
-function Bn(e) {
+function zn(e) {
 	return e.partner || e.ignored ? [] : (e.partner_suggestions ?? []).slice(0, 1);
 }
-var Vn = 2e3, Hn = 6e4;
-function Un(e) {
-	return Math.min(Math.max(e, Vn) * 2, Hn);
+var Bn = 2e3, Vn = 6e4;
+function Hn(e) {
+	return Math.min(Math.max(e, Bn) * 2, Vn);
 }
-var Wn = " · ";
-function Gn(e, t, n) {
-	return e.replace(/\{(\w+)\}/g, (e, r) => n.includes(r) ? t[r] ?? "" : e).split("\n").map((e) => e.split(Wn).filter((e) => e.trim()).join(Wn)).join("\n").trim();
+var Un = " · ";
+function Wn(e, t, n) {
+	return e.replace(/\{(\w+)\}/g, (e, r) => n.includes(r) ? t[r] ?? "" : e).split("\n").map((e) => e.split(Un).filter((e) => e.trim()).join(Un)).join("\n").trim();
+}
+function Gn(e) {
+	if (!e.type) return null;
+	let t = e.count ?? 1;
+	return t <= 1 ? e.type : `${t}× ${e.type}`;
 }
 function Kn(e) {
 	if (!e) return {};
@@ -5550,15 +5579,16 @@ function Kn(e) {
 		name: e.name,
 		area: t,
 		reason: e.reason,
+		battery: Gn(e.battery),
 		model: e.model,
 		manufacturer: e.manufacturer,
 		integration: e.integration
 	};
 }
-function G(e) {
+function qn(e) {
 	return typeof e == "string" && e !== "" ? e : null;
 }
-function qn(e) {
+function Jn(e) {
 	if (typeof e != "object" || !e) return [];
 	let t = Reflect.get(e, "devices");
 	if (!Array.isArray(t)) return [];
@@ -5567,21 +5597,21 @@ function qn(e) {
 		if (typeof e != "object" || !e) continue;
 		let t = Reflect.get(e, "id"), r = Reflect.get(e, "name");
 		if (typeof t != "string" || typeof r != "string") continue;
-		let i = G(Reflect.get(e, "integration")) ?? "";
+		let i = qn(Reflect.get(e, "integration")) ?? "";
 		n.push({
 			id: t,
 			name: r,
-			area: G(Reflect.get(e, "area")),
-			manufacturer: G(Reflect.get(e, "manufacturer")),
-			model: G(Reflect.get(e, "model")),
+			area: qn(Reflect.get(e, "area")),
+			manufacturer: qn(Reflect.get(e, "manufacturer")),
+			model: qn(Reflect.get(e, "model")),
 			integration: i,
-			integration_name: G(Reflect.get(e, "integration_name")) ?? i,
-			icon: G(Reflect.get(e, "icon")) ?? "mdi:devices"
+			integration_name: qn(Reflect.get(e, "integration_name")) ?? i,
+			icon: qn(Reflect.get(e, "icon")) ?? "mdi:devices"
 		});
 	}
 	return n;
 }
-function Jn(e, t) {
+function Yn(e, t) {
 	let n = t.toLocaleLowerCase().split(/\s+/).filter(Boolean);
 	return n.length ? e.filter((e) => {
 		let t = [
@@ -5595,22 +5625,22 @@ function Jn(e, t) {
 		return n.every((e) => t.includes(e));
 	}) : e;
 }
-function Yn(e) {
-	return [e.area, e.integration_name ?? Rn(e.integration)].filter(Boolean).join(" · ");
-}
 function Xn(e) {
-	return e.filter((e) => e.manual).sort((e, t) => e.name.localeCompare(t.name));
+	return [e.area, e.integration_name ?? Ln(e.integration)].filter(Boolean).join(" · ");
 }
 function Zn(e) {
-	return e.filter((e) => e.mains !== !0 && !e.ignored).sort((e, t) => e.name.localeCompare(t.name));
+	return e.filter((e) => e.manual).sort((e, t) => e.name.localeCompare(t.name));
 }
 function Qn(e) {
+	return e.filter((e) => e.mains !== !0 && !e.ignored).sort((e, t) => e.name.localeCompare(t.name));
+}
+function $n(e) {
 	return e.model ? `${e.manufacturer ?? ""}\u0000${e.model}` : null;
 }
-function $n(e, t) {
+function er(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let r of e) {
-		let e = Qn(r);
+		let e = $n(r);
 		if (e === null) continue;
 		let i = n.get(e) ?? {
 			key: e,
@@ -5622,7 +5652,7 @@ function $n(e, t) {
 	}
 	return [...n.values()].filter((e) => e.missing > 0 && e.ids.length > 1 && e.ids.some((e) => t.has(e))).sort((e, t) => t.missing - e.missing || e.label.localeCompare(t.label));
 }
-function er(e, t) {
+function tr(e, t) {
 	let n = new Intl.DateTimeFormat("en-CA", {
 		timeZone: t,
 		year: "numeric",
@@ -5631,17 +5661,17 @@ function er(e, t) {
 	}).formatToParts(/* @__PURE__ */ new Date(e * 1e3)), r = (e) => n.find((t) => t.type === e)?.value ?? "";
 	return `${r("year")}-${r("month")}-${r("day")}`;
 }
-function tr(e, t) {
+function nr(e, t) {
 	let n = /^(\d{4})-(\d{2})-(\d{2})$/.exec(e);
 	if (!n || e > t) return null;
 	if (e === t) return;
 	let r = new Date(Number(n[1]), Number(n[2]) - 1, Number(n[3]), 12).getTime() / 1e3;
 	return Number.isFinite(r) ? r : null;
 }
-function nr(e, t, n, r) {
-	return e !== t && e >= r && tr(e, n) !== null;
+function rr(e, t, n, r) {
+	return e !== t && e >= r && nr(e, n) !== null;
 }
-function rr(e, t) {
+function ir(e, t) {
 	let n = t.toLocaleLowerCase().split(/\s+/).filter(Boolean);
 	return n.length ? e.filter((e) => {
 		let t = [
@@ -5653,13 +5683,13 @@ function rr(e, t) {
 		return n.every((e) => t.includes(e));
 	}) : e;
 }
-function ir(e) {
+function ar(e) {
 	return e.startsWith("mobile_app_") ? "mdi:cellphone" : "mdi:message-text-outline";
 }
-function ar(e) {
+function or(e) {
 	return e.replace(/^(mobile_app_|notify\.)/, "").replaceAll("_", " ");
 }
-var or = [
+var sr = [
 	{
 		hours: 1,
 		label: "pause_1h"
@@ -5673,7 +5703,7 @@ var or = [
 		label: "pause_open_menu"
 	}
 ];
-function sr(e, t) {
+function cr(e, t) {
 	let n = new Map(t.map((e) => [e.id, e]));
 	return (e.devices ?? []).flatMap(({ id: e, count: t }) => {
 		let r = n.get(e);
@@ -5685,7 +5715,7 @@ function sr(e, t) {
 		}] : [];
 	}).sort((e, t) => e.name.localeCompare(t.name) || (e.area ?? "").localeCompare(t.area ?? ""));
 }
-function cr(e) {
+function lr(e) {
 	let t = e.filter((e) => e.tracked), n = t.reduce((e, t) => e + (t.count ?? 0), 0), r = t.filter((e) => (e.buy ?? 0) > 0).sort((e, t) => (t.buy ?? 0) - (e.buy ?? 0) || e.type.localeCompare(t.type)).map((e) => `${e.buy}× ${e.type}`).join(", ");
 	return t.length ? {
 		key: r ? "stock_buy" : "stock_ok",
@@ -5892,7 +5922,8 @@ var K = o`
   .row.tappable:active {
     background: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
   }
-  button.row:focus-visible {
+  button.row:focus-visible,
+  .row.tappable:focus-visible {
     outline: 2px solid var(--pu-accent);
     outline-offset: -2px;
   }
@@ -5968,7 +5999,7 @@ var K = o`
   .t-muted {
     color: var(--pu-muted);
   }
-`, lr = o`
+`, ur = o`
   .axis,
   .rowgrid {
     display: grid;
@@ -6144,7 +6175,7 @@ var K = o`
       content: none;
     }
   }
-`, ur = [
+`, dr = [
 	{
 		icon: "mdi:chart-timeline-variant",
 		title: "welcome_rhythm_title",
@@ -6160,7 +6191,7 @@ var K = o`
 		title: "welcome_notify_title",
 		text: "welcome_notify_text"
 	}
-], dr = [
+], fr = [
 	{
 		icon: "mdi:timer-sand-complete",
 		title: "news_often_title",
@@ -6216,8 +6247,8 @@ var K = o`
 		title: "news_later_title",
 		text: "news_later_text"
 	}
-], fr = "https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md";
-j("pulse-welcome", class extends k {
+], pr = "https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md";
+M("pulse-welcome", class extends A {
 	static {
 		this.properties = {
 			language: { type: String },
@@ -6236,22 +6267,22 @@ j("pulse-welcome", class extends k {
 		let e = this.language, t = this.zigbee === "on", n = () => {
 			t || this.dispatchEvent(new CustomEvent("enable-z2m"));
 		};
-		return C`<div
+		return w`<div
       class=${t ? "zig" : "zig tappable"}
-      role=${t ? E : "switch"}
-      aria-checked=${t ? E : "false"}
-      tabindex=${t ? E : "0"}
+      role=${t ? D : "switch"}
+      aria-checked=${t ? D : "false"}
+      tabindex=${t ? D : "0"}
       @click=${n}
       @keydown=${(e) => {
 			(e.key === "Enter" || e.key === " ") && (e.preventDefault(), n());
 		}}
     >
-      <span><b>${N(e, "welcome_zigbee_title")}</b><small>${N(e, "welcome_zigbee_text")}</small></span>
-      ${t ? C`<span class="on"><ha-icon icon="mdi:check-circle"></ha-icon>${N(e, "zigbee_active")}</span>` : C`<ha-switch tabindex="-1" aria-hidden="true"></ha-switch>`}
+      <span><b>${P(e, "welcome_zigbee_title")}</b><small>${P(e, "welcome_zigbee_text")}</small></span>
+      ${t ? w`<span class="on"><ha-icon icon="mdi:check-circle"></ha-icon>${P(e, "zigbee_active")}</span>` : w`<ha-switch tabindex="-1" aria-hidden="true"></ha-switch>`}
     </div>`;
 	}
 	renderEcg() {
-		return C`<svg class="ecg" viewBox="0 0 390 160" aria-hidden="true">
+		return w`<svg class="ecg" viewBox="0 0 390 160" aria-hidden="true">
       <defs>
         <linearGradient id="pulse-wl" x1="0" x2="1">
           <stop offset="0" stop-color="#b9b0ff"></stop>
@@ -6284,31 +6315,31 @@ j("pulse-welcome", class extends k {
 			38,
 			42,
 			26
-		].map((e, t) => w`<rect x=${166 + t * 9.4} y=${80 - e / 2} width="4.6" height=${e} rx="2.3" fill="url(#pulse-wl)" opacity=${(1 - t / 34).toFixed(2)}></rect>`)}
+		].map((e, t) => T`<rect x=${166 + t * 9.4} y=${80 - e / 2} width="4.6" height=${e} rx="2.3" fill="url(#pulse-wl)" opacity=${(1 - t / 34).toFixed(2)}></rect>`)}
       <circle class="end" cx="150" cy="80" r="6"></circle>
     </svg>`;
 	}
 	render() {
-		if (!this.mode) return E;
-		let e = this.language, t = this.mode === "welcome", n = t ? ur : dr;
-		return C`<ha-dialog open @closed=${() => this.close()}>
+		if (!this.mode) return D;
+		let e = this.language, t = this.mode === "welcome", n = t ? dr : fr;
+		return w`<ha-dialog open @closed=${() => this.close()}>
       <div class="sheet">
         <div class="glow" aria-hidden="true"></div>
         ${this.renderEcg()}
-        ${t ? C`<h2>${N(e, "welcome_head1")}<br /><span class="grad">${N(e, "welcome_head2")}</span></h2>
-                <p class="lead">${N(e, "welcome_lead")}</p>` : C`<h2 class="news">${N(e, "whats_new_title", { version: this.version })}</h2>`}
+        ${t ? w`<h2>${P(e, "welcome_head1")}<br /><span class="grad">${P(e, "welcome_head2")}</span></h2>
+                <p class="lead">${P(e, "welcome_lead")}</p>` : w`<h2 class="news">${P(e, "whats_new_title", { version: this.version })}</h2>`}
         <ol>
-          ${n.map((t, n) => C`<li>
+          ${n.map((t, n) => w`<li>
               <em class="mono">${String(n + 1).padStart(2, "0")}</em>
-              <span><b>${N(e, t.title)}.</b> ${N(e, t.text)}</span>
+              <span><b>${P(e, t.title)}.</b> ${P(e, t.text)}</span>
             </li>`)}
         </ol>
       </div>
       <!-- Fixed footer: switch and "Weiter" (continue) always stay visible, the text above scrolls -->
       <div slot="footer" class="foot">
-        ${t && this.zigbee !== "none" ? this.renderZigbee() : E}
-        <button class="go" type="button" @click=${() => this.close()}>${N(e, "continue")}</button>
-        ${t ? E : C`<a class="all" href=${fr} target="_blank" rel="noreferrer">${N(e, "whats_new_all")}</a>`}
+        ${t && this.zigbee !== "none" ? this.renderZigbee() : D}
+        <button class="go" type="button" @click=${() => this.close()}>${P(e, "continue")}</button>
+        ${t ? D : w`<a class="all" href=${pr} target="_blank" rel="noreferrer">${P(e, "whats_new_all")}</a>`}
       </div>
     </ha-dialog>`;
 	}
@@ -6501,21 +6532,21 @@ j("pulse-welcome", class extends k {
 	}
 });
 // src/welcome.ts
-var pr = "pulse.seenVersion", mr = "", hr = "pulse.welcome";
-function gr(e, t, n = !0) {
-	let r = e.getItem(pr);
-	return r === t ? null : r === mr ? "welcome" : r !== null || e.getItem(hr) !== null ? n ? "whatsNew" : (_r(e, t), null) : (e.setItem(pr, mr), "welcome");
+var mr = "pulse.seenVersion", hr = "", gr = "pulse.welcome";
+function _r(e, t, n = !0) {
+	let r = e.getItem(mr);
+	return r === t ? null : r === hr ? "welcome" : r !== null || e.getItem(gr) !== null ? n ? "whatsNew" : (vr(e, t), null) : (e.setItem(mr, hr), "welcome");
 }
-function _r(e, t) {
-	e.setItem(pr, t);
+function vr(e, t) {
+	e.setItem(mr, t);
 }
 // src/pulse-sheet.ts
-var vr = "(pointer: coarse), (max-width: 600px)", yr = 6, br = 0, xr = "";
-function Sr(e) {
+var yr = "(pointer: coarse), (max-width: 600px)", br = 6, xr = 0, Sr = "";
+function Cr(e) {
 	let t = document.documentElement;
-	e ? (br === 0 && (xr = t.style.overflow, t.style.overflow = "hidden"), br += 1) : br > 0 && (--br, br === 0 && (t.style.overflow = xr));
+	e ? (xr === 0 && (Sr = t.style.overflow, t.style.overflow = "hidden"), xr += 1) : xr > 0 && (--xr, xr === 0 && (t.style.overflow = Sr));
 }
-j("pulse-sheet", class extends k {
+M("pulse-sheet", class extends A {
 	static {
 		this.properties = {
 			open: {
@@ -6532,7 +6563,7 @@ j("pulse-sheet", class extends k {
 		};
 	}
 	setLocked(e) {
-		e !== this.locked && (this.locked = e, Sr(e));
+		e !== this.locked && (this.locked = e, Cr(e));
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this.setLocked(!1);
@@ -6571,7 +6602,7 @@ j("pulse-sheet", class extends k {
 		t !== null && e.composedPath().includes(t) || e.preventDefault();
 	}
 	sheetMode() {
-		return window.matchMedia(vr).matches;
+		return window.matchMedia(yr).matches;
 	}
 	onPointerDown(e) {
 		this.sheetMode() && e.button === 0 && (this.drag = {
@@ -6587,7 +6618,7 @@ j("pulse-sheet", class extends k {
 		if (!t || t.id !== e.pointerId || !n) return;
 		let r = e.clientY - t.startY;
 		if (!t.active) {
-			if (Math.abs(r) < yr) return;
+			if (Math.abs(r) < br) return;
 			t.active = !0;
 			let i = e.currentTarget;
 			i instanceof HTMLElement && i.setPointerCapture(e.pointerId), n.style.transition = "none";
@@ -6598,13 +6629,13 @@ j("pulse-sheet", class extends k {
 		let t = this.drag, n = this.dialog;
 		if (this.drag = null, !t || t.id !== e.pointerId || !n || !t.active) return;
 		let r = t.dy / Math.max(1, e.timeStamp - t.startT);
-		n.style.transition = "transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1)", At(t.dy, r) ? (n.style.transform = "translateY(100%)", window.setTimeout(() => n.close(), 220)) : n.style.transform = "";
+		n.style.transition = "transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1)", Ot(t.dy, r) ? (n.style.transform = "translateY(100%)", window.setTimeout(() => n.close(), 220)) : n.style.transform = "";
 	}
 	render() {
-		return C`<dialog
+		return w`<dialog
       tabindex="-1"
       autofocus
-      aria-label=${this.heading || E}
+      aria-label=${this.heading || D}
       @close=${() => this.onClose()}
       @click=${(e) => this.onClick(e)}
       @wheel=${(e) => this.onWheel(e)}
@@ -6620,7 +6651,7 @@ j("pulse-sheet", class extends k {
           <div class="grab" aria-hidden="true"></div>
           <header>
             <h2>${this.heading}</h2>
-            ${this.noClose ? E : C`<ha-icon-button .label=${N(this.language, "close")} @click=${() => this.dialog?.close()}>
+            ${this.noClose ? D : w`<ha-icon-button .label=${P(this.language, "close")} @click=${() => this.dialog?.close()}>
                   <ha-icon icon="mdi:close"></ha-icon>
                 </ha-icon-button>`}
           </header>
@@ -6795,7 +6826,7 @@ j("pulse-sheet", class extends k {
       }
     `];
 	}
-}), j("pulse-add-sheet", class extends k {
+}), M("pulse-add-sheet", class extends A {
 	static {
 		this.properties = {
 			open: { type: Boolean },
@@ -6815,38 +6846,38 @@ j("pulse-sheet", class extends k {
 	}
 	renderList() {
 		let e = this.language;
-		if (this.candidates === null) return C`<p class="empty muted">${N(e, "manual_loading")}</p>`;
-		if (!this.candidates.length) return C`<p class="empty muted">${N(e, "manual_none")}</p>`;
-		let t = Jn(this.candidates, this.query);
-		return t.length ? C`<div class="list">
-      ${t.map((e) => C`<button class="row has-icon" type="button" @click=${() => this.add(e.id)}>
+		if (this.candidates === null) return w`<p class="empty muted">${P(e, "manual_loading")}</p>`;
+		if (!this.candidates.length) return w`<p class="empty muted">${P(e, "manual_none")}</p>`;
+		let t = Yn(this.candidates, this.query);
+		return t.length ? w`<div class="list">
+      ${t.map((e) => w`<button class="row has-icon" type="button" @click=${() => this.add(e.id)}>
           <ha-icon class="ico" icon=${e.icon}></ha-icon>
-          <span class="label">${e.name}<small>${Yn(e)}</small></span>
+          <span class="label">${e.name}<small>${Xn(e)}</small></span>
           <ha-icon class="plus" icon="mdi:plus-circle-outline"></ha-icon>
         </button>`)}
-    </div>` : C`<p class="empty muted">${N(e, "manual_no_match")}</p>`;
+    </div>` : w`<p class="empty muted">${P(e, "manual_no_match")}</p>`;
 	}
 	render() {
 		let e = this.language;
-		return C`<pulse-sheet
+		return w`<pulse-sheet
       .open=${this.open}
-      .heading=${N(e, "manual_add")}
+      .heading=${P(e, "manual_add")}
       .language=${e}
       @closed=${() => this.dispatchEvent(new CustomEvent("closed"))}
     >
-      ${this.candidates?.length ? C`<input
+      ${this.candidates?.length ? w`<input
               class="search"
               type="search"
               enterkeyhint="search"
               autocomplete="off"
               spellcheck="false"
-              .placeholder=${N(e, "manual_search")}
-              aria-label=${N(e, "manual_search")}
+              .placeholder=${P(e, "manual_search")}
+              aria-label=${P(e, "manual_search")}
               .value=${this.query}
               @input=${(e) => {
 			e.target instanceof HTMLInputElement && (this.query = e.target.value);
 		}}
-            />` : E}
+            />` : D}
       ${this.renderList()}
     </pulse-sheet>`;
 	}
@@ -6872,6 +6903,8 @@ j("pulse-sheet", class extends k {
       .search:focus {
         outline: none;
         border-color: var(--pu-accent);
+        /* A 2 px ring like the other focus rings, not only a thin border in another colour */
+        box-shadow: 0 0 0 1px var(--pu-accent);
       }
       .plus {
         flex: none;
@@ -6887,8 +6920,8 @@ j("pulse-sheet", class extends k {
 	}
 });
 // src/pulse-picker.ts
-var Cr = 12;
-j("pulse-picker", class extends k {
+var wr = 12;
+M("pulse-picker", class extends A {
 	static {
 		this.properties = {
 			options: { attribute: !1 },
@@ -6911,20 +6944,20 @@ j("pulse-picker", class extends k {
 	}
 	trigger(e) {
 		let t = this.options.find((e) => e.value === this.value)?.label ?? this.value;
-		return C`<button
-      slot=${e ? "trigger" : E}
+		return w`<button
+      slot=${e ? "trigger" : D}
       class="trigger"
       type="button"
       aria-label=${t ? `${this.label}: ${t}` : this.label}
       aria-haspopup=${e ? "menu" : "dialog"}
-      @click=${e ? E : () => void this.openSheet()}
+      @click=${e ? D : () => void this.openSheet()}
     >
       <span>${t}</span>
       <ha-icon icon="mdi:unfold-more-horizontal"></ha-icon>
     </button>`;
 	}
 	renderSheet() {
-		return C`${this.trigger(!1)}
+		return w`${this.trigger(!1)}
       <pulse-sheet
         .open=${this.sheetOpen}
         .heading=${this.label}
@@ -6934,7 +6967,7 @@ j("pulse-picker", class extends k {
 		}}
       >
         <div class="list" role="radiogroup" aria-label=${this.label}>
-          ${this.options.map((e) => C`<button
+          ${this.options.map((e) => w`<button
               class="row choice"
               type="button"
               role="radio"
@@ -6942,15 +6975,15 @@ j("pulse-picker", class extends k {
               @click=${() => this.pick(e.value)}
             >
               <span class="label">${e.label}</span>
-              ${e.value === this.value ? C`<ha-icon class="check" icon="mdi:check"></ha-icon>` : E}
+              ${e.value === this.value ? w`<ha-icon class="check" icon="mdi:check"></ha-icon>` : D}
             </button>`)}
         </div>
       </pulse-sheet>`;
 	}
 	render() {
-		return this.options.length > Cr ? this.renderSheet() : C`<ha-dropdown placement="bottom-end" @wa-select=${(e) => this.pick(M(e))}>
+		return this.options.length > wr ? this.renderSheet() : w`<ha-dropdown placement="bottom-end" @wa-select=${(e) => this.pick(N(e))}>
       ${this.trigger(!0)}
-      ${this.options.map((e) => C`<ha-dropdown-item .value=${e.value}>
+      ${this.options.map((e) => w`<ha-dropdown-item .value=${e.value}>
           <ha-icon
             slot="icon"
             class=${e.value === this.value ? "check" : "check hidden"}
@@ -7025,14 +7058,14 @@ j("pulse-picker", class extends k {
 	}
 });
 // src/pulse-batch-sheet.ts
-var wr = {
+var Tr = {
 	nimh: "chem_nimh",
 	alkaline: "chem_alkaline",
 	lithium: "chem_lithium",
 	builtin: "chem_builtin",
 	none: "chem_none"
 }, Y = "\0keep";
-j("pulse-batch-sheet", class extends k {
+M("pulse-batch-sheet", class extends A {
 	static {
 		this.properties = {
 			open: { type: Boolean },
@@ -7057,10 +7090,10 @@ j("pulse-batch-sheet", class extends k {
 		super(), this.open = !1, this.mode = "replaced", this.devices = [], this.preselect = [], this.language = "en", this.timeZone = void 0, this.now = 0, this.batteryTypes = [], this.chemistries = [], this.selected = /* @__PURE__ */ new Set(), this.query = "", this.day = "", this.type = Y, this.count = Y, this.chemistry = Y, this.confirming = !1;
 	}
 	willUpdate(e) {
-		e.has("open") && this.open && (this.selected = new Set(this.preselect), this.query = "", this.day = er(this.now, this.timeZone), this.type = Y, this.count = Y, this.chemistry = Y, this.confirming = !1);
+		e.has("open") && this.open && (this.selected = new Set(this.preselect), this.query = "", this.day = tr(this.now, this.timeZone), this.type = Y, this.count = Y, this.chemistry = Y, this.confirming = !1);
 	}
 	get today() {
-		return er(this.now, this.timeZone);
+		return tr(this.now, this.timeZone);
 	}
 	toggle(e) {
 		let t = new Set(this.selected);
@@ -7074,13 +7107,13 @@ j("pulse-batch-sheet", class extends k {
 		return this.type !== Y && (e.battery_type = this.type || null), this.count !== Y && (e.battery_count = this.count ? Number(this.count) : null), this.chemistry !== Y && (e.chemistry = this.chemistry || null), e;
 	}
 	ready() {
-		return this.selected.size ? this.mode === "replaced" ? tr(this.day, this.today) !== null : Object.keys(this.changes()).length > 0 : !1;
+		return this.selected.size ? this.mode === "replaced" ? nr(this.day, this.today) !== null : Object.keys(this.changes()).length > 0 : !1;
 	}
 	apply() {
-		let e = Zn(this.devices).filter((e) => this.selected.has(e.id)).map((e) => e.id);
+		let e = Qn(this.devices).filter((e) => this.selected.has(e.id)).map((e) => e.id);
 		if (e.length) {
 			if (this.mode === "replaced") {
-				let t = tr(this.day, this.today);
+				let t = nr(this.day, this.today);
 				if (t === null) return;
 				this.dispatchEvent(new CustomEvent("replaced-many", { detail: {
 					ids: e,
@@ -7093,7 +7126,7 @@ j("pulse-batch-sheet", class extends k {
 		}
 	}
 	picker(e, t, n, r) {
-		return C`<div class="row">
+		return w`<div class="row">
       <span class="label">${e}</span>
       <pulse-picker
         .language=${this.language}
@@ -7106,10 +7139,10 @@ j("pulse-batch-sheet", class extends k {
 	}
 	renderWhat() {
 		let e = this.language;
-		if (this.mode === "replaced") return C`<section class="section">
+		if (this.mode === "replaced") return w`<section class="section">
         <div class="list">
           <label class="row">
-            <span class="label">${N(e, "batch_day")}</span>
+            <span class="label">${P(e, "batch_day")}</span>
             <input
               class="date"
               type="date"
@@ -7121,16 +7154,16 @@ j("pulse-batch-sheet", class extends k {
             />
           </label>
         </div>
-        <p class="section-foot">${N(e, "batch_day_hint")}</p>
+        <p class="section-foot">${P(e, "batch_day_hint")}</p>
       </section>`;
 		let t = {
 			value: Y,
-			label: N(e, "batch_keep")
+			label: P(e, "batch_keep")
 		}, n = [
 			t,
 			{
 				value: "",
-				label: N(e, "type_unknown")
+				label: P(e, "type_unknown")
 			},
 			...this.batteryTypes.map((e) => ({
 				value: e,
@@ -7140,7 +7173,7 @@ j("pulse-batch-sheet", class extends k {
 			t,
 			{
 				value: "",
-				label: N(e, "type_unknown")
+				label: P(e, "type_unknown")
 			},
 			...Array.from({ length: 12 }, (e, t) => ({
 				value: String(t + 1),
@@ -7150,94 +7183,94 @@ j("pulse-batch-sheet", class extends k {
 			t,
 			{
 				value: "",
-				label: N(e, "chem_unknown")
+				label: P(e, "chem_unknown")
 			},
 			...this.chemistries.map((t) => ({
 				value: t,
-				label: N(e, wr[t] ?? "chem_unknown")
+				label: P(e, Tr[t] ?? "chem_unknown")
 			}))
 		];
-		return C`<section class="section">
+		return w`<section class="section">
       <div class="list">
-        ${this.picker(N(e, "battery_type"), this.type, n, (e) => {
+        ${this.picker(P(e, "battery_type"), this.type, n, (e) => {
 			this.type = e;
 		})}
-        ${this.picker(N(e, "battery_count"), this.count, r, (e) => {
+        ${this.picker(P(e, "battery_count"), this.count, r, (e) => {
 			this.count = e;
 		})}
-        ${this.picker(N(e, "chemistry"), this.chemistry, i, (e) => {
+        ${this.picker(P(e, "chemistry"), this.chemistry, i, (e) => {
 			this.chemistry = e;
 		})}
       </div>
-      <p class="section-foot">${N(e, "batch_settings_hint")}</p>
+      <p class="section-foot">${P(e, "batch_settings_hint")}</p>
     </section>`;
 	}
 	renderPick(e) {
-		let t = this.language, n = Tt(e, this.query), r = $n(e, this.selected);
-		return C`<section class="section">
-      <h4 class="section-title">${N(t, "batch_devices", { count: this.selected.size })}</h4>
+		let t = this.language, n = Ct(e, this.query), r = er(e, this.selected);
+		return w`<section class="section">
+      <h4 class="section-title">${P(t, "batch_devices", { count: this.selected.size })}</h4>
       <input
         class="search"
         type="search"
         autocomplete="off"
         spellcheck="false"
-        .placeholder=${N(t, "batch_search")}
-        aria-label=${N(t, "batch_search")}
+        .placeholder=${P(t, "batch_search")}
+        aria-label=${P(t, "batch_search")}
         .value=${this.query}
         @input=${(e) => {
 			e.target instanceof HTMLInputElement && (this.query = e.target.value);
 		}}
       />
-      ${r.length ? C`<div class="offers">
-              ${r.map((e) => C`<button class="chip" type="button" @click=${() => this.addAll(e.ids)}>
+      ${r.length ? w`<div class="offers">
+              ${r.map((e) => w`<button class="chip" type="button" @click=${() => this.addAll(e.ids)}>
                   <ha-icon icon="mdi:checkbox-multiple-marked-outline"></ha-icon>
-                  ${N(t, "batch_all_model", {
+                  ${P(t, "batch_all_model", {
 			model: e.label,
 			count: e.missing
 		})}
                 </button>`)}
-            </div>` : E}
-      ${n.length ? C`<div class="list">
-              ${n.map((e) => C`<label class="row tappable has-icon">
+            </div>` : D}
+      ${n.length ? w`<div class="list">
+              ${n.map((e) => w`<label class="row tappable has-icon">
                   <input class="pick" type="checkbox" .checked=${this.selected.has(e.id)} @change=${() => this.toggle(e.id)} />
                   <span class="label">${e.name}<small>${[e.model, e.area].filter(Boolean).join(" · ")}</small></span>
                 </label>`)}
-            </div>` : C`<p class="empty muted">${e.length ? N(t, "no_results", { query: this.query }) : N(t, "batch_none")}</p>`}
+            </div>` : w`<p class="empty muted">${e.length ? P(t, "no_results", { query: this.query }) : P(t, "batch_none")}</p>`}
     </section>`;
 	}
 	renderConfirm(e) {
 		let t = this.language, n = e.filter((e) => this.selected.has(e.id)), r;
 		if (this.mode === "replaced") {
-			let e = tr(this.day, this.today);
-			r = e === void 0 ? N(t, "batch_confirm_today") : N(t, "batch_confirm_day", { day: vt(t, e ?? this.now, this.timeZone) });
+			let e = nr(this.day, this.today);
+			r = e === void 0 ? P(t, "batch_confirm_today") : P(t, "batch_confirm_day", { day: gt(t, e ?? this.now, this.timeZone) });
 		} else {
 			let e = this.changes(), n = [];
-			"battery_type" in e && n.push(`${N(t, "battery_type")}: ${e.battery_type ?? N(t, "type_unknown")}`), "battery_count" in e && n.push(`${N(t, "battery_count")}: ${e.battery_count ?? N(t, "type_unknown")}`), "chemistry" in e && n.push(`${N(t, "chemistry")}: ${e.chemistry ? N(t, wr[String(e.chemistry)] ?? "chem_unknown") : N(t, "chem_unknown")}`), r = n.join(" · ");
+			"battery_type" in e && n.push(`${P(t, "battery_type")}: ${e.battery_type ?? P(t, "type_unknown")}`), "battery_count" in e && n.push(`${P(t, "battery_count")}: ${e.battery_count ?? P(t, "type_unknown")}`), "chemistry" in e && n.push(`${P(t, "chemistry")}: ${e.chemistry ? P(t, Tr[String(e.chemistry)] ?? "chem_unknown") : P(t, "chem_unknown")}`), r = n.join(" · ");
 		}
-		return C`<p class="confirm">${r}</p>
+		return w`<p class="confirm">${r}</p>
       <div class="list">
-        ${n.map((e) => C`<div class="row"><span class="label">${e.name}<small>${[e.model, e.area].filter(Boolean).join(" · ")}</small></span></div>`)}
+        ${n.map((e) => w`<div class="row"><span class="label">${e.name}<small>${[e.model, e.area].filter(Boolean).join(" · ")}</small></span></div>`)}
       </div>`;
 	}
 	render() {
-		let e = this.language, t = Zn(this.devices), n = N(e, this.mode === "replaced" ? "batch_title_replaced" : "batch_title_battery"), r = this.selected.size;
-		return C`<pulse-sheet
+		let e = this.language, t = Qn(this.devices), n = P(e, this.mode === "replaced" ? "batch_title_replaced" : "batch_title_battery"), r = this.selected.size;
+		return w`<pulse-sheet
       .open=${this.open}
       .heading=${n}
       .language=${e}
       @closed=${() => this.dispatchEvent(new CustomEvent("closed"))}
     >
       <div class="body">
-        ${this.confirming ? this.renderConfirm(t) : C`${this.renderWhat()}${this.renderPick(t)}`}
+        ${this.confirming ? this.renderConfirm(t) : w`${this.renderWhat()}${this.renderPick(t)}`}
       </div>
-      ${this.confirming ? C`<button slot="footer" class="pbtn" type="button" @click=${() => {
+      ${this.confirming ? w`<button slot="footer" class="pbtn" type="button" @click=${() => {
 			this.confirming = !1;
-		}}>${N(e, "batch_back")}</button>
+		}}>${P(e, "batch_back")}</button>
               <button slot="footer" class="pbtn primary" type="button" @click=${() => this.apply()}>
-                ${N(e, this.mode === "replaced" ? "batch_go_replaced" : "batch_go_battery", { count: r })}
-              </button>` : C`<button slot="footer" class="pbtn primary" type="button" ?disabled=${!this.ready()} @click=${() => {
+                ${P(e, this.mode === "replaced" ? "batch_go_replaced" : "batch_go_battery", { count: r })}
+              </button>` : w`<button slot="footer" class="pbtn primary" type="button" ?disabled=${!this.ready()} @click=${() => {
 			this.confirming = !0;
-		}}>${N(e, "batch_next", { count: r })}</button>`}
+		}}>${P(e, "batch_next", { count: r })}</button>`}
     </pulse-sheet>`;
 	}
 	static {
@@ -7266,6 +7299,8 @@ j("pulse-batch-sheet", class extends k {
       .search:focus {
         outline: none;
         border-color: var(--pu-accent);
+        /* A 2 px ring like the other focus rings, not only a thin border in another colour */
+        box-shadow: 0 0 0 1px var(--pu-accent);
       }
       .date {
         min-height: 36px;
@@ -7327,8 +7362,8 @@ j("pulse-batch-sheet", class extends k {
 	}
 });
 // src/pulse-change-sheet.ts
-var Tr = 365;
-j("pulse-change-sheet", class extends k {
+var Er = 365;
+M("pulse-change-sheet", class extends A {
 	static {
 		this.properties = {
 			open: { type: Boolean },
@@ -7348,44 +7383,44 @@ j("pulse-change-sheet", class extends k {
 		e.has("open") && this.open && (this.day = this.recorded, this.confirming = !1);
 	}
 	get today() {
-		return er(this.now, this.timeZone);
+		return tr(this.now, this.timeZone);
 	}
 	get recorded() {
-		return er(this.at, this.timeZone);
+		return tr(this.at, this.timeZone);
 	}
 	get earliest() {
-		return er(this.now - Tr * 86400, this.timeZone);
+		return tr(this.now - Er * 86400, this.timeZone);
 	}
 	ready() {
-		return nr(this.day, this.recorded, this.today, this.earliest);
+		return rr(this.day, this.recorded, this.today, this.earliest);
 	}
 	save() {
 		if (!this.ready()) return;
-		let e = tr(this.day, this.today);
+		let e = nr(this.day, this.today);
 		e !== null && this.dispatchEvent(new CustomEvent("change-move", { detail: { at: e } }));
 	}
 	render() {
-		let e = this.language, t = vt(e, this.at, this.timeZone);
-		return C`<pulse-sheet
+		let e = this.language, t = gt(e, this.at, this.timeZone);
+		return w`<pulse-sheet
       .open=${this.open}
-      .heading=${N(e, "change_title")}
+      .heading=${P(e, "change_title")}
       .language=${e}
       @closed=${() => this.dispatchEvent(new CustomEvent("closed"))}
     >
-      ${this.confirming ? C`<p class="confirm">${N(e, "change_delete_confirm", {
+      ${this.confirming ? w`<p class="confirm">${P(e, "change_delete_confirm", {
 			day: t,
 			name: this.name
 		})}</p>
               <button slot="footer" class="pbtn" type="button" @click=${() => {
 			this.confirming = !1;
-		}}>${N(e, "batch_back")}</button>
+		}}>${P(e, "batch_back")}</button>
               <button slot="footer" class="pbtn danger" type="button" @click=${() => this.dispatchEvent(new CustomEvent("change-remove"))}>
-                <ha-icon icon="mdi:trash-can-outline"></ha-icon>${N(e, "change_delete_go")}
-              </button>` : C`<div class="body">
+                <ha-icon icon="mdi:trash-can-outline"></ha-icon>${P(e, "change_delete_go")}
+              </button>` : w`<div class="body">
                 <p class="who muted">${this.name}</p>
                 <div class="list">
                   <label class="row">
-                    <span class="label">${N(e, "batch_day")}</span>
+                    <span class="label">${P(e, "batch_day")}</span>
                     <input
                       class="date"
                       type="date"
@@ -7400,12 +7435,12 @@ j("pulse-change-sheet", class extends k {
                   <button class="row action danger" type="button" @click=${() => {
 			this.confirming = !0;
 		}}>
-                    <span class="label">${N(e, "change_delete")}</span>
+                    <span class="label">${P(e, "change_delete")}</span>
                   </button>
                 </div>
               </div>
               <button slot="footer" class="pbtn primary" type="button" ?disabled=${!this.ready()} @click=${() => this.save()}>
-                ${N(e, "tpl_save")}
+                ${P(e, "tpl_save")}
               </button>`}
     </pulse-sheet>`;
 	}
@@ -7447,7 +7482,7 @@ j("pulse-change-sheet", class extends k {
     `
 		];
 	}
-}), j("pulse-switch-sheet", class extends k {
+}), M("pulse-switch-sheet", class extends A {
 	static {
 		this.properties = {
 			open: { type: Boolean },
@@ -7468,41 +7503,41 @@ j("pulse-change-sheet", class extends k {
 	}
 	renderList() {
 		let e = this.language;
-		if (this.choices === null) return C`<p class="empty muted">${N(e, "manual_loading")}</p>`;
-		let t = rr(this.choices, this.query);
-		return t.length ? C`<div class="list">
-      ${t.map((e) => C`<button class="row" type="button" aria-pressed=${e.entity_id === this.current ? "true" : "false"} @click=${() => this.pick(e.entity_id)}>
+		if (this.choices === null) return w`<p class="empty muted">${P(e, "manual_loading")}</p>`;
+		let t = ir(this.choices, this.query);
+		return t.length ? w`<div class="list">
+      ${t.map((e) => w`<button class="row" type="button" aria-pressed=${e.entity_id === this.current ? "true" : "false"} @click=${() => this.pick(e.entity_id)}>
           <span class="label">${e.name}<small>${[e.device, e.area].filter(Boolean).join(" · ") || e.entity_id}</small></span>
-          ${e.entity_id === this.current ? C`<ha-icon class="check" icon="mdi:check"></ha-icon>` : E}
+          ${e.entity_id === this.current ? w`<ha-icon class="check" icon="mdi:check"></ha-icon>` : D}
         </button>`)}
-    </div>` : C`<p class="empty muted">${N(e, "manual_no_match")}</p>`;
+    </div>` : w`<p class="empty muted">${P(e, "manual_no_match")}</p>`;
 	}
 	render() {
 		let e = this.language;
-		return C`<pulse-sheet
+		return w`<pulse-sheet
       .open=${this.open}
-      .heading=${N(e, "power_switch")}
+      .heading=${P(e, "power_switch")}
       .language=${e}
       @closed=${() => this.dispatchEvent(new CustomEvent("closed"))}
     >
-      <p class="intro muted">${N(e, "power_switch_intro")}</p>
+      <p class="intro muted">${P(e, "power_switch_intro")}</p>
       <input
         class="search"
         type="search"
         autocomplete="off"
         spellcheck="false"
-        .placeholder=${N(e, "manual_search")}
-        aria-label=${N(e, "manual_search")}
+        .placeholder=${P(e, "manual_search")}
+        aria-label=${P(e, "manual_search")}
         .value=${this.query}
         @input=${(e) => {
 			e.target instanceof HTMLInputElement && (this.query = e.target.value);
 		}}
       />
-      ${this.current ? C`<div class="list none">
+      ${this.current ? w`<div class="list none">
               <button class="row action" type="button" @click=${() => this.pick(null)}>
-                <span class="label">${N(e, "power_switch_remove")}</span>
+                <span class="label">${P(e, "power_switch_remove")}</span>
               </button>
-            </div>` : E}
+            </div>` : D}
       ${this.renderList()}
     </pulse-sheet>`;
 	}
@@ -7549,8 +7584,8 @@ j("pulse-change-sheet", class extends k {
 	}
 });
 // src/pulse-stock-sheet.ts
-var Er = "\0other";
-j("pulse-stock-sheet", class extends k {
+var Dr = "\0other";
+M("pulse-stock-sheet", class extends A {
 	static {
 		this.properties = {
 			open: { type: Boolean },
@@ -7571,8 +7606,8 @@ j("pulse-stock-sheet", class extends k {
 	}
 	stepper(e, t, n) {
 		let r = this.language;
-		return C`<span class="stepper" role="group" aria-label=${t}>
-      <button type="button" class="step" aria-label=${N(r, "stock_fewer")} ?disabled=${e <= 0} @click=${() => n(e - 1)}>
+		return w`<span class="stepper" role="group" aria-label=${t}>
+      <button type="button" class="step" aria-label=${P(r, "stock_fewer")} ?disabled=${e <= 0} @click=${() => n(e - 1)}>
         <ha-icon icon="mdi:minus"></ha-icon>
       </button>
       <input
@@ -7588,23 +7623,23 @@ j("pulse-stock-sheet", class extends k {
 			n(Math.max(0, Math.min(9999, Math.round(Number(t) || 0))));
 		}}
       />
-      <button type="button" class="step" aria-label=${N(r, "stock_more")} ?disabled=${e >= 9999} @click=${() => n(e + 1)}>
+      <button type="button" class="step" aria-label=${P(r, "stock_more")} ?disabled=${e >= 9999} @click=${() => n(e + 1)}>
         <ha-icon icon="mdi:plus"></ha-icon>
       </button>
     </span>`;
 	}
 	renderType(e) {
-		let t = this.language, n = N(t, "stock_info", {
+		let t = this.language, n = P(t, "stock_info", {
 			installed: e.installed,
 			need: e.need
 		});
-		if (!e.devices?.length) return C`<span class="label">${e.type}<small>${n}</small></span>`;
+		if (!e.devices?.length) return w`<span class="label">${e.type}<small>${n}</small></span>`;
 		let r = this.shown === e.type;
-		return C`<button
+		return w`<button
       type="button"
       class="label unfold"
       aria-expanded=${r ? "true" : "false"}
-      aria-label=${`${N(t, "stock_devices", { type: e.type })}, ${n}`}
+      aria-label=${`${P(t, "stock_devices", { type: e.type })}, ${n}`}
       @click=${() => {
 			this.shown = r ? null : e.type;
 		}}
@@ -7613,42 +7648,42 @@ j("pulse-stock-sheet", class extends k {
     </button>`;
 	}
 	renderDevices(e) {
-		if (this.shown !== e.type) return E;
+		if (this.shown !== e.type) return D;
 		let t = this.language;
-		return sr(e, this.devices).map((e) => C`<button
+		return cr(e, this.devices).map((e) => w`<button
         type="button"
         class="row device"
         @click=${() => this.dispatchEvent(new CustomEvent("device", { detail: { id: e.id } }))}
       >
-        <span class="label">${e.name}${e.area ? C`<small>${e.area}</small>` : E}</span>
-        <span class="value">${e.count === 1 ? N(t, "stock_batteries_one") : N(t, "stock_batteries", { count: e.count })}</span>
+        <span class="label">${e.name}${e.area ? w`<small>${e.area}</small>` : D}</span>
+        <span class="value">${e.count === 1 ? P(t, "stock_batteries_one") : P(t, "stock_batteries", { count: e.count })}</span>
         <ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>
       </button>`);
 	}
 	renderRow(e) {
 		let t = this.language;
-		if (!e.tracked) return C`<div class="row">
+		if (!e.tracked) return w`<div class="row">
         ${this.renderType(e)}
         <button type="button" class="pbtn" @click=${() => this.send({
 			battery_type: e.type,
 			count: 0
 		})}>
-          ${N(t, "stock_count")}
+          ${P(t, "stock_count")}
         </button>
       </div>${this.renderDevices(e)}`;
 		let n = e.count ?? 0, r = e.min ?? 0;
-		return C`<div class="row tracked">
+		return w`<div class="row tracked">
       <div class="head">
         ${this.renderType(e)}
-        ${e.buy ? C`<span class="buy t-warn">${N(t, "stock_to_buy", { count: e.buy })}</span>` : E}
-        ${this.stepper(n, `${e.type} ${N(t, "stock_count")}`, (t) => this.send({
+        ${e.buy ? w`<span class="buy t-warn">${P(t, "stock_to_buy", { count: e.buy })}</span>` : D}
+        ${this.stepper(n, `${e.type} ${P(t, "stock_count")}`, (t) => this.send({
 			battery_type: e.type,
 			count: t
 		}))}
       </div>
       <div class="head sub">
-        <span class="label"><span class="muted">${N(t, "stock_reserve")}</span><small>${N(t, "stock_reserve_hint")}</small></span>
-        ${this.stepper(r, `${e.type} ${N(t, "stock_reserve")}`, (t) => this.send({
+        <span class="label"><span class="muted">${P(t, "stock_reserve")}</span><small>${P(t, "stock_reserve_hint")}</small></span>
+        ${this.stepper(r, `${e.type} ${P(t, "stock_reserve")}`, (t) => this.send({
 			battery_type: e.type,
 			minimum: t || null
 		}))}
@@ -7657,7 +7692,7 @@ j("pulse-stock-sheet", class extends k {
 			battery_type: e.type,
 			remove: !0
 		})}>
-        ${N(t, "stock_stop")}
+        ${P(t, "stock_stop")}
       </button>
     </div>${this.renderDevices(e)}`;
 	}
@@ -7672,35 +7707,35 @@ j("pulse-stock-sheet", class extends k {
 		let t = this.language, n = [
 			{
 				value: "",
-				label: N(t, "stock_pick")
+				label: P(t, "stock_pick")
 			},
 			...this.types.filter((t) => !e.has(t)).map((e) => ({
 				value: e,
 				label: e
 			})),
 			{
-				value: Er,
-				label: N(t, "stock_other_type")
+				value: Dr,
+				label: P(t, "stock_other_type")
 			}
 		];
-		return C`<div class="list add">
+		return w`<div class="list add">
       <div class="row">
-        <span class="label">${N(t, "stock_add_type")}</span>
+        <span class="label">${P(t, "stock_add_type")}</span>
         <pulse-picker
           .language=${t}
-          .label=${N(t, "stock_add_type")}
-          .value=${this.typing ? Er : ""}
+          .label=${P(t, "stock_add_type")}
+          .value=${this.typing ? Dr : ""}
           .options=${n}
           @change=${(e) => {
 			let t = e.detail.value;
-			t === Er ? (this.typing = !0, this.updateComplete.then(() => this.renderRoot.querySelector(".field")?.focus())) : t && (this.typing = !1, this.send({
+			t === Dr ? (this.typing = !0, this.updateComplete.then(() => this.renderRoot.querySelector(".field")?.focus())) : t && (this.typing = !1, this.send({
 				battery_type: t,
 				count: 0
 			}));
 		}}
         ></pulse-picker>
       </div>
-      ${this.typing ? C`<form
+      ${this.typing ? w`<form
               class="row other"
               @submit=${(e) => {
 			e.preventDefault(), this.addOther();
@@ -7710,29 +7745,29 @@ j("pulse-stock-sheet", class extends k {
                 class="field"
                 maxlength="32"
                 autocomplete="off"
-                .placeholder=${N(t, "stock_other")}
-                aria-label=${N(t, "stock_other")}
+                .placeholder=${P(t, "stock_other")}
+                aria-label=${P(t, "stock_other")}
                 .value=${this.other}
                 @input=${(e) => {
 			this.other = e.target.value;
 		}}
               />
-              <button type="submit" class="pbtn primary" ?disabled=${!this.other.trim()}>${N(t, "stock_add")}</button>
-            </form>` : E}
+              <button type="submit" class="pbtn primary" ?disabled=${!this.other.trim()}>${P(t, "stock_add")}</button>
+            </form>` : D}
     </div>`;
 	}
 	render() {
 		let e = this.language, t = new Set(this.rows.map((e) => e.type));
-		return C`<pulse-sheet
+		return w`<pulse-sheet
       .open=${this.open}
-      .heading=${N(e, "stock")}
+      .heading=${P(e, "stock")}
       .language=${e}
       @closed=${() => {
 			this.typing = !1, this.other = "", this.shown = null, this.dispatchEvent(new CustomEvent("closed"));
 		}}
     >
-      <p class="intro muted">${N(e, "stock_intro")}</p>
-      ${this.rows.length ? C`<div class="list">${this.rows.map((e) => this.renderRow(e))}</div>` : E}
+      <p class="intro muted">${P(e, "stock_intro")}</p>
+      ${this.rows.length ? w`<div class="list">${this.rows.map((e) => this.renderRow(e))}</div>` : D}
       ${this.renderAdd(t)}
     </pulse-sheet>`;
 	}
@@ -7869,7 +7904,7 @@ j("pulse-stock-sheet", class extends k {
 	}
 });
 // src/pulse-heartbeat.ts
-var Dr = 1e3, Or = 24, kr = [
+var Or = 1e3, kr = 24, Ar = [
 	3,
 	6,
 	9,
@@ -7878,10 +7913,10 @@ var Dr = 1e3, Or = 24, kr = [
 	18,
 	21
 ];
-function Ar(e) {
+function jr(e) {
 	return e.reduce((e, t) => e + t.reduce((e, t) => e + (t ?? 0), 0), 0);
 }
-j("pulse-heartbeat", class extends k {
+M("pulse-heartbeat", class extends A {
 	static {
 		this.properties = {
 			bins: { attribute: !1 },
@@ -7912,15 +7947,15 @@ j("pulse-heartbeat", class extends k {
 	willUpdate(e) {
 		if (!e.has("bins")) return;
 		let t = e.get("bins");
-		Array.isArray(t) && t.length === this.bins.length && Ar(this.bins) > Ar(t) && (this.beating = !0);
+		Array.isArray(t) && t.length === this.bins.length && jr(this.bins) > jr(t) && (this.beating = !0);
 	}
 	row(e, t, n) {
-		let r = n - t, i = (e) => `${(e / r * 100).toFixed(2)}%`, a = (e) => (e / r * Dr).toFixed(1), o = _t(t, n, kr, this.timeZone).map((e) => {
-			let t = (e * Dr).toFixed(1);
-			return w`<line class="grid" x1=${t} x2=${t} y1="3" y2=${21}></line>`;
-		}), s = E;
-		this.silentSince > 0 && this.silentSince < n && this.now > t && (s = Pn(Math.max(this.silentSince, t) - t, Math.min(this.now, n) - t, this.noData.map(([e, n]) => [e - t, n - t])).map(([e, t]) => w`<line class="silent" x1=${a(e)} x2=${a(t)} y1=${Or / 2} y2=${Or / 2}></line>`));
-		let c = Tn(this.bins[e] ?? [], r, this.binMinutes).map((e) => C`<i class="tk" style=${`left: ${(e.at * 100).toFixed(2)}%; height: ${En(e.count)}px`}></i>`), l = this.noData.map(([e, r]) => [Math.max(e, t), Math.min(r, n)]).filter(([e, t]) => t > e).map(([e, n]) => C`<span class="gap" style=${`left: ${i(e - t)}; width: ${i(n - e)}`}></span>`), u = this.now >= t && this.now < n, d = u ? C`<span
+		let r = n - t, i = (e) => `${(e / r * 100).toFixed(2)}%`, a = (e) => (e / r * Or).toFixed(1), o = ht(t, n, Ar, this.timeZone).map((e) => {
+			let t = (e * Or).toFixed(1);
+			return T`<line class="grid" x1=${t} x2=${t} y1="3" y2=${21}></line>`;
+		}), s = D;
+		this.silentSince > 0 && this.silentSince < n && this.now > t && (s = Nn(Math.max(this.silentSince, t) - t, Math.min(this.now, n) - t, this.noData.map(([e, n]) => [e - t, n - t])).map(([e, t]) => T`<line class="silent" x1=${a(e)} x2=${a(t)} y1=${kr / 2} y2=${kr / 2}></line>`));
+		let c = wn(this.bins[e] ?? [], r, this.binMinutes).map((e) => w`<i class="tk" style=${`left: ${(e.at * 100).toFixed(2)}%; height: ${Tn(e.count)}px`}></i>`), l = this.noData.map(([e, r]) => [Math.max(e, t), Math.min(r, n)]).filter(([e, t]) => t > e).map(([e, n]) => w`<span class="gap" style=${`left: ${i(e - t)}; width: ${i(n - e)}`}></span>`), u = this.now >= t && this.now < n, d = u ? w`<span
           class=${[
 			"now",
 			this.silentSince > 0 ? "silent" : "",
@@ -7930,23 +7965,23 @@ j("pulse-heartbeat", class extends k {
           @animationend=${() => {
 			this.beating = !1;
 		}}
-        ></span>` : E, f = new Intl.DateTimeFormat(this.language, {
+        ></span>` : D, f = new Intl.DateTimeFormat(this.language, {
 			weekday: "short",
 			...this.timeZone ? { timeZone: this.timeZone } : {}
 		}).format(/* @__PURE__ */ new Date((t + n) / 2 * 1e3)).replace(".", "");
-		return C`<div class="r">
+		return w`<div class="r">
       <span class=${u ? "mono today" : "mono"}>${f}</span>
       <div class="track">
         ${l}
-        <svg viewBox="0 0 ${Dr} ${Or}" preserveAspectRatio="none" aria-hidden="true">${o}${s}</svg>
+        <svg viewBox="0 0 ${Or} ${kr}" preserveAspectRatio="none" aria-hidden="true">${o}${s}</svg>
         <div class="ticks">${c}</div>
         ${d}
       </div>
     </div>`;
 	}
 	render() {
-		let e = Math.max(0, this.dayStarts.length - 1), t = Ar(this.bins), n = Array.from({ length: e }, (e, t) => this.row(t, this.dayStarts[t] ?? 0, this.dayStarts[t + 1] ?? 0));
-		return C`<div class="cal" role="img" aria-label=${N(this.language, "heartbeat_aria", {
+		let e = Math.max(0, this.dayStarts.length - 1), t = jr(this.bins), n = Array.from({ length: e }, (e, t) => this.row(t, this.dayStarts[t] ?? 0, this.dayStarts[t + 1] ?? 0));
+		return w`<div class="cal" role="img" aria-label=${P(this.language, "heartbeat_aria", {
 			count: t,
 			days: e
 		})}>
@@ -8083,22 +8118,22 @@ j("pulse-heartbeat", class extends k {
 	}
 });
 // src/pulse-rhythm.ts
-var jr = 480, X = 1e3, Mr = 26;
-function Nr(e, t) {
+var Mr = 480, Nr = 1e3, X = 26;
+function Pr(e, t) {
 	return e === t ? !0 : !Array.isArray(e) || !Array.isArray(t) || e.length !== t.length ? !1 : e.every((e, n) => {
 		let r = t[n];
-		return Array.isArray(e) ? Nr(e, r) : e === r;
+		return Array.isArray(e) ? Pr(e, r) : e === r;
 	});
 }
-function Pr(e) {
+function Fr(e) {
 	return e.reduce((e, t) => e + (t ?? 0), 0);
 }
-j("pulse-rhythm", class extends k {
+M("pulse-rhythm", class extends A {
 	static {
 		this.properties = {
 			buckets: {
 				attribute: !1,
-				hasChanged: (e, t) => !Nr(e, t)
+				hasChanged: (e, t) => !Pr(e, t)
 			},
 			tone: {
 				type: String,
@@ -8115,11 +8150,11 @@ j("pulse-rhythm", class extends k {
 			flag: { type: String },
 			reached: {
 				attribute: !1,
-				hasChanged: (e, t) => !Nr(e, t)
+				hasChanged: (e, t) => !Pr(e, t)
 			},
 			gaps: {
 				attribute: !1,
-				hasChanged: (e, t) => !Nr(e, t)
+				hasChanged: (e, t) => !Pr(e, t)
 			},
 			days: { type: Number },
 			narrow: { state: !0 },
@@ -8131,7 +8166,7 @@ j("pulse-rhythm", class extends k {
 	}
 	connectedCallback() {
 		super.connectedCallback(), this.observer = new ResizeObserver((e) => {
-			let t = e[0]?.contentRect.width ?? 0, n = t > 0 && t < jr;
+			let t = e[0]?.contentRect.width ?? 0, n = t > 0 && t < Mr;
 			n !== this.narrow && (this.narrow = n), Math.abs(t - this.width) >= 8 && (this.width = t);
 		}), this.observer.observe(this);
 	}
@@ -8141,10 +8176,10 @@ j("pulse-rhythm", class extends k {
 	willUpdate(e) {
 		if (!e.has("buckets")) return;
 		let t = e.get("buckets");
-		Array.isArray(t) && t.length === this.buckets.length ? Pr(this.buckets) > Pr(t) && (this.growAt = this.buckets.findLastIndex((e) => (e ?? 0) > 0)) : this.growAt = -1;
+		Array.isArray(t) && t.length === this.buckets.length ? Fr(this.buckets) > Fr(t) && (this.growAt = this.buckets.findLastIndex((e) => (e ?? 0) > 0)) : this.growAt = -1;
 	}
 	render() {
-		let e = this.narrow && this.buckets.length > 48 ? 2 : 1, t = e > 1 ? pn(this.buckets, Math.ceil(this.buckets.length / 2)) : this.buckets, n = t.length || 1, r = this.silentFrom >= 0 ? Math.ceil(this.silentFrom / e) : -1, i = rt(t), a = X / n, o = a * .56, s = i.indexOf(null), c = s < 0 ? n : s, l = this.tone === "warn" || this.tone === "crit", u = this.growAt >= 0 ? Math.floor(this.growAt / e) : -1, d = -1;
+		let e = this.narrow && this.buckets.length > 48 ? 2 : 1, t = e > 1 ? fn(this.buckets, Math.ceil(this.buckets.length / 2)) : this.buckets, n = t.length || 1, r = this.silentFrom >= 0 ? Math.ceil(this.silentFrom / e) : -1, i = nt(t), a = Nr / n, o = a * .56, s = i.indexOf(null), c = s < 0 ? n : s, l = this.tone === "warn" || this.tone === "crit", u = this.growAt >= 0 ? Math.floor(this.growAt / e) : -1, d = -1;
 		if (l && r >= 0) for (let e = 0; e < Math.min(r, n); e++) (i[e] ?? 0) > 0 && (d = e);
 		let f = l && r < 0 && c > 0 ? c - 1 : -1, p = (e) => {
 			let t = (e + .5) / n;
@@ -8154,28 +8189,28 @@ j("pulse-rhythm", class extends k {
 			if (t === null || n === f || r >= 0 && n >= r && t === 0 || t === 0 && p(n)) return;
 			let i = (n * a + (a - o) / 2).toFixed(1);
 			if (t === 0) {
-				m.push(w`<rect class=${qt(this.reached, n, e) ? "zero reach" : "zero"} x=${i} y=${(Mr / 2 - 1.5).toFixed(1)} width=${o.toFixed(1)} height="3" rx="1.5"></rect>`);
+				m.push(T`<rect class=${Gt(this.reached, n, e) ? "zero reach" : "zero"} x=${i} y=${(X / 2 - 1.5).toFixed(1)} width=${o.toFixed(1)} height="3" rx="1.5"></rect>`);
 				return;
 			}
-			let s = Math.max(4, 6 + t * 20), c = l ? n === d || r >= 0 && n >= r : this.tone === "ok", g = w`<rect class=${[
+			let s = Math.max(4, 6 + t * 20), c = l ? n === d || r >= 0 && n >= r : this.tone === "ok", g = T`<rect class=${[
 				l && !c ? "n" : "",
 				this.learning ? "dash" : "",
 				n === u ? "grow" : ""
-			].join(" ")} x=${i} y=${((Mr - s) / 2).toFixed(1)} width=${o.toFixed(1)} height=${s.toFixed(1)} rx=${(o / 2).toFixed(1)}></rect>`;
+			].join(" ")} x=${i} y=${((X - s) / 2).toFixed(1)} width=${o.toFixed(1)} height=${s.toFixed(1)} rx=${(o / 2).toFixed(1)}></rect>`;
 			(c ? h : m).push(g);
-		}), f >= 0 && h.push(w`<rect class="mark" x=${(f * a + (a - o) / 2).toFixed(1)} y="1" width=${o.toFixed(1)} height=${24} rx=${(o / 2).toFixed(1)}></rect>`), r >= 0 && r < c) for (let [e, t] of Pn(r / n, c / n, this.gaps)) h.push(w`<line class="silent" x1=${(e * X).toFixed(1)} x2=${(t * X).toFixed(1)} y1=${Mr / 2} y2=${Mr / 2}></line>`);
+		}), f >= 0 && h.push(T`<rect class="mark" x=${(f * a + (a - o) / 2).toFixed(1)} y="1" width=${o.toFixed(1)} height=${24} rx=${(o / 2).toFixed(1)}></rect>`), r >= 0 && r < c) for (let [e, t] of Nn(r / n, c / n, this.gaps)) h.push(T`<line class="silent" x1=${(e * Nr).toFixed(1)} x2=${(t * Nr).toFixed(1)} y1=${X / 2} y2=${X / 2}></line>`);
 		let g = Array.from({ length: Math.max(0, this.days - 1) }, (e, t) => {
-			let n = ((t + 1) / this.days * X).toFixed(1);
-			return w`<line class="day" x1=${n} x2=${n} y1="1" y2=${25}></line>`;
+			let n = ((t + 1) / this.days * Nr).toFixed(1);
+			return T`<line class="day" x1=${n} x2=${n} y1="1" y2=${25}></line>`;
 		});
-		return C`${this.gaps.map(([e, t]) => C`<span class="gap" style=${`left: ${(e * 100).toFixed(2)}%; width: ${((t - e) * 100).toFixed(2)}%`}></span>`)}<svg class="base" viewBox="0 0 ${X} ${Mr}" preserveAspectRatio="none" aria-hidden="true">${g}${m}</svg><svg class="hot" viewBox="0 0 ${X} ${Mr}" preserveAspectRatio="none" aria-hidden="true">${h}</svg>${this.renderFlag(r, c, n, (e) => `${(e / n * 100).toFixed(2)}%`)}`;
+		return w`${this.gaps.map(([e, t]) => w`<span class="gap" style=${`left: ${(e * 100).toFixed(2)}%; width: ${((t - e) * 100).toFixed(2)}%`}></span>`)}<svg class="base" viewBox="0 0 ${Nr} ${X}" preserveAspectRatio="none" aria-hidden="true">${g}${m}</svg><svg class="hot" viewBox="0 0 ${Nr} ${X}" preserveAspectRatio="none" aria-hidden="true">${h}</svg>${this.renderFlag(r, c, n, (e) => `${(e / n * 100).toFixed(2)}%`)}`;
 	}
 	renderFlag(e, t, n, r) {
-		return this.flag ? e >= 0 ? (t - e) / n * this.width < 140 ? E : C`<span class="flag-area" style=${`left: max(0px, min(${r(e)}, calc(${r(t)} - 176px))); right: calc(100% - ${r(t)})`}>
+		return this.flag ? e >= 0 ? (t - e) / n * this.width < 140 ? D : w`<span class="flag-area" style=${`left: max(0px, min(${r(e)}, calc(${r(t)} - 176px))); right: calc(100% - ${r(t)})`}>
         <span class="flag">${this.flag}</span>
-      </span>` : this.width < 300 ? E : C`<span class="flag-area at-end" style=${`right: calc(100% - ${r(t)})`}>
+      </span>` : this.width < 300 ? D : w`<span class="flag-area at-end" style=${`right: calc(100% - ${r(t)})`}>
       <span class="flag">${this.flag}</span>
-    </span>` : E;
+    </span>` : D;
 	}
 	static {
 		this.styles = [K, o`
@@ -8302,24 +8337,24 @@ j("pulse-rhythm", class extends k {
 	}
 });
 // src/pulse-device-sheet.ts
-var Fr = 260;
-function Ir(e) {
-	return I(e.status) === "warn" ? "warn" : "crit";
-}
+var Ir = 260;
 function Lr(e) {
-	return e.ignored ? "muted" : I(e.status) === "ok" ? "ok" : "neutral";
+	return L(e.status) === "warn" ? "warn" : "crit";
 }
-var Rr = Array.from({ length: 12 }, (e, t) => ({
+function Rr(e) {
+	return e.ignored ? "muted" : L(e.status) === "ok" ? "ok" : "neutral";
+}
+var zr = Array.from({ length: 12 }, (e, t) => ({
 	value: String(t + 1),
 	label: String(t + 1)
-})), zr = {
+})), Br = {
 	nimh: "chem_nimh",
 	alkaline: "chem_alkaline",
 	lithium: "chem_lithium",
 	builtin: "chem_builtin",
 	none: "chem_none"
 };
-j("pulse-device-sheet", class extends k {
+M("pulse-device-sheet", class extends A {
 	static {
 		this.properties = {
 			device: { attribute: !1 },
@@ -8345,14 +8380,14 @@ j("pulse-device-sheet", class extends k {
 		};
 	}
 	constructor() {
-		super(), this.gapsOf = P(xn), this.changesFor = "", this.beatKey = "", this.onSettingsToggle = (e) => {
+		super(), this.gapsOf = F(bn), this.changesFor = "", this.beatKey = "", this.onSettingsToggle = (e) => {
 			let t = e.currentTarget;
 			if (!(t instanceof HTMLDetailsElement) || (this.settingsOpen = t.open, !t.open)) return;
 			let n = CSS.supports("interpolate-size", "allow-keywords");
 			window.setTimeout(() => t.scrollIntoView({
 				block: "nearest",
 				behavior: "smooth"
-			}), n ? Fr : 0);
+			}), n ? Ir : 0);
 		}, this.device = null, this.devices = [], this.language = "en", this.now = 0, this.stripStart = 0, this.stripDays = 7, this.dayStarts = [], this.timeZone = void 0, this.timeFormat = void 0, this.bucketHours = 2, this.fetchHeartbeat = null, this.beat = null, this.batteryTypes = [], this.chemistries = [], this.noData = [], this.open = !1, this.readonly = !1, this.settingsOpen = !1, this.beatError = !1, this.allChanges = !1;
 	}
 	willUpdate(e) {
@@ -8369,7 +8404,7 @@ j("pulse-device-sheet", class extends k {
 		if (!this.fetchHeartbeat) return;
 		let n = null;
 		try {
-			n = wn(await this.fetchHeartbeat([e]));
+			n = Cn(await this.fetchHeartbeat([e]));
 		} catch {
 			n = null;
 		}
@@ -8394,13 +8429,13 @@ j("pulse-device-sheet", class extends k {
 	picker(e, t, n, r, i) {
 		if (this.readonly) {
 			let r = n.find((e) => e.value === t)?.label ?? t;
-			return C`<div class="row">
-        <span class="label">${e}${i ? C`<small>${i}</small>` : E}</span>
+			return w`<div class="row">
+        <span class="label">${e}${i ? w`<small>${i}</small>` : D}</span>
         <span class="value">${r}</span>
       </div>`;
 		}
-		return C`<div class="row">
-      <span class="label">${e}${i ? C`<small>${i}</small>` : E}</span>
+		return w`<div class="row">
+      <span class="label">${e}${i ? w`<small>${i}</small>` : D}</span>
       <pulse-picker
         .language=${this.language}
         .label=${e}
@@ -8411,10 +8446,10 @@ j("pulse-device-sheet", class extends k {
     </div>`;
 	}
 	switchRow(e, t, n, r, i) {
-		return this.readonly || i ? C`<div class="row">
+		return this.readonly || i ? w`<div class="row">
         <span class="label">${e}<small>${i ?? t}</small></span>
-        <span class="value">${N(this.language, n ? "on" : "off")}</span>
-      </div>` : C`<div
+        <span class="value">${P(this.language, n ? "on" : "off")}</span>
+      </div>` : w`<div
       class="row tappable"
       role="switch"
       tabindex="0"
@@ -8429,101 +8464,101 @@ j("pulse-device-sheet", class extends k {
     </div>`;
 	}
 	onLater(e, t) {
-		let n = M(t);
-		Lt(n) && this.fire("later", {
+		let n = N(t);
+		Ft(n) && this.fire("later", {
 			id: e.id,
 			choice: n
 		});
 	}
 	renderBody(e) {
-		let t = this.language, n = e.battery, r = e.snooze_until !== null && e.snooze_until > this.now, i = n.flag ? N(t, n.low ? "battery_flag_low" : "battery_flag_ok") : n.level === null ? N(t, "unknown") : N(t, "unit_percent", { value: Math.round(n.level) }), a = n.type ? (n.count ?? 1) > 1 ? N(t, "battery_count_type", {
+		let t = this.language, n = e.battery, r = e.snooze_until !== null && e.snooze_until > this.now, i = n.flag ? P(t, n.low ? "battery_flag_low" : "battery_flag_ok") : n.level === null ? P(t, "unknown") : P(t, "unit_percent", { value: Math.round(n.level) }), a = n.type ? (n.count ?? 1) > 1 ? P(t, "battery_count_type", {
 			count: n.count ?? 1,
 			type: n.type
-		}) : n.type : N(t, n.chemistry === "builtin" ? "stat_builtin" : "unknown"), o = this.timeZone, s = gn(t, e, this.now), c = e.partner ? this.devices.find((t) => t.id === e.partner) ?? null : null, l = n.replaced.at(-1), u = this.beat, d = u?.devices[e.id] ?? null, f = u?.noData ?? this.noData, p = this.gapsOf(f, this.dayStarts), m = Math.max(1, this.dayStarts.length - 1), h = (e) => C`<pulse-rhythm .buckets=${e.strip} tone=${L(e)} ?learning=${e.status === "learning" && !e.ignored} .reached=${Kt(e)} .gaps=${p} .days=${m} .silentFrom=${On(e, this.dayStarts)}></pulse-rhythm>`, g = c ? vn(t, e, c) : "", ee = [e.area, e.model].filter(Boolean).join(" · "), te = In(t, n.forecast, n.forecast_reason === "untrusted" && !n.trusted ? null : n.forecast_reason), _ = (n) => C`<button class=${n ? "pbtn primary" : "pbtn"} type="button" @click=${() => this.fire("replaced", { id: e.id })}>
-        <ha-icon icon="mdi:battery-sync-outline"></ha-icon>${N(t, "replaced")}
-      </button>`, ne = (n) => r && e.snooze_until !== null ? C`<span class="snoozed">
-            <span class="muted small">${N(t, "snoozed_until", { when: bt(t, e.snooze_until, this.now, o, this.timeFormat) })}</span>
-            <button class="pbtn" type="button" @click=${() => this.fire("snooze-cancel", { id: e.id })}>${N(t, "snooze_cancel")}</button>
-          </span>` : C`<ha-dropdown placement="bottom-start" @wa-select=${(t) => this.onLater(e, t)}>
+		}) : n.type : P(t, n.chemistry === "builtin" ? "stat_builtin" : "unknown"), o = this.timeZone, s = hn(t, e, this.now), c = e.partner ? this.devices.find((t) => t.id === e.partner) ?? null : null, l = n.replaced.at(-1), u = this.beat, d = u?.devices[e.id] ?? null, f = u?.noData ?? this.noData, p = this.gapsOf(f, this.dayStarts), m = Math.max(1, this.dayStarts.length - 1), h = (e) => w`<pulse-rhythm .buckets=${e.strip} tone=${R(e)} ?learning=${e.status === "learning" && !e.ignored} .reached=${Wt(e)} .gaps=${p} .days=${m} .silentFrom=${Dn(e, this.dayStarts)}></pulse-rhythm>`, g = c ? _n(t, e, c) : "", ee = [e.area, e.model].filter(Boolean).join(" · "), te = Fn(t, n.forecast, n.forecast_reason === "untrusted" && !n.trusted ? null : n.forecast_reason), _ = (n) => w`<button class=${n ? "pbtn primary" : "pbtn"} type="button" @click=${() => this.fire("replaced", { id: e.id })}>
+        <ha-icon icon="mdi:battery-sync-outline"></ha-icon>${P(t, "replaced")}
+      </button>`, v = (n) => r && e.snooze_until !== null ? w`<span class="snoozed">
+            <span class="muted small">${P(t, "snoozed_until", { when: vt(t, e.snooze_until, this.now, o, this.timeFormat) })}</span>
+            <button class="pbtn" type="button" @click=${() => this.fire("snooze-cancel", { id: e.id })}>${P(t, "snooze_cancel")}</button>
+          </span>` : w`<ha-dropdown placement="bottom-start" @wa-select=${(t) => this.onLater(e, t)}>
             <button slot="trigger" class=${n ? "pbtn primary" : "pbtn"} type="button">
-              <ha-icon icon="mdi:bell-sleep-outline"></ha-icon>${N(t, "later")}
+              <ha-icon icon="mdi:bell-sleep-outline"></ha-icon>${P(t, "later")}
             </button>
-            ${It.map((e) => C`<ha-dropdown-item value=${e.value}>${N(t, e.value)}</ha-dropdown-item>`)}
-          </ha-dropdown>`, re = zt(e), v = e.mains === !0, y = xt(t, e);
-		return C`
+            ${Pt.map((e) => w`<ha-dropdown-item value=${e.value}>${P(t, e.value)}</ha-dropdown-item>`)}
+          </ha-dropdown>`, ne = Lt(e), y = e.mains === !0, b = yt(t, e);
+		return w`
       <header class="hero">
-        ${ee || e.cloud || v ? C`<p class="dname"><ha-icon .icon=${e.icon}></ha-icon><span>${ee}</span>${e.cloud ? C`<span class="chip-cloud"><ha-icon icon="mdi:cloud-outline"></ha-icon>${N(t, "cloud_device")}</span>` : E}${e.manual ? C`<span class="chip-cloud"><ha-icon icon="mdi:plus-circle-outline"></ha-icon>${N(t, "manual_chip")}</span>` : v ? C`<span class="chip-cloud"><ha-icon icon="mdi:power-plug-outline"></ha-icon>${N(t, "mains_chip")}</span>` : E}</p>` : E}
+        ${ee || e.cloud || y ? w`<p class="dname"><ha-icon .icon=${e.icon}></ha-icon><span>${ee}</span>${e.cloud ? w`<span class="chip-cloud"><ha-icon icon="mdi:cloud-outline"></ha-icon>${P(t, "cloud_device")}</span>` : D}${e.manual ? w`<span class="chip-cloud"><ha-icon icon="mdi:plus-circle-outline"></ha-icon>${P(t, "manual_chip")}</span>` : y ? w`<span class="chip-cloud"><ha-icon icon="mdi:power-plug-outline"></ha-icon>${P(t, "mains_chip")}</span>` : D}</p>` : D}
         <h3 class=${`dhl ${s.tone === "accent" ? "grad" : `t-${s.tone}`}`}>${s.text}</h3>
-        <p class="dtx">${_n(t, e, this.now, o, this.timeFormat)}</p>
+        <p class="dtx">${gn(t, e, this.now, o, this.timeFormat)}</p>
       </header>
 
-      ${this.readonly ? C`<p class="ro muted small"><ha-icon icon="mdi:lock-outline"></ha-icon>${N(t, "read_only")}</p>` : E}
-      ${Ft(e) && !this.readonly ? C`<div class="buttons">
-              ${v ? ne(!r) : re ? C`${_(!0)}${ne(!1)}` : C`${ne(!r)}${_(!1)}`}
-            </div>` : E}
+      ${this.readonly ? w`<p class="ro muted small"><ha-icon icon="mdi:lock-outline"></ha-icon>${P(t, "read_only")}</p>` : D}
+      ${Nt(e) && !this.readonly ? w`<div class="buttons">
+              ${y ? v(!r) : ne ? w`${_(!0)}${v(!1)}` : w`${v(!r)}${_(!1)}`}
+            </div>` : D}
 
       <section class="cal">
         <div class="hd">
-          <span class="cap">${N(t, "heartbeat_title")}</span>
+          <span class="cap">${P(t, "heartbeat_title")}</span>
           <span class="legend">
-            <span>${N(t, "heartbeat_legend")}</span>
-            ${p.length ? C`<span class="lg-gap"><i aria-hidden="true"></i>${N(t, "no_data_legend")}</span>` : E}
+            <span>${P(t, "heartbeat_legend")}</span>
+            ${p.length ? w`<span class="lg-gap"><i aria-hidden="true"></i>${P(t, "no_data_legend")}</span>` : D}
           </span>
         </div>
-        ${d && u ? C`<pulse-heartbeat
+        ${d && u ? w`<pulse-heartbeat
                 .bins=${d}
                 .dayStarts=${u.dayStarts}
                 .binMinutes=${u.binMinutes}
                 .timeZone=${o}
                 .now=${this.now}
-                .silentSince=${kn(e, d, u.dayStarts, u.binMinutes)}
+                .silentSince=${On(e, d, u.dayStarts, u.binMinutes)}
                 .noData=${f}
-                silence=${Ir(e)}
+                silence=${Lr(e)}
                 .language=${t}
-                tone=${Lr(e)}
-              ></pulse-heartbeat>` : this.beatError ? C`<div class="cal-err">
-                  <span class="muted">${N(t, "heartbeat_failed")}</span>
-                  <button class="pbtn" type="button" @click=${() => this.reloadBeat(e.id)}>${N(t, "reload")}</button>
-                </div>` : C`<div class="cal-wait"><pulse-rhythm .buckets=${e.strip} tone=${L(e)} ?learning=${e.status === "learning" && !e.ignored} .reached=${Kt(e)} .gaps=${p} .days=${m} .silentFrom=${On(e, this.dayStarts)} .flag=${dn(t, e, this.now)}></pulse-rhythm>
-                <div class="axis muted" aria-hidden="true" style=${`grid-template-columns: ${mt(this.dayStarts)}`}>${pt(t, this.dayStarts, o).map((e) => C`<span>${e}</span>`)}</div></div>`}
+                tone=${Rr(e)}
+              ></pulse-heartbeat>` : this.beatError ? w`<div class="cal-err">
+                  <span class="muted">${P(t, "heartbeat_failed")}</span>
+                  <button class="pbtn" type="button" @click=${() => this.reloadBeat(e.id)}>${P(t, "reload")}</button>
+                </div>` : w`<div class="cal-wait"><pulse-rhythm .buckets=${e.strip} tone=${R(e)} ?learning=${e.status === "learning" && !e.ignored} .reached=${Wt(e)} .gaps=${p} .days=${m} .silentFrom=${Dn(e, this.dayStarts)} .flag=${un(t, e, this.now)}></pulse-rhythm>
+                <div class="axis muted" aria-hidden="true" style=${`grid-template-columns: ${ft(this.dayStarts)}`}>${dt(t, this.dayStarts, o).map((e) => w`<span>${e}</span>`)}</div></div>`}
       </section>
 
-      ${c ? C`<section class="pair">
-              <span class="cap">${N(t, "with_partner")}</span>
+      ${c ? w`<section class="pair">
+              <span class="cap">${P(t, "with_partner")}</span>
               <div class="l"><span>${c.name}</span>${h(c)}</div>
               <div class="l"><span>${e.name}</span>${h(e)}</div>
-              ${g ? C`<p>${g}</p>` : E}
-            </section>` : E}
+              ${g ? w`<p>${g}</p>` : D}
+            </section>` : D}
 
-      ${v ? C`<p class="fc muted"><ha-icon icon=${e.manual ? "mdi:plus-circle-outline" : "mdi:power-plug-outline"}></ha-icon><span>${N(t, e.manual ? "manual_note" : "mains_note")}</span></p>${y === null ? E : C`<p class="fc"><ha-icon icon="mdi:battery-outline"></ha-icon><span>${N(t, "battery")}: ${y}</span></p>`}` : n.chemistry === "none" ? C`<p class="fc muted"><ha-icon icon="mdi:power-plug-outline"></ha-icon><span>${N(t, "no_battery_note")}</span></p>` : C`<section class="stats">
+      ${y ? w`<p class="fc muted"><ha-icon icon=${e.manual ? "mdi:plus-circle-outline" : "mdi:power-plug-outline"}></ha-icon><span>${P(t, e.manual ? "manual_note" : "mains_note")}</span></p>${b === null ? D : w`<p class="fc"><ha-icon icon="mdi:battery-outline"></ha-icon><span>${P(t, "battery")}: ${b}</span></p>`}` : n.chemistry === "none" ? w`<p class="fc muted"><ha-icon icon="mdi:power-plug-outline"></ha-icon><span>${P(t, "no_battery_note")}</span></p>` : w`<section class="stats">
         <div>
-          <span>${N(t, "battery")}</span>
+          <span>${P(t, "battery")}</span>
           <b class=${n.trusted ? "" : "faint"}>${i}</b>
-          ${n.trusted ? E : C`<small>${N(t, "stat_rechargeable")}</small>`}
+          ${n.trusted ? D : w`<small>${P(t, "stat_rechargeable")}</small>`}
         </div>
-        <div><span>${N(t, "battery_type")}</span><b>${a}</b></div>
-        <div><span>${N(t, "stat_changed")}</span><b>${l === void 0 ? N(t, "unknown") : Pt(t, l, this.now, o)}</b></div>
+        <div><span>${P(t, "battery_type")}</span><b>${a}</b></div>
+        <div><span>${P(t, "stat_changed")}</span><b>${l === void 0 ? P(t, "unknown") : Mt(t, l, this.now, o)}</b></div>
       </section>
-      ${te ? C`<p class=${n.forecast ? "fc" : "fc muted"}><ha-icon icon=${n.forecast ? "mdi:battery-clock-outline" : "mdi:battery-unknown"}></ha-icon><span>${te}</span></p>` : E}`}
+      ${te ? w`<p class=${n.forecast ? "fc" : "fc muted"}><ha-icon icon=${n.forecast ? "mdi:battery-clock-outline" : "mdi:battery-unknown"}></ha-icon><span>${te}</span></p>` : D}`}
 
       ${this.renderSuggestions(e)}
 
       <div class="list quick">
-        ${Ft(e) || this.readonly || v ? E : C`<button class="row action" type="button" @click=${() => this.fire("replaced", { id: e.id })}>
-                <span class="label">${N(t, "replaced_now")}</span>
+        ${Nt(e) || this.readonly || y ? D : w`<button class="row action" type="button" @click=${() => this.fire("replaced", { id: e.id })}>
+                <span class="label">${P(t, "replaced_now")}</span>
               </button>`}
-        ${this.readonly || v ? E : C`<button class="row action" type="button" @click=${() => this.fire("batch-open", {
+        ${this.readonly || y ? D : w`<button class="row action" type="button" @click=${() => this.fire("batch-open", {
 			mode: "replaced",
 			ids: [e.id]
 		})}>
-                <span class="label">${N(t, "replaced_earlier")}</span>
+                <span class="label">${P(t, "replaced_earlier")}</span>
               </button>`}
-        ${this.switchRow(N(t, "important"), N(t, "important_hint"), e.critical, (t) => this.change({ critical: Bt(e, t) }), e.label === "important" ? N(t, "label_set", { label: "pulse_important" }) : void 0)}
+        ${this.switchRow(P(t, "important"), P(t, "important_hint"), e.critical, (t) => this.change({ critical: Rt(e, t) }), e.label === "important" ? P(t, "label_set", { label: "pulse_important" }) : void 0)}
       </div>
 
       <details class="more" ?open=${this.settingsOpen} @toggle=${this.onSettingsToggle}>
         <summary>
-          <span>${N(t, "device_settings")}</span>
+          <span>${P(t, "device_settings")}</span>
           <ha-icon icon="mdi:chevron-down"></ha-icon>
         </summary>
         ${this.renderSettings(e)}
@@ -8531,74 +8566,74 @@ j("pulse-device-sheet", class extends k {
     `;
 	}
 	renderSuggestions(e) {
-		let t = this.language, n = this.readonly ? [] : Bn(e);
-		return n.length ? C`<section class="suggest">
-      <span class="cap">${N(t, "partner")}</span>
-      ${n.map((n) => C`<div class="sg">
-          <span class="sg-t"><b>${N(t, "partner_suggest", { name: n.name })}</b><small>${N(t, "partner_suggest_why")}</small></span>
+		let t = this.language, n = this.readonly ? [] : zn(e);
+		return n.length ? w`<section class="suggest">
+      <span class="cap">${P(t, "partner")}</span>
+      ${n.map((n) => w`<div class="sg">
+          <span class="sg-t"><b>${P(t, "partner_suggest", { name: n.name })}</b><small>${P(t, "partner_suggest_why")}</small></span>
           <span class="sg-b">
             <button class="pbtn" type="button" @click=${() => this.fire("partner-dismiss", {
 			id: e.id,
 			partner: n.id
-		})}>${N(t, "partner_dismiss")}</button>
-            <button class="pbtn primary" type="button" @click=${() => this.change({ partner: n.id })}>${N(t, "partner_accept")}</button>
+		})}>${P(t, "partner_dismiss")}</button>
+            <button class="pbtn primary" type="button" @click=${() => this.change({ partner: n.id })}>${P(t, "partner_accept")}</button>
           </span>
         </div>`)}
-    </section>` : E;
+    </section>` : D;
 	}
 	renderBatteryEntity(e) {
 		let t = e.battery_choices ?? [];
-		if (!e.manual || !t.length) return E;
+		if (!e.manual || !t.length) return D;
 		let n = this.language, r = [{
 			value: "",
-			label: N(n, "battery_entity_none")
+			label: P(n, "battery_entity_none")
 		}, ...t.map((e) => ({
 			value: e.entity_id,
-			label: e.gone ? N(n, "battery_entity_gone", { name: e.name }) : e.name
-		}))], i = xt(n, e);
-		return C`<section class="section">
-      <h4 class="section-title">${N(n, "battery")}</h4>
+			label: e.gone ? P(n, "battery_entity_gone", { name: e.name }) : e.name
+		}))], i = yt(n, e);
+		return w`<section class="section">
+      <h4 class="section-title">${P(n, "battery")}</h4>
       <div class="list">
-        ${this.picker(N(n, "battery_entity"), e.battery_entity ?? "", r, (e) => this.change({ battery_entity: e || null }))}
-        ${i === null ? E : C`<div class="row"><span class="label">${N(n, "battery")}</span><span class="value">${i}</span></div>`}
+        ${this.picker(P(n, "battery_entity"), e.battery_entity ?? "", r, (e) => this.change({ battery_entity: e || null }))}
+        ${i === null ? D : w`<div class="row"><span class="label">${P(n, "battery")}</span><span class="value">${i}</span></div>`}
       </div>
-      <p class="section-foot">${N(n, "battery_entity_hint")}</p>
+      <p class="section-foot">${P(n, "battery_entity_hint")}</p>
     </section>`;
 	}
 	renderBatterySettings(e, t, n) {
 		let r = this.language, i = e.battery;
-		return C`<section class="section">
-        <h4 class="section-title">${N(r, "battery")}</h4>
+		return w`<section class="section">
+        <h4 class="section-title">${P(r, "battery")}</h4>
         <div class="list">
-          ${i.chemistry === "builtin" || i.chemistry === "none" ? E : C`${this.picker(N(r, "battery_type"), i.type ?? "", t, (e) => this.change({ battery_type: e || null }))}
-                ${this.picker(N(r, "battery_count"), String(i.count ?? 1), Rr, (e) => this.change({ battery_count: Number(e) }))}`}
-          ${this.picker(N(r, "chemistry"), i.chemistry ?? "", n, (e) => this.change({ chemistry: e || null }), i.trusted ? void 0 : N(r, "level_unreliable"))}
-          ${i.voltage === null ? E : C`<div class="row"><span class="label">${N(r, "voltage")}</span><span class="value">${St(r, i.voltage)}</span></div>`}
+          ${i.chemistry === "builtin" || i.chemistry === "none" ? D : w`${this.picker(P(r, "battery_type"), i.type ?? "", t, (e) => this.change({ battery_type: e || null }))}
+                ${this.picker(P(r, "battery_count"), String(i.count ?? 1), zr, (e) => this.change({ battery_count: Number(e) }))}`}
+          ${this.picker(P(r, "chemistry"), i.chemistry ?? "", n, (e) => this.change({ chemistry: e || null }), i.trusted ? void 0 : P(r, "level_unreliable"))}
+          ${i.voltage === null ? D : w`<div class="row"><span class="label">${P(r, "voltage")}</span><span class="value">${bt(r, i.voltage)}</span></div>`}
         </div>
       </section>
 
       <section class="section">
-        <h4 class="section-title">${N(r, "replaced_history")}</h4>
+        <h4 class="section-title">${P(r, "replaced_history")}</h4>
         <div class="list">
-          ${i.replaced.length ? [...i.replaced].reverse().slice(0, this.allChanges ? void 0 : 3).map((t) => this.readonly ? C`<div class="row"><span class="label">${vt(r, t, this.timeZone)}</span><span class="value">${tt(r, t, this.now, this.timeZone)}</span></div>` : C`<button class="row" type="button" @click=${() => this.fire("change-open", {
+          ${i.replaced.length ? [...i.replaced].reverse().slice(0, this.allChanges ? void 0 : 3).map((t) => this.readonly ? w`<div class="row"><span class="label">${gt(r, t, this.timeZone)}</span><span class="value">${et(r, t, this.now, this.timeZone)}</span></div>` : w`<button class="row" type="button" @click=${() => this.fire("change-open", {
 			id: e.id,
 			at: t
 		})}>
-                          <span class="label">${vt(r, t, this.timeZone)}</span><span class="value">${tt(r, t, this.now, this.timeZone)}</span><ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>
-                        </button>`) : C`<div class="row"><span class="label muted">${N(r, "never_replaced")}</span></div>`}
-          ${i.replaced.length > 3 && !this.allChanges ? C`<button class="row action" type="button" @click=${() => {
+                          <span class="label">${gt(r, t, this.timeZone)}</span><span class="value">${et(r, t, this.now, this.timeZone)}</span><ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>
+                        </button>`) : w`<div class="row"><span class="label muted">${P(r, "never_replaced")}</span></div>`}
+          ${i.replaced.length > 3 && !this.allChanges ? w`<button class="row action" type="button" @click=${() => {
 			this.allChanges = !0;
 		}}>
-                  <span class="label">${N(r, "changes_all", { count: i.replaced.length })}</span>
-                </button>` : E}
+                  <span class="label">${P(r, "changes_all", { count: i.replaced.length })}</span>
+                </button>` : D}
         </div>
-        ${i.replaced.length && !this.readonly ? C`<p class="section-foot">${N(r, "changes_hint")}</p>` : E}
+        ${i.replaced.length && !this.readonly ? w`<p class="section-foot">${P(r, "changes_hint")}</p>` : D}
       </section>`;
 	}
 	renderSettings(e) {
 		let t = this.language, n = [{
 			value: "",
-			label: N(t, "type_unknown")
+			label: P(t, "type_unknown")
 		}, ...this.batteryTypes.map((e) => ({
 			value: e,
 			label: e
@@ -8609,45 +8644,45 @@ j("pulse-device-sheet", class extends k {
 		});
 		let i = [{
 			value: "",
-			label: N(t, "chem_unknown")
+			label: P(t, "chem_unknown")
 		}, ...this.chemistries.map((e) => ({
 			value: e,
-			label: N(t, zr[e] ?? "chem_unknown")
+			label: P(t, Br[e] ?? "chem_unknown")
 		}))], a = [{
 			value: "",
-			label: N(t, "partner_none")
-		}, ...wt(this.devices, e).map((e) => ({
+			label: P(t, "partner_none")
+		}, ...St(this.devices, e).map((e) => ({
 			value: e.id,
 			label: e.name
 		}))];
 		return e.partner && !a.some((t) => t.value === e.partner) && a.push({
 			value: e.partner,
-			label: e.partner_name ?? N(t, "partner_gone")
-		}), C`<div class="settings">
+			label: e.partner_name ?? P(t, "partner_gone")
+		}), w`<div class="settings">
       ${e.mains === !0 ? this.renderBatteryEntity(e) : this.renderBatterySettings(e, n, i)}
       <section class="section">
-        <h4 class="section-title">${N(t, "partner")}</h4>
+        <h4 class="section-title">${P(t, "partner")}</h4>
         <div class="list">
-          ${this.picker(N(t, "partner"), e.partner ?? "", a, (e) => this.change({ partner: e || null }))}
+          ${this.picker(P(t, "partner"), e.partner ?? "", a, (e) => this.change({ partner: e || null }))}
         </div>
-        <p class="section-foot">${N(t, "partner_hint")}</p>
+        <p class="section-foot">${P(t, "partner_hint")}</p>
       </section>
 
       <section class="section">
-        <h4 class="section-title">${N(t, "monitoring")}</h4>
+        <h4 class="section-title">${P(t, "monitoring")}</h4>
         <div class="list">
-          ${this.switchRow(N(t, "ignore"), N(t, "ignore_hint"), e.ignored, (e) => this.change({ ignored: e }), e.label === "ignore" ? N(t, "label_set", { label: "pulse_ignore" }) : void 0)}
-          ${e.seasonal ? this.switchRow(N(t, "season_off"), N(t, "season_off_hint"), e.season_off !== null && e.season_off !== void 0, (t) => this.fire("season", {
+          ${this.switchRow(P(t, "ignore"), P(t, "ignore_hint"), e.ignored, (e) => this.change({ ignored: e }), e.label === "ignore" ? P(t, "label_set", { label: "pulse_ignore" }) : void 0)}
+          ${e.seasonal ? this.switchRow(P(t, "season_off"), P(t, "season_off_hint"), e.season_off !== null && e.season_off !== void 0, (t) => this.fire("season", {
 			id: e.id,
 			off: t
-		})) : E}
-          ${this.readonly ? e.power_switch ? C`<div class="row"><span class="label">${N(t, "power_switch")}</span><span class="value">${e.power_switch_name ?? e.power_switch}</span></div>` : E : C`<button class="row action" type="button" @click=${() => this.fire("power-switch-open", { id: e.id })}>
-                  <span class="label">${N(t, "power_switch")}<small>${N(t, "power_switch_hint")}</small></span>
-                  <span class="value">${e.power_switch ? e.power_switch_name ?? e.power_switch : N(t, "power_switch_none")}</span>
+		})) : D}
+          ${this.readonly ? e.power_switch ? w`<div class="row"><span class="label">${P(t, "power_switch")}</span><span class="value">${e.power_switch_name ?? e.power_switch}</span></div>` : D : w`<button class="row action" type="button" @click=${() => this.fire("power-switch-open", { id: e.id })}>
+                  <span class="label">${P(t, "power_switch")}<small>${P(t, "power_switch_hint")}</small></span>
+                  <span class="value">${e.power_switch ? e.power_switch_name ?? e.power_switch : P(t, "power_switch_none")}</span>
                   <ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>
                 </button>`}
-          ${this.readonly ? E : C`<button class="row action" type="button" @click=${() => Re(`/config/devices/device/${e.id}`)}>
-                  <span class="label">${N(t, "open_device")}</span>
+          ${this.readonly ? D : w`<button class="row action" type="button" @click=${() => Le(`/config/devices/device/${e.id}`)}>
+                  <span class="label">${P(t, "open_device")}</span>
                   <ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>
                 </button>`}
         </div>
@@ -8656,13 +8691,13 @@ j("pulse-device-sheet", class extends k {
 	}
 	render() {
 		let e = this.device;
-		return C`<pulse-sheet
+		return w`<pulse-sheet
       .open=${this.open && e !== null}
       .heading=${e?.name ?? ""}
       .language=${this.language}
       @closed=${() => this.fire("sheet-closed", {})}
     >
-      ${e ? C`<div class="body">${this.renderBody(e)}</div>` : E}
+      ${e ? w`<div class="body">${this.renderBody(e)}</div>` : D}
     </pulse-sheet>`;
 	}
 	static {
@@ -8979,9 +9014,9 @@ j("pulse-device-sheet", class extends k {
     `
 		];
 	}
-}), j("pulse-mark", class extends k {
+}), M("pulse-mark", class extends A {
 	render() {
-		return C`<svg viewBox="0 0 100 100" aria-hidden="true">
+		return w`<svg viewBox="0 0 100 100" aria-hidden="true">
       <defs>
         <linearGradient id="pulse-mark-bg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#1c1838" />
@@ -9031,10 +9066,10 @@ var Z = {
 	BOOLEAN_ATTRIBUTE: 4,
 	EVENT: 5,
 	ELEMENT: 6
-}, Br = (e) => (...t) => ({
+}, Vr = (e) => (...t) => ({
 	_$litDirective$: e,
 	values: t
-}), Vr = class {
+}), Hr = class {
 	constructor(e) {}
 	get _$AU() {
 		return this._$AM._$AU;
@@ -9048,9 +9083,9 @@ var Z = {
 	update(e, t) {
 		return this.render(...t);
 	}
-}, { I: Hr } = Pe, Ur = (e) => e, Wr = (e) => e.strings === void 0, Gr = () => document.createComment(""), Kr = (e, t, n) => {
+}, { I: Ur } = Ne, Wr = (e) => e, Gr = (e) => e.strings === void 0, Kr = () => document.createComment(""), qr = (e, t, n) => {
 	let r = e._$AA.parentNode, i = t === void 0 ? e._$AB : t._$AA;
-	if (n === void 0) n = new Hr(r.insertBefore(Gr(), i), r.insertBefore(Gr(), i), e, e.options);
+	if (n === void 0) n = new Ur(r.insertBefore(Kr(), i), r.insertBefore(Kr(), i), e, e.options);
 	else {
 		let t = n._$AB.nextSibling, a = n._$AM, o = a !== e;
 		if (o) {
@@ -9060,19 +9095,19 @@ var Z = {
 		if (t !== i || o) {
 			let e = n._$AA;
 			for (; e !== t;) {
-				let t = Ur(e).nextSibling;
-				Ur(r).insertBefore(e, i), e = t;
+				let t = Wr(e).nextSibling;
+				Wr(r).insertBefore(e, i), e = t;
 			}
 		}
 	}
 	return n;
-}, Q = (e, t, n = e) => (e._$AI(t, n), e), qr = {}, Jr = (e, t = qr) => e._$AH = t, Yr = (e) => e._$AH, Xr = (e) => {
+}, Q = (e, t, n = e) => (e._$AI(t, n), e), Jr = {}, Yr = (e, t = Jr) => e._$AH = t, Xr = (e) => e._$AH, Zr = (e) => {
 	e._$AR(), e._$AA.remove();
-}, Zr = (e, t, n) => {
+}, Qr = (e, t, n) => {
 	let r = /* @__PURE__ */ new Map();
 	for (let i = t; i <= n; i++) r.set(e[i], i);
 	return r;
-}, $ = Br(class extends Vr {
+}, $ = Vr(class extends Hr {
 	constructor(e) {
 		if (super(e), e.type !== Z.CHILD) throw Error("repeat() can only be used in text expressions");
 	}
@@ -9090,41 +9125,41 @@ var Z = {
 		return this.dt(e, t, n).values;
 	}
 	update(e, [t, n, r]) {
-		let i = Yr(e), { values: a, keys: o } = this.dt(t, n, r);
+		let i = Xr(e), { values: a, keys: o } = this.dt(t, n, r);
 		if (!Array.isArray(i)) return this.ut = o, a;
 		let s = this.ut ??= [], c = [], l, u, d = 0, f = i.length - 1, p = 0, m = a.length - 1;
 		for (; d <= f && p <= m;) if (i[d] === null) d++;
 		else if (i[f] === null) f--;
 		else if (s[d] === o[p]) c[p] = Q(i[d], a[p]), d++, p++;
 		else if (s[f] === o[m]) c[m] = Q(i[f], a[m]), f--, m--;
-		else if (s[d] === o[m]) c[m] = Q(i[d], a[m]), Kr(e, c[m + 1], i[d]), d++, m--;
-		else if (s[f] === o[p]) c[p] = Q(i[f], a[p]), Kr(e, i[d], i[f]), f--, p++;
-		else if (l === void 0 && (l = Zr(o, p, m), u = Zr(s, d, f)), l.has(s[d])) {
+		else if (s[d] === o[m]) c[m] = Q(i[d], a[m]), qr(e, c[m + 1], i[d]), d++, m--;
+		else if (s[f] === o[p]) c[p] = Q(i[f], a[p]), qr(e, i[d], i[f]), f--, p++;
+		else if (l === void 0 && (l = Qr(o, p, m), u = Qr(s, d, f)), l.has(s[d])) {
 			if (l.has(s[f])) {
 				let t = u.get(o[p]), n = t === void 0 ? null : i[t];
 				if (n === null) {
-					let t = Kr(e, i[d]);
+					let t = qr(e, i[d]);
 					Q(t, a[p]), c[p] = t;
-				} else c[p] = Q(n, a[p]), Kr(e, i[d], n), i[t] = null;
+				} else c[p] = Q(n, a[p]), qr(e, i[d], n), i[t] = null;
 				p++;
-			} else Xr(i[f]), f--;
-		} else Xr(i[d]), d++;
+			} else Zr(i[f]), f--;
+		} else Zr(i[d]), d++;
 		for (; p <= m;) {
-			let t = Kr(e, c[m + 1]);
+			let t = qr(e, c[m + 1]);
 			Q(t, a[p]), c[p++] = t;
 		}
 		for (; d <= f;) {
 			let e = i[d++];
-			e !== null && Xr(e);
+			e !== null && Zr(e);
 		}
-		return this.ut = o, Jr(e, c), T;
+		return this.ut = o, Yr(e, c), E;
 	}
-}), Qr = {
+}), $r = {
 	area: "group_area",
 	status: "group_status",
 	none: "group_none"
 };
-j("pulse-devices", class extends k {
+M("pulse-devices", class extends A {
 	static {
 		this.properties = {
 			devices: { attribute: !1 },
@@ -9146,7 +9181,7 @@ j("pulse-devices", class extends k {
 		};
 	}
 	constructor() {
-		super(), this.gapsOf = P(xn), this.gaps = [], this.devices = [], this.language = "en", this.now = 0, this.start = 0, this.days = 7, this.dayStarts = [], this.timeZone = void 0, this.timeFormat = void 0, this.bucketHours = 2, this.noData = [], this.groupBy = "area", this.filter = null, this.dueIds = [], this.readonly = !1, this.query = "", this.collapsed = /* @__PURE__ */ new Set();
+		super(), this.gapsOf = F(bn), this.gaps = [], this.devices = [], this.language = "en", this.now = 0, this.start = 0, this.days = 7, this.dayStarts = [], this.timeZone = void 0, this.timeFormat = void 0, this.bucketHours = 2, this.noData = [], this.groupBy = "area", this.filter = null, this.dueIds = [], this.readonly = !1, this.query = "", this.collapsed = /* @__PURE__ */ new Set();
 	}
 	fire(e, t) {
 		this.dispatchEvent(new CustomEvent(e, {
@@ -9163,13 +9198,13 @@ j("pulse-devices", class extends k {
 		(e === "area" || e === "status" || e === "none") && (this.groupBy = e, this.collapsed = /* @__PURE__ */ new Set(), this.fire("group-change", { group: e }));
 	}
 	onMenu(e, t) {
-		let n = M(t);
-		n === "details" ? this.fire("open", { id: e.id }) : n === "replaced" ? this.fire("replaced", { id: e.id }) : Lt(n) ? this.fire("later", {
+		let n = N(t);
+		n === "details" ? this.fire("open", { id: e.id }) : n === "replaced" ? this.fire("replaced", { id: e.id }) : Ft(n) ? this.fire("later", {
 			id: e.id,
 			choice: n
 		}) : n === "important" ? this.fire("device-change", {
 			id: e.id,
-			changes: { critical: Bt(e, !e.critical) }
+			changes: { critical: Rt(e, !e.critical) }
 		}) : n === "ignore" && this.fire("device-change", {
 			id: e.id,
 			changes: { ignored: !e.ignored }
@@ -9177,61 +9212,61 @@ j("pulse-devices", class extends k {
 	}
 	filterName(e) {
 		let t = this.language;
-		return e === "ignored" ? N(t, "ignored") : e === "important" ? N(t, "filter_important") : e === "battery" ? N(t, "filter_battery") : e === "mains" ? N(t, "filter_mains") : N(t, Ye(e));
+		return e === "ignored" ? P(t, "ignored") : e === "important" ? P(t, "filter_important") : e === "battery" ? P(t, "filter_battery") : e === "mains" ? P(t, "filter_mains") : P(t, Je(e));
 	}
 	emptyText() {
 		let e = this.language;
-		return this.devices.length ? this.query.trim() ? N(e, "no_results", { query: this.query }) : N(e, "filter_empty") : N(e, "no_devices");
+		return this.devices.length ? this.query.trim() ? P(e, "no_results", { query: this.query }) : P(e, "filter_empty") : P(e, "no_devices");
 	}
 	renderRow(e) {
-		let t = this.language, n = fn(t, e, this.now), r = Jt(t, e, this.now, this.timeZone, this.timeFormat), i = e.ignored ? "ok" : L(e), a = this.readonly ? E : C`<span class="menu"><ha-dropdown placement="bottom-end" @wa-select=${(t) => this.onMenu(e, t)}>
-          <ha-icon-button slot="trigger" .label=${N(t, "more_for", { name: e.name })}>
+		let t = this.language, n = dn(t, e, this.now), r = Kt(t, e, this.now, this.timeZone, this.timeFormat), i = e.ignored ? "ok" : R(e), a = this.readonly ? D : w`<span class="menu"><ha-dropdown placement="bottom-end" @wa-select=${(t) => this.onMenu(e, t)}>
+          <ha-icon-button slot="trigger" .label=${P(t, "more_for", { name: e.name })}>
             <ha-icon icon="mdi:dots-vertical"></ha-icon>
           </ha-icon-button>
-          <ha-dropdown-item value="details"><ha-icon slot="icon" icon="mdi:information-outline"></ha-icon>${N(t, "details")}</ha-dropdown-item>
-          ${e.mains ? E : C`<ha-dropdown-item value="replaced"><ha-icon slot="icon" icon="mdi:battery-sync-outline"></ha-icon>${N(t, "replaced")}</ha-dropdown-item>`}
-          ${Ft(e) ? It.map((e) => C`<ha-dropdown-item value=${e.value}><ha-icon slot="icon" icon="mdi:bell-sleep-outline"></ha-icon>${N(t, e.value)}</ha-dropdown-item>`) : E}
-          ${e.ignored || e.label ? E : C`<ha-dropdown-item value="important"><ha-icon slot="icon" icon=${e.critical ? "mdi:star-off-outline" : "mdi:star-outline"}></ha-icon>${N(t, e.critical ? "unmark_important" : "mark_important")}</ha-dropdown-item>`}
-          ${e.label === "ignore" ? E : C`<ha-dropdown-item value="ignore">
-            <ha-icon slot="icon" icon=${e.ignored ? "mdi:eye-outline" : "mdi:eye-off-outline"}></ha-icon>${N(t, e.ignored ? "resume" : "ignore_action")}
+          <ha-dropdown-item value="details"><ha-icon slot="icon" icon="mdi:information-outline"></ha-icon>${P(t, "details")}</ha-dropdown-item>
+          ${e.mains ? D : w`<ha-dropdown-item value="replaced"><ha-icon slot="icon" icon="mdi:battery-sync-outline"></ha-icon>${P(t, "replaced")}</ha-dropdown-item>`}
+          ${Nt(e) ? Pt.map((e) => w`<ha-dropdown-item value=${e.value}><ha-icon slot="icon" icon="mdi:bell-sleep-outline"></ha-icon>${P(t, e.value)}</ha-dropdown-item>`) : D}
+          ${e.ignored || e.label ? D : w`<ha-dropdown-item value="important"><ha-icon slot="icon" icon=${e.critical ? "mdi:star-off-outline" : "mdi:star-outline"}></ha-icon>${P(t, e.critical ? "unmark_important" : "mark_important")}</ha-dropdown-item>`}
+          ${e.label === "ignore" ? D : w`<ha-dropdown-item value="ignore">
+            <ha-icon slot="icon" icon=${e.ignored ? "mdi:eye-outline" : "mdi:eye-off-outline"}></ha-icon>${P(t, e.ignored ? "resume" : "ignore_action")}
           </ha-dropdown-item>`}
         </ha-dropdown></span>`;
-		return C`<div class="mrow">
+		return w`<div class="mrow">
       <button class="main rowgrid" type="button" @click=${() => this.fire("open", { id: e.id })}>
         <span class="nm">
           <ha-icon class=${`t-${i}`} .icon=${e.icon}></ha-icon>
           <span class="who">
-            <span class="title"><b>${e.name}</b>${e.critical && !e.ignored ? C`<span class="star" role="img" aria-label=${N(t, "important_badge")} title=${N(t, "important_badge")}><ha-icon icon="mdi:star"></ha-icon></span>` : E}</span>
-            ${this.groupBy !== "area" && e.area ? C`<span class="room">${e.area}</span>` : E}
+            <span class="title"><b>${e.name}</b>${e.critical && !e.ignored ? w`<span class="star" role="img" aria-label=${P(t, "important_badge")} title=${P(t, "important_badge")}><ha-icon icon="mdi:star"></ha-icon></span>` : D}</span>
+            ${this.groupBy !== "area" && e.area ? w`<span class="room">${e.area}</span>` : D}
           </span>
         </span>
         <pulse-rhythm
           .buckets=${e.strip}
-          tone=${L(e)}
+          tone=${R(e)}
           ?learning=${e.status === "learning" && !e.ignored}
-          .reached=${Kt(e)}
+          .reached=${Wt(e)}
           .gaps=${this.gaps}
           .days=${Math.max(1, this.dayStarts.length - 1)}
-          .silentFrom=${On(e, this.dayStarts)}
-          .flag=${dn(t, e, this.now)}
+          .silentFrom=${Dn(e, this.dayStarts)}
+          .flag=${un(t, e, this.now)}
         ></pulse-rhythm>
         <span class="st">
-          ${n ? C`<b class=${`t-${n.tone}`}>${n.text}</b><span class="sep"> · </span>` : E}<span class="num time">${r}</span>
+          ${n ? w`<b class=${`t-${n.tone}`}>${n.text}</b><span class="sep"> · </span>` : D}<span class="num time">${r}</span>
         </span>
       </button>
       ${a}
     </div>`;
 	}
 	render() {
-		let e = this.language, t = Tt(Mt(this.devices, this.filter, this.dueIds), this.query), n = this.groupBy === "area", r = t.filter((e) => !e.ignored), i = t.filter((e) => e.ignored), a = Dt(r, this.groupBy, e, N(e, "no_area"));
+		let e = this.language, t = Ct(At(this.devices, this.filter, this.dueIds), this.query), n = this.groupBy === "area", r = t.filter((e) => !e.ignored), i = t.filter((e) => e.ignored), a = Tt(r, this.groupBy, e, P(e, "no_area"));
 		this.gaps = this.gapsOf(this.noData, this.dayStarts);
-		let o = pt(e, this.dayStarts, this.timeZone);
+		let o = dt(e, this.dayStarts, this.timeZone);
 		i.length && a.push({
-			area: N(e, "ignored"),
+			area: P(e, "ignored"),
 			devices: i
 		});
-		let s = this.filter ? N(e, "filter_label", { what: this.filterName(this.filter) }) : "";
-		return C`<div class=${[
+		let s = this.filter ? P(e, "filter_label", { what: this.filterName(this.filter) }) : "";
+		return w`<div class=${[
 			"monitor",
 			n ? "by-area" : "",
 			this.readonly ? "readonly" : ""
@@ -9242,59 +9277,59 @@ j("pulse-devices", class extends k {
           <input
             id="search"
             type="search"
-            aria-label=${N(e, "search_label")}
+            aria-label=${P(e, "search_label")}
             .value=${this.query}
-            placeholder=${this.devices.length === 1 ? N(e, "search_one") : N(e, "search", { count: this.devices.length })}
+            placeholder=${this.devices.length === 1 ? P(e, "search_one") : P(e, "search", { count: this.devices.length })}
             @input=${(e) => {
-			this.query = Be(e);
+			this.query = ze(e);
 		}}
           />
         </label>
-        <ha-dropdown placement="bottom-end" @wa-select=${(e) => this.setGroup(M(e) ?? "")}>
+        <ha-dropdown placement="bottom-end" @wa-select=${(e) => this.setGroup(N(e) ?? "")}>
           <button slot="trigger" class="chip" type="button">
-            ${N(e, "group_by", { what: N(e, Qr[this.groupBy]) })}
+            ${P(e, "group_by", { what: P(e, $r[this.groupBy]) })}
             <ha-icon icon="mdi:menu-down"></ha-icon>
           </button>
           ${[
 			"area",
 			"status",
 			"none"
-		].map((t) => C`<ha-dropdown-item value=${t}>
+		].map((t) => w`<ha-dropdown-item value=${t}>
               <ha-icon slot="icon" class=${t === this.groupBy ? "check" : "check hidden"} icon="mdi:check"></ha-icon>
-              ${N(e, Qr[t])}
+              ${P(e, $r[t])}
             </ha-dropdown-item>`)}
         </ha-dropdown>
-        ${this.readonly ? E : C`<ha-dropdown placement="bottom-end" @wa-select=${(e) => {
-			let t = M(e);
+        ${this.readonly ? D : w`<ha-dropdown placement="bottom-end" @wa-select=${(e) => {
+			let t = N(e);
 			(t === "replaced" || t === "battery") && this.fire("batch-open", {
 				mode: t,
 				ids: []
 			});
 		}}>
                 <button slot="trigger" class="chip" type="button">
-                  ${N(e, "batch_menu")}
+                  ${P(e, "batch_menu")}
                   <ha-icon icon="mdi:menu-down"></ha-icon>
                 </button>
-                <ha-dropdown-item value="replaced"><ha-icon slot="icon" icon="mdi:battery-sync-outline"></ha-icon>${N(e, "batch_menu_replaced")}</ha-dropdown-item>
-                <ha-dropdown-item value="battery"><ha-icon slot="icon" icon="mdi:battery-plus-outline"></ha-icon>${N(e, "batch_menu_battery")}</ha-dropdown-item>
+                <ha-dropdown-item value="replaced"><ha-icon slot="icon" icon="mdi:battery-sync-outline"></ha-icon>${P(e, "batch_menu_replaced")}</ha-dropdown-item>
+                <ha-dropdown-item value="battery"><ha-icon slot="icon" icon="mdi:battery-plus-outline"></ha-icon>${P(e, "batch_menu_battery")}</ha-dropdown-item>
               </ha-dropdown>`}
-        ${s ? C`<button class="chip filter" type="button" @click=${() => this.fire("filter-clear", {})} aria-label=${`${s}, ${N(e, "filter_clear")}`}>
+        ${s ? w`<button class="chip filter" type="button" @click=${() => this.fire("filter-clear", {})} aria-label=${`${s}, ${P(e, "filter_clear")}`}>
                 ${s}
                 <ha-icon icon="mdi:close"></ha-icon>
-              </button>` : E}
+              </button>` : D}
       </div>
       <div class="axis" aria-hidden="true">
-        <span>${t.length === 1 ? N(e, "monitor_head_one") : N(e, "monitor_head", { count: t.length })}</span>
-        <div class="days mono" style=${`grid-template-columns: ${mt(this.dayStarts)}`}>${o.map((e) => C`<span>${e.replace(".", "")}</span>`)}</div>
-        <span class="right">${N(e, "col_last")}</span>
+        <span>${t.length === 1 ? P(e, "monitor_head_one") : P(e, "monitor_head", { count: t.length })}</span>
+        <div class="days mono" style=${`grid-template-columns: ${ft(this.dayStarts)}`}>${o.map((e) => w`<span>${e.replace(".", "")}</span>`)}</div>
+        <span class="right">${P(e, "col_last")}</span>
       </div>
       ${t.length ? $(a, (e) => e.area, (e) => {
 			let t = this.collapsed.has(e.area);
-			return C`${e.area ? C`<button class="group" type="button" aria-expanded=${t ? "false" : "true"} @click=${() => this.toggle(e.area)}>
+			return w`${e.area ? w`<button class="group" type="button" aria-expanded=${t ? "false" : "true"} @click=${() => this.toggle(e.area)}>
               <ha-icon icon=${t ? "mdi:chevron-right" : "mdi:chevron-down"}></ha-icon>
               <span>${e.area}</span><span class="count">${e.devices.length}</span>
-            </button>` : E}${t ? E : $(e.devices, (e) => e.id, (e) => this.renderRow(e))}`;
-		}) : C`<p class="empty muted">${this.emptyText()}</p>`}
+            </button>` : D}${t ? D : $(e.devices, (e) => e.id, (e) => this.renderRow(e))}`;
+		}) : w`<p class="empty muted">${this.emptyText()}</p>`}
     </div>`;
 	}
 	static {
@@ -9302,7 +9337,7 @@ j("pulse-devices", class extends k {
 			K,
 			q,
 			J,
-			lr,
+			ur,
 			o`
       :host {
         display: block;
@@ -9493,8 +9528,8 @@ j("pulse-devices", class extends k {
 	}
 });
 // src/pulse-dayband.ts
-var $r = (e) => `${(e / 24 * 100).toFixed(2)}%`;
-j("pulse-dayband", class extends k {
+var ei = (e) => `${(e / 24 * 100).toFixed(2)}%`;
+M("pulse-dayband", class extends A {
 	static {
 		this.properties = {
 			settings: { attribute: !1 },
@@ -9508,17 +9543,17 @@ j("pulse-dayband", class extends k {
 		super(), this.language = "en", this.now = 0, this.recipients = "", this.timeZone = void 0;
 	}
 	render() {
-		let e = this.language, t = this.settings, n = ut(this.now, this.timeZone), r = mn(t.summary_time), i = t.quiet.enabled ? hn(t.quiet.start, t.quiet.end) : [], a = jn(e, t);
-		return C`<div class="top">
-        <span class="cap">${N(e, "day_title")}</span>
+		let e = this.language, t = this.settings, n = ct(this.now, this.timeZone), r = pn(t.summary_time), i = t.quiet.enabled ? mn(t.quiet.start, t.quiet.end) : [], a = An(e, t);
+		return w`<div class="top">
+        <span class="cap">${P(e, "day_title")}</span>
         <span class="to">${this.recipients}</span>
       </div>
       <p class="line">${a}</p>
-      <div class="band" role="img" aria-label=${`${N(e, "day_title")}: ${a}`}>
+      <div class="band" role="img" aria-label=${`${P(e, "day_title")}: ${a}`}>
         <div class="track" aria-hidden="true">
-          ${i.map(([e, t]) => C`<span class="quiet" style=${`left: ${$r(e)}; width: ${$r(t - e)}`}></span>`)}
-          <span class="nowline" style=${`left: ${$r(n)}`}></span>
-          <span class="dot" style=${`left: ${$r(r)}`}></span>
+          ${i.map(([e, t]) => w`<span class="quiet" style=${`left: ${ei(e)}; width: ${ei(t - e)}`}></span>`)}
+          <span class="nowline" style=${`left: ${ei(n)}`}></span>
+          <span class="dot" style=${`left: ${ei(r)}`}></span>
         </div>
         <div class="hours mono" aria-hidden="true">
           ${[
@@ -9527,7 +9562,7 @@ j("pulse-dayband", class extends k {
 			12,
 			18,
 			24
-		].map((t) => C`<span>${N(e, "hour_label", { h: t })}</span>`)}
+		].map((t) => w`<span>${P(e, "hour_label", { h: t })}</span>`)}
         </div>
       </div>`;
 	}
@@ -9613,22 +9648,22 @@ j("pulse-dayband", class extends k {
 	}
 });
 // src/pulse-overview.ts
-var ei = "pulse.closedRooms";
-function ti() {
+var ti = "pulse.closedRooms";
+function ni() {
 	try {
-		let e = JSON.parse(window.localStorage.getItem(ei) ?? "[]");
+		let e = JSON.parse(window.localStorage.getItem(ti) ?? "[]");
 		return new Set(Array.isArray(e) ? e.filter((e) => typeof e == "string") : []);
 	} catch {
 		return /* @__PURE__ */ new Set();
 	}
 }
-var ni = "\0snoozed-open";
-function ri(e) {
+var ri = "\0snoozed-open";
+function ii(e) {
 	try {
-		window.localStorage.setItem(ei, JSON.stringify([...e]));
+		window.localStorage.setItem(ti, JSON.stringify([...e]));
 	} catch {}
 }
-j("pulse-overview", class extends k {
+M("pulse-overview", class extends A {
 	static {
 		this.properties = {
 			snapshot: { attribute: !1 },
@@ -9644,7 +9679,7 @@ j("pulse-overview", class extends k {
 		};
 	}
 	constructor() {
-		super(), this.gapsOf = P(xn), this.gaps = [], this.language = "en", this.now = 0, this.recipients = "", this.timeZone = void 0, this.timeFormat = void 0, this.dayStarts = [], this.noData = [], this.readonly = !1, this.closed = ti();
+		super(), this.gapsOf = F(bn), this.gaps = [], this.language = "en", this.now = 0, this.recipients = "", this.timeZone = void 0, this.timeFormat = void 0, this.dayStarts = [], this.noData = [], this.readonly = !1, this.closed = ni();
 	}
 	fire(e, t = {}) {
 		this.dispatchEvent(new CustomEvent(e, {
@@ -9658,61 +9693,61 @@ j("pulse-overview", class extends k {
 	}
 	toggleRoom(e) {
 		let t = new Set(this.closed);
-		t.has(e) ? t.delete(e) : t.add(e), this.closed = t, ri(t);
+		t.has(e) ? t.delete(e) : t.add(e), this.closed = t, ii(t);
 	}
 	renderRow(e, t = !0) {
-		let n = this.language, r = fn(n, e, this.now), i = Jt(n, e, this.now, this.timeZone, this.timeFormat);
-		return C`<button class="mrow rowgrid" type="button" @click=${() => this.fire("open", { id: e.id })}>
+		let n = this.language, r = dn(n, e, this.now), i = Kt(n, e, this.now, this.timeZone, this.timeFormat);
+		return w`<button class="mrow rowgrid" type="button" @click=${() => this.fire("open", { id: e.id })}>
       <span class="nm">
-        <ha-icon class=${`t-${e.ignored ? "ok" : L(e)}`} .icon=${e.icon}></ha-icon>
+        <ha-icon class=${`t-${e.ignored ? "ok" : R(e)}`} .icon=${e.icon}></ha-icon>
         <span class="who">
-          <span class="title"><b>${e.name}</b>${e.critical && !e.ignored ? C`<span class="star" role="img" aria-label=${N(n, "important_badge")} title=${N(n, "important_badge")}><ha-icon icon="mdi:star"></ha-icon></span>` : E}</span>
-          ${t && e.area ? C`<span class="room">${e.area}</span>` : E}
+          <span class="title"><b>${e.name}</b>${e.critical && !e.ignored ? w`<span class="star" role="img" aria-label=${P(n, "important_badge")} title=${P(n, "important_badge")}><ha-icon icon="mdi:star"></ha-icon></span>` : D}</span>
+          ${t && e.area ? w`<span class="room">${e.area}</span>` : D}
         </span>
       </span>
       <pulse-rhythm
         .buckets=${e.strip}
-        tone=${L(e)}
+        tone=${R(e)}
         ?learning=${e.status === "learning" && !e.ignored}
-        .reached=${Kt(e)}
+        .reached=${Wt(e)}
         .gaps=${this.gaps}
         .days=${Math.max(1, this.dayStarts.length - 1)}
-        .silentFrom=${On(e, this.dayStarts)}
-        .flag=${dn(n, e, this.now)}
+        .silentFrom=${Dn(e, this.dayStarts)}
+        .flag=${un(n, e, this.now)}
       ></pulse-rhythm>
       <span class="st">
-        ${r ? C`<b class=${`t-${r.tone}`}>${r.text}</b><span class="sep"> · </span>` : E}<span class="num time">${i}</span>
+        ${r ? w`<b class=${`t-${r.tone}`}>${r.text}</b><span class="sep"> · </span>` : D}<span class="num time">${i}</span>
       </span>
     </button>`;
 	}
 	renderSection(e, t) {
 		let n = this.language;
 		if (e === "snoozed") {
-			let r = this.closed.has(ni);
-			return C`<button class="grp grp-toggle" type="button" aria-expanded=${r ? "true" : "false"} @click=${() => this.toggleRoom(ni)}>
+			let r = this.closed.has(ri);
+			return w`<button class="grp grp-toggle" type="button" aria-expanded=${r ? "true" : "false"} @click=${() => this.toggleRoom(ri)}>
           <ha-icon icon=${r ? "mdi:chevron-down" : "mdi:chevron-right"}></ha-icon>
-          <span>${N(n, cn(e))}</span><span class="count">${t.length}</span>
+          <span>${P(n, sn(e))}</span><span class="count">${t.length}</span>
         </button>
-        ${r ? $(t, (e) => e.id, (e) => this.renderRow(e)) : E}`;
+        ${r ? $(t, (e) => e.id, (e) => this.renderRow(e)) : D}`;
 		}
-		let r = C`<div class="grp">
-      <span>${N(n, cn(e))}</span><span class="count">${t.length}</span>
+		let r = w`<div class="grp">
+      <span>${P(n, sn(e))}</span><span class="count">${t.length}</span>
     </div>`;
-		return e !== "rhythm" || t.length < 12 ? C`${r}${$(t, (e) => e.id, (e) => this.renderRow(e))}` : C`${r}${$(et(t, N(n, "no_area")), (e) => e.area, (e) => {
+		return e !== "rhythm" || t.length < 12 ? w`${r}${$(t, (e) => e.id, (e) => this.renderRow(e))}` : w`${r}${$($e(t, P(n, "no_area")), (e) => e.area, (e) => {
 			let t = this.closed.has(e.area);
-			return C`<button class="room-head" type="button" aria-expanded=${t ? "false" : "true"} @click=${() => this.toggleRoom(e.area)}>
+			return w`<button class="room-head" type="button" aria-expanded=${t ? "false" : "true"} @click=${() => this.toggleRoom(e.area)}>
           <ha-icon icon=${t ? "mdi:chevron-right" : "mdi:chevron-down"}></ha-icon>
           <span>${e.area}</span><span class="count">${e.devices.length}</span>
         </button>
-        ${t ? E : $(e.devices, (e) => e.id, (e) => this.renderRow(e, !1))}`;
+        ${t ? D : $(e.devices, (e) => e.id, (e) => this.renderRow(e, !1))}`;
 		})}`;
 	}
 	renderZigbee() {
-		let e = this.language, t = this.snapshot.z2m, n = C`<span class="cap">${N(e, "welcome_zigbee_title")}</span>`;
-		if (!t.present) return E;
-		if (t.last_seen && t.availability) return C`<div class="fact zig">${n}<b class="t-ok on"><ha-icon icon="mdi:check-circle"></ha-icon>${N(e, "zigbee_active")}</b><span class="sub">${N(e, "zigbee_devices")}: ${t.devices}</span></div>`;
+		let e = this.language, t = this.snapshot.z2m, n = w`<span class="cap">${P(e, "welcome_zigbee_title")}</span>`;
+		if (!t.present) return D;
+		if (t.last_seen && t.availability) return w`<div class="fact zig">${n}<b class="t-ok on"><ha-icon icon="mdi:check-circle"></ha-icon>${P(e, "zigbee_active")}</b><span class="sub">${P(e, "zigbee_devices")}: ${t.devices}</span></div>`;
 		let r = t.requested_at !== null && this.now - t.requested_at < 120;
-		return this.readonly ? C`<div class="fact zig">${n}<b>${r ? N(e, "zigbee_requested") : N(e, "off")}</b><span class="sub">${N(e, "zigbee_hint")}</span></div>` : C`<div
+		return this.readonly ? w`<div class="fact zig">${n}<b>${r ? P(e, "zigbee_requested") : P(e, "off")}</b><span class="sub">${P(e, "zigbee_hint")}</span></div>` : w`<div
       class="fact zig tappable"
       role="switch"
       aria-checked="false"
@@ -9724,58 +9759,58 @@ j("pulse-overview", class extends k {
     >
       ${n}
       <span class="line">
-        <b>${r ? N(e, "zigbee_requested") : N(e, "off")}</b>
-        ${r ? E : C`<ha-switch tabindex="-1" aria-hidden="true"></ha-switch>`}
+        <b>${r ? P(e, "zigbee_requested") : P(e, "off")}</b>
+        ${r ? D : w`<ha-switch tabindex="-1" aria-hidden="true"></ha-switch>`}
       </span>
-      <span class="sub">${N(e, "zigbee_hint")}</span>
+      <span class="sub">${P(e, "zigbee_hint")}</span>
     </div>`;
 	}
 	renderBattery() {
-		let e = this.language, t = this.snapshot, n = t.summary.due_batteries, r = Vt(e, t.summary.low_batteries ?? []), i = t.summary.low_batteries ?? [], a = n === void 0 ? t.summary.next_battery ?? "" : Ln(e, n.filter((e) => !i.includes(e.name))), o = r.tone === "ok" && n?.length ? N(e, n.length === 1 ? "battery_due_one" : "battery_due_many", { count: n.length }) : r.label, s = jt(t.devices, (n ?? []).map((e) => e.id)), c = C`<span class="cap">${N(e, "batteries")}</span>
+		let e = this.language, t = this.snapshot, n = t.summary.due_batteries, r = zt(e, t.summary.low_batteries ?? []), i = t.summary.low_batteries ?? [], a = n === void 0 ? t.summary.next_battery ?? "" : In(e, n.filter((e) => !i.includes(e.name))), o = r.tone === "ok" && n?.length ? P(e, n.length === 1 ? "battery_due_one" : "battery_due_many", { count: n.length }) : r.label, s = kt(t.devices, (n ?? []).map((e) => e.id)), c = w`<span class="cap">${P(e, "batteries")}</span>
       <b class=${r.tone === "warn" ? "t-warn" : ""}>${o}</b>
-      ${r.value ? C`<span class="sub">${r.value}</span>` : E}
-      <span class="sub">${a || (r.value ? "" : N(e, "nothing_due"))}</span>`;
-		return s.length ? C`<button class="fact tappable" type="button" @click=${() => {
+      ${r.value ? w`<span class="sub">${r.value}</span>` : D}
+      <span class="sub">${a || (r.value ? "" : P(e, "nothing_due"))}</span>`;
+		return s.length ? w`<button class="fact tappable" type="button" @click=${() => {
 			let [e] = s;
 			s.length === 1 && e ? this.fire("open", { id: e.id }) : this.show("battery");
-		}}>${c}</button>` : C`<div class="fact">${c}</div>`;
+		}}>${c}</button>` : w`<div class="fact">${c}</div>`;
 	}
 	renderStock() {
 		let e = this.language, t = this.snapshot.stock ?? [];
-		if (!t.length) return E;
-		let n = cr(t), r = n.key === "stock_buy" ? n.buy : n.key === "stock_ok" ? N(e, "stock_spare", { count: n.spare }) : this.readonly ? "" : N(e, "stock_tap"), i = C`<span class="cap">${N(e, "stock")}</span>
-      <b class=${n.key === "stock_buy" ? "t-warn" : ""}>${N(e, n.key)}</b>
+		if (!t.length) return D;
+		let n = lr(t), r = n.key === "stock_buy" ? n.buy : n.key === "stock_ok" ? P(e, "stock_spare", { count: n.spare }) : this.readonly ? "" : P(e, "stock_tap"), i = w`<span class="cap">${P(e, "stock")}</span>
+      <b class=${n.key === "stock_buy" ? "t-warn" : ""}>${P(e, n.key)}</b>
       <span class="sub">${r}</span>`;
-		return this.readonly ? C`<div class="fact">${i}</div>` : C`<button class="fact tappable" type="button" @click=${() => this.fire("stock-open")}>${i}</button>`;
+		return this.readonly ? w`<div class="fact">${i}</div>` : w`<button class="fact tappable" type="button" @click=${() => this.fire("stock-open")}>${i}</button>`;
 	}
 	renderFacts() {
-		let e = this.language, t = this.snapshot, n = kt(t.devices), r = t.devices.filter((e) => e.ignored).length;
-		return C`<section class="facts">
+		let e = this.language, t = this.snapshot, n = Dt(t.devices), r = t.devices.filter((e) => e.ignored).length;
+		return w`<section class="facts">
       ${this.renderBattery()}
       ${this.renderStock()}
-      ${n ? C`<button class="fact tappable" type="button" @click=${() => this.fire("open", { id: n.device.id })}>
-              <span class="cap">${N(e, "last_change")}</span>
-              <b>${Pt(e, n.at, this.now, this.timeZone)}</b>
+      ${n ? w`<button class="fact tappable" type="button" @click=${() => this.fire("open", { id: n.device.id })}>
+              <span class="cap">${P(e, "last_change")}</span>
+              <b>${Mt(e, n.at, this.now, this.timeZone)}</b>
               <span class="sub">${n.device.name}</span>
-            </button>` : C`<div class="fact"><span class="cap">${N(e, "last_change")}</span><b>${N(e, "unknown")}</b><span class="sub">${N(e, "never_replaced")}</span></div>`}
+            </button>` : w`<div class="fact"><span class="cap">${P(e, "last_change")}</span><b>${P(e, "unknown")}</b><span class="sub">${P(e, "never_replaced")}</span></div>`}
       ${this.renderZigbee()}
-      ${r ? C`<button class="fact tappable" type="button" @click=${() => this.show("ignored")}>
-              <span class="cap">${N(e, "ignored")}</span>
-              <b>${N(e, "ignored_count", { count: r })}</b>
-              <span class="sub">${N(e, "show_list")}</span>
-            </button>` : E}
+      ${r ? w`<button class="fact tappable" type="button" @click=${() => this.show("ignored")}>
+              <span class="cap">${P(e, "ignored")}</span>
+              <b>${P(e, "ignored_count", { count: r })}</b>
+              <span class="sub">${P(e, "show_list")}</span>
+            </button>` : D}
     </section>`;
 	}
 	render() {
-		let e = this.language, t = this.snapshot, n = nn(e, t.devices), r = zn(e, t.summary.cloud_outages), i = {
+		let e = this.language, t = this.snapshot, n = tn(e, t.devices), r = Rn(e, t.summary.cloud_outages), i = {
 			accent: "grad",
 			warn: "t-warn",
 			crit: "t-crit",
 			plain: ""
-		}[n.tone], a = an(e, t.devices, this.now, this.timeZone), o = ln(t.devices);
+		}[n.tone], a = rn(e, t.devices, this.now, this.timeZone), o = cn(t.devices);
 		this.gaps = this.gapsOf(this.noData, this.dayStarts);
-		let s = t.devices.filter((e) => !e.ignored).length, c = s === 1 ? N(e, "monitor_head_one") : N(e, "monitor_head", { count: s }), l = pt(e, this.dayStarts, this.timeZone);
-		return C`<div class="page">
+		let s = t.devices.filter((e) => !e.ignored).length, c = s === 1 ? P(e, "monitor_head_one") : P(e, "monitor_head", { count: s }), l = dt(e, this.dayStarts, this.timeZone);
+		return w`<div class="page">
       <section class="hero">
         <div class="words">
           <h2 class="hl">
@@ -9783,18 +9818,18 @@ j("pulse-overview", class extends k {
             <span class=${`l2 long ${i}`}>${n.line2}</span><span class=${`l2 short ${i}`}>${n.line2Short}</span>
           </h2>
           <p class="hsub">
-            ${n.sub ? C`<span class="ok-line">${n.sub}</span>` : E}
-            ${a.mentions.map((e) => C`${e.before}<b class=${`t-${e.tone}`}>${e.name}</b>${e.after} `)}${a.text}
+            ${n.sub ? w`<span class="ok-line">${n.sub}</span>` : D}
+            ${a.mentions.map((e) => w`${e.before}<b class=${`t-${e.tone}`}>${e.name}</b>${e.after} `)}${a.text}
           </p>
-          ${r.map((e) => C`<p class="cloud"><ha-icon icon="mdi:cloud-off-outline"></ha-icon><span>${e}</span></p>`)}
+          ${r.map((e) => w`<p class="cloud"><ha-icon icon="mdi:cloud-off-outline"></ha-icon><span>${e}</span></p>`)}
         </div>
-        ${this.readonly ? C`<pulse-dayband
+        ${this.readonly ? w`<pulse-dayband
                 .settings=${t.settings}
                 .language=${e}
                 .timeZone=${this.timeZone}
                 .now=${this.now}
                 .recipients=${this.recipients}
-              ></pulse-dayband>` : C`<pulse-dayband
+              ></pulse-dayband>` : w`<pulse-dayband
                 class="tappable"
                 role="button"
                 tabindex="0"
@@ -9813,8 +9848,8 @@ j("pulse-overview", class extends k {
       <section class="monitor" aria-label=${c}>
         <div class="axis">
           <span>${c}</span>
-          <div class="days mono" style=${`grid-template-columns: ${mt(this.dayStarts)}`}>${l.map((e) => C`<span>${e.replace(".", "")}</span>`)}</div>
-          <span class="right">${N(e, "col_last")}</span>
+          <div class="days mono" style=${`grid-template-columns: ${ft(this.dayStarts)}`}>${l.map((e) => w`<span>${e.replace(".", "")}</span>`)}</div>
+          <span class="right">${P(e, "col_last")}</span>
         </div>
         ${$(o, (e) => e.key, (e) => this.renderSection(e.key, e.devices))}
       </section>
@@ -9827,7 +9862,7 @@ j("pulse-overview", class extends k {
 			K,
 			q,
 			J,
-			lr,
+			ur,
 			o`
       :host {
         display: block;
@@ -10125,7 +10160,7 @@ j("pulse-overview", class extends k {
     `
 		];
 	}
-}), j("pulse-segmented", class extends k {
+}), M("pulse-segmented", class extends A {
 	static {
 		this.properties = {
 			options: { attribute: !1 },
@@ -10146,10 +10181,10 @@ j("pulse-overview", class extends k {
 		n < e.scrollLeft ? e.scrollLeft = n : n + t.offsetWidth > e.scrollLeft + e.clientWidth && (e.scrollLeft = n + t.offsetWidth - e.clientWidth);
 	}
 	render() {
-		return C`<nav aria-label=${this.label}>
-      ${this.options.map((e) => C`<button
+		return w`<nav aria-label=${this.label}>
+      ${this.options.map((e) => w`<button
           type="button"
-          aria-current=${e.value === this.value ? "page" : E}
+          aria-current=${e.value === this.value ? "page" : D}
           class=${e.value === this.value ? "active" : ""}
           @click=${() => this.pick(e.value)}
         >
@@ -10230,36 +10265,36 @@ j("pulse-overview", class extends k {
 	}
 });
 // node_modules/lit-html/directives/live.js
-var ii = Br(class extends Vr {
+var ai = Vr(class extends Hr {
 	constructor(e) {
 		if (super(e), e.type !== Z.PROPERTY && e.type !== Z.ATTRIBUTE && e.type !== Z.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
-		if (!Wr(e)) throw Error("`live` bindings can only contain a single expression");
+		if (!Gr(e)) throw Error("`live` bindings can only contain a single expression");
 	}
 	render(e) {
 		return e;
 	}
 	update(e, [t]) {
-		if (t === T || t === E) return t;
+		if (t === E || t === D) return t;
 		let n = e.element, r = e.name;
 		if (e.type === Z.PROPERTY) {
-			if (t === n[r]) return T;
+			if (t === n[r]) return E;
 		} else if (e.type === Z.BOOLEAN_ATTRIBUTE) {
-			if (!!t === n.hasAttribute(r)) return T;
-		} else if (e.type === Z.ATTRIBUTE && n.getAttribute(r) === t + "") return T;
-		return Jr(e), t;
+			if (!!t === n.hasAttribute(r)) return E;
+		} else if (e.type === Z.ATTRIBUTE && n.getAttribute(r) === t + "") return E;
+		return Yr(e), t;
 	}
-}), ai = [
+}), oi = [
 	"failed",
 	"check",
 	"battery",
 	"recovered"
-], oi = {
+], si = {
 	failed: "tpl_failed",
 	check: "tpl_check",
 	battery: "tpl_battery",
 	recovered: "tpl_recovered"
 };
-j("pulse-template-sheet", class extends k {
+M("pulse-template-sheet", class extends A {
 	static {
 		this.properties = {
 			open: { type: Boolean },
@@ -10310,21 +10345,21 @@ j("pulse-template-sheet", class extends k {
 		}));
 	}
 	render() {
-		let e = this.language, t = (e) => Gn(e, this.example, this.vars), n = this.current[`${this.kind}_title`] != null || this.current[`${this.kind}_message`] != null;
-		return C`<pulse-sheet
+		let e = this.language, t = (e) => Wn(e, this.example, this.vars), n = this.current[`${this.kind}_title`] != null || this.current[`${this.kind}_message`] != null;
+		return w`<pulse-sheet
       no-close
       .open=${this.open}
-      .heading=${N(e, oi[this.kind])}
+      .heading=${P(e, si[this.kind])}
       .language=${e}
       @closed=${() => this.close()}
     >
       <div class="body">
         <label class="field">
-          <span class="cap">${N(e, "tpl_title_field")}</span>
+          <span class="cap">${P(e, "tpl_title_field")}</span>
           <input
             type="text"
             maxlength="300"
-            .value=${ii(this.draftTitle)}
+            .value=${ai(this.draftTitle)}
             @focus=${() => {
 			this.focused = "title";
 		}}
@@ -10334,11 +10369,11 @@ j("pulse-template-sheet", class extends k {
           />
         </label>
         <label class="field">
-          <span class="cap">${N(e, "tpl_message_field")}</span>
+          <span class="cap">${P(e, "tpl_message_field")}</span>
           <textarea
             rows="3"
             maxlength="300"
-            .value=${ii(this.draftMessage)}
+            .value=${ai(this.draftMessage)}
             @focus=${() => {
 			this.focused = "message";
 		}}
@@ -10348,23 +10383,23 @@ j("pulse-template-sheet", class extends k {
           ></textarea>
         </label>
         <div>
-          <span class="cap">${N(e, "tpl_vars")}</span>
+          <span class="cap">${P(e, "tpl_vars")}</span>
           <div class="chips">
-            ${this.vars.map((e) => C`<button class="chip" type="button" @mousedown=${(e) => e.preventDefault()} @click=${() => this.insert(e)}>{${e}}</button>`)}
+            ${this.vars.map((e) => w`<button class="chip" type="button" @mousedown=${(e) => e.preventDefault()} @click=${() => this.insert(e)}>{${e}}</button>`)}
           </div>
-          <p class="hint">${N(e, "tpl_vars_hint")}</p>
+          <p class="hint">${P(e, "tpl_vars_hint")}</p>
         </div>
-        ${Object.keys(this.example).length ? C`<div class="preview" aria-live="polite">
-                <span class="cap">${N(e, "tpl_preview")}</span>
+        ${Object.keys(this.example).length ? w`<div class="preview" aria-live="polite">
+                <span class="cap">${P(e, "tpl_preview")}</span>
                 <div class="bubble">
                   <b>${t(this.draftTitle) || this.example.name}</b>
                   <span>${t(this.draftMessage)}</span>
                 </div>
-              </div>` : E}
+              </div>` : D}
       </div>
-      ${n ? C`<button slot="footer" class="pbtn" type="button" @click=${() => this.save(!0)}>${N(e, "tpl_reset")}</button>` : E}
-      <button slot="footer" class="pbtn" type="button" @click=${() => this.close()}>${N(e, "cancel")}</button>
-      <button slot="footer" class="pbtn primary" type="button" @click=${() => this.save(!1)}>${N(e, "tpl_save")}</button>
+      ${n ? w`<button slot="footer" class="pbtn" type="button" @click=${() => this.save(!0)}>${P(e, "tpl_reset")}</button>` : D}
+      <button slot="footer" class="pbtn" type="button" @click=${() => this.close()}>${P(e, "cancel")}</button>
+      <button slot="footer" class="pbtn primary" type="button" @click=${() => this.save(!1)}>${P(e, "tpl_save")}</button>
     </pulse-sheet>`;
 	}
 	static {
@@ -10440,19 +10475,27 @@ j("pulse-template-sheet", class extends k {
 	}
 });
 // src/pulse-settings.ts
-var si = [
+var ci = [
 	2,
 	5,
 	10,
 	20
-], ci = [
+], li = [
 	6,
 	12,
 	24,
 	72,
 	0
-];
-j("pulse-settings", class extends k {
+], ui = [{
+	via: "zha",
+	name: "ZHA",
+	hint: "builtin_zha_hint"
+}, {
+	via: "matter",
+	name: "Matter",
+	hint: "builtin_matter_hint"
+}];
+M("pulse-settings", class extends A {
 	static {
 		this.properties = {
 			snapshot: { attribute: !1 },
@@ -10483,37 +10526,51 @@ j("pulse-settings", class extends k {
 		}));
 	}
 	linkRow(e, t, n) {
-		return C`<button class="row link" type="button" @click=${n}>
+		return w`<button class="row link" type="button" @click=${n}>
       <span class="label">${e}</span>
       <span class="value">${t}</span>
       <ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>
     </button>`;
 	}
 	z2mOptionRow(e, t, n, r, i) {
-		let a = this.language, o = C`<span class="label">${N(a, e)}<small>${N(a, t)}</small></span>`;
-		return n ? C`<div class="row">${o}<span class="value t-ok on"><ha-icon icon="mdi:check-circle"></ha-icon>${N(a, "zigbee_active")}</span></div>` : typeof r == "number" && this.now - r < 120 ? C`<div class="row">${o}<span class="value">${N(a, "zigbee_requested")}</span></div>` : this.toggleRow(o, !1, () => this.fire(i));
+		let a = this.language, o = w`<span class="label">${P(a, e)}<small>${P(a, t)}</small></span>`;
+		return n ? w`<div class="row">${o}<span class="value t-ok on"><ha-icon icon="mdi:check-circle"></ha-icon>${P(a, "zigbee_active")}</span></div>` : typeof r == "number" && this.now - r < 120 ? w`<div class="row">${o}<span class="value">${P(a, "zigbee_requested")}</span></div>` : this.toggleRow(o, !1, () => this.fire(i));
+	}
+	renderBuiltin() {
+		let e = this.language, t = ui.filter((e) => (this.snapshot.builtin?.[e.via] ?? 0) > 0);
+		return t.length === 0 ? D : w`<section class="section">
+      <h3 class="section-title">${P(e, "builtin_title")}</h3>
+      <div class="list">
+        ${t.map((t) => w`<div class="row">
+            <span class="label">${t.name}<small>${P(e, t.hint)}</small></span>
+            <span class="value t-ok on"
+              ><ha-icon icon="mdi:check-circle"></ha-icon>${this.snapshot.builtin?.[t.via] ?? 0}</span
+            >
+          </div>`)}
+      </div>
+    </section>`;
 	}
 	onZ2mBase(e) {
 		let t = e.target;
 		if (!(t instanceof HTMLInputElement)) return;
-		let n = this.snapshot.settings.z2m_base, r = Ct(t.value);
-		r === null ? (A(this, N(this.language, "z2m_base_invalid")), t.value = n) : (t.value = r, r !== n && this.save({ z2m_base: r }));
+		let n = this.snapshot.settings.z2m_base, r = xt(t.value);
+		r === null ? (j(this, P(this.language, "z2m_base_invalid")), t.value = n) : (t.value = r, r !== n && this.save({ z2m_base: r }));
 	}
 	targetLabel(e) {
-		return this.names[e] ?? ar(e);
+		return this.names[e] ?? or(e);
 	}
 	toggleTarget(e, t) {
 		let n = this.snapshot.settings.targets ?? this.snapshot.default_targets ?? this.snapshot.targets, r = t ? [.../* @__PURE__ */ new Set([...n, e])] : n.filter((t) => t !== e);
 		this.save({ targets: r });
 	}
 	times(e) {
-		return Ot(e).map((e) => ({
+		return Et(e).map((e) => ({
 			value: e,
 			label: e
 		}));
 	}
 	togglePerson(e, t) {
-		let n = Mn(this.snapshot.settings), r = t ? [.../* @__PURE__ */ new Set([...n, e])] : n.filter((t) => t !== e);
+		let n = jn(this.snapshot.settings), r = t ? [.../* @__PURE__ */ new Set([...n, e])] : n.filter((t) => t !== e);
 		this.save({ arrive_home: r.length ? { persons: r } : {
 			enabled: !1,
 			persons: []
@@ -10521,12 +10578,12 @@ j("pulse-settings", class extends k {
 	}
 	pickerRow(e, t, n, r, i) {
 		let a = this.language;
-		return C`<div class=${i ? "row has-icon" : "row"}>
-      ${i ? C`<ha-icon class=${`ico ${i.tone}`} icon=${i.icon}></ha-icon>` : E}
-      <span class="label">${N(a, e)}</span>
+		return w`<div class=${i ? "row has-icon" : "row"}>
+      ${i ? w`<ha-icon class=${`ico ${i.tone}`} icon=${i.icon}></ha-icon>` : D}
+      <span class="label">${P(a, e)}</span>
       <pulse-picker
         .language=${a}
-        .label=${N(a, e)}
+        .label=${P(a, e)}
         .value=${t}
         .options=${n}
         @change=${(e) => r(e.detail.value)}
@@ -10534,7 +10591,7 @@ j("pulse-settings", class extends k {
     </div>`;
 	}
 	toggleRow(e, t, n, r = !1) {
-		return C`<div
+		return w`<div
       class=${r ? "row has-icon tappable" : "row tappable"}
       role="switch"
       tabindex="0"
@@ -10550,23 +10607,23 @@ j("pulse-settings", class extends k {
 	}
 	switchRow(e, t, n, r) {
 		let i = this.language;
-		return this.toggleRow(C`<span class="label">${N(i, e)}${r ? C`<small>${N(i, r)}</small>` : E}</span>`, t, n);
+		return this.toggleRow(w`<span class="label">${P(i, e)}${r ? w`<small>${P(i, r)}</small>` : D}</span>`, t, n);
 	}
 	renderManual() {
-		let e = this.language, t = Xn(this.snapshot.devices);
-		return C`<section class="section">
-      <h3 class="section-title">${N(e, "manual_title")}</h3>
+		let e = this.language, t = Zn(this.snapshot.devices);
+		return w`<section class="section">
+      <h3 class="section-title">${P(e, "manual_title")}</h3>
       <div class="list">
-        ${t.map((t) => C`<div class="row has-icon manual">
+        ${t.map((t) => w`<div class="row has-icon manual">
             <button class="open" type="button" @click=${() => this.fire("open", { id: t.id })}>
               <ha-icon class="ico" icon=${t.icon}></ha-icon>
-              <span class="label">${t.name}<small>${Yn(t)}</small></span>
+              <span class="label">${t.name}<small>${Xn(t)}</small></span>
             </button>
             <button
               class="remove"
               type="button"
-              aria-label=${N(e, "manual_remove", { name: t.name })}
-              title=${N(e, "manual_remove", { name: t.name })}
+              aria-label=${P(e, "manual_remove", { name: t.name })}
+              title=${P(e, "manual_remove", { name: t.name })}
               @click=${() => this.fire("manual-remove", {
 			id: t.id,
 			name: t.name
@@ -10576,24 +10633,24 @@ j("pulse-settings", class extends k {
             </button>
           </div>`)}
         <button class="row action has-icon" type="button" @click=${() => this.fire("manual-add-open")}>
-          <ha-icon class="ico add" icon="mdi:plus"></ha-icon>${N(e, "manual_add")}
+          <ha-icon class="ico add" icon="mdi:plus"></ha-icon>${P(e, "manual_add")}
         </button>
       </div>
-      <p class="section-foot">${N(e, "manual_hint")}</p>
+      <p class="section-foot">${P(e, "manual_hint")}</p>
     </section>`;
 	}
 	renderBatteryNotes() {
 		let e = this.language, t = this.snapshot.summary.battery_notes ?? 0;
-		if (!t) return E;
+		if (!t) return D;
 		let n = this.snapshot.settings;
-		return C`<section class="section">
+		return w`<section class="section">
       <h3 class="section-title">Battery Notes</h3>
       <div class="list">
         <button class="row action" type="button" @click=${() => this.fire("battery-notes-import", { overwrite: !1 })}>
-          <span class="label">${N(e, "notes_import")}<small>${N(e, "notes_import_hint", { count: t })}</small></span>
+          <span class="label">${P(e, "notes_import")}<small>${P(e, "notes_import_hint", { count: t })}</small></span>
         </button>
         <button class="row action" type="button" @click=${() => this.fire("battery-notes-import", { overwrite: !0 })}>
-          <span class="label">${N(e, "notes_overwrite")}<small>${N(e, "notes_overwrite_hint")}</small></span>
+          <span class="label">${P(e, "notes_overwrite")}<small>${P(e, "notes_overwrite_hint")}</small></span>
         </button>
         ${this.switchRow("notes_follow", n.battery_notes_follow ?? !0, (e) => this.save({ battery_notes_follow: e }), "notes_follow_hint")}
       </div>
@@ -10603,15 +10660,15 @@ j("pulse-settings", class extends k {
 		let e = this.language, t = this.snapshot.labels ?? [], n = this.snapshot.settings, r = new Set(n.ignore_labels ?? []), i = new Set(n.seasonal_labels ?? []), a = [
 			{
 				value: "normal",
-				label: N(e, "label_normal")
+				label: P(e, "label_normal")
 			},
 			{
 				value: "ignore",
-				label: N(e, "label_ignore")
+				label: P(e, "label_ignore")
 			},
 			{
 				value: "seasonal",
-				label: N(e, "label_seasonal")
+				label: P(e, "label_seasonal")
 			}
 		], o = (e, t) => {
 			let n = new Set(r), a = new Set(i);
@@ -10620,10 +10677,10 @@ j("pulse-settings", class extends k {
 				seasonal_labels: [...a]
 			});
 		};
-		return C`<section class="section">
-      <h3 class="section-title">${N(e, "labels_title")}</h3>
-      ${t.length ? C`<div class="list">
-              ${t.map((t) => C`<div class="row">
+		return w`<section class="section">
+      <h3 class="section-title">${P(e, "labels_title")}</h3>
+      ${t.length ? w`<div class="list">
+              ${t.map((t) => w`<div class="row">
                   <span class="label">${t.name}</span>
                   <pulse-picker
                     .language=${e}
@@ -10633,26 +10690,26 @@ j("pulse-settings", class extends k {
                     @change=${(e) => o(t.id, e.detail.value)}
                   ></pulse-picker>
                 </div>`)}
-            </div>` : E}
-      <p class="section-foot">${N(e, t.length ? "labels_hint" : "labels_none")}</p>
+            </div>` : D}
+      <p class="section-foot">${P(e, t.length ? "labels_hint" : "labels_none")}</p>
     </section>`;
 	}
 	renderOptionsPage(e, t) {
 		let n = this.language, r = this.snapshot.settings, i = this.snapshot.z2m;
-		return C`
+		return w`
       <section class="hero">
         <div class="words">
-          <h2 class="hl">${N(n, e === 1 ? "options_hl1_one" : "options_hl1", { count: e })}<br /><span class="grad">${N(n, "options_hl2")}</span></h2>
-          <p class="hsub">${r.mains_beta ? N(n, "options_sub_mains", { mains: t }) : N(n, "options_sub")}</p>
+          <h2 class="hl">${P(n, e === 1 ? "options_hl1_one" : "options_hl1", { count: e })}<br /><span class="grad">${P(n, "options_hl2")}</span></h2>
+          <p class="hsub">${r.mains_beta ? P(n, "options_sub_mains", { mains: t }) : P(n, "options_sub")}</p>
         </div>
       </section>
 
       <div class="cols">
       <section class="section">
-        <h3 class="section-title">${N(n, "options_watch")}</h3>
+        <h3 class="section-title">${P(n, "options_watch")}</h3>
         <div class="list">
           ${this.switchRow("mains_beta", r.mains_beta ?? !0, (e) => this.save({ mains_beta: e }), "mains_beta_hint")}
-          ${r.mains_beta ? this.linkRow(N(n, "mains_devices"), String(t), () => this.fire("show-devices", { filter: "mains" })) : E}
+          ${r.mains_beta ? this.linkRow(P(n, "mains_devices"), String(t), () => this.fire("show-devices", { filter: "mains" })) : D}
         </div>
       </section>
 
@@ -10662,19 +10719,21 @@ j("pulse-settings", class extends k {
 
       ${this.renderBatteryNotes()}
 
+      ${this.renderBuiltin()}
+
       <section class="section">
-        <h3 class="section-title">${N(n, "zigbee")}</h3>
-        ${i.present ? C`<div class="list z2m">
+        <h3 class="section-title">${P(n, "zigbee")}</h3>
+        ${i.present ? w`<div class="list z2m">
                 ${this.z2mOptionRow("welcome_zigbee_title", "zigbee_hint", i.last_seen && i.availability, i.requested_at, "enable-z2m")}
                 ${this.z2mOptionRow("health_title", "health_hint", i.health === !0, i.health_requested_at, "enable-z2m-health")}
-              </div>` : E}
+              </div>` : D}
         <details class="list adv">
           <summary class="row">
-            <span class="label">${N(n, "advanced")}</span>
+            <span class="label">${P(n, "advanced")}</span>
             <ha-icon class="chev" icon="mdi:chevron-down"></ha-icon>
           </summary>
           <label class="row">
-            <span class="label">${N(n, "z2m_base")}</span>
+            <span class="label">${P(n, "z2m_base")}</span>
             <input
               class="text"
               type="text"
@@ -10689,7 +10748,7 @@ j("pulse-settings", class extends k {
 		}}
             />
           </label>
-          <p class="row adv-hint">${N(n, "z2m_base_hint")}</p>
+          <p class="row adv-hint">${P(n, "z2m_base_hint")}</p>
         </details>
       </section>
 
@@ -10700,21 +10759,21 @@ j("pulse-settings", class extends k {
 		let e = this.language, t = this.snapshot, n = t.settings, r = n.targets ?? t.default_targets ?? t.targets, i = [
 			{
 				value: "now",
-				label: N(e, "level_now")
+				label: P(e, "level_now")
 			},
 			{
 				value: "daily",
-				label: N(e, "level_daily")
+				label: P(e, "level_daily")
 			},
 			{
 				value: "off",
-				label: N(e, "level_off")
+				label: P(e, "level_off")
 			}
 		], a = (e, t, r, a) => this.pickerRow(t, n.levels[e], i, (t) => this.save({ levels: { [e]: t } }), {
 			icon: r,
 			tone: a
-		}), o = Mn(n), s = Nn(e, n), c = Nt(t.devices), l = n.templates ?? {}, u = z(t.devices), d = u.filter((e) => e.mains && !e.manual).length, f = u.find((e) => e.area && !e.mains) ?? u[0];
-		return this.page === "options" ? this.renderOptionsPage(u.length, d) : C`
+		}), o = jn(n), s = Mn(e, n), c = jt(t.devices), l = n.templates ?? {}, u = B(t.devices), d = u.filter((e) => e.mains && !e.manual).length, f = u.find((e) => e.area && !e.mains) ?? u[0];
+		return this.page === "options" ? this.renderOptionsPage(u.length, d) : w`
       <section class="hero">
         <div class="words">
           <h2 class="hl">${s.line1}<br /><span class="grad">${s.line2}</span></h2>
@@ -10732,73 +10791,73 @@ j("pulse-settings", class extends k {
       <div class="cols">
 
       <section class="section">
-        <h3 class="section-title">${N(e, "recipients")}</h3>
+        <h3 class="section-title">${P(e, "recipients")}</h3>
         <div class="list">
-          ${t.targets.length ? t.targets.map((e) => this.toggleRow(C`<ha-icon class="ico" icon=${ir(e)}></ha-icon>
-                      <span class=${this.names[e] ? "label" : "label capname"}>${this.targetLabel(e)}</span>`, r.includes(e), (t) => this.toggleTarget(e, t), !0)) : C`<div class="row"><span class="label muted">${N(e, "recipients_none")}</span></div>`}
+          ${t.targets.length ? t.targets.map((e) => this.toggleRow(w`<ha-icon class="ico" icon=${ar(e)}></ha-icon>
+                      <span class=${this.names[e] ? "label" : "label capname"}>${this.targetLabel(e)}</span>`, r.includes(e), (t) => this.toggleTarget(e, t), !0)) : w`<div class="row"><span class="label muted">${P(e, "recipients_none")}</span></div>`}
         </div>
-        ${t.targets.length ? C`<p class="section-foot">${N(e, "recipients_hint")}</p>` : E}
+        ${t.targets.length ? w`<p class="section-foot">${P(e, "recipients_hint")}</p>` : D}
       </section>
 
       <section class="section">
-        <h3 class="section-title">${N(e, "when")}</h3>
+        <h3 class="section-title">${P(e, "when")}</h3>
         <div class="list">
           ${a("failed", "level_failed", "mdi:heart-broken-outline", "t-crit")}
           ${a("check", "level_check", "mdi:alert-circle-outline", "t-warn")}
           ${a("battery", "level_battery", "mdi:battery-low", "")}
         </div>
-        <p class="section-foot">${N(e, "levels_hint")}</p>
+        <p class="section-foot">${P(e, "levels_hint")}</p>
       </section>
 
       <section class="section">
-        <h3 class="section-title">${N(e, "times")}</h3>
+        <h3 class="section-title">${P(e, "times")}</h3>
         <div class="list">
           ${this.pickerRow("summary_time", n.summary_time, this.times(n.summary_time), (e) => this.save({ summary_time: e }))}
           ${this.switchRow("quiet", n.quiet.enabled, (e) => this.save({ quiet: { enabled: e } }))}
-          ${n.quiet.enabled ? C`${this.pickerRow("quiet_from", n.quiet.start, this.times(n.quiet.start), (e) => this.save({ quiet: { start: e } }))}
-                ${this.pickerRow("quiet_to", n.quiet.end, this.times(n.quiet.end), (e) => this.save({ quiet: { end: e } }))}` : E}
+          ${n.quiet.enabled ? w`${this.pickerRow("quiet_from", n.quiet.start, this.times(n.quiet.start), (e) => this.save({ quiet: { start: e } }))}
+                ${this.pickerRow("quiet_to", n.quiet.end, this.times(n.quiet.end), (e) => this.save({ quiet: { end: e } }))}` : D}
         </div>
-        ${n.quiet.enabled ? C`<p class="section-foot">${N(e, "quiet_hint")}</p>` : E}
+        ${n.quiet.enabled ? w`<p class="section-foot">${P(e, "quiet_hint")}</p>` : D}
       </section>
 
       <section class="section">
-        <h3 class="section-title">${N(e, "special")}</h3>
+        <h3 class="section-title">${P(e, "special")}</h3>
         <div class="list">
           ${this.switchRow("critical", n.critical_alerts, (e) => this.save({ critical_alerts: e }), "critical_hint")}
-          ${this.linkRow(N(e, "important_devices"), String(c), () => this.fire("show-devices", { filter: "important" }))}
-          ${this.pickerRow("important_unreachable", String(n.important_unreachable_minutes ?? 10), si.map((t) => ({
+          ${this.linkRow(P(e, "important_devices"), String(c), () => this.fire("show-devices", { filter: "important" }))}
+          ${this.pickerRow("important_unreachable", String(n.important_unreachable_minutes ?? 10), ci.map((t) => ({
 			value: String(t),
-			label: N(e, "after_minutes", { n: t })
+			label: P(e, "after_minutes", { n: t })
 		})), (e) => this.save({ important_unreachable_minutes: Number(e) }))}
-          ${this.pickerRow("often_calm", String(n.often_calm_hours ?? 24), ci.map((t) => ({
+          ${this.pickerRow("often_calm", String(n.often_calm_hours ?? 24), li.map((t) => ({
 			value: String(t),
-			label: t ? N(e, "often_calm_after", { n: t }) : N(e, "often_calm_week")
+			label: t ? P(e, "often_calm_after", { n: t }) : P(e, "often_calm_week")
 		})), (e) => this.save({ often_calm_hours: Number(e) }))}
           ${this.switchRow("arrive", n.arrive_home.enabled, (e) => this.save({ arrive_home: {
 			enabled: e,
 			persons: o.length || !e ? o : t.persons.slice(0, 1)
 		} }), "arrive_hint")}
-          ${n.arrive_home.enabled ? t.persons.length ? t.persons.map((e) => this.toggleRow(C`<ha-icon class="ico" icon="mdi:account-outline"></ha-icon>
-                        <span class="label">${this.names[e] ?? e}</span>`, o.includes(e), (t) => this.togglePerson(e, t), !0)) : C`<div class="row"><span class="label muted">${N(e, "persons_none")}</span></div>` : E}
+          ${n.arrive_home.enabled ? t.persons.length ? t.persons.map((e) => this.toggleRow(w`<ha-icon class="ico" icon="mdi:account-outline"></ha-icon>
+                        <span class="label">${this.names[e] ?? e}</span>`, o.includes(e), (t) => this.togglePerson(e, t), !0)) : w`<div class="row"><span class="label muted">${P(e, "persons_none")}</span></div>` : D}
           ${this.switchRow("recovered", n.recovered, (e) => this.save({ recovered: e }), "recovered_hint")}
         </div>
       </section>
 
       <section class="section">
-        <h3 class="section-title">${N(e, "texts")}</h3>
+        <h3 class="section-title">${P(e, "texts")}</h3>
         <div class="list">
-          ${ai.map((t) => this.linkRow(N(e, oi[t]), N(e, l[`${t}_title`] != null || l[`${t}_message`] != null ? "tpl_custom" : "tpl_default"), () => {
+          ${oi.map((t) => this.linkRow(P(e, si[t]), P(e, l[`${t}_title`] != null || l[`${t}_message`] != null ? "tpl_custom" : "tpl_default"), () => {
 			this.editing = t;
 		}))}
         </div>
-        <p class="section-foot">${N(e, "texts_hint")}</p>
+        <p class="section-foot">${P(e, "texts_hint")}</p>
       </section>
 
       <section class="section">
-        <h3 class="section-title">${N(e, "try_it")}</h3>
+        <h3 class="section-title">${P(e, "try_it")}</h3>
         <div class="list">
-          <button class="row action" type="button" @click=${() => this.fire("test")}>${N(e, "test")}</button>
-          <button class="row action" type="button" @click=${() => this.fire("summary")}>${N(e, "summary_now")}</button>
+          <button class="row action" type="button" @click=${() => this.fire("test")}>${P(e, "test")}</button>
+          <button class="row action" type="button" @click=${() => this.fire("summary")}>${P(e, "summary_now")}</button>
         </div>
       </section>
       </div>
@@ -11006,28 +11065,28 @@ j("pulse-settings", class extends k {
 	}
 });
 // src/pulse-panel.ts
-function li(e) {
+function di(e) {
 	if (typeof e != "object" || !e) return !1;
 	let t = Reflect.get(e, "entity_id"), n = Reflect.get(e, "name");
 	return typeof t == "string" && typeof n == "string";
 }
-function ui() {
+function fi() {
 	try {
 		return window.localStorage;
 	} catch {
 		return null;
 	}
 }
-function di() {
-	let e = ui();
+function pi() {
+	let e = fi();
 	if (!e) return null;
 	try {
-		return gr(e, "26.12.12b1", dr.length > 0);
+		return _r(e, "26.12.12b1", fr.length > 0);
 	} catch {
 		return null;
 	}
 }
-function fi(e) {
+function mi(e) {
 	return [
 		e.language,
 		e.themes?.darkMode,
@@ -11038,7 +11097,7 @@ function fi(e) {
 		e.user?.is_admin
 	].join("|");
 }
-var pi = class extends k {
+var hi = class extends A {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -11063,16 +11122,16 @@ var pi = class extends k {
 		};
 	}
 	constructor() {
-		super(), this.unsub = null, this.retryDelay = Vn, this.namesCache = {
+		super(), this.unsub = null, this.retryDelay = Bn, this.namesCache = {
 			key: "{}",
 			value: {}
-		}, this.spans = P((e) => bn(e)), this.watched = P((e) => z(e)), this.dayStarts = P((e) => dt(e)), this.onMenuHidden = (e) => {
+		}, this.spans = F((e) => yn(e)), this.watched = F((e) => B(e)), this.dayStarts = F((e) => lt(e)), this.onMenuHidden = (e) => {
 			let t = e.composedPath()[0];
-			t instanceof HTMLElement && t.localName.endsWith("dropdown") && Ge();
+			t instanceof HTMLElement && t.localName.endsWith("dropdown") && We();
 		}, this.deepLink = "", this.subscribedLanguage = "", this.fetchHeartbeat = async (e) => this.hass ? await this.hass.callWS({
 			type: "pulse/heartbeat",
 			device_ids: e
-		}) : null, this.dueIds = P((e) => (e.summary.due_batteries ?? []).map((e) => e.id)), this.narrow = !1, this.snapshot = null, this.now = Date.now() / 1e3, this.openId = null, this.welcome = di(), this.error = null, this.groupBy = "area", this.filter = null, this.confirmZigbee = !1, this.confirmHealth = !1, this.addOpen = !1, this.stockOpen = !1, this.candidates = null, this.batch = {
+		}) : null, this.dueIds = F((e) => (e.summary.due_batteries ?? []).map((e) => e.id)), this.narrow = !1, this.snapshot = null, this.now = Date.now() / 1e3, this.openId = null, this.welcome = pi(), this.error = null, this.groupBy = "area", this.filter = null, this.confirmZigbee = !1, this.confirmHealth = !1, this.addOpen = !1, this.stockOpen = !1, this.candidates = null, this.batch = {
 			open: !1,
 			mode: "replaced",
 			ids: []
@@ -11086,20 +11145,20 @@ var pi = class extends k {
 		return this.hass?.language ?? "en";
 	}
 	get timeZone() {
-		return st(this.hass?.config?.time_zone);
+		return ot(this.hass?.config?.time_zone);
 	}
 	get timeFormat() {
-		return yt(this.hass?.locale?.time_format);
+		return _t(this.hass?.locale?.time_format);
 	}
 	get readonly() {
-		return !Ht(this.hass?.user);
+		return !Bt(this.hass?.user);
 	}
 	get view() {
 		let e = this.route?.path ?? "";
 		return e.startsWith("/settings") ? this.readonly ? "overview" : "settings" : e.startsWith("/options") ? this.readonly ? "overview" : "options" : e.startsWith("/devices") ? "devices" : "overview";
 	}
 	connectedCallback() {
-		super.connectedCallback(), Ue(), this.addEventListener("wa-after-hide", this.onMenuHidden), this.openDeepLink(), this.now = Date.now() / 1e3, this.clock = window.setInterval(() => {
+		super.connectedCallback(), He(), this.addEventListener("wa-after-hide", this.onMenuHidden), this.openDeepLink(), this.now = Date.now() / 1e3, this.clock = window.setInterval(() => {
 			this.now = Date.now() / 1e3;
 		}, 3e4), this.ensureSubscribed();
 	}
@@ -11115,14 +11174,14 @@ var pi = class extends k {
 		e && e !== this.deepLink && (this.openId = e), this.deepLink = e;
 	}
 	willUpdate(e) {
-		e.has("route") && this.openDeepLink(), this.hass?.user && this.readonly && ["/settings", "/options"].some((e) => (this.route?.path ?? "").startsWith(e)) && Re("/pulse", !0);
+		e.has("route") && this.openDeepLink(), this.hass?.user && this.readonly && ["/settings", "/options"].some((e) => (this.route?.path ?? "").startsWith(e)) && Le("/pulse", !0);
 	}
 	shouldUpdate(e) {
 		if (this.ensureSubscribed(), e.size !== 1 || !e.has("hass")) return !0;
 		let t = e.get("hass");
 		if (!t || !this.hass) return !0;
 		let n = this.namesCache.value;
-		return fi(t) !== fi(this.hass) || this.names() !== n;
+		return mi(t) !== mi(this.hass) || this.names() !== n;
 	}
 	updated() {
 		this.toggleAttribute("dark", this.hass?.themes?.darkMode === !0);
@@ -11134,15 +11193,15 @@ var pi = class extends k {
 		if (!this.hass) return;
 		this.subscribedLanguage = this.hass.language;
 		let e = this.hass.connection.subscribeMessage((e) => {
-			this.snapshot = e, this.now = Date.now() / 1e3, this.error = null, this.retryDelay = Vn;
+			this.snapshot = e, this.now = Date.now() / 1e3, this.error = null, this.retryDelay = Bn;
 		}, {
 			type: "pulse/subscribe",
 			language: this.hass.language
 		});
 		this.unsub = e, e.catch((t) => {
-			if (this.unsub !== e || (this.unsub = null, this.error = ze(t), !this.isConnected)) return;
+			if (this.unsub !== e || (this.unsub = null, this.error = Re(t), !this.isConnected)) return;
 			let n = this.retryDelay;
-			this.retryDelay = Un(n), this.retryTimer = window.setTimeout(() => {
+			this.retryDelay = Hn(n), this.retryTimer = window.setTimeout(() => {
 				this.retryTimer = void 0, this.ensureSubscribed();
 			}, n);
 		});
@@ -11150,14 +11209,14 @@ var pi = class extends k {
 	async call(e, t) {
 		if (this.hass) try {
 			let n = await this.hass.callWS(e);
-			return t && A(this, t), n ?? null;
+			return t && j(this, t), n ?? null;
 		} catch (e) {
-			A(this, ze(e));
+			j(this, Re(e));
 			return;
 		}
 	}
 	go(e) {
-		e !== "devices" && (this.filter = null), Re(e === "overview" ? "/pulse" : `/pulse/${e}`);
+		e !== "devices" && (this.filter = null), Le(e === "overview" ? "/pulse" : `/pulse/${e}`);
 	}
 	loaded() {
 		let e = this.snapshot;
@@ -11169,8 +11228,8 @@ var pi = class extends k {
 			type: "pulse/device",
 			device_id: e,
 			...t
-		}), t.ignored === !0 && n && (this.openId = null, A(this, N(this.language, "ignored_done", { name: n.name }), {
-			text: N(this.language, "undo"),
+		}), t.ignored === !0 && n && (this.openId = null, j(this, P(this.language, "ignored_done", { name: n.name }), {
+			text: P(this.language, "undo"),
 			action: () => void this.call({
 				type: "pulse/device",
 				device_id: e,
@@ -11183,8 +11242,8 @@ var pi = class extends k {
 		await this.call({
 			type: "pulse/replaced",
 			device_id: e
-		}) !== void 0 && (this.openId = null, A(this, N(t, "replaced_done"), {
-			text: N(t, "undo"),
+		}) !== void 0 && (this.openId = null, j(this, P(t, "replaced_done"), {
+			text: P(t, "undo"),
 			action: () => void this.onUndoReplaced(e)
 		}));
 	}
@@ -11223,7 +11282,7 @@ var pi = class extends k {
 		});
 		if (a === void 0) return;
 		let o = Reflect.get(Object(a), e ? "removed" : "moved") === !0;
-		A(this, N(n, o ? e ? "change_removed" : "change_moved" : "change_gone"));
+		j(this, P(n, o ? e ? "change_removed" : "change_moved" : "change_gone"));
 	}
 	async onReplacedMany(e, t) {
 		let n = this.language;
@@ -11237,8 +11296,8 @@ var pi = class extends k {
 				device_id: r,
 				...t === void 0 ? {} : { at: t }
 			}) === void 0) return;
-			A(this, N(n, "replaced_done"), {
-				text: N(n, "undo"),
+			j(this, P(n, "replaced_done"), {
+				text: P(n, "undo"),
 				action: () => void this.onUndoReplaced(r)
 			});
 			return;
@@ -11250,7 +11309,7 @@ var pi = class extends k {
 		});
 		if (r === void 0) return;
 		let i = Number(Reflect.get(Object(r), "count")) || 0;
-		A(this, N(n, "batch_done_replaced", { count: i }));
+		j(this, P(n, "batch_done_replaced", { count: i }));
 	}
 	async onBatteryMany(e, t) {
 		this.batch = {
@@ -11264,7 +11323,7 @@ var pi = class extends k {
 		});
 		if (n === void 0) return;
 		let r = Number(Reflect.get(Object(n), "count")) || 0;
-		A(this, N(this.language, "batch_done_battery", { count: r }));
+		j(this, P(this.language, "batch_done_battery", { count: r }));
 	}
 	async onNotesImport(e) {
 		let t = await this.call({
@@ -11273,7 +11332,7 @@ var pi = class extends k {
 		});
 		if (t === void 0) return;
 		let n = Number(Reflect.get(Object(t), "types")) || 0, r = Number(Reflect.get(Object(t), "changes")) || 0;
-		A(this, N(this.language, "notes_done", {
+		j(this, P(this.language, "notes_done", {
 			types: n,
 			changes: r
 		}));
@@ -11282,7 +11341,7 @@ var pi = class extends k {
 		if (this.readonly) return;
 		this.openId = null, this.powerChoices = null, this.powerFor = e;
 		let t = await this.call({ type: "pulse/power_switch_choices" }), n = Reflect.get(Object(t), "choices");
-		this.powerChoices = Array.isArray(n) ? n.filter(li) : [];
+		this.powerChoices = Array.isArray(n) ? n.filter(di) : [];
 	}
 	async onPowerPick(e) {
 		let t = this.powerFor;
@@ -11290,7 +11349,7 @@ var pi = class extends k {
 			type: "pulse/power_switch",
 			device_id: t,
 			entity_id: e
-		}, N(this.language, e ? "power_switch_done" : "power_switch_removed")), this.openId = t);
+		}, P(this.language, e ? "power_switch_done" : "power_switch_removed")), this.openId = t);
 	}
 	async onUndoReplaced(e) {
 		let t = this.language, n = await this.call({
@@ -11299,19 +11358,19 @@ var pi = class extends k {
 		});
 		if (n === void 0) return;
 		let r = Reflect.get(Object(n), "undone") === !0;
-		A(this, N(t, r ? "replaced_undone" : "replaced_undo_failed"));
+		j(this, P(t, r ? "replaced_undone" : "replaced_undo_failed"));
 	}
 	async onConfirmZigbee() {
-		this.confirmZigbee = !1, await this.call({ type: "pulse/enable_z2m" }, N(this.language, "zigbee_sent"));
+		this.confirmZigbee = !1, await this.call({ type: "pulse/enable_z2m" }, P(this.language, "zigbee_sent"));
 	}
 	async onConfirmHealth() {
-		this.confirmHealth = !1, await this.call({ type: "pulse/enable_z2m_health" }, N(this.language, "zigbee_sent"));
+		this.confirmHealth = !1, await this.call({ type: "pulse/enable_z2m_health" }, P(this.language, "zigbee_sent"));
 	}
 	async onAddOpen() {
 		if (this.readonly) return;
 		this.candidates = null, this.addOpen = !0;
 		let e = await this.call({ type: "pulse/manual_candidates" });
-		this.candidates = qn(e);
+		this.candidates = Jn(e);
 	}
 	async onManualAdd(e) {
 		let t = this.candidates?.find((t) => t.id === e)?.name ?? "";
@@ -11319,14 +11378,14 @@ var pi = class extends k {
 			type: "pulse/manual_device",
 			device_id: e,
 			add: !0
-		}, N(this.language, "manual_added", { name: t }));
+		}, P(this.language, "manual_added", { name: t }));
 	}
 	async onManualRemove(e, t) {
 		this.readonly || await this.call({
 			type: "pulse/manual_device",
 			device_id: e,
 			add: !1
-		}, N(this.language, "manual_removed", { name: t }));
+		}, P(this.language, "manual_removed", { name: t }));
 	}
 	onPartnerDismiss(e, t) {
 		this.readonly || this.call({
@@ -11339,35 +11398,35 @@ var pi = class extends k {
 		let e = await this.call({ type: "pulse/test" });
 		if (e === void 0) return;
 		let t = Reflect.get(Object(e), "targets"), n = Array.isArray(t) ? t.length : 0;
-		A(this, n ? N(this.language, "test_done", { count: n }) : N(this.language, "test_none"));
+		j(this, n ? P(this.language, "test_done", { count: n }) : P(this.language, "test_none"));
 	}
 	async onSummary() {
 		let e = await this.call({ type: "pulse/summary" });
-		e !== void 0 && A(this, N(this.language, Reflect.get(Object(e), "sent") ? "summary_sent" : "summary_empty"));
+		e !== void 0 && j(this, P(this.language, Reflect.get(Object(e), "sent") ? "summary_sent" : "summary_empty"));
 	}
 	onMenu(e) {
-		let t = M(e);
+		let t = N(e);
 		if (t === "summary" && !this.readonly) this.onSummary();
 		else if (t === "welcome") this.welcome = "welcome";
-		else if (t === "integration") Re("/config/integrations/integration/pulse");
+		else if (t === "integration") Le("/config/integrations/integration/pulse");
 		else if (this.readonly) return;
 		else if (t === "resume") this.call({
 			type: "pulse/pause",
 			resume: !0
-		}, N(this.language, "pause_resumed"));
+		}, P(this.language, "pause_resumed"));
 		else if (t?.startsWith("pause:")) {
 			let e = t.slice(6);
 			this.call({
 				type: "pulse/pause",
 				hours: e === "open" ? null : Number(e)
-			}, N(this.language, "pause_done"));
+			}, P(this.language, "pause_done"));
 		}
 	}
 	welcomeDone() {
 		this.welcome = null;
-		let e = ui();
+		let e = fi();
 		try {
-			e && _r(e, "26.12.12b1");
+			e && vr(e, "26.12.12b1");
 		} catch {}
 	}
 	zigbeeOffer(e) {
@@ -11393,37 +11452,37 @@ var pi = class extends k {
 		let n = this.language;
 		if (this.readonly) return "";
 		let r = (e.settings.targets ?? e.default_targets ?? e.targets).filter((t) => e.targets.includes(t));
-		if (!r.length) return N(n, "day_nobody");
-		let i = r.slice(0, 2).map((e) => t[e] ?? ar(e)).join(", ");
-		return N(n, "day_to", { names: r.length > 2 ? `${i} +${r.length - 2}` : i });
+		if (!r.length) return P(n, "day_nobody");
+		let i = r.slice(0, 2).map((e) => t[e] ?? or(e)).join(", ");
+		return P(n, "day_to", { names: r.length > 2 ? `${i} +${r.length - 2}` : i });
 	}
 	renderHead() {
 		let e = this.language, t = [
 			{
 				value: "overview",
-				label: N(e, "tab_overview")
+				label: P(e, "tab_overview")
 			},
 			{
 				value: "devices",
-				label: N(e, "tab_devices")
+				label: P(e, "tab_devices")
 			},
 			...this.readonly ? [] : [{
 				value: "settings",
-				label: N(e, "tab_notify")
+				label: P(e, "tab_notify")
 			}, {
 				value: "options",
-				label: N(e, "tab_options")
+				label: P(e, "tab_options")
 			}]
 		];
-		return C`<header class="head">
-      <div class="brand" title=${N(e, "subtitle")}>
+		return w`<header class="head">
+      <div class="brand" title=${P(e, "subtitle")}>
         <pulse-mark flat></pulse-mark>
-        <span>${N(e, "title")}</span>
+        <span>${P(e, "title")}</span>
       </div>
       <pulse-segmented
         .options=${t}
         .value=${this.view}
-        .label=${N(e, "title")}
+        .label=${P(e, "title")}
         @change=${(e) => {
 			let t = e.detail.value;
 			(t === "overview" || t === "devices" || t === "settings" || t === "options") && this.go(t);
@@ -11433,7 +11492,7 @@ var pi = class extends k {
 	}
 	renderView(e) {
 		let t = this.language, n = this.now, r = this.timeZone, i = this.names();
-		return this.view === "settings" || this.view === "options" ? C`<pulse-settings
+		return this.view === "settings" || this.view === "options" ? w`<pulse-settings
         .page=${this.view === "options" ? "options" : "notify"}
         .snapshot=${e}
         .language=${t}
@@ -11453,7 +11512,7 @@ var pi = class extends k {
         @manual-add-open=${() => void this.onAddOpen()}
         @battery-notes-import=${(e) => void this.onNotesImport(e.detail.overwrite)}
         @manual-remove=${(e) => void this.onManualRemove(e.detail.id, e.detail.name)}
-      ></pulse-settings>` : this.view === "devices" ? C`<pulse-devices
+      ></pulse-settings>` : this.view === "devices" ? w`<pulse-devices
         .devices=${e.devices}
         .language=${t}
         .timeZone=${r}
@@ -11474,7 +11533,7 @@ var pi = class extends k {
         @filter-clear=${() => {
 			this.filter = null;
 		}}
-      ></pulse-devices>` : C`<pulse-overview
+      ></pulse-devices>` : w`<pulse-overview
       .snapshot=${e}
       .language=${t}
       .timeZone=${r}
@@ -11491,37 +11550,37 @@ var pi = class extends k {
     ></pulse-overview>`;
 	}
 	renderContent() {
-		let e = this.language, t = this.snapshot, n = this.error ? C`<ha-alert alert-type="warning" title=${this.error}>${N(e, "connection_lost")}</ha-alert>` : E;
-		return t ? t.loaded === !1 ? C`${n}<ha-alert alert-type="info">${N(e, "not_loaded")}</ha-alert>` : C`${n}${this.renderPause(t)}${this.renderView(t)}` : this.error ? n : C`<p class="muted center">${N(e, "loading")}</p>`;
+		let e = this.language, t = this.snapshot, n = this.error ? w`<ha-alert alert-type="warning" title=${this.error}>${P(e, "connection_lost")}</ha-alert>` : D;
+		return t ? t.loaded === !1 ? w`${n}<ha-alert alert-type="info">${P(e, "not_loaded")}</ha-alert>` : w`${n}${this.renderPause(t)}${this.renderView(t)}` : this.error ? n : w`<p class="muted center">${P(e, "loading")}</p>`;
 	}
 	renderPause(e) {
 		let t = e.pause;
-		if (!t) return E;
+		if (!t) return D;
 		let n = this.language;
-		return C`<ha-alert class="pause" alert-type="info" title=${t.until ? N(n, "pause_until", { when: bt(n, t.until, e.now, this.timeZone, this.timeFormat) }) : N(n, "pause_open")}>
-      ${N(n, "pause_text")}
-      ${this.readonly ? E : C`<ha-button slot="action" appearance="plain" @click=${() => void this.call({
+		return w`<ha-alert class="pause" alert-type="info" title=${t.until ? P(n, "pause_until", { when: vt(n, t.until, e.now, this.timeZone, this.timeFormat) }) : P(n, "pause_open")}>
+      ${P(n, "pause_text")}
+      ${this.readonly ? D : w`<ha-button slot="action" appearance="plain" @click=${() => void this.call({
 			type: "pulse/pause",
 			resume: !0
-		}, N(n, "pause_resumed"))}
-              >${N(n, "pause_resume")}</ha-button
+		}, P(n, "pause_resumed"))}
+              >${P(n, "pause_resume")}</ha-button
             >`}
     </ha-alert>`;
 	}
 	render() {
 		let e = this.loaded(), t = this.language, n = e?.devices.find((e) => e.id === this.openId) ?? null;
-		return C`
+		return w`
       <div class="toolbar">
-        ${Le(this.hass, this.narrow) ? C`<ha-menu-button .hass=${this.hass} .narrow=${this.narrow}></ha-menu-button>` : E}
-        <div class="toolbar-title">${N(t, "title")}</div>
+        ${Ie(this.hass, this.narrow) ? w`<ha-menu-button .hass=${this.hass} .narrow=${this.narrow}></ha-menu-button>` : D}
+        <div class="toolbar-title">${P(t, "title")}</div>
         <ha-dropdown placement="bottom-end" @wa-select=${(e) => this.onMenu(e)}>
-          <ha-icon-button slot="trigger" .label=${N(t, "more")}>
+          <ha-icon-button slot="trigger" .label=${P(t, "more")}>
             <ha-icon icon="mdi:dots-vertical"></ha-icon>
           </ha-icon-button>
-          ${this.readonly || this.view === "settings" ? E : C`<ha-dropdown-item value="summary"><ha-icon slot="icon" icon="mdi:text-box-outline"></ha-icon>${N(t, "summary_now")}</ha-dropdown-item>`}
-          <ha-dropdown-item value="welcome"><ha-icon slot="icon" icon="mdi:hand-wave-outline"></ha-icon>${N(t, "show_welcome")}</ha-dropdown-item>
-          ${this.readonly || !e ? E : e.pause ? C`<ha-dropdown-item value="resume"><ha-icon slot="icon" icon="mdi:play-circle-outline"></ha-icon>${N(t, "pause_resume")}</ha-dropdown-item>` : or.map((e) => C`<ha-dropdown-item value=${`pause:${e.hours ?? "open"}`}><ha-icon slot="icon" icon="mdi:pause-circle-outline"></ha-icon>${N(t, e.label)}</ha-dropdown-item>`)}
-          ${this.readonly ? E : C`<ha-dropdown-item value="integration"><ha-icon slot="icon" icon="mdi:cog-outline"></ha-icon>${N(t, "open_integration")}</ha-dropdown-item>`}
+          ${this.readonly || this.view === "settings" ? D : w`<ha-dropdown-item value="summary"><ha-icon slot="icon" icon="mdi:text-box-outline"></ha-icon>${P(t, "summary_now")}</ha-dropdown-item>`}
+          <ha-dropdown-item value="welcome"><ha-icon slot="icon" icon="mdi:hand-wave-outline"></ha-icon>${P(t, "show_welcome")}</ha-dropdown-item>
+          ${this.readonly || !e ? D : e.pause ? w`<ha-dropdown-item value="resume"><ha-icon slot="icon" icon="mdi:play-circle-outline"></ha-icon>${P(t, "pause_resume")}</ha-dropdown-item>` : sr.map((e) => w`<ha-dropdown-item value=${`pause:${e.hours ?? "open"}`}><ha-icon slot="icon" icon="mdi:pause-circle-outline"></ha-icon>${P(t, e.label)}</ha-dropdown-item>`)}
+          ${this.readonly ? D : w`<ha-dropdown-item value="integration"><ha-icon slot="icon" icon="mdi:cog-outline"></ha-icon>${P(t, "open_integration")}</ha-dropdown-item>`}
         </ha-dropdown>
       </div>
       <main
@@ -11539,20 +11598,20 @@ var pi = class extends k {
 			type: "pulse/season",
 			device_id: e.detail.id,
 			off: e.detail.off
-		}, N(t, e.detail.off ? "season_off_done" : "season_on_done"))}
+		}, P(t, e.detail.off ? "season_off_done" : "season_on_done"))}
         @later=${(e) => {
-			let n = Lt(e.detail.choice);
+			let n = Ft(e.detail.choice);
 			n && this.call({
 				type: "pulse/snooze",
 				device_id: e.detail.id,
 				hours: n.hours
-			}, N(t, n.done));
+			}, P(t, n.done));
 		}}
         @snooze-cancel=${(e) => void this.call({
 			type: "pulse/snooze",
 			device_id: e.detail.id,
 			hours: 0
-		}, N(t, "snooze_cancelled"))}
+		}, P(t, "snooze_cancelled"))}
         @device-change=${(e) => this.onDeviceChange(e.detail.id, e.detail.changes)}
         @enable-z2m=${() => {
 			this.readonly || (this.confirmZigbee = !0);
@@ -11563,8 +11622,8 @@ var pi = class extends k {
         @partner-dismiss=${(e) => this.onPartnerDismiss(e.detail.id, e.detail.partner)}
       >
         ${this.renderHead()} ${this.renderContent()}
-        <p class="version muted">${N(t, "version", { version: "26.12.12b1" })}</p>
-        ${e ? C`<pulse-device-sheet
+        <p class="version muted">${P(t, "version", { version: "26.12.12b1" })}</p>
+        ${e ? w`<pulse-device-sheet
                   .open=${n !== null}
                   .device=${n}
                   .devices=${this.watched(e.devices)}
@@ -11582,7 +11641,7 @@ var pi = class extends k {
                   .noData=${this.spans(e.no_data)}
                   .readonly=${this.readonly}
                   @sheet-closed=${() => {
-			this.openId = null, location.search.includes("device=") && Re(location.pathname, !0);
+			this.openId = null, location.search.includes("device=") && Le(location.pathname, !0);
 		}}
                 ></pulse-device-sheet>
                 <pulse-welcome
@@ -11598,37 +11657,37 @@ var pi = class extends k {
                 <pulse-sheet
                   no-close
                   .open=${this.confirmZigbee}
-                  .heading=${N(t, "zigbee_confirm_title")}
+                  .heading=${P(t, "zigbee_confirm_title")}
                   .language=${t}
                   @closed=${() => {
 			this.confirmZigbee = !1;
 		}}
                 >
-                  <p class="confirm-text">${N(t, "zigbee_confirm_text")}</p>
-                  <p class="confirm-text">${N(t, "zigbee_confirm_side")}</p>
+                  <p class="confirm-text">${P(t, "zigbee_confirm_text")}</p>
+                  <p class="confirm-text">${P(t, "zigbee_confirm_side")}</p>
                   <button slot="footer" class="pbtn" type="button" @click=${() => {
 			this.confirmZigbee = !1;
-		}}>${N(t, "cancel")}</button>
+		}}>${P(t, "cancel")}</button>
                   <button slot="footer" class="pbtn primary" type="button" @click=${() => void this.onConfirmZigbee()}>
-                    ${N(t, "zigbee_confirm_go")}
+                    ${P(t, "zigbee_confirm_go")}
                   </button>
                 </pulse-sheet>
                 <pulse-sheet
                   no-close
                   .open=${this.confirmHealth}
-                  .heading=${N(t, "health_confirm_title")}
+                  .heading=${P(t, "health_confirm_title")}
                   .language=${t}
                   @closed=${() => {
 			this.confirmHealth = !1;
 		}}
                 >
-                  <p class="confirm-text">${N(t, "health_confirm_text")}</p>
-                  <p class="confirm-text">${N(t, "health_confirm_side")}</p>
+                  <p class="confirm-text">${P(t, "health_confirm_text")}</p>
+                  <p class="confirm-text">${P(t, "health_confirm_side")}</p>
                   <button slot="footer" class="pbtn" type="button" @click=${() => {
 			this.confirmHealth = !1;
-		}}>${N(t, "cancel")}</button>
+		}}>${P(t, "cancel")}</button>
                   <button slot="footer" class="pbtn primary" type="button" @click=${() => void this.onConfirmHealth()}>
-                    ${N(t, "zigbee_confirm_go")}
+                    ${P(t, "zigbee_confirm_go")}
                   </button>
                 </pulse-sheet>
                 <pulse-batch-sheet
@@ -11696,7 +11755,7 @@ var pi = class extends k {
                   @closed=${() => {
 			this.addOpen = !1;
 		}}
-                ></pulse-add-sheet>` : E}
+                ></pulse-add-sheet>` : D}
       </main>
     `;
 	}
@@ -11838,5 +11897,5 @@ var pi = class extends k {
 		];
 	}
 };
-j("pulse-panel", pi);
-export { pi as PulsePanel };
+M("pulse-panel", hi);
+export { hi as PulsePanel };

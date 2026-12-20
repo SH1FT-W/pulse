@@ -115,7 +115,7 @@ export const IT: Record<keyof typeof EN, string> = {
   quiet_from: 'Dalle',
   quiet_to: 'Alle',
   quiet_hint:
-    'Le notifiche durante le ore di quiete arrivano dopo. Quelle critiche passano sempre.',
+    'Le notifiche durante le ore di silenzio arrivano dopo. I guasti dei dispositivi importanti arrivano sempre, a meno che Pulse sia in pausa.',
   special: 'Casi particolari',
   critical: 'Avvisi critici',
   critical_hint:
@@ -154,6 +154,11 @@ export const IT: Record<keyof typeof EN, string> = {
   version: 'Versione {version}',
   today_cap: 'Oggi',
   yesterday_cap: 'Ieri',
+  builtin_title: 'Segni di vita integrati',
+  builtin_zha_hint:
+    'ZHA segna un dispositivo a batteria come non disponibile 6 ore dopo l’ultimo messaggio. Fino ad allora conta come raggiungibile. Niente da attivare.',
+  builtin_matter_hint:
+    'Matter segnala da sé se un dispositivo è raggiungibile. Niente da attivare.',
   zigbee_active: 'Attivo',
   zigbee_requested: 'Richiesto',
   zigbee_confirm_title: 'Attivare i segni di vita Zigbee?',

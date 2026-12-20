@@ -111,7 +111,7 @@ export const EN = {
   quiet_from: 'From',
   quiet_to: 'Until',
   quiet_hint:
-    'Notifications in quiet hours are delivered afterwards. Critical ones always come through.',
+    'Notifications during quiet hours arrive afterwards. Failures of important devices always get through, unless Pulse is paused.',
   special: 'Special cases',
   critical: 'Critical alerts',
   critical_hint: 'Leak sensors, smoke detectors, locks – break through silent mode and focus',
@@ -148,6 +148,11 @@ export const EN = {
   version: 'Version {version}',
   today_cap: 'Today',
   yesterday_cap: 'Yesterday',
+  builtin_title: 'Built-in signs of life',
+  builtin_zha_hint:
+    'ZHA marks a battery device unavailable 6 hours after its last message. Until then it counts as reachable. Nothing to switch on.',
+  builtin_matter_hint:
+    'Matter reports by itself whether a device is reachable. Nothing to switch on.',
   zigbee_active: 'Active',
   zigbee_requested: 'Requested',
   zigbee_confirm_title: 'Turn on Zigbee signs of life?',

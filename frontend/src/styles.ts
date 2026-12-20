@@ -206,7 +206,8 @@ export const shared = css`
   .row.tappable:active {
     background: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
   }
-  button.row:focus-visible {
+  button.row:focus-visible,
+  .row.tappable:focus-visible {
     outline: 2px solid var(--pu-accent);
     outline-offset: -2px;
   }

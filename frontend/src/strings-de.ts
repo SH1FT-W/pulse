@@ -110,7 +110,8 @@ export const DE: Record<keyof typeof EN, string> = {
   summary_time: 'Tägliche Zusammenfassung',
   quiet_from: 'Von',
   quiet_to: 'Bis',
-  quiet_hint: 'Mitteilungen in der Ruhezeit kommen danach. Kritische kommen immer durch.',
+  quiet_hint:
+    'Mitteilungen in der Ruhezeit kommen danach. Ausfälle wichtiger Geräte kommen immer durch, außer Pulse ist pausiert.',
   special: 'Besonderes',
   critical: 'Kritische Mitteilungen',
   critical_hint: 'Lecksensoren, Rauchmelder, Schlösser – durchbrechen Lautlos und Fokus',
@@ -147,6 +148,10 @@ export const DE: Record<keyof typeof EN, string> = {
   today_cap: 'Heute',
   yesterday_cap: 'Gestern',
   zigbee_hint: 'Zeitstempel an jeder Nachricht – ohne Mehrverbrauch.',
+  builtin_title: 'Eingebaute Lebenszeichen',
+  builtin_zha_hint:
+    'ZHA meldet ein Batteriegerät 6 Std. nach seiner letzten Nachricht ab. Bis dahin gilt es als erreichbar. Nichts einzuschalten.',
+  builtin_matter_hint: 'Matter meldet selbst, ob ein Gerät erreichbar ist. Nichts einzuschalten.',
   zigbee_active: 'Aktiv',
   zigbee_requested: 'Angefragt',
   zigbee_confirm_title: 'Zigbee-Lebenszeichen einschalten?',

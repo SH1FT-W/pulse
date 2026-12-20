@@ -209,6 +209,7 @@ class Notifier:
             "name": device.name,
             "area": device.area_hint,
             "reason": self.monitor.reason(device),
+            "battery": batt.battery_label(device.battery_info),
             "model": spec.model,
             "manufacturer": spec.manufacturer,
             "integration": spec.integration,

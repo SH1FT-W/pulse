@@ -128,11 +128,11 @@
     },
     "set_stock": {
       "name": "Définir le stock de piles",
-      "description": "Indique combien de piles de rechange d'un type vous avez ; Pulse suit alors ce type, en retire à chaque changement de pile et vous prévient quand il devient bas.",
+      "description": "Indique combien de piles de rechange d’un type vous avez ; Pulse suit alors ce type, en retire à chaque changement de pile et vous prévient quand il devient bas.",
       "fields": {
         "battery_type": {
           "name": "Type de pile",
-          "description": "Par exemple CR2032 ou AA, comme dans les réglages de pile de l'appareil."
+          "description": "Par exemple CR2032 ou AA, comme dans les réglages de pile de l’appareil."
         },
         "count": {
           "name": "Nombre",
@@ -146,11 +146,11 @@
     },
     "add_stock": {
       "name": "Ajouter au stock de piles",
-      "description": "Ajoute des piles achetées au stock d'un type (un nombre négatif en retire).",
+      "description": "Ajoute des piles achetées au stock d’un type (un nombre négatif en retire).",
       "fields": {
         "battery_type": {
           "name": "Type de pile",
-          "description": "Par exemple CR2032 ou AA, comme dans les réglages de pile de l'appareil."
+          "description": "Par exemple CR2032 ou AA, comme dans les réglages de pile de l’appareil."
         },
         "count": {
           "name": "Nombre",

@@ -238,3 +238,17 @@ def test_daily_pause_is_learned_and_widens_the_limits():
     outage = steady[:300] + [t + 10 * HOUR for t in steady[300:]]
     assert daily_quiet(outage) is None or daily_quiet(outage) < HOUR
     assert daily_quiet(events[:100]) is None
+
+
+def test_battery_placeholder_names_what_to_buy() -> None:
+    """User test: the battery notification says which battery, not only that it is low."""
+    from custom_components.pulse.battery import BatteryInfo, battery_label
+
+    assert battery_label(BatteryInfo("AAA", 2)) == "2× AAA"
+    assert battery_label(BatteryInfo("CR2032", 1)) == "CR2032"
+    assert battery_label(None) is None
+    message = template_defaults("de")["battery_message"]
+    values = {"area": "Bad", "battery": "2× AAA", "reason": "Batterie bei 8 %."}
+    assert render(message, values) == "Bad · 2× AAA · Batterie bei 8 %."
+    # Unknown type: the separator goes with it
+    assert render(message, {**values, "battery": None}) == "Bad · Batterie bei 8 %."

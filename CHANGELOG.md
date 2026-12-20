@@ -4,10 +4,18 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+### Added
+- **Settings show what ZHA and Matter already do.** A new section "Built-in signs of life" lists how many devices ZHA and Matter vouch for by themselves, so it is clear there is nothing to switch on there (unlike Zigbee2MQTT).
+- **The battery notification names the battery.** It now reads for example "Bathroom · 2× AAA · Battery at 8 %." The new placeholder `{battery}` works in your own notification texts too.
+
 ### Changed
+- **Quiet hours hint says exactly what gets through:** failures of important devices, unless Pulse is paused.
+- **French and Polish texts reworked** after a review: French now always uses "vous" and "étiquette", Polish always "obszar", and several clumsy phrases are gone.
+- **README:** notifications go to every notify service you switch on (not only the Companion app), plus notes on Battery Notes and Bluetooth devices.
 - Watching mains-powered devices is no longer marked as beta: the "Beta" tag on the device sheet and the "still being tested" note in the settings are gone. Nothing else changes.
 
 ### Fixed
+- **The dashboard tile opens Pulse with the space bar too**, like any button; keyboard focus is visible on switch rows and in search fields.
 - Leak sensors and other battery devices on ZHA that only report on events no longer show as failed while ZHA still hears them. ZHA passes on only changed values, so a dry leak sensor at 100 % sends Pulse nothing for days although it checks in regularly. Pulse now treats such a device like a Matter device: as long as ZHA lists it as available (ZHA marks a battery device unavailable 6 hours after its last message), silence only means there is nothing to report. Once ZHA marks it unavailable, Pulse judges it as before. (#33)
 
 ## 26.12.11 – 2026-12-18

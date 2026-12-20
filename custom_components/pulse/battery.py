@@ -43,6 +43,13 @@ class BatteryInfo:
         return self.chemistry not in (NIMH, BUILTIN)
 
 
+def battery_label(info: BatteryInfo | None) -> str | None:
+    """What to buy, as in notifications: "CR2032" or "2× AAA"; None when unknown, built in or none."""
+    if info is None:
+        return None
+    return info.type if info.count <= 1 else f"{info.count}× {info.type}"
+
+
 # Nur Modelle, deren Batterie sicher bekannt ist. Schlüssel: Hersteller-Teil, Modell-Teil (klein geschrieben).
 # IKEA liefert diese Sensoren für die LADDA-Akkus (NiMH) aus.
 LIBRARY: tuple[tuple[str, str, BatteryInfo], ...] = (

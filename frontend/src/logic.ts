@@ -3,6 +3,7 @@
 import type { HassUser } from './ha';
 import { type StringKey, t } from './strings';
 import type {
+  Battery,
   CloudOutage,
   Device,
   DueBattery,
@@ -1419,6 +1420,13 @@ export function renderTemplate(
     .trim();
 }
 
+/** What to buy, as in notifications: "CR2032" or "2× AAA"; null when unknown or built in (server: `battery_label`). */
+export function batteryLabel(battery: Battery): string | null {
+  if (!battery.type) return null;
+  const count = battery.count ?? 1;
+  return count <= 1 ? battery.type : `${count}× ${battery.type}`;
+}
+
 /** Example values for the template preview: a real device (room only if not already in its name). */
 export function templateExample(device: Device | undefined): Record<string, string | null> {
   if (!device) return {};
@@ -1430,6 +1438,7 @@ export function templateExample(device: Device | undefined): Record<string, stri
     name: device.name,
     area,
     reason: device.reason,
+    battery: batteryLabel(device.battery),
     model: device.model,
     manufacturer: device.manufacturer,
     integration: device.integration,

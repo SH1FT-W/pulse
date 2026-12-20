@@ -32,11 +32,11 @@
       },
       "problems": {
         "name": "Problemy",
-        "unit_of_measurement": "urządz."
+        "unit_of_measurement": "urządzeń"
       },
       "monitored": {
         "name": "Monitorowane urządzenia",
-        "unit_of_measurement": "urządz."
+        "unit_of_measurement": "urządzeń"
       }
     }
   },

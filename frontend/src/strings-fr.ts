@@ -67,11 +67,11 @@ export const FR: Record<keyof typeof EN, string> = {
   voltage: 'Tension',
   battery_type: 'Type',
   battery_count: 'Nombre',
-  chemistry: 'Sorte',
-  chem_nimh: 'Accu (NiMH)',
+  chemistry: 'Technologie',
+  chem_nimh: 'Pile rechargeable (NiMH)',
   chem_alkaline: 'Alcaline',
   chem_lithium: 'Lithium',
-  chem_builtin: 'Accu intégré',
+  chem_builtin: 'Accumulateur intégré',
   stat_builtin: 'Intégré',
   chem_none: 'Pas de pile (USB ou secteur)',
   no_battery_note:
@@ -115,7 +115,7 @@ export const FR: Record<keyof typeof EN, string> = {
   quiet_from: 'De',
   quiet_to: 'À',
   quiet_hint:
-    'Les notifications pendant les heures calmes arrivent ensuite. Les critiques passent toujours.',
+    'Les notifications pendant les heures calmes arrivent ensuite. Les pannes d’appareils importants passent toujours, sauf si Pulse est en pause.',
   special: 'Cas particuliers',
   critical: 'Alertes critiques',
   critical_hint:
@@ -154,6 +154,10 @@ export const FR: Record<keyof typeof EN, string> = {
   version: 'Version {version}',
   today_cap: 'Aujourd’hui',
   yesterday_cap: 'Hier',
+  builtin_title: 'Signes de vie intégrés',
+  builtin_zha_hint:
+    'ZHA marque un appareil à piles comme indisponible 6 h après son dernier message. Jusque-là, il compte comme joignable. Rien à activer.',
+  builtin_matter_hint: 'Matter indique lui-même si un appareil est joignable. Rien à activer.',
   zigbee_active: 'Actif',
   zigbee_requested: 'Demandé',
   zigbee_confirm_title: 'Activer les signes de vie Zigbee ?',
@@ -163,7 +167,7 @@ export const FR: Record<keyof typeof EN, string> = {
     'Les appareils Zigbee devenus silencieux apparaissent alors comme indisponibles dans Home Assistant. Les appareils sur pile n’envoient rien de plus. Vous pouvez revenir en arrière à tout moment dans les paramètres de Zigbee2MQTT.',
   zigbee_confirm_go: 'Activer',
   cancel: 'Annuler',
-  level_unreliable: 'Accu – le pourcentage dit peu, Pulse suit le rythme',
+  level_unreliable: 'Pile rechargeable – le pourcentage dit peu, Pulse suit le rythme',
   replaced_undone: 'Changement supprimé',
   filter_clear: 'Retirer le filtre',
   filter_label: 'Seulement : {what}',
@@ -239,7 +243,7 @@ export const FR: Record<keyof typeof EN, string> = {
   show_list: 'Afficher la liste',
   device_settings: 'Paramètres',
   no_data_legend: 'Pas de données – Pulse ne fonctionnait pas',
-  stat_rechargeable: 'Accu · approximatif',
+  stat_rechargeable: 'Rechargeable · approximatif',
   set_head: 'Pulse fait le point à {time}.',
   set_quiet: 'Calme {start}–{end}.',
   set_no_quiet: 'Sans heures calmes.',
@@ -275,7 +279,7 @@ export const FR: Record<keyof typeof EN, string> = {
   levels_hint:
     'En panne : silencieux bien plus longtemps que d’habitude ou injoignable. À vérifier : inhabituellement calme ou pile sous 10 %. « À surveiller » reste dans le panneau.',
   recipients_hint:
-    'Les nouveaux téléphones sont ajoutés automatiquement tant que tu ne changes rien ici. Les autres services comme Telegram, le mail ou les groupes ne reçoivent des messages qu’une fois activés.',
+    'Les nouveaux téléphones sont ajoutés automatiquement tant que vous ne changez rien ici. Les autres services comme Telegram, le mail ou les groupes ne reçoivent des messages qu’une fois activés.',
   recovered_hint: 'Aussi les changements de pile détectés.',
   arrive_hint:
     'Les notifications attendent qu’une des personnes choisies soit à la maison. S’applique à tous les destinataires.',
@@ -314,7 +318,7 @@ export const FR: Record<keyof typeof EN, string> = {
   forecast_too_short: 'Pas encore observé assez longtemps pour une prévision',
   forecast_flat: 'Le pourcentage bouge à peine – pas encore de prévision',
   forecast_coarse: 'N’indique que des paliers grossiers – pas de prévision',
-  forecast_untrusted: 'Le pourcentage d’un accu dit trop peu – pas de prévision',
+  forecast_untrusted: 'Le pourcentage d’une pile rechargeable en dit trop peu – pas de prévision',
   forecast_noisy: 'Les valeurs varient trop – pas de prévision',
   forecast_days: 'Plus que quelques jours',
   forecast_weeks: 'Tient encore environ {lo}–{hi} semaines',
@@ -328,11 +332,11 @@ export const FR: Record<keyof typeof EN, string> = {
   cloud_device: 'Appareil cloud',
   important_badge: 'Important',
   mark_important: 'Marquer comme important',
-  unmark_important: 'Plus important',
+  unmark_important: 'Retirer « important »',
   important_devices: 'Appareils importants',
   important_unreachable: 'Appareil important injoignable',
   after_minutes: 'après {n} min',
-  often_calm: 'Souvent injoignable prend fin',
+  often_calm: 'Fin de « Décroche souvent »',
   often_calm_after: 'après {n} h stable',
   often_calm_week: 'après 7 jours',
   filter_important: 'Importants',
@@ -420,9 +424,9 @@ export const FR: Record<keyof typeof EN, string> = {
   new_texts_title: 'Vos propres mots',
   new_texts_text:
     'Modifiez le titre et le texte de chaque notification, avec des variables et un aperçu.',
-  new_labels_title: 'Des labels plutôt que des clics',
+  new_labels_title: 'Des étiquettes plutôt que des clics',
   new_labels_text:
-    'Le label HA pulse_important ou pulse_ignore sur un appareil suffit. Les notifications indiquent désormais la pièce.',
+    'L’étiquette HA pulse_important ou pulse_ignore sur un appareil suffit. Les notifications indiquent désormais la pièce.',
   new_languages_title: 'Huit langues',
   new_languages_text:
     'Pulse parle désormais aussi italien, polonais et portugais, en plus de l’anglais, l’allemand, le français, l’espagnol et le néerlandais.',
@@ -519,7 +523,7 @@ export const FR: Record<keyof typeof EN, string> = {
     'Reprenez types, nombres et dernier remplacement depuis Battery Notes ; les remplacements notés là-bas arrivent aussi dans Pulse.',
   news_card_title: 'Une carte pour vos tableaux de bord',
   news_card_text:
-    'Ajoute Pulse à n’importe quel tableau de bord : en tuile, en vue des appareils à traiter ou en liste d’achat de piles.',
+    'Ajoutez Pulse à n’importe quel tableau de bord : en tuile, en vue des appareils à traiter ou en liste d’achat de piles.',
   pause_1h: 'Pause d’une heure',
   pause_4h: 'Pause de 4 heures',
   pause_open_menu: 'Pause jusqu’à la reprise',
@@ -532,12 +536,12 @@ export const FR: Record<keyof typeof EN, string> = {
     'Aucune notification, même critique, et ce temps ne compte pas comme silence. Les messages retenus partent ensuite, sauf si l’appareil va de nouveau bien.',
   news_pause_title: 'Pause pour la maintenance',
   news_pause_text:
-    'Tu reconstruis le réseau Zigbee ou déplaces le routeur ? Mets Pulse en pause dans le menu ⋮ ou avec pulse.pause : aucune notification, et ce temps ne compte pas comme silence.',
+    'Vous reconstruisez le réseau Zigbee ou déplacez le routeur ? Mettez Pulse en pause dans le menu ⋮ ou avec pulse.pause : aucune notification, et ce temps ne compte pas comme silence.',
   stock: 'Stock de piles',
   stock_intro:
-    'Indique combien de piles de rechange tu as. Pulse les déduit à chaque changement de pile et te prévient quand il faut en racheter. Les accus ne sont pas comptés.',
+    'Indiquez combien de piles de rechange vous avez. Pulse les déduit à chaque changement de pile et vous prévient quand il faut en racheter. Les piles rechargeables ne sont pas comptées.',
   stock_none: 'Non compté',
-  stock_tap: 'Touche pour saisir ton stock',
+  stock_tap: 'Touchez pour saisir votre stock',
   stock_ok: 'Stock suffisant',
   stock_buy: 'À racheter',
   stock_spare: '{count} en stock',
@@ -566,7 +570,7 @@ export const FR: Record<keyof typeof EN, string> = {
   changes_hint: 'Touchez une entrée pour corriger sa date ou la supprimer.',
   news_often_title: 'Une mauvaise nuit ne dure pas',
   news_often_text:
-    "Un appareil décroché plusieurs fois en une nuit affichait « Souvent injoignable » pendant une semaine. Désormais, cela prend fin dès qu'il fonctionne de nouveau de façon stable, par défaut après 24 heures. Tu peux le régler sous Notifications, Cas particuliers.",
+    'Un appareil qui avait décroché plusieurs fois en une nuit affichait « Décroche souvent » pendant une semaine. Désormais, cela prend fin dès qu’il fonctionne de nouveau de façon stable, par défaut après 24 heures. Vous pouvez le régler sous Notifications, Cas particuliers.',
   news_reachable_title: 'Joignable ne veut pas dire muet',
   news_reachable_text:
     'Un appareil qui envoie rarement des données, comme une vanne Tado, semblait mort sur la page des appareils. La barre indique maintenant en violet pâle quand il était joignable. Les grands traits restent réservés aux vrais messages.',
@@ -576,12 +580,12 @@ export const FR: Record<keyof typeof EN, string> = {
   news_nobattery_title: 'Appareils sans pile',
   news_nobattery_text:
     'Une sirène ou un capteur alimenté par USB plutôt que par piles : réglez le type de pile sur « Pas de pile (USB ou secteur) ». Pulse continue de le surveiller et n’attend plus de niveau de pile.',
-  news_recharge_title: 'Les accus ne comptent plus dans le stock',
+  news_recharge_title: 'Les piles rechargeables ne comptent plus dans le stock',
   news_recharge_text:
-    'Les accus se rechargent, ils ne s’achètent pas : ils ne comptent plus dans le stock de piles ni dans la liste d’achats. Si tu utilises des piles jetables dans IKEA PARASOLL, BADRING ou VALLHORN, choisis la sorte Alcaline. Nouveau : la sorte « Accu intégré », et toucher le nombre d’appareils montre où un type de pile est utilisé.',
+    'Les piles rechargeables se rechargent, elles ne s’achètent pas : elles ne comptent plus dans le stock de piles ni dans la liste d’achats. Si vous utilisez des piles jetables dans IKEA PARASOLL, BADRING ou VALLHORN, choisissez la technologie Alcaline. Nouveau : la technologie « Accumulateur intégré », et toucher le nombre d’appareils montre où un type de pile est utilisé.',
   news_stock_title: 'Stock de piles',
   news_stock_text:
-    'Saisis tes piles de rechange sous Aperçu > Stock de piles. Pulse les déduit à chaque changement, la liste de courses ne montre que ce qui manque, et tu es prévenu quand un type vient à manquer.',
+    'Saisissez vos piles de rechange sous Aperçu > Stock de piles. Pulse les déduit à chaque changement, la liste de courses ne montre que ce qui manque, et tu es prévenu quand un type vient à manquer.',
   stock_add_type: 'Ajouter un type',
   stock_pick: 'Choisir',
   stock_other_type: 'Autre …',

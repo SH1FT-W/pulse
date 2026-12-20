@@ -195,7 +195,7 @@ def reason_text(language: str | None, reason: Mapping[str, Any]) -> str:
 TEMPLATE_KINDS = ("failed", "check", "battery", "recovered")
 TEMPLATE_KEYS = tuple(f"{kind}_{part}" for kind in TEMPLATE_KINDS for part in ("title", "message"))
 # Placeholders a template may use; unknown ones stay as written
-TEMPLATE_VARS = ("name", "area", "reason", "model", "manufacturer", "integration")
+TEMPLATE_VARS = ("name", "area", "reason", "battery", "model", "manufacturer", "integration")
 SEPARATOR = " · "
 _PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
@@ -209,7 +209,8 @@ def template_defaults(language: str | None) -> dict[str, str]:
         "check_title": TEXTS[lang(language)]["push_check"],
         "check_message": reason,
         "battery_title": TEXTS[lang(language)]["push_battery"],
-        "battery_message": reason,
+        # What to buy and where (#33 user test): "Bad · 2× AAA · Batterie bei 8 %"
+        "battery_message": SEPARATOR.join(("{area}", "{battery}", "{reason}")),
         "recovered_title": TEXTS[lang(language)]["push_recovered"],
         "recovered_message": SEPARATOR.join(("{area}", TEXTS[lang(language)]["push_recovered_msg"])),
     }

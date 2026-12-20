@@ -6,7 +6,15 @@ import time
 from typing import TYPE_CHECKING, Any
 
 from . import battery as batt, stock
-from .const import SEVERITY, STATUS_LEARNING, STATUS_OK, STRIP_BUCKET_HOURS, STRIP_DAYS, STRIP_PER_DAY
+from .const import (
+    AVAILABILITY_INTEGRATIONS,
+    SEVERITY,
+    STATUS_LEARNING,
+    STATUS_OK,
+    STRIP_BUCKET_HOURS,
+    STRIP_DAYS,
+    STRIP_PER_DAY,
+)
 from .rhythm import BATTERY_MISSING_AFTER
 from .texts import TEMPLATE_VARS, template_defaults
 
@@ -194,6 +202,12 @@ def snapshot(monitor: PulseMonitor, language: str | None = None) -> dict[str, An
         "targets": notifier.available_targets(),
         "default_targets": notifier.default_targets(),
         "persons": sorted(monitor.hass.states.async_entity_ids("person")),
+        # Integrations whose own availability says a device is reachable (#33): nothing to switch on, the panel
+        # only shows how many devices they cover
+        "builtin": {
+            via: len([d for d in monitor.devices.values() if d.spec.reachable_via == via])
+            for via in sorted(AVAILABILITY_INTEGRATIONS)
+        },
         "z2m": {
             "present": bool(z2m and z2m.present),
             "last_seen": bool(z2m and z2m.last_seen_enabled),

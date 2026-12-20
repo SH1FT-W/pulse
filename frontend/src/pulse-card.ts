@@ -148,6 +148,13 @@ export class PulseCard extends LitElement {
     }
   }
 
+  /** A role="button" opens with Enter and Space, like a real button (screen readers announce it as one). */
+  private onTileKey(event: KeyboardEvent): void {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    this.open(event);
+  }
+
   private renderTile(data: CardPayload, lang: string) {
     const problems = data.summary?.problems ?? 0;
     const need = problems > 0;
@@ -156,7 +163,7 @@ export class PulseCard extends LitElement {
       tabindex="0"
       role="button"
       @click=${(e: Event) => this.open(e)}
-      @keydown=${(e: KeyboardEvent) => e.key === 'Enter' && this.open(e)}
+      @keydown=${(e: KeyboardEvent) => this.onTileKey(e)}
     >
       <div class="brand">${PULSE_MARK}${ct(lang, 'card_name')}</div>
       <div class="big">

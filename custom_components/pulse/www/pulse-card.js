@@ -1246,7 +1246,8 @@ o`
   .row.tappable:active {
     background: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
   }
-  button.row:focus-visible {
+  button.row:focus-visible,
+  .row.tappable:focus-visible {
     outline: 2px solid var(--pu-accent);
     outline-offset: -2px;
   }
@@ -1578,6 +1579,9 @@ var $ = F`<span class="logo" aria-hidden="true"
 			default: return this.renderOverview(t, e);
 		}
 	}
+	onTileKey(e) {
+		(e.key === "Enter" || e.key === " ") && (e.preventDefault(), this.open(e));
+	}
 	renderTile(e, t) {
 		let n = e.summary?.problems ?? 0, r = n > 0;
 		return F`<ha-card
@@ -1585,7 +1589,7 @@ var $ = F`<span class="logo" aria-hidden="true"
       tabindex="0"
       role="button"
       @click=${(e) => this.open(e)}
-      @keydown=${(e) => e.key === "Enter" && this.open(e)}
+      @keydown=${(e) => this.onTileKey(e)}
     >
       <div class="brand">${$}${J(t, "card_name")}</div>
       <div class="big">

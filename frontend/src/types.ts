@@ -226,6 +226,8 @@ export interface Snapshot {
   /** Recipients while nobody has picked any: the phones */
   default_targets?: string[];
   persons: string[];
+  /** Devices whose integration says by itself whether they are reachable (ZHA, Matter): nothing to switch on */
+  builtin?: Record<string, number>;
   z2m: {
     present: boolean;
     last_seen: boolean;

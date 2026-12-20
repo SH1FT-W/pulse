@@ -28,6 +28,12 @@ const OFTEN_CALM_HOURS = [6, 12, 24, 72, 0] as const;
 
 type LevelKey = keyof Settings['levels'];
 
+/** Integrations whose availability Pulse reads as reachability (server: AVAILABILITY_INTEGRATIONS). */
+const BUILTIN_ROWS: readonly { via: string; name: string; hint: StringKey }[] = [
+  { via: 'zha', name: 'ZHA', hint: 'builtin_zha_hint' },
+  { via: 'matter', name: 'Matter', hint: 'builtin_matter_hint' },
+];
+
 /**
  * Mitteilungen im Stil „Puls“: Schlagzeile („Pulse meldet sich um 18:00. / Ruhe 22:00–07:30.“) mit dem
  * Tagesband als Bühne, darunter die Einstellungen. Jede Änderung wird sofort gespeichert.
@@ -105,6 +111,26 @@ export class PulseSettings extends LitElement {
     if (requested)
       return html`<div class="row">${content}<span class="value">${t(lang, 'zigbee_requested')}</span></div>`;
     return this.toggleRow(content, false, () => this.fire(event));
+  }
+
+  /** ZHA and Matter say by themselves whether a device is reachable (#33): shown, nothing to switch on. */
+  private renderBuiltin() {
+    const lang = this.language;
+    const rows = BUILTIN_ROWS.filter((row) => (this.snapshot.builtin?.[row.via] ?? 0) > 0);
+    if (rows.length === 0) return nothing;
+    return html`<section class="section">
+      <h3 class="section-title">${t(lang, 'builtin_title')}</h3>
+      <div class="list">
+        ${rows.map(
+          (row) => html`<div class="row">
+            <span class="label">${row.name}<small>${t(lang, row.hint)}</small></span>
+            <span class="value t-ok on"
+              ><ha-icon icon="mdi:check-circle"></ha-icon>${this.snapshot.builtin?.[row.via] ?? 0}</span
+            >
+          </div>`
+        )}
+      </div>
+    </section>`;
   }
 
   /** Basisthema von Zigbee2MQTT: prüfen, dann speichern; Ungültiges als Hinweis und zurücksetzen. */
@@ -335,6 +361,8 @@ export class PulseSettings extends LitElement {
       ${this.renderLabels()}
 
       ${this.renderBatteryNotes()}
+
+      ${this.renderBuiltin()}
 
       <section class="section">
         <h3 class="section-title">${t(lang, 'zigbee')}</h3>

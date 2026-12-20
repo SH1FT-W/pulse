@@ -115,7 +115,7 @@ export const ES: Record<keyof typeof EN, string> = {
   quiet_from: 'Desde',
   quiet_to: 'Hasta',
   quiet_hint:
-    'Las notificaciones en horas de silencio llegan después. Las críticas siempre llegan.',
+    'Las notificaciones durante las horas de silencio llegan después. Los fallos de dispositivos importantes siempre llegan, salvo si Pulse está en pausa.',
   special: 'Casos especiales',
   critical: 'Alertas críticas',
   critical_hint:
@@ -152,6 +152,11 @@ export const ES: Record<keyof typeof EN, string> = {
   version: 'Versión {version}',
   today_cap: 'Hoy',
   yesterday_cap: 'Ayer',
+  builtin_title: 'Señales de vida integradas',
+  builtin_zha_hint:
+    'ZHA marca un dispositivo con pilas como no disponible 6 h después de su último mensaje. Hasta entonces cuenta como accesible. No hay nada que activar.',
+  builtin_matter_hint:
+    'Matter informa por sí mismo si un dispositivo es accesible. No hay nada que activar.',
   zigbee_active: 'Activo',
   zigbee_requested: 'Solicitado',
   zigbee_confirm_title: '¿Activar las señales de vida Zigbee?',

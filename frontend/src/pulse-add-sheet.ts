@@ -109,6 +109,8 @@ export class PulseAddSheet extends LitElement {
       .search:focus {
         outline: none;
         border-color: var(--pu-accent);
+        /* A 2 px ring like the other focus rings, not only a thin border in another colour */
+        box-shadow: 0 0 0 1px var(--pu-accent);
       }
       .plus {
         flex: none;

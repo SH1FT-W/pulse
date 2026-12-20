@@ -7,6 +7,7 @@ import {
   axisColumns,
   batteryDevices,
   batteryFirst,
+  batteryLabel,
   batteryLine,
   candidateLine,
   canEdit,
@@ -1073,6 +1074,14 @@ describe('own notification texts', () => {
     expect(templateExample(device('a', { name: 'Lecksensor Bad', area: 'Bad' })).area).toBeNull();
     expect(templateExample(device('a', { name: 'Fenster', area: 'Bad' })).area).toBe('Bad');
     expect(templateExample(undefined)).toEqual({});
+  });
+  it('names the battery to buy in the preview, like the notification', () => {
+    const base = device('a');
+    const two = { ...base, battery: { ...base.battery, type: 'AAA', count: 2 } };
+    expect(templateExample(two).battery).toBe('2× AAA');
+    const one = { ...base, battery: { ...base.battery, type: 'CR2032', count: 1 } };
+    expect(batteryLabel(one.battery)).toBe('CR2032');
+    expect(batteryLabel(base.battery)).toBeNull();
   });
 });
 

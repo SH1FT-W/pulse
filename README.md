@@ -168,7 +168,9 @@ actions:
 - A device that only reports when something happens has no rhythm. It becomes *Watch* after two days without a report (no notification) and *Check* after a week.
 - Devices added by hand only show whether they are there. A camera streaming a frozen picture looks fine.
 - A voltage sensor without a device class and without a unit (V or mV) is not offered as a battery sensor: nothing tells it measures a battery. Its integration can usually be told the unit, or a template sensor with `device_class: voltage` on the same device works too.
-- Notifications go only to the Companion app. For anything else, use the `pulse_device_status_changed` event.
+- Notifications go to the Companion app and to every notify service you switch on under **Notifications > Recipients** (Telegram, mail, a notify group). For anything else, an Alexa announcement or a blinking light, use the `pulse_device_status_changed` event.
+- **Battery Notes** can stay installed. Pulse takes over its battery types and counts once (**Settings > Battery Notes**) and can follow the changes you record there, but not the other way round. Pulse warns by itself, so switch off the low battery warnings in Battery Notes if you don't want them twice.
+- **Bluetooth devices** (SwitchBot, Shelly BLU, Xiaomi) are heard through Home Assistant's Bluetooth or a Bluetooth proxy. When one goes silent, check the distance to the nearest proxy as well as the battery.
 - Forecasts need a battery level that falls in fine steps over at least two weeks. Coarse levels, NiMH rechargeables and "battery low" only devices get none, and the panel says why.
 - Cloud integrations come from a fixed list (Netatmo, Ring, Nest, tado and others). One that is not on it is treated like a local one.
 

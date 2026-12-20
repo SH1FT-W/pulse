@@ -236,6 +236,8 @@ async def test_zha_leak_sensor_reachable_while_zha_vouches_for_it(hass: HomeAssi
     device = monitor.devices[leak.device_id]
     assert device.spec.reachable_via == "zha"
     assert device.critical
+    # The settings page shows how many devices ZHA vouches for (nothing to switch on)
+    assert monitor.snapshot()["builtin"] == {"matter": 0, "zha": 1}
     # Learned every 27 hours (battery steps), last change six days ago, ZHA still lists it as available
     seed(monitor, leak.device_id, 27 * HOUR, 12, time.time() - 6 * DAY)
     await tick(hass, setup["freezer"], timedelta(minutes=1))

@@ -47,7 +47,7 @@ MORE_TEXTS: dict[str, dict[str, str]] = {
         "since_days": "{n} jours",
         "since_day": "un jour",
         "push_failed": "{name} ne répond pas",
-        "push_check": "Vérifier {name}",
+        "push_check": "À vérifier : {name}",
         "push_battery": "{name} : pile presque vide",
         "push_recovered": "{name} est de retour",
         "push_recovered_msg": "Se signale de nouveau comme d’habitude.",

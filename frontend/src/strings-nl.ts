@@ -113,7 +113,8 @@ export const NL: Record<keyof typeof EN, string> = {
   summary_time: 'Dagelijkse samenvatting',
   quiet_from: 'Van',
   quiet_to: 'Tot',
-  quiet_hint: 'Meldingen tijdens de rusttijd komen daarna. Kritieke komen altijd door.',
+  quiet_hint:
+    'Meldingen tijdens de rusttijd komen daarna. Uitval van belangrijke apparaten komt altijd door, behalve als Pulse gepauzeerd is.',
   special: 'Bijzondere gevallen',
   critical: 'Kritieke meldingen',
   critical_hint: 'Lekdetectoren, rookmelders, sloten – doorbreken stille modus en focus',
@@ -150,6 +151,10 @@ export const NL: Record<keyof typeof EN, string> = {
   version: 'Versie {version}',
   today_cap: 'Vandaag',
   yesterday_cap: 'Gisteren',
+  builtin_title: 'Ingebouwde levenstekens',
+  builtin_zha_hint:
+    'ZHA meldt een batterijapparaat 6 uur na het laatste bericht als niet beschikbaar. Tot dan telt het als bereikbaar. Niets in te schakelen.',
+  builtin_matter_hint: 'Matter meldt zelf of een apparaat bereikbaar is. Niets in te schakelen.',
   zigbee_active: 'Actief',
   zigbee_requested: 'Aangevraagd',
   zigbee_confirm_title: 'Zigbee-levenstekens inschakelen?',
