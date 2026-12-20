@@ -371,10 +371,10 @@ export const PT: Record<keyof typeof EN, string> = {
   beta: 'Beta',
   mains_beta: 'Monitorar dispositivos na tomada',
   mains_beta_hint:
-    'Também dispositivos na tomada: lâmpadas, plugues, persianas, termostatos … de qualquer integração. O Pulse avisa quando um deles não está mais acessível ou fica em silêncio, embora costume dar sinal regularmente. Dispositivos que muitas vezes somem sozinhos (standby, desligados) são aprendidos e não geram aviso. Ainda em teste.',
+    'Também dispositivos na tomada: lâmpadas, plugues, persianas, termostatos … de qualquer integração. O Pulse avisa quando um deles não está mais acessível ou fica em silêncio, embora costume dar sinal regularmente. Dispositivos que muitas vezes somem sozinhos (standby, desligados) são aprendidos e não geram aviso.',
   mains_devices: 'Dispositivos na tomada',
   filter_mains: 'Na tomada',
-  mains_chip: 'Tomada · Beta',
+  mains_chip: 'Tomada',
   mains_note:
     'Alimentado pela tomada, sem bateria. O Pulse observa se está acessível e, se der sinal regularmente, se fica em silêncio.',
   texts: 'Textos',

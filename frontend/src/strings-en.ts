@@ -364,10 +364,10 @@ export const EN = {
   beta: 'Beta',
   mains_beta: 'Watch mains-powered devices',
   mains_beta_hint:
-    'Also devices on the mains: lamps, plugs, covers, thermostats … from any integration. Pulse tells you when one is no longer reachable or goes silent although it usually reports regularly. Devices that are often gone by themselves (standby, switched off) are learned and stay quiet. Still being tested.',
+    'Also devices on the mains: lamps, plugs, covers, thermostats … from any integration. Pulse tells you when one is no longer reachable or goes silent although it usually reports regularly. Devices that are often gone by themselves (standby, switched off) are learned and stay quiet.',
   mains_devices: 'Mains-powered devices',
   filter_mains: 'Mains-powered',
-  mains_chip: 'Mains · Beta',
+  mains_chip: 'Mains',
   mains_note:
     'Powered from the mains, no battery. Pulse watches whether it is reachable and, if it reports regularly, whether it goes silent.',
   texts: 'Texts',

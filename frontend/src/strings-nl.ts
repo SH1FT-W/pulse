@@ -370,10 +370,10 @@ export const NL: Record<keyof typeof EN, string> = {
   beta: 'Bèta',
   mains_beta: 'Apparaten op netstroom bewaken',
   mains_beta_hint:
-    'Ook apparaten op het stroomnet: lampen, stekkers, rolluiken, thermostaten … uit elke integratie. Pulse meldt het als er een niet meer bereikbaar is of stil wordt terwijl hij zich normaal regelmatig meldt. Apparaten die vaak vanzelf weg zijn (stand-by, uitgeschakeld) leert Pulse kennen en blijft dan stil. Nog in de testfase.',
+    'Ook apparaten op het stroomnet: lampen, stekkers, rolluiken, thermostaten … uit elke integratie. Pulse meldt het als er een niet meer bereikbaar is of stil wordt terwijl hij zich normaal regelmatig meldt. Apparaten die vaak vanzelf weg zijn (stand-by, uitgeschakeld) leert Pulse kennen en blijft dan stil.',
   mains_devices: 'Apparaten op netstroom',
   filter_mains: 'Netstroom',
-  mains_chip: 'Netstroom · Bèta',
+  mains_chip: 'Netstroom',
   mains_note:
     'Werkt op netstroom, geen batterij. Pulse let op of het bereikbaar is en, als het zich regelmatig meldt, of het stil wordt.',
   texts: 'Teksten',

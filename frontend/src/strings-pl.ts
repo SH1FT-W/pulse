@@ -368,10 +368,10 @@ export const PL: Record<keyof typeof EN, string> = {
   beta: 'Beta',
   mains_beta: 'Obserwuj urządzenia zasilane z sieci',
   mains_beta_hint:
-    'Także urządzenia na zasilaniu sieciowym: lampy, gniazdka, rolety, termostaty … z dowolnej integracji. Pulse powie ci, gdy któreś przestanie być osiągalne albo ucichnie, choć zwykle zgłasza się regularnie. Urządzenia, które często same znikają (czuwanie, wyłączenie), Pulse zapamiętuje i nie robi z tego alarmu. Wciąż w fazie testów.',
+    'Także urządzenia na zasilaniu sieciowym: lampy, gniazdka, rolety, termostaty … z dowolnej integracji. Pulse powie ci, gdy któreś przestanie być osiągalne albo ucichnie, choć zwykle zgłasza się regularnie. Urządzenia, które często same znikają (czuwanie, wyłączenie), Pulse zapamiętuje i nie robi z tego alarmu.',
   mains_devices: 'Urządzenia zasilane z sieci',
   filter_mains: 'Zasilane z sieci',
-  mains_chip: 'Sieć · Beta',
+  mains_chip: 'Sieć',
   mains_note:
     'Zasilane z sieci, bez baterii. Pulse sprawdza, czy jest osiągalne, a jeśli zgłasza się regularnie, czy nie ucichło.',
   texts: 'Teksty',

@@ -372,10 +372,10 @@ export const IT: Record<keyof typeof EN, string> = {
   beta: 'Beta',
   mains_beta: 'Sorveglia i dispositivi alimentati da rete',
   mains_beta_hint:
-    'Anche i dispositivi collegati alla rete elettrica: lampade, prese, tapparelle, termostati … di qualsiasi integrazione. Pulse ti avvisa quando uno non è più raggiungibile o tace pur facendosi sentire di solito con regolarità. I dispositivi che spariscono spesso da soli (standby, spenti) vengono imparati e restano tranquilli. Ancora in fase di test.',
+    'Anche i dispositivi collegati alla rete elettrica: lampade, prese, tapparelle, termostati … di qualsiasi integrazione. Pulse ti avvisa quando uno non è più raggiungibile o tace pur facendosi sentire di solito con regolarità. I dispositivi che spariscono spesso da soli (standby, spenti) vengono imparati e restano tranquilli.',
   mains_devices: 'Dispositivi alimentati da rete',
   filter_mains: 'Alimentati da rete',
-  mains_chip: 'Rete · Beta',
+  mains_chip: 'Rete',
   mains_note:
     'Alimentato dalla rete elettrica, senza batteria. Pulse controlla se è raggiungibile e, se si fa sentire con regolarità, se tace.',
   texts: 'Testi',

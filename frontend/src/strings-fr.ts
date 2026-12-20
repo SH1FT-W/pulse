@@ -373,10 +373,10 @@ export const FR: Record<keyof typeof EN, string> = {
   beta: 'Bêta',
   mains_beta: 'Surveiller les appareils sur secteur',
   mains_beta_hint:
-    'Aussi les appareils sur secteur : lampes, prises, volets, thermostats … de toute intégration. Pulse vous prévient quand l’un d’eux n’est plus joignable ou se tait alors qu’il se manifeste d’habitude régulièrement. Les appareils souvent absents d’eux-mêmes (veille, éteints) sont appris et restent discrets. Encore en test.',
+    'Aussi les appareils sur secteur : lampes, prises, volets, thermostats … de toute intégration. Pulse vous prévient quand l’un d’eux n’est plus joignable ou se tait alors qu’il se manifeste d’habitude régulièrement. Les appareils souvent absents d’eux-mêmes (veille, éteints) sont appris et restent discrets.',
   mains_devices: 'Appareils sur secteur',
   filter_mains: 'Sur secteur',
-  mains_chip: 'Secteur · Bêta',
+  mains_chip: 'Secteur',
   mains_note:
     'Alimenté par le secteur, sans pile. Pulse vérifie s’il est joignable et, s’il se signale régulièrement, s’il se tait.',
   texts: 'Textes',

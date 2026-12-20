@@ -370,10 +370,10 @@ export const ES: Record<keyof typeof EN, string> = {
   beta: 'Beta',
   mains_beta: 'Supervisar dispositivos conectados a la red',
   mains_beta_hint:
-    'También dispositivos con corriente: lámparas, enchufes, persianas, termostatos … de cualquier integración. Pulse avisa cuando uno ya no está disponible o se calla aunque suele informar con regularidad. Los dispositivos que a menudo desaparecen solos (reposo, apagados) los aprende y no avisa. Aún en pruebas.',
+    'También dispositivos con corriente: lámparas, enchufes, persianas, termostatos … de cualquier integración. Pulse avisa cuando uno ya no está disponible o se calla aunque suele informar con regularidad. Los dispositivos que a menudo desaparecen solos (reposo, apagados) los aprende y no avisa.',
   mains_devices: 'Dispositivos conectados a la red',
   filter_mains: 'Conectados a la red',
-  mains_chip: 'Red · Beta',
+  mains_chip: 'Red',
   mains_note:
     'Alimentado por la red eléctrica, sin pila. Pulse vigila si está disponible y, si da señales con regularidad, si se queda en silencio.',
   texts: 'Textos',

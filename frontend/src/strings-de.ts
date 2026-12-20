@@ -366,10 +366,10 @@ export const DE: Record<keyof typeof EN, string> = {
   beta: 'Beta',
   mains_beta: 'Netzgeräte überwachen',
   mains_beta_hint:
-    'Auch Geräte am Strom: Lampen, Steckdosen, Rollläden, Thermostate … aus jeder Integration. Pulse meldet, wenn eines nicht mehr erreichbar ist oder trotz sonst regelmäßiger Meldungen still wird. Geräte, die oft von selbst weg sind (Standby, ausgeschaltet), lernt es und bleibt dann ruhig. Noch in Erprobung.',
+    'Auch Geräte am Strom: Lampen, Steckdosen, Rollläden, Thermostate … aus jeder Integration. Pulse meldet, wenn eines nicht mehr erreichbar ist oder trotz sonst regelmäßiger Meldungen still wird. Geräte, die oft von selbst weg sind (Standby, ausgeschaltet), lernt es und bleibt dann ruhig.',
   mains_devices: 'Netzgeräte',
   filter_mains: 'Netzgeräte',
-  mains_chip: 'Netzstrom · Beta',
+  mains_chip: 'Netzstrom',
   mains_note:
     'Hängt am Strom, keine Batterie. Pulse achtet darauf, ob es erreichbar ist und, wenn es sich regelmäßig meldet, ob es still wird.',
   texts: 'Texte',
