@@ -11081,7 +11081,7 @@ function pi() {
 	let e = fi();
 	if (!e) return null;
 	try {
-		return _r(e, "26.12.12b1", fr.length > 0);
+		return _r(e, "26.12.12b2", fr.length > 0);
 	} catch {
 		return null;
 	}
@@ -11426,7 +11426,7 @@ var hi = class extends A {
 		this.welcome = null;
 		let e = fi();
 		try {
-			e && vr(e, "26.12.12b1");
+			e && vr(e, "26.12.12b2");
 		} catch {}
 	}
 	zigbeeOffer(e) {
@@ -11622,7 +11622,7 @@ var hi = class extends A {
         @partner-dismiss=${(e) => this.onPartnerDismiss(e.detail.id, e.detail.partner)}
       >
         ${this.renderHead()} ${this.renderContent()}
-        <p class="version muted">${P(t, "version", { version: "26.12.12b1" })}</p>
+        <p class="version muted">${P(t, "version", { version: "26.12.12b2" })}</p>
         ${e ? w`<pulse-device-sheet
                   .open=${n !== null}
                   .device=${n}
@@ -11647,7 +11647,7 @@ var hi = class extends A {
                 <pulse-welcome
                   .mode=${this.welcome}
                   .language=${t}
-                  .version=${"26.12.12b1"}
+                  .version=${"26.12.12b2"}
                   .zigbee=${this.zigbeeOffer(e)}
                   @closed=${() => this.welcomeDone()}
                   @enable-z2m=${() => {
