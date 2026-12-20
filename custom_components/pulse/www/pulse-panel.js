@@ -1071,6 +1071,12 @@ var Ge = {
 	change_gone: "Diesen Eintrag gibt es nicht mehr",
 	changes_all: "Alle {count} zeigen",
 	changes_hint: "Tipp einen Eintrag an, um sein Datum zu korrigieren oder ihn zu löschen.",
+	news_builtin_title: "Lebenszeichen, die schon da sind",
+	news_builtin_text: "Die Einstellungen zeigen jetzt, für wie viele Geräte ZHA und Matter selbst bürgen. So siehst du, dass es dort nichts einzuschalten gibt.",
+	news_batterylabel_title: "Die Batterie steht in der Mitteilung",
+	news_batterylabel_text: "Batterie-Mitteilungen nennen jetzt die Batterie, zum Beispiel „Bad · 2× AAA · Batterie bei 8 %“. {battery} geht auch in eigenen Texten.",
+	news_zhaevents_title: "Lecksensoren an ZHA bleiben ruhig",
+	news_zhaevents_text: "Batteriegeräte an ZHA, die nur bei Ereignissen melden, gelten nicht mehr als ausgefallen, solange ZHA sie noch hört.",
 	news_often_title: "Eine schlechte Nacht ist kein Dauerzustand",
 	news_often_text: "War ein Gerät eine Nacht lang immer wieder weg, stand „Oft nicht erreichbar“ eine Woche lang da. Jetzt endet es, sobald das Gerät wieder stabil läuft, standardmäßig nach 24 Stunden. Einstellbar unter Mitteilungen, Besonderes.",
 	news_reachable_title: "Erreichbar heißt nicht still",
@@ -1586,6 +1592,12 @@ var Ge = {
 	change_gone: "This entry no longer exists",
 	changes_all: "Show all {count}",
 	changes_hint: "Tap an entry to correct its date or to delete it.",
+	news_builtin_title: "Built-in signs of life",
+	news_builtin_text: "Settings now show how many devices ZHA and Matter already vouch for by themselves, so you see there is nothing to switch on there.",
+	news_batterylabel_title: "The battery in the message",
+	news_batterylabel_text: "Battery notifications now name the battery, for example “Bathroom · 2× AAA · Battery at 8 %”. Use {battery} in your own texts too.",
+	news_zhaevents_title: "Leak sensors on ZHA stay calm",
+	news_zhaevents_text: "Battery devices on ZHA that only report on events no longer show as failed while ZHA still hears them.",
 	news_often_title: "One bad night is not forever",
 	news_often_text: "A device that kept dropping out for one night showed \"Unavailable often\" for a week. Now it ends once the device runs stable again, after 24 hours by default. You can change it under Notifications, Special cases.",
 	news_reachable_title: "Reachable devices no longer look dead",
@@ -2103,6 +2115,12 @@ var Ge = {
 		change_gone: "Cette entrée n’existe plus",
 		changes_all: "Tout afficher ({count})",
 		changes_hint: "Touchez une entrée pour corriger sa date ou la supprimer.",
+		news_builtin_title: "Des signes de vie déjà présents",
+		news_builtin_text: "Les réglages indiquent désormais pour combien d’appareils ZHA et Matter se portent garants eux-mêmes. Vous voyez ainsi qu’il n’y a rien à activer de ce côté.",
+		news_batterylabel_title: "La pile dans la notification",
+		news_batterylabel_text: "Les notifications de batterie indiquent maintenant la pile, par exemple « Salle de bain · 2× AAA · Batterie à 8 % ». {battery} fonctionne aussi dans vos propres textes.",
+		news_zhaevents_title: "Les détecteurs de fuite ZHA restent calmes",
+		news_zhaevents_text: "Les appareils à pile sur ZHA qui ne signalent que des événements ne sont plus affichés en panne tant que ZHA les entend encore.",
 		news_often_title: "Une mauvaise nuit ne dure pas",
 		news_often_text: "Un appareil qui avait décroché plusieurs fois en une nuit affichait « Décroche souvent » pendant une semaine. Désormais, cela prend fin dès qu’il fonctionne de nouveau de façon stable, par défaut après 24 heures. Vous pouvez le régler sous Notifications, Cas particuliers.",
 		news_reachable_title: "Joignable ne veut pas dire muet",
@@ -2619,6 +2637,12 @@ var Ge = {
 		change_gone: "Esta entrada ya no existe",
 		changes_all: "Mostrar las {count}",
 		changes_hint: "Toca una entrada para corregir su fecha o eliminarla.",
+		news_builtin_title: "Señales de vida que ya existen",
+		news_builtin_text: "Los ajustes muestran ahora de cuántos dispositivos responden ZHA y Matter por sí mismos, para que veas que ahí no hay nada que activar.",
+		news_batterylabel_title: "La pila en el aviso",
+		news_batterylabel_text: "Los avisos de batería indican ahora la pila, por ejemplo «Baño · 2× AAA · Batería al 8 %». {battery} también funciona en tus propios textos.",
+		news_zhaevents_title: "Los sensores de fugas en ZHA siguen tranquilos",
+		news_zhaevents_text: "Los dispositivos con pila en ZHA que solo informan de eventos ya no aparecen como caídos mientras ZHA aún los oye.",
 		news_often_title: "Una mala noche no es para siempre",
 		news_often_text: "Un dispositivo que se desconectó varias veces en una noche mostraba \"No disponible a menudo\" durante una semana. Ahora termina cuando vuelve a funcionar estable, por defecto tras 24 horas. Se ajusta en Notificaciones, Casos especiales.",
 		news_reachable_title: "Los dispositivos accesibles ya no parecen muertos",
@@ -3135,6 +3159,12 @@ var Ge = {
 		change_gone: "Deze invoer bestaat niet meer",
 		changes_all: "Alle {count} tonen",
 		changes_hint: "Tik op een invoer om de datum te corrigeren of hem te verwijderen.",
+		news_builtin_title: "Levenstekens die er al zijn",
+		news_builtin_text: "De instellingen tonen nu voor hoeveel apparaten ZHA en Matter zelf instaan. Zo zie je dat je daar niets hoeft in te schakelen.",
+		news_batterylabel_title: "De batterij in de melding",
+		news_batterylabel_text: "Batterijmeldingen noemen nu de batterij, bijvoorbeeld ‘Badkamer · 2× AAA · Batterij op 8 %’. {battery} werkt ook in je eigen teksten.",
+		news_zhaevents_title: "Lekkagesensoren op ZHA blijven rustig",
+		news_zhaevents_text: "Batterijapparaten op ZHA die alleen bij gebeurtenissen melden, staan niet meer als uitgevallen zolang ZHA ze nog hoort.",
 		news_often_title: "Eén slechte nacht is niet voor altijd",
 		news_often_text: "Een apparaat dat één nacht steeds wegviel, toonde een week lang \"Vaak onbereikbaar\". Nu stopt dat zodra het weer stabiel draait, standaard na 24 uur. In te stellen onder Meldingen, Bijzondere gevallen.",
 		news_reachable_title: "Bereikbare apparaten lijken niet meer dood",
@@ -3651,6 +3681,12 @@ var Ge = {
 		change_gone: "Questa voce non esiste più",
 		changes_all: "Mostra tutte e {count}",
 		changes_hint: "Tocca una voce per correggerne la data o eliminarla.",
+		news_builtin_title: "Segni di vita già presenti",
+		news_builtin_text: "Le impostazioni mostrano ora per quanti dispositivi ZHA e Matter garantiscono da soli, così vedi che lì non c’è nulla da attivare.",
+		news_batterylabel_title: "La batteria nella notifica",
+		news_batterylabel_text: "Le notifiche della batteria indicano ora la batteria, per esempio «Bagno · 2× AAA · Batteria all’8 %». {battery} funziona anche nei tuoi testi.",
+		news_zhaevents_title: "I sensori di perdite su ZHA restano tranquilli",
+		news_zhaevents_text: "I dispositivi a batteria su ZHA che segnalano solo eventi non risultano più guasti finché ZHA li sente ancora.",
 		news_often_title: "Una brutta notte non è per sempre",
 		news_often_text: "Un dispositivo caduto più volte in una notte mostrava \"Spesso irraggiungibile\" per una settimana. Ora termina appena torna stabile, di default dopo 24 ore. Si imposta in Notifiche, Casi particolari.",
 		news_reachable_title: "Raggiungibile non vuol dire muto",
@@ -4167,6 +4203,12 @@ var Ge = {
 		change_gone: "Ten wpis już nie istnieje",
 		changes_all: "Pokaż wszystkie ({count})",
 		changes_hint: "Dotknij wpisu, aby poprawić jego datę lub go usunąć.",
+		news_builtin_title: "Oznaki życia, które już są",
+		news_builtin_text: "Ustawienia pokazują teraz, za ile urządzeń ZHA i Matter same ręczą. Widać więc, że nie trzeba tam nic włączać.",
+		news_batterylabel_title: "Bateria w powiadomieniu",
+		news_batterylabel_text: "Powiadomienia o baterii podają teraz baterię, na przykład „Łazienka · 2× AAA · Bateria 8 %”. {battery} działa też we własnych tekstach.",
+		news_zhaevents_title: "Czujniki zalania w ZHA pozostają spokojne",
+		news_zhaevents_text: "Urządzenia bateryjne w ZHA, które zgłaszają się tylko przy zdarzeniach, nie są już pokazywane jako awaria, dopóki ZHA je słyszy.",
 		news_often_title: "Jedna zła noc to nie stan stały",
 		news_often_text: "Urządzenie, które jednej nocy wciąż się rozłączało, przez tydzień pokazywało „Często traci połączenie”. Teraz znika to, gdy znów działa stabilnie, domyślnie po 24 godzinach. Ustawisz to w Powiadomieniach, w sekcji Przypadki szczególne.",
 		news_reachable_title: "Osiągalne urządzenia nie wyglądają już na martwe",
@@ -4683,6 +4725,12 @@ var Ge = {
 		change_gone: "Esta entrada já não existe",
 		changes_all: "Mostrar todas ({count})",
 		changes_hint: "Toque numa entrada para corrigir a data ou eliminá-la.",
+		news_builtin_title: "Sinais de vida que já existem",
+		news_builtin_text: "As definições mostram agora por quantos dispositivos o ZHA e o Matter respondem por si, para veres que aí não há nada a ativar.",
+		news_batterylabel_title: "A pilha na notificação",
+		news_batterylabel_text: "As notificações de bateria indicam agora a pilha, por exemplo «Casa de banho · 2× AAA · Bateria a 8 %». {battery} também funciona nos teus próprios textos.",
+		news_zhaevents_title: "Sensores de fugas no ZHA ficam calmos",
+		news_zhaevents_text: "Dispositivos a pilhas no ZHA que só comunicam eventos já não aparecem como avariados enquanto o ZHA ainda os ouve.",
 		news_often_title: "Uma noite má não é para sempre",
 		news_often_text: "Um dispositivo que caiu várias vezes numa noite mostrava \"Muitas vezes inacessível\" durante uma semana. Agora termina assim que volta a funcionar estável, por padrão após 24 horas. Ajuste em Notificações, Casos especiais.",
 		news_reachable_title: "Dispositivos acessíveis já não parecem mortos",
@@ -6193,59 +6241,19 @@ var K = o`
 	}
 ], fr = [
 	{
-		icon: "mdi:timer-sand-complete",
-		title: "news_often_title",
-		text: "news_often_text"
+		icon: "mdi:check-network-outline",
+		title: "news_builtin_title",
+		text: "news_builtin_text"
 	},
 	{
-		icon: "mdi:access-point-check",
-		title: "news_reachable_title",
-		text: "news_reachable_text"
+		icon: "mdi:battery-heart-variant",
+		title: "news_batterylabel_title",
+		text: "news_batterylabel_text"
 	},
 	{
-		icon: "mdi:calendar-edit-outline",
-		title: "news_changes_title",
-		text: "news_changes_text"
-	},
-	{
-		icon: "mdi:power-plug-outline",
-		title: "news_nobattery_title",
-		text: "news_nobattery_text"
-	},
-	{
-		icon: "mdi:battery-charging-outline",
-		title: "news_recharge_title",
-		text: "news_recharge_text"
-	},
-	{
-		icon: "mdi:package-variant",
-		title: "news_stock_title",
-		text: "news_stock_text"
-	},
-	{
-		icon: "mdi:pause-circle-outline",
-		title: "news_pause_title",
-		text: "news_pause_text"
-	},
-	{
-		icon: "mdi:view-dashboard-outline",
-		title: "news_card_title",
-		text: "news_card_text"
-	},
-	{
-		icon: "mdi:battery-sync-outline",
-		title: "news_batch_title",
-		text: "news_batch_text"
-	},
-	{
-		icon: "mdi:power-plug-off-outline",
-		title: "news_off_title",
-		text: "news_off_text"
-	},
-	{
-		icon: "mdi:bell-sleep-outline",
-		title: "news_later_title",
-		text: "news_later_text"
+		icon: "mdi:water-alert-outline",
+		title: "news_zhaevents_title",
+		text: "news_zhaevents_text"
 	}
 ], pr = "https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md";
 M("pulse-welcome", class extends A {
@@ -11081,7 +11089,7 @@ function pi() {
 	let e = fi();
 	if (!e) return null;
 	try {
-		return _r(e, "26.12.12b2", fr.length > 0);
+		return _r(e, "26.12.12", fr.length > 0);
 	} catch {
 		return null;
 	}
@@ -11426,7 +11434,7 @@ var hi = class extends A {
 		this.welcome = null;
 		let e = fi();
 		try {
-			e && vr(e, "26.12.12b2");
+			e && vr(e, "26.12.12");
 		} catch {}
 	}
 	zigbeeOffer(e) {
@@ -11622,7 +11630,7 @@ var hi = class extends A {
         @partner-dismiss=${(e) => this.onPartnerDismiss(e.detail.id, e.detail.partner)}
       >
         ${this.renderHead()} ${this.renderContent()}
-        <p class="version muted">${P(t, "version", { version: "26.12.12b2" })}</p>
+        <p class="version muted">${P(t, "version", { version: "26.12.12" })}</p>
         ${e ? w`<pulse-device-sheet
                   .open=${n !== null}
                   .device=${n}
@@ -11647,7 +11655,7 @@ var hi = class extends A {
                 <pulse-welcome
                   .mode=${this.welcome}
                   .language=${t}
-                  .version=${"26.12.12b2"}
+                  .version=${"26.12.12"}
                   .zigbee=${this.zigbeeOffer(e)}
                   @closed=${() => this.welcomeDone()}
                   @enable-z2m=${() => {

@@ -559,6 +559,15 @@ export const EN = {
   change_gone: 'This entry no longer exists',
   changes_all: 'Show all {count}',
   changes_hint: 'Tap an entry to correct its date or to delete it.',
+  news_builtin_title: 'Built-in signs of life',
+  news_builtin_text:
+    'Settings now show how many devices ZHA and Matter already vouch for by themselves, so you see there is nothing to switch on there.',
+  news_batterylabel_title: 'The battery in the message',
+  news_batterylabel_text:
+    'Battery notifications now name the battery, for example “Bathroom · 2× AAA · Battery at 8 %”. Use {battery} in your own texts too.',
+  news_zhaevents_title: 'Leak sensors on ZHA stay calm',
+  news_zhaevents_text:
+    'Battery devices on ZHA that only report on events no longer show as failed while ZHA still hears them.',
   news_often_title: 'One bad night is not forever',
   news_often_text:
     'A device that kept dropping out for one night showed "Unavailable often" for a week. Now it ends once the device runs stable again, after 24 hours by default. You can change it under Notifications, Special cases.',

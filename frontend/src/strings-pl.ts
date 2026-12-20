@@ -562,6 +562,15 @@ export const PL: Record<keyof typeof EN, string> = {
   change_gone: 'Ten wpis już nie istnieje',
   changes_all: 'Pokaż wszystkie ({count})',
   changes_hint: 'Dotknij wpisu, aby poprawić jego datę lub go usunąć.',
+  news_builtin_title: 'Oznaki życia, które już są',
+  news_builtin_text:
+    'Ustawienia pokazują teraz, za ile urządzeń ZHA i Matter same ręczą. Widać więc, że nie trzeba tam nic włączać.',
+  news_batterylabel_title: 'Bateria w powiadomieniu',
+  news_batterylabel_text:
+    'Powiadomienia o baterii podają teraz baterię, na przykład „Łazienka · 2× AAA · Bateria 8 %”. {battery} działa też we własnych tekstach.',
+  news_zhaevents_title: 'Czujniki zalania w ZHA pozostają spokojne',
+  news_zhaevents_text:
+    'Urządzenia bateryjne w ZHA, które zgłaszają się tylko przy zdarzeniach, nie są już pokazywane jako awaria, dopóki ZHA je słyszy.',
   news_often_title: 'Jedna zła noc to nie stan stały',
   news_often_text:
     'Urządzenie, które jednej nocy wciąż się rozłączało, przez tydzień pokazywało „Często traci połączenie”. Teraz znika to, gdy znów działa stabilnie, domyślnie po 24 godzinach. Ustawisz to w Powiadomieniach, w sekcji Przypadki szczególne.',

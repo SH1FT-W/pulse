@@ -4,6 +4,8 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+## 26.12.12 – 2026-12-20
+
 ### Added
 - **Settings show what ZHA and Matter already do.** A new section "Built-in signs of life" lists how many devices ZHA and Matter vouch for by themselves, so it is clear there is nothing to switch on there (unlike Zigbee2MQTT).
 - **The battery notification names the battery.** It now reads for example "Bathroom · 2× AAA · Battery at 8 %." The new placeholder `{battery}` works in your own notification texts too.

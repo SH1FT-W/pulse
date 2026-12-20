@@ -566,6 +566,15 @@ export const IT: Record<keyof typeof EN, string> = {
   change_gone: 'Questa voce non esiste più',
   changes_all: 'Mostra tutte e {count}',
   changes_hint: 'Tocca una voce per correggerne la data o eliminarla.',
+  news_builtin_title: 'Segni di vita già presenti',
+  news_builtin_text:
+    'Le impostazioni mostrano ora per quanti dispositivi ZHA e Matter garantiscono da soli, così vedi che lì non c’è nulla da attivare.',
+  news_batterylabel_title: 'La batteria nella notifica',
+  news_batterylabel_text:
+    'Le notifiche della batteria indicano ora la batteria, per esempio «Bagno · 2× AAA · Batteria all’8 %». {battery} funziona anche nei tuoi testi.',
+  news_zhaevents_title: 'I sensori di perdite su ZHA restano tranquilli',
+  news_zhaevents_text:
+    'I dispositivi a batteria su ZHA che segnalano solo eventi non risultano più guasti finché ZHA li sente ancora.',
   news_often_title: 'Una brutta notte non è per sempre',
   news_often_text:
     'Un dispositivo caduto più volte in una notte mostrava "Spesso irraggiungibile" per una settimana. Ora termina appena torna stabile, di default dopo 24 ore. Si imposta in Notifiche, Casi particolari.',

@@ -23,24 +23,16 @@ const WELCOME: Feature[] = [
 
 /**
  * After an update: what is new in this version, in the user's words. Replace on every release
- * (1 to 4 entries). As of 26.12.11.
+ * (1 to 4 entries). As of 26.12.12.
  */
 export const WHATS_NEW: Feature[] = [
-  { icon: 'mdi:timer-sand-complete', title: 'news_often_title', text: 'news_often_text' },
-  { icon: 'mdi:access-point-check', title: 'news_reachable_title', text: 'news_reachable_text' },
-  { icon: 'mdi:calendar-edit-outline', title: 'news_changes_title', text: 'news_changes_text' },
-  { icon: 'mdi:power-plug-outline', title: 'news_nobattery_title', text: 'news_nobattery_text' },
+  { icon: 'mdi:check-network-outline', title: 'news_builtin_title', text: 'news_builtin_text' },
   {
-    icon: 'mdi:battery-charging-outline',
-    title: 'news_recharge_title',
-    text: 'news_recharge_text',
+    icon: 'mdi:battery-heart-variant',
+    title: 'news_batterylabel_title',
+    text: 'news_batterylabel_text',
   },
-  { icon: 'mdi:package-variant', title: 'news_stock_title', text: 'news_stock_text' },
-  { icon: 'mdi:pause-circle-outline', title: 'news_pause_title', text: 'news_pause_text' },
-  { icon: 'mdi:view-dashboard-outline', title: 'news_card_title', text: 'news_card_text' },
-  { icon: 'mdi:battery-sync-outline', title: 'news_batch_title', text: 'news_batch_text' },
-  { icon: 'mdi:power-plug-off-outline', title: 'news_off_title', text: 'news_off_text' },
-  { icon: 'mdi:bell-sleep-outline', title: 'news_later_title', text: 'news_later_text' },
+  { icon: 'mdi:water-alert-outline', title: 'news_zhaevents_title', text: 'news_zhaevents_text' },
 ];
 
 const CHANGELOG_URL = 'https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md';

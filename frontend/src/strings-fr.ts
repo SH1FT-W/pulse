@@ -568,6 +568,15 @@ export const FR: Record<keyof typeof EN, string> = {
   change_gone: 'Cette entrée n’existe plus',
   changes_all: 'Tout afficher ({count})',
   changes_hint: 'Touchez une entrée pour corriger sa date ou la supprimer.',
+  news_builtin_title: 'Des signes de vie déjà présents',
+  news_builtin_text:
+    'Les réglages indiquent désormais pour combien d’appareils ZHA et Matter se portent garants eux-mêmes. Vous voyez ainsi qu’il n’y a rien à activer de ce côté.',
+  news_batterylabel_title: 'La pile dans la notification',
+  news_batterylabel_text:
+    'Les notifications de batterie indiquent maintenant la pile, par exemple « Salle de bain · 2× AAA · Batterie à 8 % ». {battery} fonctionne aussi dans vos propres textes.',
+  news_zhaevents_title: 'Les détecteurs de fuite ZHA restent calmes',
+  news_zhaevents_text:
+    'Les appareils à pile sur ZHA qui ne signalent que des événements ne sont plus affichés en panne tant que ZHA les entend encore.',
   news_often_title: 'Une mauvaise nuit ne dure pas',
   news_often_text:
     'Un appareil qui avait décroché plusieurs fois en une nuit affichait « Décroche souvent » pendant une semaine. Désormais, cela prend fin dès qu’il fonctionne de nouveau de façon stable, par défaut après 24 heures. Vous pouvez le régler sous Notifications, Cas particuliers.',

@@ -567,6 +567,15 @@ export const PT: Record<keyof typeof EN, string> = {
   change_gone: 'Esta entrada já não existe',
   changes_all: 'Mostrar todas ({count})',
   changes_hint: 'Toque numa entrada para corrigir a data ou eliminá-la.',
+  news_builtin_title: 'Sinais de vida que já existem',
+  news_builtin_text:
+    'As definições mostram agora por quantos dispositivos o ZHA e o Matter respondem por si, para veres que aí não há nada a ativar.',
+  news_batterylabel_title: 'A pilha na notificação',
+  news_batterylabel_text:
+    'As notificações de bateria indicam agora a pilha, por exemplo «Casa de banho · 2× AAA · Bateria a 8 %». {battery} também funciona nos teus próprios textos.',
+  news_zhaevents_title: 'Sensores de fugas no ZHA ficam calmos',
+  news_zhaevents_text:
+    'Dispositivos a pilhas no ZHA que só comunicam eventos já não aparecem como avariados enquanto o ZHA ainda os ouve.',
   news_often_title: 'Uma noite má não é para sempre',
   news_often_text:
     'Um dispositivo que caiu várias vezes numa noite mostrava "Muitas vezes inacessível" durante uma semana. Agora termina assim que volta a funcionar estável, por padrão após 24 horas. Ajuste em Notificações, Casos especiais.',

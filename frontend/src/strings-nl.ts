@@ -564,6 +564,15 @@ export const NL: Record<keyof typeof EN, string> = {
   change_gone: 'Deze invoer bestaat niet meer',
   changes_all: 'Alle {count} tonen',
   changes_hint: 'Tik op een invoer om de datum te corrigeren of hem te verwijderen.',
+  news_builtin_title: 'Levenstekens die er al zijn',
+  news_builtin_text:
+    'De instellingen tonen nu voor hoeveel apparaten ZHA en Matter zelf instaan. Zo zie je dat je daar niets hoeft in te schakelen.',
+  news_batterylabel_title: 'De batterij in de melding',
+  news_batterylabel_text:
+    'Batterijmeldingen noemen nu de batterij, bijvoorbeeld ‘Badkamer · 2× AAA · Batterij op 8 %’. {battery} werkt ook in je eigen teksten.',
+  news_zhaevents_title: 'Lekkagesensoren op ZHA blijven rustig',
+  news_zhaevents_text:
+    'Batterijapparaten op ZHA die alleen bij gebeurtenissen melden, staan niet meer als uitgevallen zolang ZHA ze nog hoort.',
   news_often_title: 'Eén slechte nacht is niet voor altijd',
   news_often_text:
     'Een apparaat dat één nacht steeds wegviel, toonde een week lang "Vaak onbereikbaar". Nu stopt dat zodra het weer stabiel draait, standaard na 24 uur. In te stellen onder Meldingen, Bijzondere gevallen.',

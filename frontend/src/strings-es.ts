@@ -566,6 +566,15 @@ export const ES: Record<keyof typeof EN, string> = {
   change_gone: 'Esta entrada ya no existe',
   changes_all: 'Mostrar las {count}',
   changes_hint: 'Toca una entrada para corregir su fecha o eliminarla.',
+  news_builtin_title: 'Señales de vida que ya existen',
+  news_builtin_text:
+    'Los ajustes muestran ahora de cuántos dispositivos responden ZHA y Matter por sí mismos, para que veas que ahí no hay nada que activar.',
+  news_batterylabel_title: 'La pila en el aviso',
+  news_batterylabel_text:
+    'Los avisos de batería indican ahora la pila, por ejemplo «Baño · 2× AAA · Batería al 8 %». {battery} también funciona en tus propios textos.',
+  news_zhaevents_title: 'Los sensores de fugas en ZHA siguen tranquilos',
+  news_zhaevents_text:
+    'Los dispositivos con pila en ZHA que solo informan de eventos ya no aparecen como caídos mientras ZHA aún los oye.',
   news_often_title: 'Una mala noche no es para siempre',
   news_often_text:
     'Un dispositivo que se desconectó varias veces en una noche mostraba "No disponible a menudo" durante una semana. Ahora termina cuando vuelve a funcionar estable, por defecto tras 24 horas. Se ajusta en Notificaciones, Casos especiales.',

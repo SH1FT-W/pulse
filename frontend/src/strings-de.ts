@@ -561,6 +561,15 @@ export const DE: Record<keyof typeof EN, string> = {
   change_gone: 'Diesen Eintrag gibt es nicht mehr',
   changes_all: 'Alle {count} zeigen',
   changes_hint: 'Tipp einen Eintrag an, um sein Datum zu korrigieren oder ihn zu löschen.',
+  news_builtin_title: 'Lebenszeichen, die schon da sind',
+  news_builtin_text:
+    'Die Einstellungen zeigen jetzt, für wie viele Geräte ZHA und Matter selbst bürgen. So siehst du, dass es dort nichts einzuschalten gibt.',
+  news_batterylabel_title: 'Die Batterie steht in der Mitteilung',
+  news_batterylabel_text:
+    'Batterie-Mitteilungen nennen jetzt die Batterie, zum Beispiel „Bad · 2× AAA · Batterie bei 8 %“. {battery} geht auch in eigenen Texten.',
+  news_zhaevents_title: 'Lecksensoren an ZHA bleiben ruhig',
+  news_zhaevents_text:
+    'Batteriegeräte an ZHA, die nur bei Ereignissen melden, gelten nicht mehr als ausgefallen, solange ZHA sie noch hört.',
   news_often_title: 'Eine schlechte Nacht ist kein Dauerzustand',
   news_often_text:
     'War ein Gerät eine Nacht lang immer wieder weg, stand „Oft nicht erreichbar“ eine Woche lang da. Jetzt endet es, sobald das Gerät wieder stabil läuft, standardmäßig nach 24 Stunden. Einstellbar unter Mitteilungen, Besonderes.',
