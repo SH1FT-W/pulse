@@ -208,7 +208,7 @@ From the gaps between reports Pulse learns a typical gap and a longest normal ga
 |:--|:--|
 | Restart echoes | Values Home Assistant or Zigbee2MQTT replay after a restart never count as a sign of life. Time Home Assistant was not running never counts as silence. |
 | Recovery | After a long silence, one stray report is not enough. Two reports in the usual rhythm or a real action (a door opening) are. |
-| Reachable devices | If the integration says a device is reachable (Matter, a cloud connectivity sensor), a device that only reports on events stays fine. |
+| Reachable devices | If the integration says a device is reachable (Matter, ZHA for battery devices, a cloud connectivity sensor), a device that only reports on events stays fine. |
 | Cloud devices | Only a real change of value counts. Several devices of one cloud going quiet together is a cloud outage: *Watch* and one message. |
 | Partners | Devices that fire together (a lock and its door contact) cross-check each other. Pulse suggests partners itself. |
 | Battery | Changes are detected from a voltage or level jump or a Zigbee re-join. A device's own "battery low" sensor wins over its percentage. NiMH rechargeables get no percentage warning. The forecast comes from long-term statistics. A device that runs on USB or a wall adapter instead of batteries gets the kind "No battery" in its settings: Pulse keeps watching it and expects no battery level. |

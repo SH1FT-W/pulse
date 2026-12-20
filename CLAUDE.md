@@ -28,6 +28,8 @@ sobald Claude dort arbeitet).
 - Cloud-Geräte: nur echte Wertänderungen sind Lebenszeichen (state_reported kommt vom Abruf). Werden mehrere Geräte
   derselben Cloud gleichzeitig still, ist es ein Cloud-Ausfall mit einer gedämpften Mitteilung.
 - Laut Integration erreichbare Ereignisgeräte: Stille zählt nicht – ein Lecksensor hat ohne Wasser nichts zu melden.
+  Bei ZHA-Batteriegeräten ist das die Verfügbarkeit (#33): ZHA reicht nur geänderte Werte an HA weiter, `last_seen`
+  ist für Pulse unsichtbar; „verfügbar“ heißt bei ZHA „in den letzten 6 h gehört“.
 - Tagespause im Takt, weil Lichtsensoren nachts still sind.
 - „Nicht verfügbar“ per Zeitablauf der Integration ist kein Befund (#11): ZHA meldet Batteriegeräte 6 h nach der
   letzten Nachricht ab, Z2M nach 25 h; ein Gerät, das länger schläft (Shelly Flood, alle 12 h), wäre täglich

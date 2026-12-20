@@ -4,6 +4,9 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+### Fixed
+- Leak sensors and other battery devices on ZHA that only report on events no longer show as failed while ZHA still hears them. ZHA passes on only changed values, so a dry leak sensor at 100 % sends Pulse nothing for days although it checks in regularly. Pulse now treats such a device like a Matter device: as long as ZHA lists it as available (ZHA marks a battery device unavailable 6 hours after its last message), silence only means there is nothing to report. Once ZHA marks it unavailable, Pulse judges it as before. (#33)
+
 ## 26.12.11 – 2026-12-18
 
 ### Changed

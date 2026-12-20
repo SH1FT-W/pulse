@@ -150,6 +150,10 @@ MAINS_DOMAINS: Final = frozenset(
 # Devices added by hand: what the device is decides whether it is there (an Echo's media player, not its
 # do-not-disturb switch of the Alexa cloud); without one of these its lamp/plug/remote (MAINS_DOMAINS), else all
 MANUAL_DOMAINS: Final = frozenset({"camera", "media_player", "vacuum", "lawn_mower", "alarm_control_panel"})
+# Integrations whose own availability of a device's entities says whether the device is reachable (#33): Matter
+# (subscription) and ZHA (a message within its timeout, 6 hours for battery devices). ZHA forwards only changed
+# values to HA, a dry leak sensor at 100 % shows nothing else for days although it checks in all the time.
+AVAILABILITY_INTEGRATIONS: Final = frozenset({"matter", "zha"})
 # A router's device tracker (UniFi, FRITZ!Box, Nmap …) as the reachability of a device added by hand: "not_home" is
 # offline. A GPS tracker's "not_home" only means away (`monitor._offline` checks the source type)
 OFFLINE_TRACKER: Final = "not_home"

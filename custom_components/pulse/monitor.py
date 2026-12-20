@@ -49,6 +49,7 @@ from homeassistant.util import dt as dt_util
 
 from . import battery as batt, replacement, stock
 from .const import (
+    AVAILABILITY_INTEGRATIONS,
     BATTERY_NOTES,
     DEFAULT_SETTINGS,
     DOMAIN,
@@ -901,8 +902,9 @@ class PulseMonitor:
                 continue
             if only is not None and device.device_id not in only:
                 continue
-            wanted[device.device_id] = list(device.spec.entities) if via == "matter" else [via]
-            if via != "matter":
+            by_availability = via in AVAILABILITY_INTEGRATIONS
+            wanted[device.device_id] = list(device.spec.entities) if by_availability else [via]
+            if not by_availability:
                 online[via] = _online_state(via)
         if not wanted:
             return
@@ -1407,11 +1409,12 @@ class PulseMonitor:
         return self._reachable(device)
 
     def _reachable(self, device: Device) -> str | None:
-        """Name of the integration if it currently lists the device as reachable itself (Matter sub, cloud flag)."""
+        """Name of the integration if it currently lists the device as reachable itself (Matter sub, ZHA within its
+        timeout, cloud flag)."""
         via = device.spec.reachable_via
         if via is None or device.unavailable_since is not None:
             return None
-        if via == "matter":
+        if via in AVAILABILITY_INTEGRATIONS:
             states = [self.hass.states.get(e) for e in device.spec.entities]
             reachable = any(s is not None and s.state not in NOT_REAL for s in states)
         else:

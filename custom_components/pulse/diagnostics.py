@@ -8,6 +8,7 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 
+from .const import AVAILABILITY_INTEGRATIONS
 from .monitor import _entity_kind
 
 if TYPE_CHECKING:
@@ -52,7 +53,7 @@ def _reachability(monitor: PulseMonitor, device: Device) -> dict[str, Any] | Non
     via = device.spec.reachable_via
     if via is None:
         return None
-    state = monitor.hass.states.get(via) if via != "matter" else None
+    state = monitor.hass.states.get(via) if via not in AVAILABILITY_INTEGRATIONS else None
     return {
         "source": via if state is None else _entity_kind(state),
         "state": state.state if state is not None else None,

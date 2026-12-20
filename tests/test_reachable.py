@@ -214,3 +214,35 @@ async def test_cloud_link_flag_is_no_reachability(hass: HomeAssistant, setup):
     assert device.spec.reachable_via is None
     assert plug.entities["cloud"] not in device.spec.entities
     assert device.unavailable_since is None
+
+
+async def test_zha_leak_sensor_reachable_while_zha_vouches_for_it(hass: HomeAssistant, setup):
+    """#33: ZHA forwards only changed values, a dry leak sensor at 100 % sends nothing Pulse can see for days.
+    Its check-ins keep ZHA's own availability (6 h timeout) up: that is the integration vouching for it."""
+    monitor: PulseMonitor = setup["monitor"]
+    leak = add_device(
+        hass,
+        "leak",
+        "Wasser Bad",
+        [("binary_sensor", "moisture", "moisture"), ("sensor", "battery", "battery")],
+        manufacturer="SONOFF",
+        model="SNZB-05P",
+        platform="zha",
+    )
+    hass.states.async_set(leak.entities["moisture"], "off")
+    hass.states.async_set(leak.entities["battery"], "100")
+    monitor._rediscover()
+    await hass.async_block_till_done()
+    device = monitor.devices[leak.device_id]
+    assert device.spec.reachable_via == "zha"
+    assert device.critical
+    # Learned every 27 hours (battery steps), last change six days ago, ZHA still lists it as available
+    seed(monitor, leak.device_id, 27 * HOUR, 12, time.time() - 6 * DAY)
+    await tick(hass, setup["freezer"], timedelta(minutes=1))
+    assert (device.status, device.reason["key"]) == ("ok", "ok_reachable")
+    # ZHA no longer hears it (6 h after its last message): all entities unavailable, the silence counts again
+    for entity_id in leak.entities.values():
+        hass.states.async_set(entity_id, "unavailable")
+    await hass.async_block_till_done()
+    await tick(hass, setup["freezer"], timedelta(hours=1, minutes=1))
+    assert (device.status, device.reason["key"]) == ("failed", "unavailable")

@@ -11,6 +11,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
 
 from .const import (
+    AVAILABILITY_INTEGRATIONS,
     CLOUD_INTEGRATIONS,
     CRITICAL_BINARY_CLASSES,
     DOMAIN,
@@ -58,7 +59,8 @@ class DeviceSpec:
     critical: bool = False
     ieee: str | None = None
     icon: str = "mdi:battery-heart-variant"
-    # The integration itself knows whether the device is reachable: "matter" (subscription) or a connectivity sensor
+    # The integration itself knows whether the device is reachable: "matter"/"zha" (availability of its entities,
+    # AVAILABILITY_INTEGRATIONS) or a connectivity sensor
     reachable_via: str | None = None
     # Set by an HA label (LABEL_IMPORTANT/LABEL_IGNORE): "important", "ignore" or None
     label: str | None = None
@@ -80,8 +82,10 @@ class DeviceSpec:
 
     @property
     def connectivity(self) -> str | None:
-        """The integration's reachability sensor (None for Matter, which reports through availability)."""
-        return None if self.reachable_via in (None, "matter") else self.reachable_via
+        """The integration's reachability sensor (None for Matter and ZHA, which report through availability)."""
+        if self.reachable_via is None or self.reachable_via in AVAILABILITY_INTEGRATIONS:
+            return None
+        return self.reachable_via
 
     @property
     def offline_state(self) -> str:
@@ -256,6 +260,15 @@ def _main_integration(own: list[er.RegistryEntry]) -> str:
     return max(real, key=lambda p: real[p])
 
 
+def _by_availability(integration: str, *, mains: bool) -> str | None:
+    """The integration whose availability of the entities is the device's reachability: Matter always, ZHA for
+    battery devices (#33: it forwards only changed values, its 6 h timeout shows the check-ins). Mains devices of
+    ZHA stay with their own rules (`ok_mains`), ZHA pings them anyway."""
+    if integration not in AVAILABILITY_INTEGRATIONS or (mains and integration != "matter"):
+        return None
+    return integration
+
+
 def _critical(own: list[er.RegistryEntry]) -> bool:
     return any(e.domain == "lock" for e in own) or any(
         e.domain == "binary_sensor" and _device_class(e) in CRITICAL_BINARY_CLASSES for e in own
@@ -322,7 +335,7 @@ def _automatic(base: DeviceSpec, device: dr.DeviceEntry, own: list[er.RegistryEn
         voltage=next((e.entity_id for e in mine if e.domain == "sensor" and _device_class(e) == "voltage"), None),
         critical=_critical(own),
         icon=icon_for(own, mains=battery is None, manual=bool(excluded)),
-        reachable_via="matter" if integration == "matter" else connectivity,
+        reachable_via=_by_availability(integration, mains=battery is None) or connectivity,
         mains=battery is None,
         main_entities=_main_of_mains(mine, MAINS_DOMAINS | excluded),
     )
@@ -396,7 +409,7 @@ def _manual(
         actions=_actions(mine),
         critical=_critical(own),
         icon=icon_for(own, mains=True, manual=True),
-        reachable_via="matter" if integration == "matter" else connectivity,
+        reachable_via=_by_availability(integration, mains=True) or connectivity,
         mains=True,
         main_entities=_main_of_manual(mine),
         manual=True,

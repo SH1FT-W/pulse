@@ -579,7 +579,7 @@ def evaluate(facts: Facts) -> Verdict:
         silent = _silent_new(observed, observed - facts.downtime)
     if (facts.reachable or facts.mains) and not regular:
         # Mains-powered and only reporting on use: silence is no finding, only "unavailable" counts.
-        # The integration sees the device (Matter subscription, cloud "reachable" flag) and it only reports on
+        # The integration sees the device (Matter subscription, ZHA check-ins, cloud flag) and it only reports on
         # events: silence means it had nothing to report (a leak sensor without water, a lock during vacation)
         silent, waiting, in_rhythm = None, False, False
     elif facts.reachable and silent is not None:
