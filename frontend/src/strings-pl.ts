@@ -503,6 +503,12 @@ export const PL: Record<keyof typeof EN, string> = {
   notes_follow: 'Śledź wymiany baterii',
   notes_follow_hint: 'Wymiana zapisana w Battery Notes trafia też do Pulse',
   notes_done: 'Battery Notes: przejęte typy: {types}, wymiany: {changes}',
+  news_facets_title: 'Typ baterii, model i producent',
+  news_facets_text:
+    'Grupuj, sortuj i filtruj listę urządzeń według typu baterii, modelu i nie tylko, a wszystko można łączyć. Wyszukiwanie znajduje też typy baterii.',
+  news_rhythmbar_title: 'Pasek rytmu w szczegółach',
+  news_rhythmbar_text:
+    'Urządzenie pokazuje teraz kolorowy pasek z listy nad kalendarzem siedmiu dni, w tych samych kolorach.',
   news_batch_title: 'Baterie dla kilku urządzeń',
   news_batch_text:
     'W Urządzenia, Baterie: zapisz całą serię wymian z prawdziwą datą albo ustaw typ i liczbę dla wszystkich identycznych urządzeń naraz.',

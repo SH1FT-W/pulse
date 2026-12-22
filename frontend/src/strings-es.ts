@@ -507,6 +507,12 @@ export const ES: Record<keyof typeof EN, string> = {
   notes_follow: 'Seguir los cambios de pilas',
   notes_follow_hint: 'Un cambio anotado en Battery Notes también se anota en Pulse',
   notes_done: 'Battery Notes: {types} tipos, {changes} cambios tomados',
+  news_facets_title: 'Tipo de pila, modelo y fabricante',
+  news_facets_text:
+    'Agrupa, ordena y filtra la lista de dispositivos por tipo de pila, modelo y más, y combínalo todo. La búsqueda también encuentra tipos de pila.',
+  news_rhythmbar_title: 'La barra de ritmo en el detalle',
+  news_rhythmbar_text:
+    'Un dispositivo muestra ahora la barra de color de la lista encima de su calendario de siete días, con los mismos colores.',
   news_batch_title: 'Pilas para varios dispositivos',
   news_batch_text:
     'En Dispositivos, Pilas: anota una ronda completa de pilas con su fecha real, o define tipo y cantidad para todos los dispositivos iguales a la vez.',

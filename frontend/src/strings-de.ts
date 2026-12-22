@@ -502,6 +502,12 @@ export const DE: Record<keyof typeof EN, string> = {
   notes_follow: 'Batteriewechsel übernehmen',
   notes_follow_hint: 'Ein in Battery Notes eingetragener Wechsel landet auch in Pulse',
   notes_done: 'Battery Notes: {types} Typen, {changes} Wechsel übernommen',
+  news_facets_title: 'Batterietyp, Modell und Hersteller',
+  news_facets_text:
+    'Die Geräteliste nach Batterietyp, Modell und mehr gruppieren, sortieren und filtern, alles kombinierbar. Auch die Suche findet Batterietypen.',
+  news_rhythmbar_title: 'Der Rhythmus-Balken im Detail',
+  news_rhythmbar_text:
+    'Ein Gerät zeigt jetzt über dem Sieben-Tage-Kalender den farbigen Balken aus der Liste, in denselben Farben.',
   news_batch_title: 'Batterien für mehrere Geräte',
   news_batch_text:
     'Unter Geräte, Batterien: eine ganze Batterierunde mit echtem Datum eintragen oder Typ und Anzahl für alle gleichen Geräte auf einmal festlegen.',

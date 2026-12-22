@@ -23,12 +23,15 @@ const WELCOME: Feature[] = [
 
 /**
  * After an update: what is new in this version, in the user's words. Replace on every release
- * (1 to 4 entries). As of 26.12.13; 26.12.14 only fixes, so it keeps these.
+ * (1 to 4 entries). As of 26.12.15; 26.12.14 only fixes, so it keeps these.
  */
 export const WHATS_NEW: Feature[] = [
-  { icon: 'mdi:filter-variant', title: 'news_listtools_title', text: 'news_listtools_text' },
-  { icon: 'mdi:calendar-clock-outline', title: 'news_holiday_title', text: 'news_holiday_text' },
-  { icon: 'mdi:help-circle-outline', title: 'news_why_title', text: 'news_why_text' },
+  { icon: 'mdi:filter-variant', title: 'news_facets_title', text: 'news_facets_text' },
+  {
+    icon: 'mdi:chart-timeline-variant',
+    title: 'news_rhythmbar_title',
+    text: 'news_rhythmbar_text',
+  },
 ];
 
 const CHANGELOG_URL = 'https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md';

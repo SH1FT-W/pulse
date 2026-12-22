@@ -507,6 +507,12 @@ export const IT: Record<keyof typeof EN, string> = {
   notes_follow: 'Segui i cambi batteria',
   notes_follow_hint: 'Un cambio registrato in Battery Notes viene registrato anche in Pulse',
   notes_done: 'Battery Notes: {types} tipi, {changes} cambi importati',
+  news_facets_title: 'Tipo di batteria, modello e produttore',
+  news_facets_text:
+    'Raggruppa, ordina e filtra l’elenco dei dispositivi per tipo di batteria, modello e altro, combinando tutto. Anche la ricerca trova i tipi di batteria.',
+  news_rhythmbar_title: 'La barra del ritmo nel dettaglio',
+  news_rhythmbar_text:
+    'Un dispositivo mostra ora la barra colorata dell’elenco sopra il calendario di sette giorni, con gli stessi colori.',
   news_batch_title: 'Batterie per più dispositivi',
   news_batch_text:
     'In Dispositivi, Batterie: registra un intero giro di batterie con la sua data reale, oppure imposta tipo e quantità per tutti i dispositivi uguali in una volta.',

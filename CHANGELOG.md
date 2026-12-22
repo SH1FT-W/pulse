@@ -4,6 +4,8 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+## 26.12.15 – 2026-12-22
+
 ### Added
 - **Group, sort and filter the device list by battery type and model** (#34). "Group by" also offers battery type and device model, "Sort" also battery type, device model and area. "Filter" opens a sheet with status, battery type, manufacturer and model. All of them combine, each choice shows how many devices it leaves, and every active filter is a chip you can remove. With more than 12 types or models the groups start collapsed, and "Expand all" / "Collapse all" opens or closes them at once.
 - The search also finds the battery type ("CR2032"), and several words narrow it down ("aqara cr2032").
@@ -14,6 +16,7 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 - The device list remembers grouping and sorting in this browser. Filters start empty.
 
 ### Fixed
+- **"New battery" for lamps and plugs** (#36). A mains powered Zigbee2MQTT device that joined its network again after it had not responded was reported as a battery change. That now happens only for devices with a battery, and changes recorded this way before are no longer shown.
 - The diagnostics download no longer contains the switch that powers a device, the IDs of seasonal areas and labels, of ignored labels and of devices added by hand, or your own notification texts. It only says how many there are or which texts are changed.
 - In French the device list was slightly wider than a phone screen and could be moved sideways.
 

@@ -505,6 +505,12 @@ export const NL: Record<keyof typeof EN, string> = {
   notes_follow: 'Batterijwissels volgen',
   notes_follow_hint: 'Een wissel die in Battery Notes is genoteerd, komt ook in Pulse',
   notes_done: 'Battery Notes: {types} types, {changes} wissels overgenomen',
+  news_facets_title: 'Batterijtype, model en fabrikant',
+  news_facets_text:
+    'Groepeer, sorteer en filter de apparatenlijst op batterijtype, model en meer, en combineer alles. Zoeken vindt ook batterijtypen.',
+  news_rhythmbar_title: 'De ritmebalk in het detail',
+  news_rhythmbar_text:
+    'Een apparaat toont nu de gekleurde balk uit de lijst boven de kalender van zeven dagen, in dezelfde kleuren.',
   news_batch_title: 'Batterijen voor meerdere apparaten',
   news_batch_text:
     'Onder Apparaten, Batterijen: een hele batterijronde met de echte datum noteren, of type en aantal voor alle gelijke apparaten tegelijk instellen.',

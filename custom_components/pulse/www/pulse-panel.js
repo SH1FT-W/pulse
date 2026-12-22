@@ -1021,6 +1021,10 @@ var Ke = {
 	notes_follow: "Batteriewechsel übernehmen",
 	notes_follow_hint: "Ein in Battery Notes eingetragener Wechsel landet auch in Pulse",
 	notes_done: "Battery Notes: {types} Typen, {changes} Wechsel übernommen",
+	news_facets_title: "Batterietyp, Modell und Hersteller",
+	news_facets_text: "Die Geräteliste nach Batterietyp, Modell und mehr gruppieren, sortieren und filtern, alles kombinierbar. Auch die Suche findet Batterietypen.",
+	news_rhythmbar_title: "Der Rhythmus-Balken im Detail",
+	news_rhythmbar_text: "Ein Gerät zeigt jetzt über dem Sieben-Tage-Kalender den farbigen Balken aus der Liste, in denselben Farben.",
 	news_batch_title: "Batterien für mehrere Geräte",
 	news_batch_text: "Unter Geräte, Batterien: eine ganze Batterierunde mit echtem Datum eintragen oder Typ und Anzahl für alle gleichen Geräte auf einmal festlegen.",
 	news_off_title: "Bewusst aus",
@@ -1610,6 +1614,10 @@ var Ke = {
 	notes_follow: "Follow battery changes",
 	notes_follow_hint: "A change recorded in Battery Notes is recorded in Pulse too",
 	notes_done: "Battery Notes: {types} types, {changes} changes taken over",
+	news_facets_title: "Battery type, model and maker",
+	news_facets_text: "Group, sort and filter the device list by battery type, model and more, and combine it all. The search finds battery types too.",
+	news_rhythmbar_title: "The rhythm bar in the detail",
+	news_rhythmbar_text: "A device now shows the coloured bar from the list above its seven day calendar, with the same colours.",
 	news_batch_title: "Batteries for several devices",
 	news_batch_text: "Under Devices, Batteries: record a whole battery round with its real date, or set type and count for all identical devices at once.",
 	news_off_title: "Off on purpose",
@@ -2201,6 +2209,10 @@ var Ke = {
 		notes_follow: "Suivre les remplacements",
 		notes_follow_hint: "Un remplacement noté dans Battery Notes est aussi noté dans Pulse",
 		notes_done: "Battery Notes : {types} types, {changes} remplacements repris",
+		news_facets_title: "Type de pile, modèle et fabricant",
+		news_facets_text: "Groupez, triez et filtrez la liste des appareils par type de pile, modèle et plus encore, le tout combinable. La recherche trouve aussi les types de pile.",
+		news_rhythmbar_title: "La barre de rythme dans le détail",
+		news_rhythmbar_text: "Un appareil affiche désormais la barre colorée de la liste au-dessus de son calendrier de sept jours, avec les mêmes couleurs.",
 		news_batch_title: "Piles pour plusieurs appareils",
 		news_batch_text: "Sous Appareils, Piles : noter toute une tournée de piles avec sa vraie date, ou définir type et nombre pour tous les appareils identiques d’un coup.",
 		news_off_title: "Éteints exprès",
@@ -2791,6 +2803,10 @@ var Ke = {
 		notes_follow: "Seguir los cambios de pilas",
 		notes_follow_hint: "Un cambio anotado en Battery Notes también se anota en Pulse",
 		notes_done: "Battery Notes: {types} tipos, {changes} cambios tomados",
+		news_facets_title: "Tipo de pila, modelo y fabricante",
+		news_facets_text: "Agrupa, ordena y filtra la lista de dispositivos por tipo de pila, modelo y más, y combínalo todo. La búsqueda también encuentra tipos de pila.",
+		news_rhythmbar_title: "La barra de ritmo en el detalle",
+		news_rhythmbar_text: "Un dispositivo muestra ahora la barra de color de la lista encima de su calendario de siete días, con los mismos colores.",
 		news_batch_title: "Pilas para varios dispositivos",
 		news_batch_text: "En Dispositivos, Pilas: anota una ronda completa de pilas con su fecha real, o define tipo y cantidad para todos los dispositivos iguales a la vez.",
 		news_off_title: "Apagados a propósito",
@@ -3381,6 +3397,10 @@ var Ke = {
 		notes_follow: "Batterijwissels volgen",
 		notes_follow_hint: "Een wissel die in Battery Notes is genoteerd, komt ook in Pulse",
 		notes_done: "Battery Notes: {types} types, {changes} wissels overgenomen",
+		news_facets_title: "Batterijtype, model en fabrikant",
+		news_facets_text: "Groepeer, sorteer en filter de apparatenlijst op batterijtype, model en meer, en combineer alles. Zoeken vindt ook batterijtypen.",
+		news_rhythmbar_title: "De ritmebalk in het detail",
+		news_rhythmbar_text: "Een apparaat toont nu de gekleurde balk uit de lijst boven de kalender van zeven dagen, in dezelfde kleuren.",
 		news_batch_title: "Batterijen voor meerdere apparaten",
 		news_batch_text: "Onder Apparaten, Batterijen: een hele batterijronde met de echte datum noteren, of type en aantal voor alle gelijke apparaten tegelijk instellen.",
 		news_off_title: "Bewust uit",
@@ -3971,6 +3991,10 @@ var Ke = {
 		notes_follow: "Segui i cambi batteria",
 		notes_follow_hint: "Un cambio registrato in Battery Notes viene registrato anche in Pulse",
 		notes_done: "Battery Notes: {types} tipi, {changes} cambi importati",
+		news_facets_title: "Tipo di batteria, modello e produttore",
+		news_facets_text: "Raggruppa, ordina e filtra l’elenco dei dispositivi per tipo di batteria, modello e altro, combinando tutto. Anche la ricerca trova i tipi di batteria.",
+		news_rhythmbar_title: "La barra del ritmo nel dettaglio",
+		news_rhythmbar_text: "Un dispositivo mostra ora la barra colorata dell’elenco sopra il calendario di sette giorni, con gli stessi colori.",
 		news_batch_title: "Batterie per più dispositivi",
 		news_batch_text: "In Dispositivi, Batterie: registra un intero giro di batterie con la sua data reale, oppure imposta tipo e quantità per tutti i dispositivi uguali in una volta.",
 		news_off_title: "Spenti di proposito",
@@ -4561,6 +4585,10 @@ var Ke = {
 		notes_follow: "Śledź wymiany baterii",
 		notes_follow_hint: "Wymiana zapisana w Battery Notes trafia też do Pulse",
 		notes_done: "Battery Notes: przejęte typy: {types}, wymiany: {changes}",
+		news_facets_title: "Typ baterii, model i producent",
+		news_facets_text: "Grupuj, sortuj i filtruj listę urządzeń według typu baterii, modelu i nie tylko, a wszystko można łączyć. Wyszukiwanie znajduje też typy baterii.",
+		news_rhythmbar_title: "Pasek rytmu w szczegółach",
+		news_rhythmbar_text: "Urządzenie pokazuje teraz kolorowy pasek z listy nad kalendarzem siedmiu dni, w tych samych kolorach.",
 		news_batch_title: "Baterie dla kilku urządzeń",
 		news_batch_text: "W Urządzenia, Baterie: zapisz całą serię wymian z prawdziwą datą albo ustaw typ i liczbę dla wszystkich identycznych urządzeń naraz.",
 		news_off_title: "Celowo wyłączone",
@@ -5151,6 +5179,10 @@ var Ke = {
 		notes_follow: "Acompanhar trocas de bateria",
 		notes_follow_hint: "Uma troca registrada no Battery Notes também é registrada no Pulse",
 		notes_done: "Battery Notes: {types} tipos, {changes} trocas importadas",
+		news_facets_title: "Tipo de pilha, modelo e fabricante",
+		news_facets_text: "Agrupe, ordene e filtre a lista de dispositivos por tipo de pilha, modelo e mais, e combine tudo. A pesquisa também encontra tipos de pilha.",
+		news_rhythmbar_title: "A barra de ritmo no detalhe",
+		news_rhythmbar_text: "Um dispositivo mostra agora a barra colorida da lista acima do calendário de sete dias, com as mesmas cores.",
 		news_batch_title: "Baterias para vários dispositivos",
 		news_batch_text: "Em Dispositivos, Baterias: registre uma rodada inteira de baterias com a data real, ou defina tipo e quantidade para todos os dispositivos iguais de uma vez.",
 		news_off_title: "Desligados de propósito",
@@ -7026,23 +7058,15 @@ var q = o`
 		title: "welcome_notify_title",
 		text: "welcome_notify_text"
 	}
-], Yr = [
-	{
-		icon: "mdi:filter-variant",
-		title: "news_listtools_title",
-		text: "news_listtools_text"
-	},
-	{
-		icon: "mdi:calendar-clock-outline",
-		title: "news_holiday_title",
-		text: "news_holiday_text"
-	},
-	{
-		icon: "mdi:help-circle-outline",
-		title: "news_why_title",
-		text: "news_why_text"
-	}
-], Xr = "https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md";
+], Yr = [{
+	icon: "mdi:filter-variant",
+	title: "news_facets_title",
+	text: "news_facets_text"
+}, {
+	icon: "mdi:chart-timeline-variant",
+	title: "news_rhythmbar_title",
+	text: "news_rhythmbar_text"
+}], Xr = "https://github.com/SH1FT-W/pulse/blob/main/CHANGELOG.md";
 j("pulse-welcome", class extends k {
 	static {
 		this.properties = {
@@ -12361,7 +12385,7 @@ function ia() {
 	let e = ra();
 	if (!e) return null;
 	try {
-		return ei(e, "26.12.14", Yr.length > 0);
+		return ei(e, "26.12.15", Yr.length > 0);
 	} catch {
 		return null;
 	}
@@ -12737,7 +12761,7 @@ var oa = class extends k {
 		this.welcome = null;
 		let e = ra();
 		try {
-			e && ti(e, "26.12.14");
+			e && ti(e, "26.12.15");
 		} catch {}
 	}
 	zigbeeOffer(e) {
@@ -12947,7 +12971,7 @@ var oa = class extends k {
         @partner-dismiss=${(e) => this.onPartnerDismiss(e.detail.id, e.detail.partner)}
       >
         ${this.renderHead()} ${this.renderContent()}
-        <p class="version muted">${N(t, "version", { version: "26.12.14" })}</p>
+        <p class="version muted">${N(t, "version", { version: "26.12.15" })}</p>
         ${e ? C`<pulse-device-sheet
                   .open=${n !== null}
                   .device=${n}
@@ -12972,7 +12996,7 @@ var oa = class extends k {
                 <pulse-welcome
                   .mode=${this.welcome}
                   .language=${t}
-                  .version=${"26.12.14"}
+                  .version=${"26.12.15"}
                   .zigbee=${this.zigbeeOffer(e)}
                   @closed=${() => this.welcomeDone()}
                   @enable-z2m=${() => {

@@ -500,6 +500,12 @@ export const EN = {
   notes_follow: 'Follow battery changes',
   notes_follow_hint: 'A change recorded in Battery Notes is recorded in Pulse too',
   notes_done: 'Battery Notes: {types} types, {changes} changes taken over',
+  news_facets_title: 'Battery type, model and maker',
+  news_facets_text:
+    'Group, sort and filter the device list by battery type, model and more, and combine it all. The search finds battery types too.',
+  news_rhythmbar_title: 'The rhythm bar in the detail',
+  news_rhythmbar_text:
+    'A device now shows the coloured bar from the list above its seven day calendar, with the same colours.',
   news_batch_title: 'Batteries for several devices',
   news_batch_text:
     'Under Devices, Batteries: record a whole battery round with its real date, or set type and count for all identical devices at once.',

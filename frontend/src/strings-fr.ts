@@ -510,6 +510,12 @@ export const FR: Record<keyof typeof EN, string> = {
   notes_follow: 'Suivre les remplacements',
   notes_follow_hint: 'Un remplacement noté dans Battery Notes est aussi noté dans Pulse',
   notes_done: 'Battery Notes : {types} types, {changes} remplacements repris',
+  news_facets_title: 'Type de pile, modèle et fabricant',
+  news_facets_text:
+    'Groupez, triez et filtrez la liste des appareils par type de pile, modèle et plus encore, le tout combinable. La recherche trouve aussi les types de pile.',
+  news_rhythmbar_title: 'La barre de rythme dans le détail',
+  news_rhythmbar_text:
+    'Un appareil affiche désormais la barre colorée de la liste au-dessus de son calendrier de sept jours, avec les mêmes couleurs.',
   news_batch_title: 'Piles pour plusieurs appareils',
   news_batch_text:
     'Sous Appareils, Piles : noter toute une tournée de piles avec sa vraie date, ou définir type et nombre pour tous les appareils identiques d’un coup.',
