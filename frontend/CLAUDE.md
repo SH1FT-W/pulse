@@ -2,6 +2,10 @@
 
 Gilt zusätzlich zur `CLAUDE.md` im Repo-Stamm.
 
+Die Angaben zu Optik und Aufbau beschreiben den heutigen Stand, sie sind keine Vorschrift: Design entscheidest du selbst und
+weichst ab, wenn es besser wird (ohne Nachfrage, Beschreibung hier mitziehen). Fest bleiben lesbare Kontraste, Touch-Ziele
+≥ 44 px, Rückfragen vor Zigbee2MQTT-Änderungen und die Technik (Texte in allen Sprachen, Karte klein halten, Datenwege).
+
 **Panel** (`frontend/src/`): Lit, ein Element pro Datei (`pulse-*.ts`), `static properties` + `declare`, keine
 Decorators. Optik „Puls“ (Richtung C): Kopf = Zeichen + „Pulse“ + Reiter mit Unterstrich (`pulse-segmented`)
 Übersicht/Geräte/Mitteilungen/Einstellungen (`/pulse`, `/pulse/devices`, `/pulse/settings`, `/pulse/options`; beide letzten

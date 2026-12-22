@@ -97,34 +97,16 @@ sobald Claude dort arbeitet).
 - unique_ids nicht ändern (`<device_id>_problem|status|last_report`, Hub `<entry_id>_problems|monitored`). Entity-IDs
   werden nach dem Gerät vorgeschlagen (`binary_sensor.<gerät>_pulse_problem`, `entity.py` add_to_platform_start);
   schon registrierte behalten ihre ID (HA stellt auch gelöschte mit gleicher unique_id wieder her).
-- Speicherformat nur über Minor-Version ändern. Nichts ungefragt ins Produktiv-HA kopieren, nicht ungefragt committen.
+- Speicherformat nur über Minor-Version ändern.
 
 ## Release
 
-- Versionen `YY.M.N` nur über `tools/next-version` (Regeln in der globalen CLAUDE.md), nie führende Nullen.
 - Version gleich in `custom_components/pulse/manifest.json` und `frontend/package.json`, Panel danach neu bauen
   (Version kommt über vite.config ins Panel), CHANGELOG-Abschnitt `## <version> – <datum>`, WHATS_NEW in
   `pulse-welcome.ts` (zeigt sich einmal pro Version).
-- Tag und Release-Titel ohne „v“ (`gh release create 26.10.4 --title "26.10.4"`), Notizen englisch.
-- Betas: `YY.M.NbK` (z. B. `26.11.11b1`, K ab 1) als GitHub-Vorabversion (`--prerelease`), ohne eigene
-  Release-Nummer; das stabile Release danach heißt `YY.M.N`. Alte `-beta.K`-Tags bleiben. (`b` ist PEP 440, HA und
-  HACS sortieren es richtig; `frontend/package.json` ist privat und wird nur als Text gelesen.)
-- CHANGELOG: neue Einträge oben unter `## Unreleased`, beim Release wird daraus die Versionsüberschrift.
-- Rhythmus (Daniel 15.12.2026, #30: neun stabile Releases bis 13.12. waren Nutzern zu viel): stabil nur freitags,
-  unter der Woche Betas. Sofort stabil nur Dringendes (Sicherheit, Fehler, der Pulse am Arbeiten hindert).
-- Nach dem Release die Workflows bis grün beobachten. Neue Funktionen und Fixes gehen wie in allen Repos erst als
-  Beta raus (Daniel 20.11.2026: Regel „erst Prod, dann Release“ abgeschafft).
+- Rhythmus (seit 22.12.2026, ersetzt die Freitagsregel aus #30): Fertiges geht gleich als stabiles Release raus, Betas nur
+  für einen Fix auf Verdacht. Was am selben Tag fertig wird, in einem Release bündeln.
 - **Trockenlauf:** Code, der gespeicherte Daten beim Start löscht, kürzt oder umdeutet (Store-Bereinigung, Migration,
   Zurückdatieren), vor dem Release gegen Daniels echte Prod-Daten trocken laufen lassen (Kopie im Scratchpad, echten
   Repo-Code importieren, ausgeben, was gelöscht würde; DB-Kopie mit `pragma quick_check` prüfen) und das Ergebnis
   nennen. Anlass: 26.10.12 löschte 10 Tage Meldungen einer Kamera, weil eine Sirene normal `unknown` ist.
-
-## Issues
-
-- Commits und PRs nennen Issues mit `Refs #n`, nie `Fixes/Closes/Resolves #n` (GitHub schließt sonst beim Push).
-- Status-Labels (`geplant` → `in-arbeit` → `in-beta` → `erledigt` usw.) laut globaler CLAUDE.md selbstständig
-  setzen.
-- Nach einer Beta: behobene Issues auf `in-beta`, in der Sprache des Melders kommentieren (Link zur Beta, Bitte um
-  Rückmeldung, Wiederöffnen erwünscht) und schließen. Nur diese Kommentare ohne Rückfrage, alle anderen erst nach
-  Daniels OK. Nach dem stabilen Release auf `erledigt`.
-- `docs/ha-annahmen.md` mitpflegen, wenn eine Änderung eine Annahme über HA hinzufügt oder ändert.
