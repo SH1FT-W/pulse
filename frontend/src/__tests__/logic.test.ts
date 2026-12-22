@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { search } from '../facets';
 import {
   ago,
   applyFilter,
@@ -65,7 +66,6 @@ import {
   rhythmTone,
   rowTime,
   SNOOZE_CHOICES,
-  search,
   settingsHero,
   shortDate,
   shouldDismiss,

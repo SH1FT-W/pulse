@@ -226,6 +226,7 @@ export class PulseDeviceSheet extends LitElement {
         .label=${label}
         .value=${value}
         .options=${options}
+        searchable
         @change=${(e: CustomEvent<{ value: string }>) => onPick(e.detail.value)}
       ></pulse-picker>
     </div>`;

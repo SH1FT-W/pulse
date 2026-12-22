@@ -1,5 +1,6 @@
 /** Display logic without UI; tested here. */
 
+import { compareKeys, type Facet, facetKey, groupByFacet } from './facets';
 import type { HassUser } from './ha';
 import { type StringKey, t } from './strings';
 import type {
@@ -116,6 +117,8 @@ export function watched(devices: Device[]): Device[] {
 
 export interface Group {
   area: string;
+  /** Set when two groups could share a title (a model name); otherwise the title is the key */
+  key?: string;
   devices: Device[];
 }
 
@@ -422,16 +425,8 @@ export function partnerOptions(devices: Device[], self: Device): Device[] {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export type GroupBy = 'area' | 'status' | 'none';
-
-/** Search across name, area, manufacturer and model (case-insensitive). */
-export function search(devices: Device[], query: string): Device[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return devices;
-  return devices.filter((d) =>
-    [d.name, d.area, d.manufacturer, d.model].some((v) => v?.toLowerCase().includes(q))
-  );
-}
+export type GroupBy = 'area' | 'status' | 'type' | 'model' | 'none';
+export const GROUP_CHOICES: readonly GroupBy[] = ['area', 'status', 'type', 'model', 'none'];
 
 const STATUS_ORDER: Status[] = ['failed', 'check', 'watch', 'learning', 'ok'];
 
@@ -445,6 +440,12 @@ export function groupDevices(
   if (by === 'none')
     return [{ area: '', devices: [...devices].sort((a, b) => a.name.localeCompare(b.name)) }];
   if (by === 'area') return groups(devices, noArea);
+  if (by === 'type' || by === 'model')
+    return groupByFacet(language, monitored(devices), by).map((g) => ({
+      area: g.label,
+      key: g.key,
+      devices: g.devices.sort((a, b) => a.name.localeCompare(b.name)),
+    }));
   return STATUS_ORDER.map((status) => ({
     area: t(language, statusKey(status)),
     devices: monitored(devices)
@@ -493,6 +494,14 @@ export function batteryDevices(devices: Device[], due: string[] = []): Device[] 
         (SEVERITY[d.status] >= 1 && (d.reason_key ?? '').startsWith('battery'))
     )
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function filterName(language: string, filter: DeviceFilter): string {
+  if (filter === 'ignored') return t(language, 'ignored');
+  if (filter === 'important') return t(language, 'filter_important');
+  if (filter === 'battery') return t(language, 'filter_battery');
+  if (filter === 'mains') return t(language, 'filter_mains');
+  return t(language, statusKey(filter));
 }
 
 export function applyFilter(
@@ -909,6 +918,9 @@ export function monitorGroups(devices: Device[]): { key: MonitorKey; devices: De
 
 /** From this many devices on, "Im Takt" (in rhythm) shows collapsible rooms. */
 export const ROOMS_FROM = 12;
+
+/** More groups than this (a hundred models) start collapsed: an index to pick from instead of a long scroll. */
+export const GROUPS_OPEN_MAX = 12;
 
 /** "Seit 4 Tagen still" (silent for 4 days) for the breaking-off bar; only on silence, not on low battery. */
 export function silenceFlag(language: string, device: Device, now: number): string | null {
@@ -1646,18 +1658,40 @@ export function stockTile(rows: StockRow[]): {
 // ── Ideas from the user test round (Dec 2026) ───────────────────────────────
 
 /** Order inside the groups of the device list. */
-export type SortBy = 'name' | 'status' | 'battery' | 'last';
-export const SORT_CHOICES: readonly SortBy[] = ['name', 'status', 'battery', 'last'];
+export type SortBy = 'name' | 'status' | 'type' | 'model' | 'area' | 'battery' | 'last';
+export const SORT_CHOICES: readonly SortBy[] = [
+  'name',
+  'type',
+  'model',
+  'area',
+  'status',
+  'battery',
+  'last',
+];
 
 /**
  * Sort a list: by name; worst status first; lowest battery first (devices without a level last); or the
- * longest silent first (never reported first of all). Ties go by name.
+ * longest silent first (never reported first of all); by battery type, model or area, without one last. Ties go
+ * by name.
  */
 export function sortDevices(devices: Device[], by: SortBy): Device[] {
   const byName = (a: Device, b: Device) => a.name.localeCompare(b.name);
   const list = [...devices];
   if (by === 'status')
     return list.sort((a, b) => SEVERITY[b.status] - SEVERITY[a.status] || byName(a, b));
+  if (by === 'type' || by === 'model') {
+    const facet: Facet = by;
+    return list.sort(
+      (a, b) => compareKeys(facet, facetKey(a, facet), facetKey(b, facet)) || byName(a, b)
+    );
+  }
+  if (by === 'area')
+    return list.sort(
+      (a, b) =>
+        Number(!a.area) - Number(!b.area) ||
+        (a.area ?? '').localeCompare(b.area ?? '') ||
+        byName(a, b)
+    );
   if (by === 'battery')
     return list.sort((a, b) => {
       const x = a.battery.level ?? Number.POSITIVE_INFINITY;

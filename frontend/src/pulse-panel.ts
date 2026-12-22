@@ -11,6 +11,7 @@ import {
   trackInput,
   type Unsubscribe,
 } from './ha';
+import { loadListPrefs, saveListPrefs } from './list-prefs';
 import type { DeviceFilter, GroupBy, SortBy } from './logic';
 import {
   canEdit,
@@ -67,8 +68,6 @@ interface Route {
   prefix: string;
 }
 
-/** Erster und größter Abstand zwischen zwei Abo-Versuchen nach einem Fehler (ms). */
-
 /** A switch choice from the server, checked field by field. */
 function isPowerChoice(value: unknown): value is PowerSwitchChoice {
   if (typeof value !== 'object' || value === null) return false;
@@ -77,7 +76,7 @@ function isPowerChoice(value: unknown): value is PowerSwitchChoice {
   return typeof id === 'string' && typeof name === 'string';
 }
 
-/** localStorage, wenn der Browser ihn hergibt – sonst nichts (dann kommt kein Willkommen). */
+/** localStorage if the browser allows it, otherwise nothing (then no welcome is shown). */
 function storage(): StorageLike | null {
   try {
     return window.localStorage;
@@ -86,7 +85,7 @@ function storage(): StorageLike | null {
   }
 }
 
-/** Beim Laden entschieden – wie FLODE, bevor das Panel selbst etwas speichert. */
+/** Decided on load, before the panel itself stores anything (like FLODE). */
 function startMode(): WelcomeMode | null {
   const store = storage();
   if (!store) return null;
@@ -97,7 +96,7 @@ function startMode(): WelcomeMode | null {
   }
 }
 
-/** Was aus `hass` die Anzeige ändert (alles andere – z. B. fremde Zustände – löst kein Rendern aus). */
+/** What in `hass` changes the display (anything else, e.g. foreign states, does not render). */
 function hassKey(hass: HomeAssistant): string {
   return [
     hass.language,
@@ -110,7 +109,7 @@ function hassKey(hass: HomeAssistant): string {
   ].join('|');
 }
 
-/** Seitenleisten-Panel „Pulse“ im FLODE-Aufbau: Titel, Segmente, Aktionen; darunter die Ansicht. */
+/** Sidebar panel "Pulse", laid out like FLODE: title, segments, actions; the view below. */
 export class PulsePanel extends LitElement {
   static properties = {
     hass: { attribute: false },
@@ -140,7 +139,7 @@ export class PulsePanel extends LitElement {
   declare narrow: boolean;
   declare route: Route | undefined;
   declare snapshot: SnapshotMessage | null;
-  /** „Jetzt“ in Sekunden – nur im 30-s-Takt und bei neuem Snapshot, nicht bei jedem Rendern */
+  /** "Now" in seconds: only every 30 s and with a new snapshot, not on every render */
   declare now: number;
   declare openId: string | null;
   declare welcome: WelcomeMode | null;
@@ -149,11 +148,11 @@ export class PulsePanel extends LitElement {
   declare sortBy: SortBy;
   /** "Pause until a date": the day picked while the sheet is open; null = closed */
   declare pauseDate: string | null;
-  /** Aus der Übersicht gewählter Filter der Geräteliste (vorübergehend, ändert die Gruppierung nicht) */
+  /** Filter of the device list, also set by the overview (temporary, does not change the grouping) */
   declare filter: DeviceFilter | null;
-  /** Rückfrage vor dem Schreiben in Zigbee2MQTT */
+  /** Confirmation before writing to Zigbee2MQTT */
   declare confirmZigbee: boolean;
-  /** Rückfrage vor dem Einschalten der Z2M-Health-Prüfung („Funk-Zähler“) */
+  /** Confirmation before switching on the Z2M health check ("radio counter") */
   declare confirmHealth: boolean;
   /** Sheet "Add device" open (Settings → Added by hand) */
   declare addOpen: boolean;
@@ -175,7 +174,7 @@ export class PulsePanel extends LitElement {
   private retryDelay = RETRY_FIRST;
   private namesCache: { key: string; value: Record<string, string> } = { key: '{}', value: {} };
 
-  /** Gleiche Eingabe → dasselbe Array, damit die Kinder nicht neu rendern */
+  /** Same input, same array, so the children do not render again */
   private readonly spans = memoize((raw: unknown) => parseSpans(raw));
   private readonly watched = memoize((devices: Snapshot['devices']) => monitored(devices));
   private readonly dayStarts = memoize((snap: Snapshot) => dayStartsOf(snap));
@@ -188,8 +187,9 @@ export class PulsePanel extends LitElement {
     this.openId = null;
     this.welcome = startMode();
     this.error = null;
-    this.groupBy = 'area';
-    this.sortBy = 'name';
+    const list = loadListPrefs(storage());
+    this.groupBy = list.group;
+    this.sortBy = list.sort;
     this.pauseDate = null;
     this.filter = null;
     this.confirmZigbee = false;
@@ -215,14 +215,14 @@ export class PulsePanel extends LitElement {
     return timeFormatOf(this.hass?.locale?.time_format);
   }
 
-  /** Nicht-Admins sehen alles, ändern aber nichts (der Server erlaubt ihnen nur Lesen). */
+  /** Non-admins see everything but change nothing (the server only lets them read). */
   private get readonly(): boolean {
     return !canEdit(this.hass?.user);
   }
 
   private get view(): View {
     const path = this.route?.path ?? '';
-    // Mitteilungen gibt es nur für Admins
+    // Notifications are for admins only
     if (path.startsWith('/settings')) return this.readonly ? 'overview' : 'settings';
     if (path.startsWith('/options')) return this.readonly ? 'overview' : 'options';
     if (path.startsWith('/devices')) return 'devices';
@@ -230,7 +230,7 @@ export class PulsePanel extends LitElement {
   }
 
   private readonly onMenuHidden = (e: Event): void => {
-    // Nur Menüs – kein Tooltip o. Ä., sonst verlöre z. B. das Suchfeld den Fokus
+    // Menus only, no tooltip or the like: otherwise e.g. the search field would lose the focus
     const source = e.composedPath()[0];
     if (source instanceof HTMLElement && source.localName.endsWith('dropdown'))
       dropFocusAfterPointer();
@@ -239,7 +239,7 @@ export class PulsePanel extends LitElement {
   connectedCallback(): void {
     super.connectedCallback();
     trackInput();
-    // Alle Menüs (⋮, Auswahl, Gruppieren) melden das Schließen bis hierher (composed)
+    // All menus (⋮, pickers, group by) report closing up to here (composed)
     this.addEventListener('wa-after-hide', this.onMenuHidden);
     this.openDeepLink();
     this.now = Date.now() / 1000;
@@ -261,14 +261,14 @@ export class PulsePanel extends LitElement {
   private unsubscribe(): void {
     const unsub = this.unsub;
     this.unsub = null;
-    // Auch das Abmelden selbst kann scheitern (Verbindung gerade weg) – beides still schlucken
+    // Unsubscribing itself can fail too (connection just gone): swallow both quietly
     void unsub?.then(
       (u) => Promise.resolve(u()).catch(() => undefined),
       () => undefined
     );
   }
 
-  /** Push-Link `/pulse?device=…`: Gerätedetail öffnen (auch wenn das Panel schon offen ist). */
+  /** Push link `/pulse?device=…`: open the device detail (also when the panel is already open). */
   private deepLink = '';
 
   private openDeepLink(): void {
@@ -279,7 +279,7 @@ export class PulsePanel extends LitElement {
 
   protected willUpdate(changed: PropertyValues<this>): void {
     if (changed.has('route')) this.openDeepLink();
-    // Mitteilungen gibt es nur für Admins: die Adresse dazu passend ersetzen
+    // Notifications are for admins only: replace the address accordingly
     if (
       this.hass?.user &&
       this.readonly &&
@@ -289,8 +289,8 @@ export class PulsePanel extends LitElement {
   }
 
   /**
-   * HA setzt `hass` bei jeder Zustandsänderung im Haus neu. Neu gerendert wird nur, wenn sich etwas
-   * ändert, das Pulse anzeigt (Sprache, Dunkelmodus, Seitenleiste, Zeitzone, Namen der Empfänger).
+   * HA sets `hass` anew on every state change in the home. Pulse only renders again when something it shows
+   * changes (language, dark mode, sidebar, time zone, names of the recipients).
    */
   protected shouldUpdate(changed: PropertyValues<this>): boolean {
     this.ensureSubscribed();
@@ -302,11 +302,11 @@ export class PulsePanel extends LitElement {
   }
 
   protected updated(): void {
-    // Dunkelmodus: erhöhte Flächen für Blatt und aktives Segment (wie iOS)
+    // Dark mode: raised surfaces for the sheet and the active segment (like iOS)
     this.toggleAttribute('dark', this.hass?.themes?.darkMode === true);
   }
 
-  /** Sprache, mit der das Abo läuft – ändert sie sich, wird neu abonniert (Begründungen kommen übersetzt). */
+  /** Language of the subscription; when it changes, subscribe again (reasons arrive translated). */
   private subscribedLanguage = '';
 
   private ensureSubscribed(): void {
@@ -333,7 +333,7 @@ export class PulsePanel extends LitElement {
       this.unsub = null;
       this.error = errorText(err);
       if (!this.isConnected) return;
-      // Nicht bei jedem hass-Update neu versuchen, sondern mit wachsendem Abstand
+      // Do not retry on every hass update but with growing delays
       const delay = this.retryDelay;
       this.retryDelay = nextRetryDelay(delay);
       this.retryTimer = window.setTimeout(() => {
@@ -384,7 +384,7 @@ export class PulsePanel extends LitElement {
     const lang = this.language;
     const done = await this.call({ type: 'pulse/replaced', device_id: id });
     if (done === undefined) return;
-    // Blatt schließen: ein offenes modales Blatt liegt über HAs Hinweis – „Rückgängig“ wäre nicht tippbar
+    // Close the sheet: an open modal sheet covers HA's toast, "Undo" could not be tapped
     this.openId = null;
     showToast(this, t(lang, 'replaced_done'), {
       text: t(lang, 'undo'),
@@ -529,8 +529,10 @@ export class PulsePanel extends LitElement {
     showToast(this, t(lang, undone ? 'replaced_undone' : 'replaced_undo_failed'));
   }
 
-  /** Herzschlag-Kalender fürs Gerätedetail (Server rechnet aus seinem Zwischenspeicher). */
-  /** Fehler gehen ans Gerätedetail weiter – es zeigt dann einen Hinweis mit „Neu laden“. */
+  /**
+   * Heartbeat calendar for the device detail (the server answers from its cache). Errors go on to the device
+   * detail, which then shows a notice with "Reload".
+   */
   private readonly fetchHeartbeat = async (ids: string[]): Promise<unknown> => {
     if (!this.hass) return null;
     return await this.hass.callWS<unknown>({ type: 'pulse/heartbeat', device_ids: ids });
@@ -581,7 +583,7 @@ export class PulsePanel extends LitElement {
     });
   }
 
-  /** Geräte mit bald fälliger Batterie (für den Filter „Batterie“) – gleiches Array, solange gleich. */
+  /** Devices whose battery is due soon (for the filter "Battery"): the same array while unchanged. */
   private readonly dueIds = memoize((snap: Snapshot) =>
     (snap.summary.due_batteries ?? []).map((x) => x.id)
   );
@@ -631,7 +633,7 @@ export class PulsePanel extends LitElement {
     try {
       if (store) markSeen(store, __PULSE_VERSION__);
     } catch {
-      // Ohne Speicher kommt das Blatt beim nächsten Mal wieder – kein Fehler
+      // Without storage the sheet comes back next time; no error
     }
   }
 
@@ -641,8 +643,8 @@ export class PulsePanel extends LitElement {
   }
 
   /**
-   * Anzeigenamen für Empfänger (notify-Dienst → Gerät) und Personen. Bleibt dasselbe Objekt, solange
-   * sich nichts ändert – so erkennt shouldUpdate, ob ein hass-Update die Anzeige betrifft.
+   * Display names of recipients (notify service → device) and persons. Stays the same object while nothing
+   * changes; that is how shouldUpdate knows whether a hass update concerns the display.
    */
   private names(): Record<string, string> {
     const names: Record<string, string> = {};
@@ -665,10 +667,10 @@ export class PulsePanel extends LitElement {
     return this.namesCache.value;
   }
 
-  /** „An Alex’ iPhone“ – wer die Mitteilungen bekommt (für das Tagesband). */
+  /** "To Alex’ iPhone": who gets the notifications (for the day band). */
   private recipients(snap: Snapshot, names: Record<string, string>): string {
     const lang = this.language;
-    // Nicht-Admins bekommen vom Server keine Empfänger (Mitteilungen gehören den Admins)
+    // Non-admins get no recipients from the server (notifications belong to the admins)
     if (this.readonly) return '';
     const chosen = (snap.settings.targets ?? snap.default_targets ?? snap.targets).filter((x) =>
       snap.targets.includes(x)
@@ -709,6 +711,10 @@ export class PulsePanel extends LitElement {
         }}
       ></pulse-segmented>
     </header>`;
+  }
+
+  private saveList(): void {
+    saveListPrefs(storage(), { group: this.groupBy, sort: this.sortBy });
   }
 
   private renderView(snap: Snapshot) {
@@ -759,12 +765,14 @@ export class PulsePanel extends LitElement {
         .dueIds=${this.dueIds(snap)}
         @group-change=${(e: CustomEvent<{ group: GroupBy }>) => {
           this.groupBy = e.detail.group;
+          this.saveList();
         }}
         @filter-clear=${() => {
           this.filter = null;
         }}
         @sort-change=${(e: CustomEvent<{ sort: SortBy }>) => {
           this.sortBy = e.detail.sort;
+          this.saveList();
         }}
         @filter-change=${(e: CustomEvent<{ filter: DeviceFilter }>) => {
           this.filter = e.detail.filter;
@@ -792,7 +800,7 @@ export class PulsePanel extends LitElement {
   private renderContent() {
     const lang = this.language;
     const snap = this.snapshot;
-    // Abo abgebrochen: den letzten Stand weiter zeigen, darüber ein Hinweis (verbindet sich neu)
+    // Subscription lost: keep showing the last state with a notice above (it reconnects)
     const lost = this.error
       ? html`<ha-alert alert-type="warning" title=${this.error}>${t(lang, 'connection_lost')}</ha-alert>`
       : nothing;
@@ -1085,12 +1093,12 @@ export class PulsePanel extends LitElement {
       :host {
         display: block;
         min-height: 100%;
-        /* Systemschrift (SF auf Apple-Geräten), sonst HAs Schrift */
+        /* System font (SF on Apple devices), otherwise HA's font */
         font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--ha-font-family-body, Roboto), system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
         background: var(--primary-background-color);
         color: var(--primary-text-color);
-        /* Eine Akzentfarbe: HAs Schalter, Fokus und Auswahl im Panel ebenfalls Pulse-Violett */
+        /* One accent colour: HA's switches, focus and selection in the panel are Pulse violet too */
         --primary-color: var(--pu-accent);
         --accent-color: var(--pu-accent);
         --ha-switch-checked-background-color: var(--pu-accent);
@@ -1100,7 +1108,7 @@ export class PulsePanel extends LitElement {
         --ha-color-fill-primary-normal-resting: color-mix(in srgb, var(--pu-accent) 12%, transparent);
         --ha-switch-checked-thumb-background-color: #fff;
         --ha-switch-checked-thumb-background-color-hover: #fff;
-        /* Aus-Zustand passend zum iOS-An: weißer Knopf auf heller Spur, ohne Rand */
+        /* Off state to match the iOS "on": white knob on a light track, no border */
         --ha-switch-thumb-background-color: #fff;
         --ha-switch-thumb-background-color-hover: #fff;
         --ha-switch-background-color: color-mix(in srgb, var(--primary-text-color) 16%, transparent);
@@ -1108,8 +1116,8 @@ export class PulsePanel extends LitElement {
         --ha-switch-border-color: transparent;
         --ha-switch-border-color-hover: transparent;
       }
-      /* Dunkel: tiefe Bühne (nur im Pulse-Bereich), damit die Leisten leuchten; Blatt und aktives
-         Segment eine Stufe heller als die Seite (iOS „erhöht“) */
+      /* Dark: a deep stage (only within Pulse) so the bars glow; sheet and active segment one step
+         lighter than the page (iOS "elevated") */
       :host([dark]) {
         background: var(--pulse-dark-background, #050507);
         --pulse-raised: color-mix(in srgb, var(--card-background-color, #1c1c1c) 82%, white);
@@ -1117,9 +1125,9 @@ export class PulsePanel extends LitElement {
         --pulse-sheet-card: color-mix(in srgb, var(--card-background-color, #1c1c1c) 84%, white);
         --pulse-sheet-edge: rgba(255, 255, 255, 0.08);
         --pulse-grab: rgba(255, 255, 255, 0.35);
-        /* Dunkel leuchten die Rhythmusleisten in ihrer Statusfarbe wie ein EKG */
+        /* In the dark the rhythm bars glow in their status colour like an ECG */
         --pulse-glow-strength: 55%;
-        /* Hell #8b7cff nur für Leisten und Text auf Schwarz; Knopfflächen dunkler (Weiß ≥ 4,5:1) */
+        /* Light #8b7cff only for bars and text on black; button surfaces darker (white ≥ 4.5:1) */
         --pulse-accent-default: #8b7cff;
         --pulse-accent-hi-default: #c4bcff;
         --pulse-accent-fill-default: #6f5cff;
@@ -1152,7 +1160,7 @@ export class PulsePanel extends LitElement {
         line-height: 1.5;
         color: var(--pu-muted);
       }
-      /* HA-App-Leiste wie auf HAs eigenen Seiten (und FLODE) */
+      /* HA app bar as on HA's own pages (and FLODE) */
       .toolbar {
         position: sticky;
         top: 0;
@@ -1212,8 +1220,8 @@ export class PulsePanel extends LitElement {
       .head pulse-segmented {
         min-width: 0;
       }
-      /* Handy: kein doppelter „Pulse“-Titel (die App-Leiste zeigt ihn), Reiter links über die volle
-         Breite; dunkel geht die App-Leiste in die Bühne über */
+      /* Phone: no second "Pulse" title (the app bar shows it), tabs on the left over the full width;
+         in the dark the app bar blends into the stage */
       @media (max-width: 600px) {
         main {
           padding-top: var(--pu-sp-16);

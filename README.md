@@ -49,7 +49,7 @@ Pulse needs Home Assistant 2026.9 or newer and nothing else. The Companion app (
 1. **Install it.** Search for **Pulse** under **Settings > Marketplace** (called HACS before Home Assistant 2026.11), download it and restart Home Assistant.
 2. **Add the integration.** **Settings > Devices & services > Add integration > Pulse**. One click, Pulse finds your devices itself.
 3. **Open Pulse in the sidebar.** The welcome sheet offers one switch for Zigbee signs of life (see [Zigbee2MQTT](#zigbee2mqtt)). Admins can change everything, other users see the panel read only.
-4. **Mark what matters.** A star makes a device important (tighter limits, see above). Ignore what you never want to hear about. The **Devices** tab filters and sorts the list (status, battery level, last report) and marks several devices as important or ignored at once.
+4. **Mark what matters.** A star makes a device important (tighter limits, see above). Ignore what you never want to hear about. The **Devices** tab groups, sorts and filters the list (area, status, battery type, manufacturer, model and more, all combined) and marks several devices as important or ignored at once.
 5. **Send a test notification** under **Notifications** and check the recipients.
 
 Which devices Pulse watches:

@@ -1,4 +1,5 @@
 import { css, html, LitElement, nothing, type PropertyValues } from 'lit';
+import { search } from './facets';
 import { defineOnce } from './ha';
 import {
   batchDevices,
@@ -7,7 +8,6 @@ import {
   flagDevices,
   formatDate,
   matchingModels,
-  search,
 } from './logic';
 import type { Choice } from './pulse-picker';
 import { type StringKey, t } from './strings';

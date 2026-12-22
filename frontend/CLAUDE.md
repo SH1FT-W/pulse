@@ -34,6 +34,12 @@ Zigbee-Lebenszeichen auch unter Einstellungen → Zigbee2MQTT, nur nach Rückfra
 (`pulse/device {partner}` / `pulse/partner_suggestion_dismiss`). Abo-Fehler: letzter Stand bleibt + Hinweis.
 Panel-Version kommt aus `manifest.json` (vite.config) – nach dem Versionssprung neu bauen.
 
+**Geräteliste** (`pulse-devices.ts`): Gruppieren, Sortieren und Filter sind frei kombinierbar (#34). Filter liegen im Blatt
+`pulse-filter-sheet`, aktive stehen als Chips über der Liste. Batterietyp/Hersteller/Modell und die Suche rechnet
+`facets.ts`; Gruppierung und Sortierung merkt sich `list-prefs.ts` (localStorage `pulse.deviceList`), Filter bewusst nicht.
+Mehr als `GROUPS_OPEN_MAX` Gruppen nach Typ/Modell starten zugeklappt. `pulse-picker` mit `searchable` bekommt ab 21
+Einträgen ein Suchfeld.
+
 **Dashboard-Karte** (`pulse-card.ts`, `card-logic.ts`, `card-strings.ts`): eigenes Modul `pulse-card.js` (zweiter Build
 `vite build --mode card`), das HA auf jedem Dashboard lädt, darum klein halten: nie `strings.ts` oder Panel-Dateien
 importieren. Texte in `card-strings.ts` (erzeugt aus den Panel-Tabellen plus eigenen Kartentexten, acht Sprachen).
