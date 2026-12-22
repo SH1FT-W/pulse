@@ -1,4 +1,4 @@
-"""Diagnose-Download: Zustand des Wächters ohne Mitteilungs-Empfänger und Personen."""
+"""Diagnostics download: state of the monitor without names, recipients and persons."""
 
 from __future__ import annotations
 
@@ -16,17 +16,31 @@ if TYPE_CHECKING:
     from .monitor import Device, PulseMonitor
 
 TO_REDACT = {"targets", "persons"}
-# Zeitpunkte der gespeicherten Meldungen: so weit zurück, höchstens so viele (die jüngsten)
+# Times of the stored reports: this far back, at most this many (the latest)
 RECENT_SPAN = 48 * 3600
 RECENT_MAX = 100
+# Settings that list IDs made from names (areas, labels) or device IDs: only how many
+COUNTED = ("manual_devices", "ignore_labels", "seasonal_labels", "seasonal_areas")
+# Record fields holding an entity ID
+NAMED = ("battery_entity", "power_switch")
 
 
 def _iso(ts: float | None) -> str | None:
     return dt_util.utc_from_timestamp(ts).isoformat() if ts else None
 
 
+def _settings(settings: dict[str, Any]) -> dict[str, Any]:
+    """Settings without recipients, persons and anything that names a room, a label or a person of the home."""
+    return {
+        **async_redact_data(settings, TO_REDACT),
+        **{key: len(settings.get(key) or ()) for key in COUNTED},
+        # Own notification texts: only which ones
+        "templates": sorted(key for key, text in (settings.get("templates") or {}).items() if text),
+    }
+
+
 def _kinds(hass: HomeAssistant, entity_ids: list[str]) -> dict[str, int]:
-    """Wie viele Entitäten welcher Art als Lebenszeichen zählen (ohne Namen)."""
+    """How many entities of which kind count as signs of life (without names)."""
     kinds: dict[str, int] = {}
     for entity_id in entity_ids:
         state = hass.states.get(entity_id)
@@ -36,7 +50,7 @@ def _kinds(hass: HomeAssistant, entity_ids: list[str]) -> dict[str, int]:
 
 
 def _battery_entity(hass: HomeAssistant, entity_id: str | None) -> dict[str, Any] | None:
-    """Was HA zur Batterie-Entität zeigt: „zuletzt geändert“ ist nicht „zuletzt gemeldet“."""
+    """What HA shows for the battery entity: "last changed" is not "last reported"."""
     state = hass.states.get(entity_id) if entity_id else None
     if state is None:
         return None
@@ -55,7 +69,9 @@ def _reachability(monitor: PulseMonitor, device: Device) -> dict[str, Any] | Non
         return None
     state = monitor.hass.states.get(via) if via not in AVAILABILITY_INTEGRATIONS else None
     return {
-        "source": via if state is None else _entity_kind(state),
+        "source": (via if via in AVAILABILITY_INTEGRATIONS else via.partition(".")[0])
+        if state is None
+        else _entity_kind(state),
         "state": state.state if state is not None else None,
         "last_changed": state.last_changed.isoformat() if state is not None else None,
         # what Pulse makes of it right now (reason `ok_reachable`)
@@ -94,8 +110,8 @@ def _device(monitor: PulseMonitor, device: Device) -> dict[str, Any]:
         "forecast_reason": device.forecast_reason,
         "partner_suggestions": len(device.suggestions),
         "events": len(record["events"]),
-        # Woher die Striche kommen: Zeitpunkte der letzten Meldungen, Quelle der jüngsten (seit dem Start, Art der
-        # Entität und Auslöser, kein Name) und was überhaupt als Lebenszeichen zählt
+        # Where the ticks come from: times of the last reports, source of the latest (since the start; kind of
+        # entity and trigger, no name) and what counts as a sign of life at all
         "recent_events": [_iso(ts) for ts in record["events"] if ts >= recent_from][-RECENT_MAX:],
         "recent_signs": [{"at": _iso(ts), "entity": kind, "trigger": trigger} for ts, kind, trigger in device.signs],
         "sign_counts": dict(device.sign_counts),
@@ -103,17 +119,17 @@ def _device(monitor: PulseMonitor, device: Device) -> dict[str, Any]:
         "battery_state": _battery_entity(monitor.hass, spec.battery),
         "reachability": _reachability(monitor, device),
         "actions": len(record["actions"]),
-        # Partner und verworfene Vorschläge sind Geräte-IDs, der von Hand gewählte Batteriesensor eine Entity-ID
-        # (#9, mit dem Gerätenamen darin): nur ob/wie viele
+        # Partner and dismissed suggestions are device IDs; the battery sensor chosen by hand (#9) and the switch that
+        # powers the device (#16) are entity IDs with a name in them: only whether / how many
         "record": {
             **{
                 k: v
                 for k, v in record.items()
-                if k not in ("events", "actions", "partner", "partner_dismissed", "battery_entity")
+                if k not in ("events", "actions", "partner", "partner_dismissed", *NAMED)
             },
             "partner": record.get("partner") is not None,
             "partner_dismissed": len(record.get("partner_dismissed") or ()),
-            **({"battery_entity": record["battery_entity"] is not None} if "battery_entity" in record else {}),
+            **{key: record[key] is not None for key in NAMED if key in record},
         },
     }
 
@@ -122,7 +138,7 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: PulseCo
     monitor = entry.runtime_data
     z2m = monitor.z2m
     return {
-        "settings": async_redact_data(monitor.store.settings, TO_REDACT),
+        "settings": _settings(monitor.store.settings),
         "started_at": _iso(monitor.started_at),
         "bootstrapped": monitor.bootstrapped,
         "zigbee2mqtt": {
@@ -140,6 +156,6 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: PulseCo
         "cloud_outages": [{"count": o["count"], "since": _iso(o["since"])} for o in monitor.cloud_outages.values()],
         "summary_sent": monitor.store.summary_sent,
         "summary_pending": monitor.store.summary_pending,
-        # Gerätenamen und -IDs bleiben draußen: durchnummeriert reicht zur Fehlersuche
+        # Device names and IDs stay out: numbered is enough to find a problem
         "devices": [_device(monitor, d) for d in monitor.devices.values()],
     }

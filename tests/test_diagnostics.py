@@ -120,3 +120,32 @@ async def test_diagnostics_show_what_vouches_for_a_device(hass: HomeAssistant, s
     assert _device(monitor, door)["reachability"] is None
     device.spec.reachable_via = "matter"
     assert shown() == {"source": "matter", "state": None, "last_changed": None, "reachable": True}
+
+
+async def test_diagnostics_hide_what_names_rooms_and_switches(hass: HomeAssistant, setup):
+    """The download goes into public issues: the switch that powers a device, seasonal areas, labels, devices added
+    by hand and own notification texts name rooms and devices of the home. Only how many there are."""
+    monitor = setup["monitor"]
+    thermo = setup["devices"]["thermo"]
+    monitor.devices[thermo.device_id].record["power_switch"] = "switch.nursery_christmas_lights"
+    monitor.store.settings.update(
+        manual_devices=["0123456789abcdef"],
+        ignore_labels=["alex_only"],
+        seasonal_labels=["xmas_lights", "pool"],
+        seasonal_areas=["holiday_home"],
+    )
+    monitor.store.settings["templates"]["failed_title"] = "Hello Alex, {name} is gone"
+    # A connection sensor that is gone from the state machine must not fall back to its entity ID either
+    door = monitor.devices[setup["devices"]["door"].device_id]
+    door.spec.reachable_via = "binary_sensor.nursery_connection"
+    data = await async_get_config_entry_diagnostics(hass, setup["entry"])
+    text = str(data)
+    for secret in ("nursery", "0123456789abcdef", "alex_only", "xmas_lights", "holiday_home", "Hello Alex"):
+        assert secret not in text
+    settings = data["settings"]
+    assert (settings["manual_devices"], settings["seasonal_labels"], settings["seasonal_areas"]) == (1, 2, 1)
+    assert settings["templates"] == ["failed_title"]
+    records = [d["record"] for d in data["devices"]]
+    assert sum(r.get("power_switch") is True for r in records) == 1
+    # The settings themselves stay as they are
+    assert monitor.store.settings["seasonal_areas"] == ["holiday_home"]

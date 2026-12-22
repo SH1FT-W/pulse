@@ -4,6 +4,9 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+### Fixed
+- The diagnostics download no longer contains the switch that powers a device, the IDs of seasonal areas and labels, of ignored labels and of devices added by hand, or your own notification texts. It only says how many there are or which texts are changed.
+
 ### Internal
 - Tests pin `habluetooth` to the version Home Assistant 2026.9.3 uses. Newer versions broke the setup of every test.
 
