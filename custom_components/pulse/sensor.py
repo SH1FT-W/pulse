@@ -75,7 +75,7 @@ def _rough(seconds: float) -> int:
 
 
 def _battery_attributes(device: Any) -> dict[str, Any]:
-    replaced = device.record.get("replaced") or ()
+    replaced = device.battery_changes
     forecast = device.forecast
     return {
         "battery_type": batt.battery_label(device.battery_info),

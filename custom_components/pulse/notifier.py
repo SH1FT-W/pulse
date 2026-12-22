@@ -480,7 +480,7 @@ class Notifier:
         watched = self.monitor.monitored()
         problems = self.monitor.problems()
         week_ago = time.time() - 7 * 86400
-        changes = sum(1 for d in watched for at in d.record.get("replaced") or () if at >= week_ago)
+        changes = sum(1 for d in watched for at in d.battery_changes if at >= week_ago)
         lines = [text(self.language, "push_weekly_ok", ok=len(watched) - len(problems), total=len(watched))]
         if problems:
             names = ", ".join(d.name for d in problems[:4])

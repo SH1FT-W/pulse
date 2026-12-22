@@ -40,7 +40,7 @@ def _battery(monitor: PulseMonitor, device: Device, now: float) -> dict[str, Any
         "count": info.count if info else None,
         "chemistry": record.get("chemistry"),
         "trusted": batt.level_trusted(record.get("chemistry")),
-        "replaced": list(record["replaced"]),
+        "replaced": device.battery_changes,
         "entity": device.spec.battery,
         "forecast": forecast.as_dict() if forecast else None,
         "forecast_reason": device.forecast_reason if forecast is None and percent is not None else None,
@@ -284,8 +284,8 @@ def card(monitor: PulseMonitor, language: str | None = None, area: str | None = 
         totals = stock.shopping(monitor.store.stock, totals)
     last: tuple[float, Device] | None = None
     for d in pool:
-        if d.record["replaced"] and (last is None or d.record["replaced"][-1] > last[0]):
-            last = (d.record["replaced"][-1], d)
+        if (changes := d.battery_changes) and (last is None or changes[-1] > last[0]):
+            last = (changes[-1], d)
     return {
         "loaded": True,
         "now": now,

@@ -307,6 +307,17 @@ class Device:
         return self.record.get("chemistry") == batt.NONE
 
     @property
+    def battery_changes(self) -> list[float]:
+        """The recorded battery changes to show. Up to 26.12.14 a lamp or plug that joined its Zigbee network again
+        after silence got one too (#36); those stay in the record but are no changes."""
+        replaced: list[float] = self.record.get("replaced") or []
+        if not self.spec.mains:
+            return list(replaced)
+        sources = self.record.get("replaced_source") or []
+        offset = len(replaced) - len(sources)  # records from before the source was kept: the oldest have none
+        return [at for i, at in enumerate(replaced) if i < offset or sources[i - offset] != "announce"]
+
+    @property
     def battery_info(self) -> batt.BatteryInfo | None:
         kind = self.record.get("battery_type")
         if not kind or self.record.get("chemistry") in (batt.BUILTIN, batt.NONE):
@@ -1275,6 +1286,8 @@ class PulseMonitor:
         device = self.devices.get(self._ieee_map.get(ieee, ""))
         if device is None or not device.problem or device.reason.get("key") not in SILENT_REASONS:
             return
+        if device.spec.mains or device.no_battery:
+            return  # a lamp back on the network has no new battery (#36)
         # A bridge restart or HA start makes many devices re-announce; that is no change
         if (self.z2m and self.z2m.in_echo_window) or not self._settled(time.time()):
             return

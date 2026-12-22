@@ -13,7 +13,7 @@ from homeassistant.util import dt as dt_util
 import pytest
 from pytest_homeassistant_custom_component.common import async_fire_mqtt_message, async_fire_time_changed
 
-from common import set_states, standard_devices
+from common import add_device, set_states, standard_devices
 from custom_components.pulse.const import DOMAIN, EVENT_BATTERY_REPLACED
 from custom_components.pulse.monitor import PulseMonitor
 
@@ -137,6 +137,66 @@ async def test_z2m_last_seen_echo_availability_announce(hass: HomeAssistant, mqt
     await hass.async_block_till_done()
     assert [e.data["source"] for e in replaced] == ["announce"]
     assert door.unavailable_since is None
+
+
+@pytest.mark.parametrize("expected_lingering_timers", [True])
+@pytest.mark.parametrize("kind", ["mains", "no_battery"])
+async def test_z2m_announce_without_battery_is_no_battery_change(hass: HomeAssistant, mqtt_mock, freezer, kind):
+    """A lamp that drops off the Zigbee network and joins it again got a "new battery" each time (#36)."""
+    freezer.move_to("2026-12-22 10:00:00+00:00")
+    devices = standard_devices(hass)
+    set_states(hass, devices)
+    lamp = add_device(
+        hass,
+        "lamp",
+        "Lampe Flur",
+        [("light", "light", None)],
+        model="TRADFRI bulb E27",
+        platform="mqtt",
+        ieee="0x00aa",
+    )
+    hass.states.async_set(lamp.entities["light"], "off")
+    monitor = await start_pulse(hass)
+    monitor.started_at = time.time() - 600
+    bridge(hass, last_seen=True)
+    listed = [
+        {"ieee_address": "0x0002", "friendly_name": "Tuer", "power_source": "Battery"},
+        {"ieee_address": "0x00aa", "friendly_name": "Lampe", "power_source": "Mains (single phase)"},
+    ]
+    async_fire_mqtt_message(hass, "zigbee2mqtt/bridge/devices", json.dumps(listed))
+    await hass.async_block_till_done()
+    if kind == "mains":
+        device, ieee, name = monitor.devices[lamp.device_id], "0x00aa", "Lampe"
+        assert device.spec.mains
+    else:
+        device, ieee, name = monitor.devices[devices["door"].device_id], "0x0002", "Tuer"
+        device.record["chemistry"] = "none"
+        device.record["battery_history"] = {}
+    replaced: list = []
+    hass.bus.async_listen(EVENT_BATTERY_REPLACED, replaced.append)
+    async_fire_mqtt_message(hass, f"zigbee2mqtt/{name}/availability", json.dumps({"state": "offline"}))
+    await hass.async_block_till_done()
+    freezer.tick(timedelta(hours=8))
+    async_fire_time_changed(hass, dt_util.utcnow())
+    await hass.async_block_till_done()
+    assert device.problem
+    event = {"type": "device_announce", "data": {"ieee_address": ieee}}
+    async_fire_mqtt_message(hass, "zigbee2mqtt/bridge/event", json.dumps(event))
+    async_fire_mqtt_message(hass, f"zigbee2mqtt/{name}/availability", json.dumps({"state": "online"}))
+    await hass.async_block_till_done()
+    assert replaced == [] and device.record["replaced"] == []
+    assert device.unavailable_since is None and not device.problem
+
+    if kind == "mains":
+        # Recorded by an earlier version: not shown any more, a change entered by hand is
+        now = time.time()
+        device.record["replaced"] = [now - 300, now - 200, now - 100]
+        device.record["replaced_source"] = ["manual", "announce"]  # the oldest is from before the source was kept
+        assert device.battery_changes == [now - 300, now - 200]
+        assert next(d for d in monitor.snapshot()["devices"] if d["id"] == lamp.device_id)["battery"]["replaced"] == [
+            now - 300,
+            now - 200,
+        ]
 
 
 @pytest.mark.parametrize("expected_lingering_timers", [True])
