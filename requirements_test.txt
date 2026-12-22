@@ -1,2 +1,5 @@
 homeassistant==2026.9.3
 pytest-homeassistant-custom-component==0.13.366
+# The version HA 2026.9.3 itself pins: from 10 on, a function the test package patches is gone and every test
+# fails in its setup. The ha-latest job drops all pins and takes the version of the newest HA.
+habluetooth==6.26.11

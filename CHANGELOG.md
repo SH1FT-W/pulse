@@ -4,6 +4,9 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+### Internal
+- Tests pin `habluetooth` to the version Home Assistant 2026.9.3 uses. Newer versions broke the setup of every test.
+
 ## 26.12.14 – 2026-12-20
 
 ### Fixed
