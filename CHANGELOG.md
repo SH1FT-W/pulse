@@ -7,6 +7,7 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 ### Added
 - **Group, sort and filter the device list by battery type and model** (#34). "Group by" also offers battery type and device model, "Sort" also battery type, device model and area. "Filter" opens a sheet with status, battery type, manufacturer and model. All of them combine, each choice shows how many devices it leaves, and every active filter is a chip you can remove. With more than 12 types or models the groups start collapsed, and "Expand all" / "Collapse all" opens or closes them at once.
 - The search also finds the battery type ("CR2032"), and several words narrow it down ("aqara cr2032").
+- **The coloured rhythm bar in the device detail** (#35), above the seven day calendar, with the same colours as in the device list. Times without data or without Pulse running stay hatched.
 - Long choices (models, partner device) have a search field.
 
 ### Changed

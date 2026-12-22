@@ -149,3 +149,36 @@ describe('pulse-devices with many models (#34)', () => {
     expect(count(el, '.mrow')).toBe(1);
   });
 });
+
+describe('device detail (#35)', () => {
+  it('shows the rhythm bar of the list next to the calendar', async () => {
+    Object.defineProperty(window, 'ResizeObserver', { configurable: true, value: FakeObserver });
+    const el = document.createElement('pulse-device-sheet');
+    const starts = Array.from({ length: 8 }, (_, i) => 1_796_000_000 + i * 86400);
+    const start = starts[0] ?? 0;
+    el.device = dev(1, { strip: Array.from({ length: 84 }, () => 1) });
+    el.now = start + 6.5 * 86400;
+    el.dayStarts = starts;
+    el.noData = [[start + 86400, start + 2 * 86400]];
+    el.open = true;
+    el.fetchHeartbeat = async () => ({
+      start,
+      days: 7,
+      day_starts: starts,
+      bin_minutes: 15,
+      no_data: [[start + 86400, start + 2 * 86400]],
+      devices: { d1: Array.from({ length: 7 }, () => Array.from({ length: 96 }, () => 1)) },
+    });
+    document.body.append(el);
+    await el.updateComplete;
+    await new Promise((done) => setTimeout(done, 0));
+    await el.updateComplete;
+    const bar = el.shadowRoot?.querySelector('.cal pulse-rhythm');
+    expect(el.shadowRoot?.querySelector('.cal pulse-heartbeat')).not.toBeNull();
+    expect(bar?.getAttribute('tone')).toBe('ok');
+    if (!bar || !('updateComplete' in bar)) throw new Error('no bar');
+    await bar.updateComplete;
+    expect(bar.shadowRoot?.querySelectorAll('svg.hot rect').length).toBeGreaterThan(60);
+    expect(bar.shadowRoot?.querySelectorAll('.gap')).toHaveLength(1);
+  });
+});

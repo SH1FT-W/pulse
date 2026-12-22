@@ -38,7 +38,7 @@ Panel-Version kommt aus `manifest.json` (vite.config) – nach dem Versionssprun
 `pulse-filter-sheet`, aktive stehen als Chips über der Liste. Batterietyp/Hersteller/Modell und die Suche rechnet
 `facets.ts`; Gruppierung und Sortierung merkt sich `list-prefs.ts` (localStorage `pulse.deviceList`), Filter bewusst nicht.
 Mehr als `GROUPS_OPEN_MAX` Gruppen nach Typ/Modell starten zugeklappt. `pulse-picker` mit `searchable` bekommt ab 21
-Einträgen ein Suchfeld.
+Einträgen ein Suchfeld. Im Gerätedetail steht dieselbe `pulse-rhythm`-Leiste über dem Kalender (#35).
 
 **Dashboard-Karte** (`pulse-card.ts`, `card-logic.ts`, `card-strings.ts`): eigenes Modul `pulse-card.js` (zweiter Build
 `vite build --mode card`), das HA auf jedem Dashboard lädt, darum klein halten: nie `strings.ts` oder Panel-Dateien

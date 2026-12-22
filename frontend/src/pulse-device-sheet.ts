@@ -23,7 +23,6 @@ import {
   partnerOptions,
   partnerSuggestions,
   reachedRanges,
-  rhythmPill,
   rhythmTone,
   SNOOZE_CHOICES,
   shortDate,
@@ -71,9 +70,9 @@ const CHEM_KEYS: Record<string, StringKey> = {
 };
 
 /**
- * Device detail "Puls": large headline ("Still seit 4 Tagen.", silent for 4 days), heartbeat calendar
- * (one stroke per report, 7 days), comparison with the partner device, battery figures; the settings
- * sit collapsed below.
+ * Device detail "Puls": large headline ("Still seit 4 Tagen.", silent for 4 days), the coloured rhythm bar of
+ * the device list (#35), heartbeat calendar (one stroke per report, 7 days), comparison with the partner
+ * device, battery figures; the settings sit collapsed below.
  */
 export class PulseDeviceSheet extends LitElement {
   static properties = {
@@ -366,6 +365,10 @@ export class PulseDeviceSheet extends LitElement {
             ${gaps.length ? html`<span class="lg-gap"><i aria-hidden="true"></i>${t(lang, 'no_data_legend')}</span>` : nothing}
           </span>
         </div>
+        <div class="bar">
+          ${rhythm(d)}
+          <div class="axis mono" aria-hidden="true" style=${`grid-template-columns: ${axisColumns(this.dayStarts)}`}>${dayLabels(lang, this.dayStarts, zone).map((l) => html`<span>${l}</span>`)}</div>
+        </div>
         ${
           bins && beat
             ? html`<pulse-heartbeat
@@ -385,8 +388,7 @@ export class PulseDeviceSheet extends LitElement {
                   <span class="muted">${t(lang, 'heartbeat_failed')}</span>
                   <button class="pbtn" type="button" @click=${() => this.reloadBeat(d.id)}>${t(lang, 'reload')}</button>
                 </div>`
-              : html`<div class="cal-wait"><pulse-rhythm .buckets=${d.strip} tone=${rhythmTone(d)} ?learning=${d.status === 'learning' && !d.ignored} .reached=${reachedRanges(d)} .gaps=${gaps} .days=${days} .silentFrom=${silentIndex(d, this.dayStarts)} .flag=${rhythmPill(lang, d, this.now)}></pulse-rhythm>
-                <div class="axis muted" aria-hidden="true" style=${`grid-template-columns: ${axisColumns(this.dayStarts)}`}>${dayLabels(lang, this.dayStarts, zone).map((l) => html`<span>${l}</span>`)}</div></div>`
+              : html`<div class="cal-wait" style=${`--days: ${days}`} aria-hidden="true"></div>`
         }
       </section>
 
@@ -793,9 +795,14 @@ export class PulseDeviceSheet extends LitElement {
           transparent 1.5px 5px
         );
       }
-      .cal-wait {
+      .bar {
         display: grid;
         gap: 6px;
+        margin-bottom: 16px;
+      }
+      /* As high as the calendar that is loading: nothing jumps when it arrives */
+      .cal-wait {
+        height: calc(var(--days) * 28px + 19px);
       }
       .cal-err {
         display: flex;
@@ -866,7 +873,8 @@ export class PulseDeviceSheet extends LitElement {
       .axis {
         display: grid;
         text-align: center;
-        font-size: 12px;
+        font-size: var(--pu-fs-11);
+        color: var(--pu-faint);
       }
       /* Partner comparison: hairline instead of a surface, no grey tile in dark mode */
       .pair {
