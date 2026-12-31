@@ -57,6 +57,8 @@ STRIP_DAYS: Final = 7
 STRIP_BUCKET_HOURS: Final = 2
 # Heartbeat calendar in the device detail: reports per 15 minutes (on request only, cached)
 HEARTBEAT_MINUTES: Final = 15
+# How many days the calendar can show (#35); never more than KEEP_DAYS, older reports are not stored
+HEARTBEAT_RANGES: Final = (STRIP_DAYS, KEEP_DAYS)
 # Reports this close together count as one (one radio message changes several entities)
 MERGE_SECONDS: Final = 5.0
 # Stored reports per device; chatty devices are thinned to one per THIN_SECONDS (7 days fit)

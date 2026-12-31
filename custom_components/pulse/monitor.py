@@ -391,8 +391,9 @@ class PulseMonitor:
         # After stopping (reload/unload) a still running start must not begin anything
         self._stopped = False
         self._z2m_lock = asyncio.Lock()
-        self._no_data_cache: tuple[tuple[float, int, int], list[list[float]]] | None = None
-        self._no_data_events: tuple[tuple[float, float, int, int], list[float]] | None = None
+        # Per window length in days: the snapshot (7) and an open 14-day calendar must not push each other out
+        self._no_data_cache: dict[int, tuple[tuple[float, int, int], list[list[float]]]] = {}
+        self._no_data_events: dict[int, tuple[tuple[float, float, int, int], list[float]]] = {}
         self._past_reports = 0  # bumped whenever reports from before now are merged (history read, dated change)
         self._gaps_cache: tuple[tuple[int, float], list[tuple[float, float]]] | None = None
         # Cloud outages of the last tick: integration → {ids, since, count, name}
@@ -1011,12 +1012,12 @@ class PulseMonitor:
         else:
             device.record["reached"] = merge_reached([*spans, (now, now)], now - KEEP_DAYS * DAY)
 
-    def reached_of(self, device: Device, starts: list[float], now: float) -> list[list[int]]:
-        """For the rhythm bar: windows in which the device was reachable, whether it reported or not (#32)."""
+    def reached_of(self, device: Device, starts: list[float], now: float, days: int = STRIP_DAYS) -> list[list[int]]:
+        """For the rhythm bar and the calendar: windows in which the device was reachable, reported or not (#32)."""
         spans = device.record.get("reached")
         if not spans or device.spec.reachable_via is None:
             return []
-        return reached_windows(spans, self.no_data(starts[0], now), starts, STRIP_PER_DAY, now)
+        return reached_windows(spans, self.no_data(starts[0], now, days), starts, STRIP_PER_DAY, now)
 
     def _gone_now(self, device: Device) -> bool:
         """Unreachable at the moment: marked so, or all its entities unavailable / the integration says offline."""
@@ -2379,13 +2380,10 @@ class PulseMonitor:
         return [d for d in self.monitored() if d.problem and d.record.get("snooze_until")]
 
     @staticmethod
-    def day_starts() -> list[float]:
+    def day_starts(days: int = STRIP_DAYS) -> list[float]:
         """Local midnights of the window plus end of today (days with a DST change are shorter/longer)."""
         today = dt_util.now().date()
-        return [
-            dt_util.start_of_local_day(today - timedelta(days=STRIP_DAYS - 1 - i)).timestamp()
-            for i in range(STRIP_DAYS + 1)
-        ]
+        return [dt_util.start_of_local_day(today - timedelta(days=days - 1 - i)).timestamp() for i in range(days + 1)]
 
     def _strip(self, device: Device, starts: list[float], now: float) -> list[int | None]:
         events = device.record["events"]
@@ -2399,19 +2397,23 @@ class PulseMonitor:
             partial(strip, events, starts, STRIP_PER_DAY, now),
         )
 
-    def heartbeats(self, device_ids: list[str]) -> dict[str, Any]:
-        """Heartbeat calendar (reports per 15 min, 7 days) for the requested devices."""
+    def heartbeats(self, device_ids: list[str], days: int = STRIP_DAYS) -> dict[str, Any]:
+        """Heartbeat calendar (reports per 15 min over `days` days) for the requested devices, with the rhythm bar
+        and the reachable windows of the same days (#35)."""
         now = time.time()
-        starts = self.day_starts()
+        starts = self.day_starts(days)
         day_start = starts[0]
         result: dict[str, list[list[int | None]]] = {}
+        strips: dict[str, list[int | None]] = {}
+        reached: dict[str, list[list[int]]] = {}
+        known_from: dict[str, float] = {}
         for device_id in device_ids:
             device = self.devices.get(device_id)
             if device is None:
                 continue
             events = device.record["events"]
             result[device_id] = self.bins.get(
-                "heartbeat",
+                f"heartbeat{days}",
                 device_id,
                 events,
                 day_start,
@@ -2419,24 +2421,47 @@ class PulseMonitor:
                 now,
                 partial(heartbeat_days, events, starts, HEARTBEAT_MINUTES, now),
             )
+            strips[device_id] = strip(events, starts, STRIP_PER_DAY, now)
+            reached[device_id] = self.reached_of(device, starts, now, days)
+            # A very chatty device fills its storage in less than the window: before that it was not silent
+            if len(events) >= MAX_EVENTS and events[0] > day_start:
+                known_from[device_id] = events[0]
         return {
             "start": day_start,
-            "days": STRIP_DAYS,
+            "days": days,
             "day_starts": starts,
             "bin_minutes": HEARTBEAT_MINUTES,
             "devices": result,
-            "no_data": self.no_data(day_start, now),
+            "strips": strips,
+            "reached": reached,
+            "known_from": known_from,
+            "no_data": self.no_data(day_start, now, days),
         }
 
-    def no_data(self, day_start: float, now: float) -> list[list[float]]:
-        """Times in the 7-day window when Pulse had no data (HA was not running).
+    def report_times(self, device_id: str, day_start: float) -> dict[str, Any] | None:
+        """When a device reported on one calendar day (#35); None for an unknown device or a day not kept."""
+        device = self.devices.get(device_id)
+        starts = self.day_starts(KEEP_DAYS)
+        if device is None or day_start not in starts[:-1]:
+            return None
+        events = device.record["events"]
+        end = starts[starts.index(day_start) + 1]
+        # Reports closer together than `merge_seconds` were stored as one
+        return {
+            "times": events[bisect_left(events, day_start) : bisect_left(events, end)],
+            "merge_seconds": THIN_SECONDS,
+        }
+
+    def no_data(self, day_start: float, now: float, days: int = STRIP_DAYS) -> list[list[float]]:
+        """Times in the window of `days` days when Pulse had no data (HA was not running).
 
         Calculated at most once per minute; the snapshot asks on every change. The reports are only
-        needed for the time before the first own uptime (the first 7 days after setup).
+        needed for the time before the first own uptime (the first days after setup).
         """
         key = (day_start, int(now // 60), len(self.store.uptime))
-        if self._no_data_cache is not None and self._no_data_cache[0] == key:
-            return self._no_data_cache[1]
+        known = self._no_data_cache.get(days)
+        if known is not None and known[0] == key:
+            return known[1]
         uptime = self.store.uptime
         first = min((float(span[0]) for span in uptime), default=now)
         chatty = any(d.rhythm.typical is not None and d.rhythm.typical <= HOUR_SECONDS for d in self.monitored())
@@ -2446,16 +2471,17 @@ class PulseMonitor:
             # window and device set, not every minute (sorting every report of every device was the cost)
             watched = self.monitored()
             merged_key = (day_start, first, len(watched), self._past_reports)
-            if self._no_data_events is not None and self._no_data_events[0] == merged_key:
-                events = self._no_data_events[1]
+            merged = self._no_data_events.get(days)
+            if merged is not None and merged[0] == merged_key:
+                events = merged[1]
             else:
                 for device in watched:
                     own = device.record["events"]
                     events += own[bisect_left(own, day_start) : bisect_left(own, first)]
                 events.sort()
-                self._no_data_events = (merged_key, events)
+                self._no_data_events[days] = (merged_key, events)
         value = no_data(uptime, events, day_start, now, chatty)
-        self._no_data_cache = (key, value)
+        self._no_data_cache[days] = (key, value)
         return value
 
     def serialize(

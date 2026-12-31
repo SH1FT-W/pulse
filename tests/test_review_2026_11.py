@@ -111,8 +111,8 @@ async def test_no_data_same_with_merged_cache(hass: HomeAssistant, setup) -> Non
     await tick(hass, setup["freezer"], timedelta(minutes=2))
     later = time.time()
     cached = monitor.no_data(day_start, later)
-    monitor._no_data_cache = None
-    monitor._no_data_events = None
+    monitor._no_data_cache.clear()
+    monitor._no_data_events.clear()
     assert cached == monitor.no_data(day_start, later)
     assert first  # there was something to merge
     # Older reports arrive (dated battery change): merged again

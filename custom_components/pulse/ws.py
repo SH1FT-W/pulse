@@ -14,6 +14,7 @@ import voluptuous as vol
 from .battery import BATTERY_TYPES, CHEMISTRIES
 from .const import (
     DOMAIN,
+    HEARTBEAT_RANGES,
     IMPORTANT_UNREACHABLE_CHOICES,
     LABEL_IGNORE,
     LABEL_IMPORTANT,
@@ -23,6 +24,7 @@ from .const import (
     OFTEN_CALM_CHOICES,
     SIGNAL_UPDATE,
     SNOOZE_MAX_HOURS,
+    STRIP_DAYS,
     WHEN_MAX_DAYS,
 )
 from .monitor import PulseMonitor
@@ -89,6 +91,7 @@ def async_register(hass: HomeAssistant) -> None:
         ws_stock,
         ws_summary,
         ws_heartbeat,
+        ws_report_times,
         ws_manual_candidates,
         ws_manual_device,
     ):
@@ -558,14 +561,37 @@ def ws_summary(hass: HomeAssistant, connection: websocket_api.ActiveConnection, 
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): "pulse/heartbeat", vol.Required("device_ids"): vol.All([str], vol.Length(max=8))}
+    {
+        vol.Required("type"): "pulse/heartbeat",
+        vol.Required("device_ids"): vol.All([str], vol.Length(max=8)),
+        vol.Optional("days", default=STRIP_DAYS): vol.In(HEARTBEAT_RANGES),
+    }
 )
 @callback
 def ws_heartbeat(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     """Herzschlag-Kalender fürs Gerätedetail – auf Anfrage, aus dem Zwischenspeicher."""
     if (monitor := _need(hass, connection, msg)) is None:
         return
-    connection.send_result(msg["id"], monitor.heartbeats(msg["device_ids"]))
+    connection.send_result(msg["id"], monitor.heartbeats(msg["device_ids"], msg["days"]))
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "pulse/report_times",
+        vol.Required("device_id"): str,
+        vol.Required("day_start"): vol.Coerce(float),
+    }
+)
+@callback
+def ws_report_times(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """When a device reported on one day of the calendar (on request, read only)."""
+    if (monitor := _need(hass, connection, msg)) is None:
+        return
+    result = monitor.report_times(msg["device_id"], msg["day_start"])
+    if result is None:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown device or day")
+        return
+    connection.send_result(msg["id"], result)
 
 
 @websocket_api.websocket_command({vol.Required("type"): "pulse/manual_candidates"})

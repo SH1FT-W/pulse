@@ -1087,6 +1087,47 @@ export interface HeartbeatData {
   devices: Record<string, (number | null)[][]>;
   /** Times without data: [from, to] in seconds */
   noData: [number, number][];
+  /** Rhythm bar of the same days, per device (12 windows per day) */
+  strips: Record<string, (number | null)[]>;
+  /** Windows of that bar in which the device was reachable, per device: [from, to) */
+  reached: Record<string, [number, number][]>;
+  /** Very chatty devices: stored reports only go back to here (seconds) */
+  knownFrom: Record<string, number>;
+}
+
+/** Days the calendar can show (like `HEARTBEAT_RANGES` on the server). */
+export const HEARTBEAT_RANGES = [7, 14] as const;
+export type HeartbeatRange = (typeof HEARTBEAT_RANGES)[number];
+
+/** Times without data for one device: the shared ones, plus the days before its oldest stored report. */
+export function deviceNoData(beat: HeartbeatData, id: string): [number, number][] {
+  const from = beat.knownFrom[id];
+  if (from === undefined || from <= beat.start) return beat.noData;
+  const later = beat.noData.flatMap(([a, b]): [number, number][] =>
+    b > from ? [[Math.max(a, from), b]] : []
+  );
+  return [[beat.start, from], ...later];
+}
+
+/** Every other label is left out in a bar of more than a week, counted back from today. */
+export function thinLabels(labels: string[]): string[] {
+  if (labels.length <= 7) return labels;
+  return labels.map((label, i) => ((labels.length - 1 - i) % 2 ? '' : label));
+}
+
+/** Validate the `pulse/report_times` response (without casts). */
+export function parseTimes(value: unknown): { times: number[]; mergeSeconds: number } | null {
+  const times: unknown = Reflect.get(Object(value), 'times');
+  const merge: unknown = Reflect.get(Object(value), 'merge_seconds');
+  if (!Array.isArray(times)) return null;
+  return {
+    times: times.filter((v): v is number => typeof v === 'number'),
+    mergeSeconds: typeof merge === 'number' ? merge : 0,
+  };
+}
+
+function entriesOf(value: unknown): [string, unknown][] {
+  return typeof value === 'object' && value !== null ? Object.entries(value) : [];
 }
 
 function isSpan(value: unknown): value is [number, number] {
@@ -1135,6 +1176,13 @@ export function parseHeartbeat(value: unknown): HeartbeatData | null {
   if (binMinutes <= 0 || typeof raw !== 'object' || raw === null) return null;
   const devices: Record<string, (number | null)[][]> = {};
   for (const [id, bins] of Object.entries(raw)) if (isDayBins(bins)) devices[id] = bins;
+  const strips: Record<string, (number | null)[]> = {};
+  for (const [id, v] of entriesOf(Reflect.get(value, 'strips'))) if (isBins(v)) strips[id] = v;
+  const reached: Record<string, [number, number][]> = {};
+  for (const [id, v] of entriesOf(Reflect.get(value, 'reached'))) reached[id] = parseSpans(v);
+  const knownFrom: Record<string, number> = {};
+  for (const [id, v] of entriesOf(Reflect.get(value, 'known_from')))
+    if (typeof v === 'number') knownFrom[id] = v;
   return {
     start,
     days,
@@ -1142,6 +1190,9 @@ export function parseHeartbeat(value: unknown): HeartbeatData | null {
     dayStarts: validDayStarts(Reflect.get(value, 'day_starts'), start, days),
     devices,
     noData: parseSpans(Reflect.get(value, 'no_data')),
+    strips,
+    reached,
+    knownFrom,
   };
 }
 

@@ -181,4 +181,69 @@ describe('device detail (#35)', () => {
     expect(bar.shadowRoot?.querySelectorAll('svg.hot rect').length).toBeGreaterThan(60);
     expect(bar.shadowRoot?.querySelectorAll('.gap')).toHaveLength(1);
   });
+
+  it('reachable marks per day, report times of a day, 14 days', async () => {
+    Object.defineProperty(window, 'ResizeObserver', { configurable: true, value: FakeObserver });
+    window.localStorage.removeItem('pulse.heartbeatDays');
+    const el = document.createElement('pulse-device-sheet');
+    const today = 1_796_000_000 + 13 * 86400;
+    const startsFor = (n: number) =>
+      Array.from({ length: n + 1 }, (_, i) => today - (n - 1 - i) * 86400);
+    const asked: number[] = [];
+    el.device = dev(1, { strip: Array.from({ length: 84 }, () => 0) });
+    el.now = today + 3600;
+    el.dayStarts = startsFor(7);
+    el.open = true;
+    el.fetchHeartbeat = async (_ids, days) => {
+      asked.push(days);
+      const starts = startsFor(days);
+      return {
+        start: starts[0],
+        days,
+        day_starts: starts,
+        bin_minutes: 15,
+        no_data: [],
+        devices: { d1: Array.from({ length: days }, () => Array.from({ length: 96 }, () => 0)) },
+        strips: { d1: Array.from({ length: days * 12 }, () => 0) },
+        reached: { d1: [[0, 12]] },
+        known_from: days === 14 ? { d1: (starts[0] ?? 0) + 3 * 86400 } : {},
+      };
+    };
+    const days: number[] = [];
+    el.fetchTimes = async (_id, day) => {
+      days.push(day);
+      return { times: day === today ? [today + 60, today + 1800] : [], merge_seconds: 120 };
+    };
+    document.body.append(el);
+    const settle = async () => {
+      await el.updateComplete;
+      await new Promise((done) => setTimeout(done, 0));
+      await el.updateComplete;
+      await el.shadowRoot?.querySelector('pulse-heartbeat')?.updateComplete;
+    };
+    await settle();
+    const root = el.shadowRoot;
+    const cal = () => root?.querySelector('pulse-heartbeat')?.shadowRoot;
+    expect(cal()?.querySelectorAll('.r')).toHaveLength(7);
+    // Reachable all of the first day, nothing said about the others
+    expect(cal()?.querySelectorAll('.rc')).toHaveLength(12);
+    const open = root?.querySelector('.times-open');
+    if (open instanceof HTMLElement) open.click();
+    await settle();
+    expect(root?.querySelectorAll('.times-list span')).toHaveLength(2);
+    const first = cal()?.querySelector('.r');
+    if (first instanceof HTMLElement) first.click();
+    await settle();
+    expect(days).toEqual([today, today - 6 * 86400]);
+    expect(root?.querySelector('.times-list')).toBeNull();
+    const longer = root?.querySelectorAll('.range button')[1];
+    if (longer instanceof HTMLElement) longer.click();
+    await settle();
+    expect(asked).toEqual([7, 14]);
+    expect(cal()?.querySelectorAll('.r')).toHaveLength(14);
+    // Before the oldest stored report: no data, not silence
+    expect(cal()?.querySelectorAll('.gap')).toHaveLength(3);
+    expect(root?.querySelectorAll('.axis span')).toHaveLength(14);
+    window.localStorage.removeItem('pulse.heartbeatDays');
+  });
 });

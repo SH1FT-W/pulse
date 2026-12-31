@@ -8,17 +8,21 @@ import {
   dayLabels,
   detailHeadline,
   detailText,
+  deviceNoData,
   forecastText,
   formatDate,
   formatVoltage,
   formatWhen,
   gapFractions,
+  HEARTBEAT_RANGES,
   type HeartbeatData,
+  type HeartbeatRange,
   heartbeatSilence,
   manualBatteryText,
   memoize,
   needsAction,
   parseHeartbeat,
+  parseTimes,
   partnerLine,
   partnerOptions,
   partnerSuggestions,
@@ -29,6 +33,7 @@ import {
   silentIndex,
   snoozeChoice,
   type TimeFormat,
+  thinLabels,
   tone,
   whyLines,
 } from './logic';
@@ -43,6 +48,18 @@ import './pulse-sheet';
 
 /** Length of the settings open animation (matches the CSS transition). */
 const SETTINGS_ANIMATION_MS = 260;
+
+const RANGE_KEY = 'pulse.heartbeatDays';
+
+/** The chosen period, remembered per browser; anything unknown means seven days. */
+function storedRange(): HeartbeatRange {
+  try {
+    const stored = Number(window.localStorage.getItem(RANGE_KEY));
+    return HEARTBEAT_RANGES.find((n) => n === stored) ?? 7;
+  } catch {
+    return 7;
+  }
+}
 
 /** Color of the silence in the calendar: orange when watching, otherwise red. */
 function silenceTone(device: Device): 'warn' | 'crit' {
@@ -71,7 +88,7 @@ const CHEM_KEYS: Record<string, StringKey> = {
 
 /**
  * Device detail "Puls": large headline ("Still seit 4 Tagen.", silent for 4 days), the coloured rhythm bar of
- * the device list (#35), heartbeat calendar (one stroke per report, 7 days), comparison with the partner
+ * the device list (#35), heartbeat calendar (one stroke per report, 7 or 14 days, times per day), comparison with the partner
  * device, battery figures; the settings sit collapsed below.
  */
 export class PulseDeviceSheet extends LitElement {
@@ -87,7 +104,12 @@ export class PulseDeviceSheet extends LitElement {
     timeFormat: { attribute: false },
     bucketHours: { type: Number },
     fetchHeartbeat: { attribute: false },
+    fetchTimes: { attribute: false },
     beat: { state: true },
+    range: { state: true },
+    timesDay: { state: true },
+    times: { state: true },
+    timesError: { state: true },
     batteryTypes: { attribute: false },
     chemistries: { attribute: false },
     noData: { attribute: false },
@@ -111,7 +133,15 @@ export class PulseDeviceSheet extends LitElement {
   declare timeFormat: TimeFormat;
   declare bucketHours: number;
   /** Fetches the heartbeat calendar (`pulse/heartbeat`), from the panel, which holds the connection */
-  declare fetchHeartbeat: ((ids: string[]) => Promise<unknown>) | null;
+  declare fetchHeartbeat: ((ids: string[], days: number) => Promise<unknown>) | null;
+  /** Fetches the report times of one day (`pulse/report_times`) */
+  declare fetchTimes: ((id: string, dayStart: number) => Promise<unknown>) | null;
+  /** Days in the calendar; stays that way when switching devices */
+  declare range: HeartbeatRange;
+  /** Start of the day whose report times are open, otherwise null */
+  declare timesDay: number | null;
+  declare times: { times: number[]; mergeSeconds: number } | null;
+  declare timesError: boolean;
   declare beat: HeartbeatData | null;
   declare batteryTypes: string[];
   declare chemistries: string[];
@@ -140,6 +170,11 @@ export class PulseDeviceSheet extends LitElement {
     this.timeFormat = undefined;
     this.bucketHours = 2;
     this.fetchHeartbeat = null;
+    this.fetchTimes = null;
+    this.range = storedRange();
+    this.timesDay = null;
+    this.times = null;
+    this.timesError = false;
     this.beat = null;
     this.batteryTypes = [];
     this.chemistries = [];
@@ -162,16 +197,25 @@ export class PulseDeviceSheet extends LitElement {
       // Another device: its battery changes start with the last three again
       this.changesFor = this.device.id;
       this.allChanges = false;
+      this.timesDay = null;
     }
-    if (!changed.has('device') && !changed.has('open') && !changed.has('stripStart')) return;
+    if (
+      !changed.has('device') &&
+      !changed.has('open') &&
+      !changed.has('stripStart') &&
+      !changed.has('range')
+    )
+      return;
     const d = this.device;
     if (!this.open || !d) {
       this.beatKey = '';
+      this.timesDay = null;
       return;
     }
-    const key = `${d.id}|${d.last_activity ?? ''}|${this.dayStarts[0] ?? this.stripStart}`;
+    const key = `${d.id}|${d.last_activity ?? ''}|${this.dayStarts[0] ?? this.stripStart}|${this.range}`;
     if (key === this.beatKey) return;
-    if (!this.beat || !(d.id in this.beat.devices)) this.beat = null;
+    if (!this.beat || !(d.id in this.beat.devices) || this.beat.days !== this.range)
+      this.beat = null;
     this.beatKey = key;
     this.beatError = false;
     void this.loadBeat(d.id, key);
@@ -181,14 +225,52 @@ export class PulseDeviceSheet extends LitElement {
     if (!this.fetchHeartbeat) return;
     let data: HeartbeatData | null = null;
     try {
-      data = parseHeartbeat(await this.fetchHeartbeat([id]));
+      data = parseHeartbeat(await this.fetchHeartbeat([id], this.range));
     } catch {
       data = null;
     }
     if (key !== this.beatKey) return;
-    if (data) this.beat = data;
+    if (data) {
+      this.beat = data;
+      // A new report, midnight or a shorter period: the open day follows or closes
+      if (this.timesDay !== null) {
+        if (data.dayStarts.slice(0, -1).includes(this.timesDay))
+          void this.loadTimes(id, this.timesDay);
+        else this.timesDay = null;
+      }
+    }
     // If the old calendar stays, it is enough; otherwise a notice with "Neu laden" (reload)
     else if (!this.beat) this.beatError = true;
+  }
+
+  private async loadTimes(id: string, day: number): Promise<void> {
+    if (!this.fetchTimes) return;
+    let data: ReturnType<typeof parseTimes> = null;
+    try {
+      data = parseTimes(await this.fetchTimes(id, day));
+    } catch {
+      data = null;
+    }
+    if (this.device?.id !== id || this.timesDay !== day) return;
+    if (data) this.times = data;
+    this.timesError = !data && !this.times;
+  }
+
+  private pickRange(days: HeartbeatRange): void {
+    this.range = days;
+    try {
+      window.localStorage.setItem(RANGE_KEY, String(days));
+    } catch {
+      // Storage blocked: the choice lasts until the page is reloaded
+    }
+  }
+
+  private showTimes(id: string, day: number | null): void {
+    if (day === this.timesDay) return;
+    this.timesDay = day;
+    this.times = null;
+    this.timesError = false;
+    if (day !== null) void this.loadTimes(id, day);
   }
 
   private reloadBeat(id: string): void {
@@ -288,9 +370,16 @@ export class PulseDeviceSheet extends LitElement {
     const lastChange = b.replaced.at(-1);
     const beat = this.beat;
     const bins = beat?.devices[d.id] ?? null;
-    const noData = beat?.noData ?? this.noData;
+    const noData = beat ? deviceNoData(beat, d.id) : this.noData;
     const gaps = this.gapsOf(noData, this.dayStarts);
     const days = Math.max(1, this.dayStarts.length - 1);
+    // 14 days: the bar above the calendar covers the same days; until they are loaded it shows its seven
+    const long = beat && beat.days !== days && beat.strips[d.id] ? beat : null;
+    const barStarts = long?.dayStarts ?? this.dayStarts;
+    // Colour only while the device is fine, as in the bar (reachedRanges)
+    const reached = rhythmTone(d) === 'ok' ? (beat?.reached[d.id] ?? []) : [];
+    const longBar = (from: HeartbeatData) =>
+      html`<pulse-rhythm .buckets=${from.strips[d.id] ?? []} tone=${rhythmTone(d)} ?learning=${d.status === 'learning' && !d.ignored} .reached=${reached} .gaps=${gapFractions(noData, from.dayStarts)} .days=${from.days} .silentFrom=${silentIndex(d, from.dayStarts)}></pulse-rhythm>`;
     const rhythm = (x: Device) =>
       html`<pulse-rhythm .buckets=${x.strip} tone=${rhythmTone(x)} ?learning=${x.status === 'learning' && !x.ignored} .reached=${reachedRanges(x)} .gaps=${gaps} .days=${days} .silentFrom=${silentIndex(x, this.dayStarts)}></pulse-rhythm>`;
     const pairLine = partner ? partnerLine(lang, d, partner) : '';
@@ -360,14 +449,19 @@ export class PulseDeviceSheet extends LitElement {
       <section class="cal">
         <div class="hd">
           <span class="cap">${t(lang, 'heartbeat_title')}</span>
+          <span class="range" role="group" aria-label=${t(lang, 'heartbeat_range')}>${HEARTBEAT_RANGES.map(
+            (n) =>
+              html`<button type="button" aria-pressed=${n === this.range ? 'true' : 'false'} @click=${() => this.pickRange(n)}>${t(lang, 'heartbeat_days', { days: n })}</button>`
+          )}</span>
           <span class="legend">
             <span>${t(lang, 'heartbeat_legend')}</span>
-            ${gaps.length ? html`<span class="lg-gap"><i aria-hidden="true"></i>${t(lang, 'no_data_legend')}</span>` : nothing}
+            ${reached.length ? html`<span>${t(lang, 'heartbeat_reach_legend')}</span>` : nothing}
+            ${noData.length ? html`<span class="lg-gap"><i aria-hidden="true"></i>${t(lang, beat?.knownFrom[d.id] === undefined ? 'no_data_legend' : 'heartbeat_hatch_legend')}</span>` : nothing}
           </span>
         </div>
         <div class="bar">
-          ${rhythm(d)}
-          <div class="axis mono" aria-hidden="true" style=${`grid-template-columns: ${axisColumns(this.dayStarts)}`}>${dayLabels(lang, this.dayStarts, zone).map((l) => html`<span>${l}</span>`)}</div>
+          ${long ? longBar(long) : rhythm(d)}
+          <div class="axis mono" aria-hidden="true" style=${`grid-template-columns: ${axisColumns(barStarts)}`}>${thinLabels(dayLabels(lang, barStarts, zone)).map((l) => html`<span>${l}</span>`)}</div>
         </div>
         ${
           bins && beat
@@ -379,16 +473,20 @@ export class PulseDeviceSheet extends LitElement {
                 .now=${this.now}
                 .silentSince=${heartbeatSilence(d, bins, beat.dayStarts, beat.binMinutes)}
                 .noData=${noData}
+                .reached=${reached}
+                .selected=${this.timesDay ?? -1}
+                @pick-day=${(e: CustomEvent<{ start: number }>) =>
+                  this.showTimes(d.id, e.detail.start === this.timesDay ? null : e.detail.start)}
                 silence=${silenceTone(d)}
                 .language=${lang}
                 tone=${heartbeatTone(d)}
-              ></pulse-heartbeat>`
+              ></pulse-heartbeat>${this.renderTimes(d, beat)}`
             : this.beatError
               ? html`<div class="cal-err">
                   <span class="muted">${t(lang, 'heartbeat_failed')}</span>
                   <button class="pbtn" type="button" @click=${() => this.reloadBeat(d.id)}>${t(lang, 'reload')}</button>
                 </div>`
-              : html`<div class="cal-wait" style=${`--days: ${days}`} aria-hidden="true"></div>`
+              : html`<div class="cal-wait" style=${`--days: ${this.range}`} aria-hidden="true"></div>`
         }
       </section>
 
@@ -578,6 +676,53 @@ export class PulseDeviceSheet extends LitElement {
         </div>
         ${b.replaced.length && !this.readonly ? html`<p class="section-foot">${t(lang, 'changes_hint')}</p>` : nothing}
       </section>`;
+  }
+
+  /** Report times of one day (#35): closed it is one row, open it steps from day to day. */
+  private renderTimes(d: Device, beat: HeartbeatData) {
+    if (!this.fetchTimes) return nothing;
+    const lang = this.language;
+    const starts = beat.dayStarts.slice(0, -1);
+    const day = this.timesDay;
+    if (day === null)
+      return html`<button class="times-open" type="button" aria-expanded="false" @click=${() => this.showTimes(d.id, starts.at(-1) ?? null)}>
+        <span>${t(lang, 'times_title')}</span><ha-icon icon="mdi:chevron-down"></ha-icon>
+      </button>`;
+    const at = starts.indexOf(day);
+    const step = (to: number, icon: string, key: StringKey) => {
+      const target = starts[to];
+      return html`<button class="step" type="button" aria-label=${t(lang, key)} ?disabled=${target === undefined} @click=${() => {
+        if (target !== undefined) this.showTimes(d.id, target);
+      }}><ha-icon .icon=${icon}></ha-icon></button>`;
+    };
+    // Noon: the right calendar day also on days with a clock change
+    const name = new Intl.DateTimeFormat(lang, {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      ...(this.timeZone ? { timeZone: this.timeZone } : {}),
+    }).format(new Date((day + 43200) * 1000));
+    const found = this.times;
+    return html`<div class="times">
+      <button class="times-open" type="button" aria-expanded="true" @click=${() => this.showTimes(d.id, null)}>
+        <span>${t(lang, 'times_title')}</span><ha-icon icon="mdi:chevron-up"></ha-icon>
+      </button>
+      <div class="times-day">
+        ${step(at - 1, 'mdi:chevron-left', 'times_prev')}
+        <b aria-live="polite">${found ? t(lang, 'times_day', { day: name, count: found.times.length }) : name}</b>
+        ${step(at + 1, 'mdi:chevron-right', 'times_next')}
+      </div>
+      ${
+        this.timesError
+          ? html`<p class="muted small">${t(lang, 'heartbeat_failed')}</p>`
+          : !found
+            ? nothing
+            : found.times.length
+              ? html`<div class="times-list" tabindex="0" role="group" aria-label=${t(lang, 'times_title')}>${found.times.map((ts) => html`<span>${formatWhen(lang, ts, ts, this.timeZone, this.timeFormat)}</span>`)}</div>
+                <p class="muted small">${t(lang, 'times_note', { minutes: Math.round(found.mergeSeconds / 60) })}</p>`
+              : html`<p class="muted small">${t(lang, 'times_none')}</p>`
+      }
+    </div>`;
   }
 
   /** Device settings: collapsed under the heartbeat, calm and without heavy surfaces. */
@@ -772,6 +917,84 @@ export class PulseDeviceSheet extends LitElement {
         gap: 4px 12px;
         margin-bottom: 10px;
       }
+      .range {
+        display: inline-flex;
+        margin: -12px 0;
+      }
+      .range button {
+        min-height: var(--pu-hit);
+        min-width: var(--pu-hit);
+        padding: 0 8px;
+        border: 0;
+        font: inherit;
+        font-size: var(--pu-fs-13);
+        font-weight: 600;
+        color: var(--pu-muted);
+        background: transparent;
+        cursor: pointer;
+      }
+      .range button[aria-pressed='true'] {
+        color: var(--pu-ink);
+        text-decoration: underline 2px;
+        text-underline-offset: 6px;
+      }
+      .range button:focus-visible,
+      .times-open:focus-visible,
+      .times-list:focus-visible,
+      .step:focus-visible {
+        outline: 2px solid var(--pu-accent);
+        outline-offset: -2px;
+        border-radius: 8px;
+      }
+      .times-open {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: var(--pu-hit);
+        margin-top: 8px;
+        padding: 0;
+        border: 0;
+        font: inherit;
+        font-size: var(--pu-fs-15);
+        color: var(--pu-ink);
+        background: transparent;
+        cursor: pointer;
+        --mdc-icon-size: 20px;
+      }
+      .times-day {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: var(--pu-fs-15);
+        text-align: center;
+      }
+      .step {
+        flex: none;
+        width: var(--pu-hit);
+        height: var(--pu-hit);
+        padding: 0;
+        border: 0;
+        color: var(--pu-ink);
+        background: transparent;
+        cursor: pointer;
+      }
+      .step:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+      .times-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+        gap: 6px 8px;
+        max-height: 240px;
+        overflow-y: auto;
+        font-size: var(--pu-fs-13);
+        font-variant-numeric: tabular-nums;
+      }
+      .times p {
+        margin: 8px 0 0;
+      }
       .legend {
         display: flex;
         flex-wrap: wrap;
@@ -872,7 +1095,8 @@ export class PulseDeviceSheet extends LitElement {
       }
       .axis {
         display: grid;
-        text-align: center;
+        justify-items: center;
+        white-space: nowrap;
         font-size: var(--pu-fs-11);
         color: var(--pu-faint);
       }

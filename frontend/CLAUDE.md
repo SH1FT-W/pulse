@@ -13,7 +13,7 @@ Decorators. Optik „Puls“ (Richtung C): Kopf = Zeichen + „Pulse“ + Reiter
 (`hero`/`heroSentences` in `logic.ts`), „Dein Tag mit Pulse“ (`pulse-dayband`), Monitor mit einer Rhythmusleiste je
 Gerät (`pulse-rhythm`: bricht bei Stille ab, rot gestrichelt + „Seit X still“; „Im Takt“ ab 12 Geräten nach Raum
 einklappbar), Detail mit Herzschlag-Kalender (`pulse-heartbeat`, Daten per `pulse/heartbeat`, 15-min-Fenster je Kalendertag
-ab `day_starts` (Zeitumstellung: 92/100 Fenster) aus `BinCache` – nur bei neuer Meldung/neuem Tag neu gerechnet) und Partner-Vergleich. Dunkel leuchten die Leisten
+ab `day_starts` (Zeitumstellung: 92/100 Fenster) aus `BinCache` – nur bei neuer Meldung/neuem Tag neu gerechnet; 7 oder 14 Tage, blasse Striche = erreichbar wie in der Leiste, Tag antippbar → Meldezeiten per `pulse/report_times`, #35) und Partner-Vergleich. Dunkel leuchten die Leisten
 (`--pulse-glow`). Systemschrift, Container-Queries für schmale Panels, Pillen-Knöpfe + ⋮ (`ha-dropdown`),
 Listen als iOS-Inset-Listen (`.section`/`.list`/`.row` in `styles.ts`; Schalter-Zeilen sind als Ganzes tippbar,
 `.row.tappable`), Auswahl rechts in Zeilen über `pulse-picker` (ha-dropdown mit Haken; ab 13 Einträgen ein Blatt, das

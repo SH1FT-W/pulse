@@ -533,9 +533,19 @@ export class PulsePanel extends LitElement {
    * Heartbeat calendar for the device detail (the server answers from its cache). Errors go on to the device
    * detail, which then shows a notice with "Reload".
    */
-  private readonly fetchHeartbeat = async (ids: string[]): Promise<unknown> => {
+  private readonly fetchHeartbeat = async (ids: string[], days: number): Promise<unknown> => {
     if (!this.hass) return null;
-    return await this.hass.callWS<unknown>({ type: 'pulse/heartbeat', device_ids: ids });
+    return await this.hass.callWS<unknown>({ type: 'pulse/heartbeat', device_ids: ids, days });
+  };
+
+  /** When a device reported on one day of the calendar (#35). */
+  private readonly fetchTimes = async (id: string, dayStart: number): Promise<unknown> => {
+    if (!this.hass) return null;
+    return await this.hass.callWS<unknown>({
+      type: 'pulse/report_times',
+      device_id: id,
+      day_start: dayStart,
+    });
   };
 
   private async onConfirmZigbee(): Promise<void> {
@@ -924,6 +934,7 @@ export class PulsePanel extends LitElement {
                   .dayStarts=${this.dayStarts(snap)}
                   .bucketHours=${snap.bucket_hours}
                   .fetchHeartbeat=${this.fetchHeartbeat}
+                  .fetchTimes=${this.fetchTimes}
                   .batteryTypes=${snap.battery_types}
                   .chemistries=${snap.chemistries}
                   .noData=${this.spans(snap.no_data)}

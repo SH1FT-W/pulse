@@ -1,6 +1,6 @@
 import { css, html, LitElement, nothing, type PropertyValues, svg } from 'lit';
 import { defineOnce } from './ha';
-import { dayTicks, hourMarks, subtractSpans, tickHeight } from './logic';
+import { dayTicks, hourMarks, inRanges, subtractSpans, tickHeight, WINDOWS_PER_DAY } from './logic';
 import { t } from './strings';
 import { puls, tokens } from './styles';
 
@@ -18,6 +18,7 @@ function total(bins: (number | null)[][]): number {
  * oder 25 Stunden lang; die Gitterlinien stehen auf echter Lokalzeit. Ist das Gerät still, läuft ab
  * `silentSince` (nach der letzten Meldung, siehe heartbeatSilence()) eine gestrichelte Linie in der
  * Statusfarbe bis „jetzt“. Zeiten ohne Daten sind schraffiert – sichtbar anders als Stille.
+ * Pale marks: reachable, nothing reported (as in the rhythm bar). A tap on a row sends `pick-day` (#35).
  */
 export class PulseHeartbeat extends LitElement {
   static properties = {
@@ -27,6 +28,8 @@ export class PulseHeartbeat extends LitElement {
     now: { type: Number },
     silentSince: { type: Number, attribute: false },
     noData: { attribute: false },
+    reached: { attribute: false },
+    selected: { type: Number },
     silence: { type: String, reflect: true },
     language: { type: String },
     timeZone: { attribute: false },
@@ -43,6 +46,10 @@ export class PulseHeartbeat extends LitElement {
   declare silentSince: number;
   /** Zeiten ohne Daten: [von, bis] in Sekunden */
   declare noData: [number, number][];
+  /** Windows of the rhythm bar in which the device was reachable: [from, to), 12 per day */
+  declare reached: [number, number][];
+  /** Start of the chosen day, otherwise −1 */
+  declare selected: number;
   /** Farbe der Stille: warn (Beobachten) oder crit (Prüfen/Ausgefallen) */
   declare silence: 'warn' | 'crit';
   declare language: string;
@@ -61,6 +68,8 @@ export class PulseHeartbeat extends LitElement {
     this.now = 0;
     this.silentSince = -1;
     this.noData = [];
+    this.reached = [];
+    this.selected = -1;
     this.silence = 'crit';
     this.language = 'en';
     this.timeZone = undefined;
@@ -80,7 +89,11 @@ export class PulseHeartbeat extends LitElement {
       this.beating = true;
   }
 
-  private row(day: number, dayStart: number, dayEnd: number) {
+  private pick(start: number): void {
+    this.dispatchEvent(new CustomEvent('pick-day', { detail: { start } }));
+  }
+
+  private row(day: number, dayStart: number, dayEnd: number, long: boolean) {
     const length = dayEnd - dayStart;
     const pct = (seconds: number) => `${((seconds / length) * 100).toFixed(2)}%`;
     const x = (seconds: number) => ((seconds / length) * W).toFixed(1);
@@ -103,6 +116,15 @@ export class PulseHeartbeat extends LitElement {
       (tick) =>
         html`<i class="tk" style=${`left: ${(tick.at * 100).toFixed(2)}%; height: ${tickHeight(tick.count)}px`}></i>`
     );
+    // Cut off at "now" and where Pulse wasn't running, like the silence line
+    const blank = this.noData.map(([a, b]): [number, number] => [a - dayStart, b - dayStart]);
+    const mark = length / WINDOWS_PER_DAY;
+    const reach = Array.from({ length: WINDOWS_PER_DAY }, (_, i) => i)
+      .filter((i) => inRanges(this.reached, day * WINDOWS_PER_DAY + i, 1))
+      .flatMap((i) =>
+        subtractSpans((i + 0.22) * mark, Math.min((i + 0.78) * mark, this.now - dayStart), blank)
+      )
+      .map(([a, b]) => html`<i class="rc" style=${`left: ${pct(a)}; width: ${pct(b - a)}`}></i>`);
     const gaps = this.noData
       .map(([a, b]): [number, number] => [Math.max(a, dayStart), Math.min(b, dayEnd)])
       .filter(([a, b]) => b > a)
@@ -122,28 +144,37 @@ export class PulseHeartbeat extends LitElement {
       : nothing;
     const label = new Intl.DateTimeFormat(this.language, {
       weekday: 'short',
+      ...(long ? { day: 'numeric' as const } : {}),
       ...(this.timeZone ? { timeZone: this.timeZone } : {}),
     })
       .format(new Date(((dayStart + dayEnd) / 2) * 1000))
       .replace('.', '');
-    return html`<div class="r">
+    const count = total([this.bins[day] ?? []]);
+    return html`<button
+      class="r"
+      type="button"
+      aria-pressed=${dayStart === this.selected ? 'true' : 'false'}
+      aria-label=${t(this.language, 'times_day', { day: label, count })}
+      @click=${() => this.pick(dayStart)}
+    >
       <span class=${isToday ? 'mono today' : 'mono'}>${label}</span>
-      <div class="track">
+      <span class="track">
         ${gaps}
+        ${reach}
         <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${grid}${silent}</svg>
-        <div class="ticks">${ticks}</div>
+        <span class="ticks">${ticks}</span>
         ${nowDot}
-      </div>
-    </div>`;
+      </span>
+    </button>`;
   }
 
   render() {
     const days = Math.max(0, this.dayStarts.length - 1);
     const count = total(this.bins);
     const rows = Array.from({ length: days }, (_, i) =>
-      this.row(i, this.dayStarts[i] ?? 0, this.dayStarts[i + 1] ?? 0)
+      this.row(i, this.dayStarts[i] ?? 0, this.dayStarts[i + 1] ?? 0, days > 7)
     );
-    return html`<div class="cal" role="img" aria-label=${t(this.language, 'heartbeat_aria', { count, days })}>
+    return html`<div class=${days > 7 ? 'cal long' : 'cal'} role="group" aria-label=${t(this.language, 'heartbeat_aria', { count, days })}>
       ${rows}
       <div class="x mono" aria-hidden="true"><span></span><div><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div></div>
     </div>`;
@@ -173,20 +204,48 @@ export class PulseHeartbeat extends LitElement {
       }
       .r {
         display: grid;
-        grid-template-columns: 28px minmax(0, 1fr);
+        grid-template-columns: var(--day, 28px) minmax(0, 1fr);
         gap: 8px;
         align-items: center;
         height: 24px;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: 6px;
+        font: inherit;
+        text-align: start;
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
       }
-      .r > span {
+      .cal.long {
+        --day: 48px;
+      }
+      .r[aria-pressed='true'] {
+        background: color-mix(in srgb, var(--pu-accent) 12%, transparent);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--pu-accent) 12%, transparent);
+      }
+      .r:focus-visible {
+        outline: 2px solid var(--pu-accent);
+        outline-offset: 2px;
+      }
+      @media (hover: hover) {
+        .r:not([aria-pressed='true']):hover {
+          background: color-mix(in srgb, var(--pu-ink) 5%, transparent);
+        }
+      }
+      .r > .mono {
+        white-space: nowrap;
         font-size: 12px;
         color: var(--pu-muted);
       }
-      .r > span.today {
+      .r > .mono.today {
         color: var(--pu-ink);
         font-weight: 600;
       }
       .track {
+        display: block;
         position: relative;
         min-width: 0;
         height: 24px;
@@ -216,6 +275,15 @@ export class PulseHeartbeat extends LitElement {
         filter: drop-shadow(
           0 0 4px color-mix(in srgb, var(--tick) var(--pu-glow-strength), transparent)
         );
+      }
+      /* Same place and width as the marks of the rhythm bar: 56 % of a two hour window */
+      .rc {
+        position: absolute;
+        top: 50%;
+        height: 3px;
+        border-radius: 1.5px;
+        background: color-mix(in srgb, var(--tick) 50%, transparent);
+        transform: translateY(-50%);
       }
       .tk {
         position: absolute;
@@ -262,7 +330,7 @@ export class PulseHeartbeat extends LitElement {
       }
       .x {
         display: grid;
-        grid-template-columns: 28px minmax(0, 1fr);
+        grid-template-columns: var(--day, 28px) minmax(0, 1fr);
         gap: 8px;
         margin-top: 4px;
         font-size: var(--pu-fs-11);
