@@ -4,6 +4,8 @@ After 1.1.0, releases use calendar versions `YY.M.N` (year, month, number of the
 
 ## Unreleased
 
+## 26.12.16 – 2026-12-31
+
 ### Added
 - **Report times of a day** (#35). In the device detail, choose a day in the heartbeat calendar or open "Report times" to see when the device reported, and step from day to day. Pulse stores reports less than two minutes apart as one.
 - **14 days in the heartbeat calendar** (#35), next to the 7 days so far. The bar above it covers the same days, and the choice is remembered in this browser. Nothing more is stored for this: Pulse has always kept reports for 14 days. Right after the installation there are at most 10, and for a very chatty device the days before its oldest stored report are hatched.

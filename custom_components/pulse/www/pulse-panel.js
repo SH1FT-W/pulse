@@ -12708,7 +12708,7 @@ function da() {
 	let e = ua();
 	if (!e) return null;
 	try {
-		return ai(e, "26.12.15", ei.length > 0);
+		return ai(e, "26.12.16", ei.length > 0);
 	} catch {
 		return null;
 	}
@@ -13089,7 +13089,7 @@ var pa = class extends k {
 		this.welcome = null;
 		let e = ua();
 		try {
-			e && oi(e, "26.12.15");
+			e && oi(e, "26.12.16");
 		} catch {}
 	}
 	zigbeeOffer(e) {
@@ -13299,7 +13299,7 @@ var pa = class extends k {
         @partner-dismiss=${(e) => this.onPartnerDismiss(e.detail.id, e.detail.partner)}
       >
         ${this.renderHead()} ${this.renderContent()}
-        <p class="version muted">${N(t, "version", { version: "26.12.15" })}</p>
+        <p class="version muted">${N(t, "version", { version: "26.12.16" })}</p>
         ${e ? C`<pulse-device-sheet
                   .open=${n !== null}
                   .device=${n}
@@ -13325,7 +13325,7 @@ var pa = class extends k {
                 <pulse-welcome
                   .mode=${this.welcome}
                   .language=${t}
-                  .version=${"26.12.15"}
+                  .version=${"26.12.16"}
                   .zigbee=${this.zigbeeOffer(e)}
                   @closed=${() => this.welcomeDone()}
                   @enable-z2m=${() => {
